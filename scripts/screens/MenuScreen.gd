@@ -51,7 +51,8 @@ func _ready() -> void:
 	v.add_child(UI.button("Gallery", main.show_gallery, 22, UI.CYAN, "star"))
 	v.add_child(UI.button("Settings", func(): main.show_settings(), 22, UI.CYAN, "gear"))
 	v.add_child(UI.button("Credits", main.show_credits, 22, UI.CYAN, "information"))
-	v.add_child(UI.button("Quit", func(): get_tree().quit(), 22, UI.LINE, "exit"))
+	if not OS.has_feature("web"):
+		v.add_child(UI.button("Quit", func(): get_tree().quit(), 22, UI.LINE, "exit"))
 	play.call_deferred("grab_focus")
 	var ver := UI.label("Prototype v%s, placeholder art, difficulty: %s" % [ProjectSettings.get_setting("application/config/version"), String(GameState.diff().get("label", "Normal"))], 16, UI.INK_SOFT)
 	ver.position = Vector2(760, 768)
