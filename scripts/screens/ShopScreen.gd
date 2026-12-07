@@ -97,7 +97,15 @@ func _gear_card(item: Dictionary) -> Control:
 	var v := VBoxContainer.new()
 	v.add_theme_constant_override("separation", 2)
 	p.add_child(v)
-	v.add_child(UI.label("%s  %s" % [String(item["name"]), "★".repeat(int(item.get("tier", 1)))], 17, UI.INK if not locked else UI.INK_SOFT))
+	var top := HBoxContainer.new()
+	v.add_child(top)
+	var nm := UI.label(String(item["name"]), 17, UI.INK if not locked else UI.INK_SOFT)
+	nm.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	top.add_child(nm)
+	var tier := int(item.get("tier", 1))
+	top.add_child(UI.label(["", "I", "II", "III", "IV", "V"][clampi(tier, 0, 5)], 15, UI.GOLD if tier >= 4 else UI.INK_SOFT))
+	if locked:
+		p.modulate = Color(1, 1, 1, 0.55)
 	var st: Dictionary = item.get("stats", {})
 	var parts := []
 	for k in st:

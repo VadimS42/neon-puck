@@ -5,18 +5,25 @@
 class_name UI
 extends RefCounted
 
-const BG := Color("#0E0A18")
-const BG_2 := Color("#1A1230")
-const PANEL := Color("#21173B")
-const PANEL_2 := Color("#2C1F4D")
-const INK := Color("#F6EEFF")
-const INK_SOFT := Color("#B8A8D8")
-const PINK := Color("#FF4F8B")
-const CYAN := Color("#3FD7FF")
-const GOLD := Color("#FFC94F")
-const GOOD := Color("#5BE38F")
-const BAD := Color("#FF6363")
-const LINE := Color("#4A3A75")
+## Warm bar-room blacks instead of the stock purple-on-indigo, so the neon
+## only shows up where it means something (your side, her side, money).
+const BG := Color("#100D0C")
+const BG_2 := Color("#181311")
+const PANEL := Color("#1D1816")
+const PANEL_2 := Color("#28211D")
+const INK := Color("#F4ECDF")
+const INK_SOFT := Color("#A99A88")
+const PINK := Color("#FF3E7A")
+const CYAN := Color("#36D0E8")
+const GOLD := Color("#FFB938")
+const GOOD := Color("#74D66B")
+const BAD := Color("#FF5A4A")
+const LINE := Color("#3B312B")
+
+## Buttons are slanted like the score cards over the table; panels are
+## square-cornered with a hard print shadow.
+const SLANT := 0.16
+const SHADOW := Color(0, 0, 0, 0.5)
 
 
 const DISPLAY_FONT := preload("res://art/fonts/Bungee-Regular.ttf")
@@ -45,10 +52,16 @@ static func wrap_label(text: String, size: int = 18, color: Color = INK) -> Labe
 static func box(color: Color, radius: int = 14, border: Color = Color(0, 0, 0, 0), border_w: int = 0) -> StyleBoxFlat:
 	var s := StyleBoxFlat.new()
 	s.bg_color = color
-	s.set_corner_radius_all(radius)
-	if border_w > 0:
+	# Square-ish corners. Meters (thin borders) keep a slight round.
+	s.set_corner_radius_all(mini(radius, 3))
+	s.corner_detail = 2
+	if border_w == 1:
 		s.border_color = border
-		s.set_border_width_all(border_w)
+		s.set_border_width_all(1)
+	elif border_w > 1:
+		# A strip of coloured tape along the top, not a glowing outline.
+		s.border_color = border
+		s.border_width_top = 3
 	s.content_margin_left = 14
 	s.content_margin_right = 14
 	s.content_margin_top = 10
@@ -58,34 +71,71 @@ static func box(color: Color, radius: int = 14, border: Color = Color(0, 0, 0, 0
 
 static func panel(color: Color = PANEL, radius: int = 16, border: Color = LINE) -> PanelContainer:
 	var p := PanelContainer.new()
-	p.add_theme_stylebox_override("panel", box(color, radius, border, 2))
+	var s := box(color, radius, border, 2)
+	s.shadow_color = SHADOW
+	s.shadow_size = 1
+	s.shadow_offset = Vector2(5, 6)
+	p.add_theme_stylebox_override("panel", s)
 	return p
+
+
+## Slanted button with a lip along the bottom that flattens when pressed.
+static func _btn_box(bg: Color, lip: Color, lip_w: int, pad: int, outline: Color = Color(0, 0, 0, 0)) -> StyleBoxFlat:
+	var s := StyleBoxFlat.new()
+	s.bg_color = bg
+	s.skew = Vector2(SLANT, 0)
+	s.set_corner_radius_all(2)
+	s.corner_detail = 1
+	s.border_color = lip
+	s.border_width_bottom = lip_w
+	if outline.a > 0:
+		s.border_color = outline
+		s.set_border_width_all(2)
+	s.content_margin_left = pad
+	s.content_margin_right = pad
+	s.content_margin_top = 8 + (4 - lip_w)
+	s.content_margin_bottom = 8 + lip_w - 4 + 4
+	return s
 
 
 static func button(text: String, cb: Callable, size: int = 22, accent: Color = PINK, icon_name: String = "") -> Button:
 	var b := Button.new()
 	b.text = text
+	# The big call-to-action is filled; everything else is a dark key.
+	var primary := size >= 26 and accent != LINE
+	var pad := 12 if size < 20 else 16
 	if icon_name != "":
 		b.icon = ArtAssets.icon(icon_name)
 		b.add_theme_constant_override("icon_max_width", size + 6)
-		b.add_theme_constant_override("h_separation", 10)
+		b.add_theme_constant_override("h_separation", 12)
+		b.alignment = HORIZONTAL_ALIGNMENT_LEFT
 	b.focus_mode = Control.FOCUS_ALL
 	if size >= DISPLAY_MIN - 2:
 		b.add_theme_font_override("font", DISPLAY_FONT)
 	b.add_theme_font_size_override("font_size", size)
 	b.resized.connect(func(): b.pivot_offset = b.size / 2)
 	b.button_down.connect(func():
-		b.create_tween().tween_property(b, "scale", Vector2(0.94, 0.94), 0.05))
+		b.create_tween().tween_property(b, "scale", Vector2(0.97, 0.97), 0.04))
 	b.button_up.connect(func():
-		b.create_tween().tween_property(b, "scale", Vector2.ONE, 0.18).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT))
-	b.add_theme_color_override("font_color", INK)
-	b.add_theme_color_override("font_hover_color", Color.WHITE)
-	b.add_theme_color_override("font_disabled_color", Color(INK_SOFT, 0.5))
-	b.add_theme_stylebox_override("normal", box(PANEL_2, 12, accent, 2))
-	b.add_theme_stylebox_override("hover", box(accent.darkened(0.35), 12, accent, 2))
-	b.add_theme_stylebox_override("pressed", box(accent.darkened(0.5), 12, accent, 2))
-	b.add_theme_stylebox_override("focus", box(Color(0, 0, 0, 0), 12, Color.WHITE, 2))
-	b.add_theme_stylebox_override("disabled", box(PANEL, 12, LINE, 2))
+		b.create_tween().tween_property(b, "scale", Vector2.ONE, 0.16).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT))
+	var ink := BG if primary else INK
+	for k in ["font_color", "font_hover_color", "font_pressed_color", "font_focus_color", "font_hover_pressed_color"]:
+		b.add_theme_color_override(k, ink)
+	for k in ["icon_normal_color", "icon_hover_color", "icon_pressed_color", "icon_focus_color"]:
+		b.add_theme_color_override(k, ink)
+	b.add_theme_color_override("font_disabled_color", Color(INK_SOFT, 0.45))
+	b.add_theme_color_override("icon_disabled_color", Color(INK_SOFT, 0.45))
+	if primary:
+		b.add_theme_stylebox_override("normal", _btn_box(accent, accent.darkened(0.5), 4, pad))
+		b.add_theme_stylebox_override("hover", _btn_box(accent.lightened(0.15), accent.darkened(0.5), 4, pad))
+		b.add_theme_stylebox_override("pressed", _btn_box(accent.darkened(0.1), accent.darkened(0.5), 1, pad))
+	else:
+		var lip := accent if accent != LINE else LINE.lightened(0.1)
+		b.add_theme_stylebox_override("normal", _btn_box(PANEL_2, lip.darkened(0.15), 4, pad))
+		b.add_theme_stylebox_override("hover", _btn_box(PANEL_2.lerp(accent, 0.22), lip, 4, pad))
+		b.add_theme_stylebox_override("pressed", _btn_box(PANEL_2.lerp(accent, 0.32), lip, 1, pad))
+	b.add_theme_stylebox_override("focus", _btn_box(Color(0, 0, 0, 0), INK, 0, pad, INK))
+	b.add_theme_stylebox_override("disabled", _btn_box(PANEL, PANEL, 4, pad))
 	b.pressed.connect(func():
 		SFX.play("click")
 		cb.call())
@@ -108,17 +158,38 @@ static func background(color_a: Color = BG, color_b: Color = BG_2) -> Control:
 		tr.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
 		tr.modulate = Color(0.55, 0.55, 0.6)
 		return fill(tr)
-	var g := Gradient.new()
-	g.set_color(0, color_a)
-	g.set_color(1, color_b)
-	var gt := GradientTexture2D.new()
-	gt.gradient = g
-	gt.fill_from = Vector2(0, 0)
-	gt.fill_to = Vector2(0.4, 1)
-	var tr2 := TextureRect.new()
-	tr2.texture = gt
-	tr2.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-	return fill(tr2)
+	return fill(_Backdrop.new())
+
+
+## Placeholder backdrop until the lounge art exists: a flat dark wall,
+## film grain, faint scanlines and the glow of a sign somewhere off-screen.
+class _Backdrop extends Control:
+	static var grain: NoiseTexture2D
+	func _ready() -> void:
+		mouse_filter = Control.MOUSE_FILTER_IGNORE
+		if grain == null:
+			var n := FastNoiseLite.new()
+			n.noise_type = FastNoiseLite.TYPE_VALUE
+			n.frequency = 0.9
+			n.seed = 7
+			grain = NoiseTexture2D.new()
+			grain.width = 256
+			grain.height = 256
+			grain.seamless = true
+			grain.noise = n
+	func _draw() -> void:
+		draw_rect(Rect2(Vector2.ZERO, size), UI.BG)
+		# Off-screen sign glow, top right, and a dimmer one bottom left.
+		for i in 10:
+			var k := float(i) / 10.0
+			draw_circle(Vector2(size.x * 0.92, -size.y * 0.15), size.y * (0.95 - k * 0.7), Color(UI.PINK, 0.012))
+			draw_circle(Vector2(-size.x * 0.05, size.y * 1.05), size.y * (0.6 - k * 0.45), Color(UI.CYAN, 0.01))
+		if grain:
+			draw_texture_rect(grain, Rect2(Vector2.ZERO, size), true, Color(1, 1, 1, 0.045))
+		var y := 0.0
+		while y < size.y:
+			draw_line(Vector2(0, y), Vector2(size.x, y), Color(0, 0, 0, 0.18), 1.0)
+			y += 3.0
 
 
 ## A small icon next to text, or an empty spacer if the file is missing.
