@@ -40,7 +40,9 @@ func _init(m, id: String, ls: Array, on_done: Callable, is_replay: bool = false)
 
 
 func _ready() -> void:
-	mouse_filter = Control.MOUSE_FILTER_IGNORE
+	# The screen itself takes clicks: with IGNORE they fell through to the
+	# root Control, which swallowed them, so clicking never advanced a line.
+	mouse_filter = Control.MOUSE_FILTER_STOP
 	add_child(UI.background())
 	portrait = HeroinePortrait.new(heroine_id, 0, "vn")
 	portrait.position = Vector2(390, 30)
@@ -243,5 +245,12 @@ func _unhandled_input(e: InputEvent) -> void:
 	if e.is_action_pressed("ui_accept") or (e is InputEventKey and e.pressed and e.keycode == KEY_SPACE):
 		_next()
 		get_viewport().set_input_as_handled()
-	elif e is InputEventMouseButton and e.pressed and e.button_index == MOUSE_BUTTON_LEFT:
+
+
+## Left click anywhere that isn't a button advances the line.
+func _gui_input(e: InputEvent) -> void:
+	if log_layer or _choosing:
+		return
+	if e is InputEventMouseButton and e.pressed and e.button_index == MOUSE_BUTTON_LEFT:
 		_next()
+		accept_event()
