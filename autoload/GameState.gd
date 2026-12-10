@@ -158,6 +158,8 @@ func apply_opponent(id: String, match_index: int, layers_lost: int, brain: AIBra
 	# Later matches in her story are a little sharper.
 	var arc: Array = [0.88, 0.93, 0.97, 1.01, 1.05, 1.08]
 	var arc_mult: float = arc[clampi(match_index, 0, arc.size() - 1)]
+	# The table plays a little slower than v0.2; her paddle slows to match.
+	arc_mult *= 0.95
 	var speed: float = float(s.get("speed", 2200)) * float(d.get("speed", 1.0)) * arc_mult
 	var size: float = float(s.get("size", 40))
 	var reaction: float = float(s.get("reaction", 0.14)) + float(d.get("reaction", 0.0))

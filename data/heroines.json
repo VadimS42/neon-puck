@@ -1,10 +1,31 @@
 {
-  "_readme": "All heroines, their play styles, outfit layers and story. Edit freely: the game reads this file at start. Stats: speed = paddle top speed (px/s), size = paddle radius (px), reaction = seconds she sees the puck late (higher is easier), aim = how far her aim wanders (px), bank = 0..1 how often she banks shots, aggression = 0..1 how far forward she plays. Layer effects: speed/size multiply, reaction adds. attitude = what she thinks of you after N wins (0..6). Each match has a 'level': you need that level to play it (story wins earn most of it; pickup games and cups the rest). unlock_wins = story wins needed to meet her; unlock_done = heroines you must win over first. barks = lines she says during a match: 'hostile' for her first two matches, 'warm' after. finale = the championship gauntlet after all four are won over. Every character is an adult.",
-  "player": {"speed": 2600, "size": 38},
+  "_readme": "All heroines, their play styles, outfit layers and story. Edit freely: the game reads this file at start. Stats: speed = paddle top speed (px/s), size = paddle radius (px), reaction = seconds she sees the puck late (higher is easier), aim = how far her aim wanders (px), bank = 0..1 how often she banks shots, aggression = 0..1 how far forward she plays. Layer effects: speed/size multiply, reaction adds. attitude = what she thinks of you after N wins (0..6). Each match has a 'level': you need that level to play it (story wins earn most of it; pickup games and cups the rest). unlock_wins = story wins needed to meet her; unlock_done = heroines you must win over first. barks = lines she says during a match: 'hostile' for her first two matches, 'warm' after. finale = the championship gauntlet after all seven are won over. Every character is an adult.",
+  "player": {
+    "speed": 2600,
+    "size": 38
+  },
   "difficulty": {
-    "story": {"label": "Story", "speed": 0.7, "reaction": 0.09, "aim": 1.3, "heat": 1.6},
-    "normal": {"label": "Normal", "speed": 1.0, "reaction": 0.0, "aim": 1.0, "heat": 1.0},
-    "hard": {"label": "Hard", "speed": 1.12, "reaction": -0.03, "aim": 0.8, "heat": 0.85}
+    "story": {
+      "label": "Story",
+      "speed": 0.7,
+      "reaction": 0.09,
+      "aim": 1.3,
+      "heat": 1.6
+    },
+    "normal": {
+      "label": "Normal",
+      "speed": 1.0,
+      "reaction": 0.0,
+      "aim": 1.0,
+      "heat": 1.0
+    },
+    "hard": {
+      "label": "Hard",
+      "speed": 1.12,
+      "reaction": -0.03,
+      "aim": 0.8,
+      "heat": 0.85
+    }
   },
   "attitude": [
     "Hates you",
@@ -16,17 +37,56 @@
     "Yours"
   ],
   "prologue": [
-    {"who": "narrator", "text": "The Afterglow: a neon arcade lounge that stays open past three. Last month a bar chain bought it. Tonight they sent their new night manager."},
-    {"who": "narrator", "text": "That's you. Your first memo from head office says to shut down the regulars' after-hours game."},
-    {"who": "mila", "e": "angry", "text": "So YOU'RE the suit. You towed my bike this morning, by the way."},
-    {"who": "you", "text": "It was in the fire lane."},
-    {"who": "juno", "e": "angry", "text": "And you got the manager job I've been doing for free for two years. Congratulations. Everyone hates you."},
-    {"who": "mila", "e": "teasing", "text": "Here's the deal. The Last Call League has rules, and everyone on the whiteboard signed them. First to five on the table. Score a power smash and the other player loses a layer."},
-    {"who": "juno", "e": "neutral", "text": "Beat us at our own game and maybe the league lets you stay. Lose, and you write head office a letter saying you quit."},
-    {"who": "you", "text": "...Where do I sign?"},
-    {"who": "narrator", "text": "Win them over one match at a time. Each win changes what they think of you and unlocks a scene. Across the street, the owner of the Static has heard about league night. And Sable, who founded the Afterglow, is watching."}
+    {
+      "who": "narrator",
+      "text": "The Afterglow: a neon arcade lounge that stays open past three. Last month a bar chain bought it. Tonight they sent their new night manager."
+    },
+    {
+      "who": "narrator",
+      "text": "That's you. Your first memo from head office says to shut down the regulars' after-hours game."
+    },
+    {
+      "who": "mila",
+      "e": "angry",
+      "text": "So YOU'RE the suit. You towed my bike this morning, by the way."
+    },
+    {
+      "who": "you",
+      "text": "It was in the fire lane."
+    },
+    {
+      "who": "juno",
+      "e": "angry",
+      "text": "And you got the manager job I've been doing for free for two years. Congratulations. Everyone hates you."
+    },
+    {
+      "who": "mila",
+      "e": "teasing",
+      "text": "Here's the deal. The Last Call League has rules, and everyone on the whiteboard signed them. First to five on the table. Score a power smash and the other player loses a layer."
+    },
+    {
+      "who": "juno",
+      "e": "neutral",
+      "text": "Beat us at our own game and maybe the league lets you stay. Lose, and you write head office a letter saying you quit."
+    },
+    {
+      "who": "you",
+      "text": "...Where do I sign?"
+    },
+    {
+      "who": "narrator",
+      "text": "Win them over one match at a time. Each win changes what they think of you and unlocks a scene. Across the street, the owner of the Static has heard about league night. And Sable, who founded the Afterglow, is watching."
+    }
   ],
-  "order": ["mila", "juno", "kat", "sable"],
+  "order": [
+    "mila",
+    "juno",
+    "kat",
+    "sable",
+    "rin",
+    "tess",
+    "ivy"
+  ],
   "heroines": {
     "mila": {
       "name": "Mila Reyes",
@@ -39,24 +99,62 @@
       "signature_name": "Bullet",
       "signature_tip": "A dead-straight rocket at the middle of your goal. Park your paddle in the centre of the mouth when you see the warning.",
       "perk_text": "Win Mila over to learn her Bullet: your smash flies straight at the middle of her goal.",
-      "stats": {"speed": 2500, "size": 37, "reaction": 0.13, "aim": 40, "bank": 0.1, "aggression": 0.75},
+      "stats": {
+        "speed": 2500,
+        "size": 37,
+        "reaction": 0.13,
+        "aim": 40,
+        "bank": 0.1,
+        "aggression": 0.75
+      },
       "layers": [
-        {"name": "Racer jacket", "stat": "speed", "value": 0.82, "effect": "-18% paddle speed"},
-        {"name": "Crop top", "stat": "reaction", "value": 0.05, "effect": "Slower reactions"},
-        {"name": "Bike shorts", "stat": "size", "value": 0.82, "effect": "-18% paddle size"}
+        {
+          "name": "Racer jacket",
+          "stat": "speed",
+          "value": 0.82,
+          "effect": "-18% paddle speed"
+        },
+        {
+          "name": "Crop top",
+          "stat": "reaction",
+          "value": 0.05,
+          "effect": "Slower reactions"
+        },
+        {
+          "name": "Bike shorts",
+          "stat": "size",
+          "value": 0.82,
+          "effect": "-18% paddle size"
+        }
       ],
       "barks": {
         "hostile": {
-          "her_goal": ["Ha! Go back to your spreadsheet.", "That's for my bike.", "Too slow, suit."],
-          "your_goal": ["That was a fluke.", "Ugh. Lucky.", "Don't smile at me."],
+          "her_goal": [
+            "Ha! Go back to your spreadsheet.",
+            "That's for my bike.",
+            "Too slow, suit."
+          ],
+          "your_goal": [
+            "That was a fluke.",
+            "Ugh. Lucky.",
+            "Don't smile at me."
+          ],
           "strip1": "You did NOT just... fine. FINE. I'm still faster.",
           "strip2": "Stop staring and play, you creep!",
           "strip3": "This is not happening. This is NOT happening.",
           "signature": "Eat this, suit!"
         },
         "warm": {
-          "her_goal": ["Gotcha! Don't pout.", "Keep up, cutie.", "That one's for breakfast."],
-          "your_goal": ["Okay, that was good.", "Show-off.", "Do that again. No, wait, don't."],
+          "her_goal": [
+            "Gotcha! Don't pout.",
+            "Keep up, cutie.",
+            "That one's for breakfast."
+          ],
+          "your_goal": [
+            "Okay, that was good.",
+            "Show-off.",
+            "Do that again. No, wait, don't."
+          ],
           "strip1": "Heh. You've been waiting for that one, huh?",
           "strip2": "Eyes on the puck. ...Or don't. Your call.",
           "strip3": "Okay, you win this round. Mostly.",
@@ -68,14 +166,36 @@
           "level": 1,
           "target": 5,
           "before": [
-            {"who": "mila", "e": "angry", "text": "Twenty-eight bucks to get my bike out of the impound. I'm taking it out of your dignity."},
-            {"who": "you", "text": "I'll pay you back if you win."},
-            {"who": "mila", "e": "teasing", "text": "Oh, I'm winning. And then you're writing that letter."}
+            {
+              "who": "mila",
+              "e": "angry",
+              "text": "Twenty-eight bucks to get my bike out of the impound. I'm taking it out of your dignity."
+            },
+            {
+              "who": "you",
+              "text": "I'll pay you back if you win."
+            },
+            {
+              "who": "mila",
+              "e": "teasing",
+              "text": "Oh, I'm winning. And then you're writing that letter."
+            }
           ],
           "after": [
-            {"who": "mila", "e": "surprised", "text": "No. No way. Best of three!"},
-            {"who": "you", "text": "League rules say one match a night."},
-            {"who": "mila", "e": "angry", "text": "Then I'll be back tomorrow. Don't you dare tow anything."}
+            {
+              "who": "mila",
+              "e": "surprised",
+              "text": "No. No way. Best of three!"
+            },
+            {
+              "who": "you",
+              "text": "League rules say one match a night."
+            },
+            {
+              "who": "mila",
+              "e": "angry",
+              "text": "Then I'll be back tomorrow. Don't you dare tow anything."
+            }
           ],
           "scene": {
             "id": "mila_1",
@@ -87,14 +207,37 @@
           "level": 2,
           "target": 5,
           "before": [
-            {"who": "mila", "e": "angry", "text": "I watched replays of myself all day. I lean left when I panic. Not tonight."},
-            {"who": "mila", "e": "teasing", "text": "Also I wore an extra layer. Strategy."},
-            {"who": "you", "text": "That's... actually smart."},
-            {"who": "mila", "e": "shy", "text": "Don't compliment me. It's weird."}
+            {
+              "who": "mila",
+              "e": "angry",
+              "text": "I watched replays of myself all day. I lean left when I panic. Not tonight."
+            },
+            {
+              "who": "mila",
+              "e": "teasing",
+              "text": "Also I wore an extra layer. Strategy."
+            },
+            {
+              "who": "you",
+              "text": "That's... actually smart."
+            },
+            {
+              "who": "mila",
+              "e": "shy",
+              "text": "Don't compliment me. It's weird."
+            }
           ],
           "after": [
-            {"who": "mila", "e": "sad", "text": "I leaned left. I leaned SO left."},
-            {"who": "mila", "e": "shy", "text": "...You're not totally awful. For a suit. Walk me to my bike? I'm not exactly dressed for the street."}
+            {
+              "who": "mila",
+              "e": "sad",
+              "text": "I leaned left. I leaned SO left."
+            },
+            {
+              "who": "mila",
+              "e": "shy",
+              "text": "...You're not totally awful. For a suit. Walk me to my bike? I'm not exactly dressed for the street."
+            }
           ],
           "scene": {
             "id": "mila_2",
@@ -106,15 +249,40 @@
           "level": 3,
           "target": 6,
           "before": [
-            {"who": "mila", "e": "teasing", "text": "I brought backup. Every courier in the city is watching tonight."},
-            {"who": "narrator", "text": "Six couriers in rain gear crowd the bar, chanting her name and booing yours."},
-            {"who": "you", "text": "Is that a sign with my face crossed out?"},
-            {"who": "mila", "e": "shy", "text": "Dex made it. He's very proud. Don't embarrass me in front of my people."}
+            {
+              "who": "mila",
+              "e": "teasing",
+              "text": "I brought backup. Every courier in the city is watching tonight."
+            },
+            {
+              "who": "narrator",
+              "text": "Six couriers in rain gear crowd the bar, chanting her name and booing yours."
+            },
+            {
+              "who": "you",
+              "text": "Is that a sign with my face crossed out?"
+            },
+            {
+              "who": "mila",
+              "e": "shy",
+              "text": "Dex made it. He's very proud. Don't embarrass me in front of my people."
+            }
           ],
           "after": [
-            {"who": "narrator", "text": "The couriers go quiet. Then Dex starts a slow clap, and the whole crew joins in."},
-            {"who": "mila", "e": "angry", "text": "Traitors. All of them. They're asking if you're single."},
-            {"who": "mila", "e": "shy", "text": "...I told them you're terrible. Hands off."}
+            {
+              "who": "narrator",
+              "text": "The couriers go quiet. Then Dex starts a slow clap, and the whole crew joins in."
+            },
+            {
+              "who": "mila",
+              "e": "angry",
+              "text": "Traitors. All of them. They're asking if you're single."
+            },
+            {
+              "who": "mila",
+              "e": "shy",
+              "text": "...I told them you're terrible. Hands off."
+            }
           ],
           "scene": {
             "id": "mila_3",
@@ -126,17 +294,50 @@
           "level": 4,
           "target": 6,
           "before": [
-            {"who": "narrator", "text": "It's pouring. Mila walks in soaked, wheeling her bike. The back tyre is flat."},
-            {"who": "mila", "e": "angry", "text": "Don't. Say. Anything."},
-            {"who": "you", "text": "I have a patch kit in the office."},
-            {"who": "mila", "e": "surprised", "text": "...Why do you have a patch kit?"},
-            {"who": "you", "text": "I bought one after the towing thing. In case."},
-            {"who": "mila", "e": "shy", "text": "That's either really sweet or really creepy. Play me while I decide."}
+            {
+              "who": "narrator",
+              "text": "It's pouring. Mila walks in soaked, wheeling her bike. The back tyre is flat."
+            },
+            {
+              "who": "mila",
+              "e": "angry",
+              "text": "Don't. Say. Anything."
+            },
+            {
+              "who": "you",
+              "text": "I have a patch kit in the office."
+            },
+            {
+              "who": "mila",
+              "e": "surprised",
+              "text": "...Why do you have a patch kit?"
+            },
+            {
+              "who": "you",
+              "text": "I bought one after the towing thing. In case."
+            },
+            {
+              "who": "mila",
+              "e": "shy",
+              "text": "That's either really sweet or really creepy. Play me while I decide."
+            }
           ],
           "after": [
-            {"who": "mila", "e": "surprised", "text": "You patched it while I was changing, didn't you? It's fixed."},
-            {"who": "mila", "e": "shy", "text": "Okay. Sweet. I decided sweet."},
-            {"who": "mila", "e": "teasing", "text": "Stay till the rain stops? I'm not riding home like this, and the towel only covers so much."}
+            {
+              "who": "mila",
+              "e": "surprised",
+              "text": "You patched it while I was changing, didn't you? It's fixed."
+            },
+            {
+              "who": "mila",
+              "e": "shy",
+              "text": "Okay. Sweet. I decided sweet."
+            },
+            {
+              "who": "mila",
+              "e": "teasing",
+              "text": "Stay till the rain stops? I'm not riding home like this, and the towel only covers so much."
+            }
           ],
           "scene": {
             "id": "mila_4",
@@ -148,12 +349,28 @@
           "level": 6,
           "target": 7,
           "before": [
-            {"who": "mila", "e": "teasing", "text": "Dex keeps asking when you're coming to courier trivia night. I keep telling him never."},
-            {"who": "mila", "e": "shy", "text": "...Because I want you to myself. Forget I said that. Rack the puck."}
+            {
+              "who": "mila",
+              "e": "teasing",
+              "text": "Dex keeps asking when you're coming to courier trivia night. I keep telling him never."
+            },
+            {
+              "who": "mila",
+              "e": "shy",
+              "text": "...Because I want you to myself. Forget I said that. Rack the puck."
+            }
           ],
           "after": [
-            {"who": "mila", "e": "happy", "text": "Okay, I give up pretending I'm still mad at you. It's exhausting."},
-            {"who": "mila", "e": "teasing", "text": "Buy me fries. Big ones. We're... whatever we are now."}
+            {
+              "who": "mila",
+              "e": "happy",
+              "text": "Okay, I give up pretending I'm still mad at you. It's exhausting."
+            },
+            {
+              "who": "mila",
+              "e": "teasing",
+              "text": "Buy me fries. Big ones. We're... whatever we are now."
+            }
           ],
           "scene": {
             "id": "mila_5",
@@ -165,13 +382,32 @@
           "level": 7,
           "target": 7,
           "before": [
-            {"who": "mila", "e": "neutral", "text": "No jokes tonight. If I win, you buy breakfast for a week."},
-            {"who": "you", "text": "And if I win?"},
-            {"who": "mila", "e": "shy", "text": "Then I stop pretending I keep coming back for the hockey."}
+            {
+              "who": "mila",
+              "e": "neutral",
+              "text": "No jokes tonight. If I win, you buy breakfast for a week."
+            },
+            {
+              "who": "you",
+              "text": "And if I win?"
+            },
+            {
+              "who": "mila",
+              "e": "shy",
+              "text": "Then I stop pretending I keep coming back for the hockey."
+            }
           ],
           "after": [
-            {"who": "mila", "e": "happy", "text": "Fine. You win. I like you. There, I said it."},
-            {"who": "mila", "e": "teasing", "text": "Here, have my Bullet. I'll teach you the wrist thing. Later. The blinds are down and you owe me a different kind of rematch."}
+            {
+              "who": "mila",
+              "e": "happy",
+              "text": "Fine. You win. I like you. There, I said it."
+            },
+            {
+              "who": "mila",
+              "e": "teasing",
+              "text": "Here, have my Bullet. I'll teach you the wrist thing. Later. The blinds are down and you owe me a different kind of rematch."
+            }
           ],
           "scene": {
             "id": "mila_6",
@@ -192,24 +428,62 @@
       "signature_name": "Ricochet",
       "signature_tip": "A wall shot that loses no speed on the bounce. Watch which wall she aims at and meet it on the rebound.",
       "perk_text": "Win Juno over to learn her Ricochet: your smash banks off the far wall without losing speed.",
-      "stats": {"speed": 2150, "size": 40, "reaction": 0.15, "aim": 55, "bank": 0.6, "aggression": 0.4},
+      "stats": {
+        "speed": 2150,
+        "size": 40,
+        "reaction": 0.15,
+        "aim": 55,
+        "bank": 0.6,
+        "aggression": 0.4
+      },
       "layers": [
-        {"name": "Bar vest", "stat": "reaction", "value": 0.05, "effect": "Slower reactions"},
-        {"name": "Silk shirt", "stat": "size", "value": 0.82, "effect": "-18% paddle size"},
-        {"name": "Pencil skirt", "stat": "speed", "value": 0.82, "effect": "-18% paddle speed"}
+        {
+          "name": "Bar vest",
+          "stat": "reaction",
+          "value": 0.05,
+          "effect": "Slower reactions"
+        },
+        {
+          "name": "Silk shirt",
+          "stat": "size",
+          "value": 0.82,
+          "effect": "-18% paddle size"
+        },
+        {
+          "name": "Pencil skirt",
+          "stat": "speed",
+          "value": 0.82,
+          "effect": "-18% paddle speed"
+        }
       ],
       "barks": {
         "hostile": {
-          "her_goal": ["Geometry. Look it up.", "Corporate can't do angles.", "Write that in your report."],
-          "your_goal": ["Hm. Noted.", "Don't get used to it.", "A broken clock."],
+          "her_goal": [
+            "Geometry. Look it up.",
+            "Corporate can't do angles.",
+            "Write that in your report."
+          ],
+          "your_goal": [
+            "Hm. Noted.",
+            "Don't get used to it.",
+            "A broken clock."
+          ],
           "strip1": "It's a vest. I have plenty of dignity left.",
           "strip2": "If you say one word, I'm spitting in your drinks forever.",
           "strip3": "...Congratulations. You're the worst person I know.",
           "signature": "Off the wall, manager."
         },
         "warm": {
-          "her_goal": ["Angles, darling.", "Watch the wall, not me.", "That's one for the napkin."],
-          "your_goal": ["Ooh. Nice line.", "You've been studying.", "Okay, I'm impressed."],
+          "her_goal": [
+            "Angles, darling.",
+            "Watch the wall, not me.",
+            "That's one for the napkin."
+          ],
+          "your_goal": [
+            "Ooh. Nice line.",
+            "You've been studying.",
+            "Okay, I'm impressed."
+          ],
           "strip1": "Mm. That one I let you have.",
           "strip2": "You're blushing more than I am. Focus.",
           "strip3": "Well. Now we're even on staring.",
@@ -221,13 +495,32 @@
           "level": 1,
           "target": 5,
           "before": [
-            {"who": "juno", "e": "angry", "text": "Two years I ran this place. Inventory, payroll, the broken claw machine. Then they send a stranger with a lanyard."},
-            {"who": "you", "text": "I didn't ask for the job."},
-            {"who": "juno", "e": "teasing", "text": "Then losing it shouldn't hurt. Straight shots are for people who can't do geometry."}
+            {
+              "who": "juno",
+              "e": "angry",
+              "text": "Two years I ran this place. Inventory, payroll, the broken claw machine. Then they send a stranger with a lanyard."
+            },
+            {
+              "who": "you",
+              "text": "I didn't ask for the job."
+            },
+            {
+              "who": "juno",
+              "e": "teasing",
+              "text": "Then losing it shouldn't hurt. Straight shots are for people who can't do geometry."
+            }
           ],
           "after": [
-            {"who": "juno", "e": "surprised", "text": "You read the wall. Nobody reads the wall."},
-            {"who": "juno", "e": "angry", "text": "This changes nothing. You're still a lanyard."}
+            {
+              "who": "juno",
+              "e": "surprised",
+              "text": "You read the wall. Nobody reads the wall."
+            },
+            {
+              "who": "juno",
+              "e": "angry",
+              "text": "This changes nothing. You're still a lanyard."
+            }
           ],
           "scene": {
             "id": "juno_1",
@@ -239,14 +532,36 @@
           "level": 2,
           "target": 5,
           "before": [
-            {"who": "juno", "e": "neutral", "text": "I've drawn every angle on this table on a napkin. Forty-one napkins."},
-            {"who": "you", "text": "Is that why we're out of napkins?"},
-            {"who": "juno", "e": "angry", "text": "Don't. Be. Charming."}
+            {
+              "who": "juno",
+              "e": "neutral",
+              "text": "I've drawn every angle on this table on a napkin. Forty-one napkins."
+            },
+            {
+              "who": "you",
+              "text": "Is that why we're out of napkins?"
+            },
+            {
+              "who": "juno",
+              "e": "angry",
+              "text": "Don't. Be. Charming."
+            }
           ],
           "after": [
-            {"who": "juno", "e": "shy", "text": "Forty-two napkins, and none of them had you on it."},
-            {"who": "juno", "e": "neutral", "text": "...I read your memo. You never sent the order to shut us down. Why?"},
-            {"who": "you", "text": "Because this place is the only thing that chain bought that's worth anything."}
+            {
+              "who": "juno",
+              "e": "shy",
+              "text": "Forty-two napkins, and none of them had you on it."
+            },
+            {
+              "who": "juno",
+              "e": "neutral",
+              "text": "...I read your memo. You never sent the order to shut us down. Why?"
+            },
+            {
+              "who": "you",
+              "text": "Because this place is the only thing that chain bought that's worth anything."
+            }
           ],
           "scene": {
             "id": "juno_2",
@@ -258,14 +573,36 @@
           "level": 3,
           "target": 6,
           "before": [
-            {"who": "juno", "e": "teasing", "text": "Inventory night. You count bottles, I count your mistakes."},
-            {"who": "you", "text": "Why is there a case of maraschino cherries marked 'emergency'?"},
-            {"who": "juno", "e": "neutral", "text": "Because some nights are emergencies. Rack 'em. Loser counts the limes."}
+            {
+              "who": "juno",
+              "e": "teasing",
+              "text": "Inventory night. You count bottles, I count your mistakes."
+            },
+            {
+              "who": "you",
+              "text": "Why is there a case of maraschino cherries marked 'emergency'?"
+            },
+            {
+              "who": "juno",
+              "e": "neutral",
+              "text": "Because some nights are emergencies. Rack 'em. Loser counts the limes."
+            }
           ],
           "after": [
-            {"who": "juno", "e": "surprised", "text": "...You kept my schedule. The one I made. You didn't change a single shift."},
-            {"who": "you", "text": "It was a good schedule."},
-            {"who": "juno", "e": "shy", "text": "Nobody's ever said that to me. I'm going to need a minute. And the emergency cherries."}
+            {
+              "who": "juno",
+              "e": "surprised",
+              "text": "...You kept my schedule. The one I made. You didn't change a single shift."
+            },
+            {
+              "who": "you",
+              "text": "It was a good schedule."
+            },
+            {
+              "who": "juno",
+              "e": "shy",
+              "text": "Nobody's ever said that to me. I'm going to need a minute. And the emergency cherries."
+            }
           ],
           "scene": {
             "id": "juno_3",
@@ -277,15 +614,41 @@
           "level": 5,
           "target": 6,
           "before": [
-            {"who": "narrator", "text": "Head office sent an auditor today. Juno watched you walk him around the lounge."},
-            {"who": "juno", "e": "neutral", "text": "You told him I built the stock system. And the rota. And the cocktail list."},
-            {"who": "you", "text": "You did."},
-            {"who": "juno", "e": "angry", "text": "You could have taken the credit. That's what lanyards do."},
-            {"who": "juno", "e": "shy", "text": "I'm so mad I could kiss you. Play. Now. Before I do something stupid."}
+            {
+              "who": "narrator",
+              "text": "Head office sent an auditor today. Juno watched you walk him around the lounge."
+            },
+            {
+              "who": "juno",
+              "e": "neutral",
+              "text": "You told him I built the stock system. And the rota. And the cocktail list."
+            },
+            {
+              "who": "you",
+              "text": "You did."
+            },
+            {
+              "who": "juno",
+              "e": "angry",
+              "text": "You could have taken the credit. That's what lanyards do."
+            },
+            {
+              "who": "juno",
+              "e": "shy",
+              "text": "I'm so mad I could kiss you. Play. Now. Before I do something stupid."
+            }
           ],
           "after": [
-            {"who": "juno", "e": "teasing", "text": "I stole the good champagne from the auditor's welcome basket."},
-            {"who": "juno", "e": "happy", "text": "Come on. Office. We're celebrating you being a decent human being. It's very rare."}
+            {
+              "who": "juno",
+              "e": "teasing",
+              "text": "I stole the good champagne from the auditor's welcome basket."
+            },
+            {
+              "who": "juno",
+              "e": "happy",
+              "text": "Come on. Office. We're celebrating you being a decent human being. It's very rare."
+            }
           ],
           "scene": {
             "id": "juno_4",
@@ -297,12 +660,27 @@
           "level": 6,
           "target": 7,
           "before": [
-            {"who": "juno", "e": "teasing", "text": "Proposal. You keep the title, I keep running the place, and we both lie to head office."},
-            {"who": "you", "text": "Deal. Winner picks who does payroll."}
+            {
+              "who": "juno",
+              "e": "teasing",
+              "text": "Proposal. You keep the title, I keep running the place, and we both lie to head office."
+            },
+            {
+              "who": "you",
+              "text": "Deal. Winner picks who does payroll."
+            }
           ],
           "after": [
-            {"who": "juno", "e": "happy", "text": "Fine, I'll do payroll. You'd mess it up anyway."},
-            {"who": "juno", "e": "teasing", "text": "Stay for a nightcap. I'll make the one that isn't on the menu."}
+            {
+              "who": "juno",
+              "e": "happy",
+              "text": "Fine, I'll do payroll. You'd mess it up anyway."
+            },
+            {
+              "who": "juno",
+              "e": "teasing",
+              "text": "Stay for a nightcap. I'll make the one that isn't on the menu."
+            }
           ],
           "scene": {
             "id": "juno_5",
@@ -314,12 +692,28 @@
           "level": 7,
           "target": 7,
           "before": [
-            {"who": "juno", "e": "teasing", "text": "Last napkin. It just says: don't fall for the new guy."},
-            {"who": "juno", "e": "shy", "text": "So I'd better win, huh?"}
+            {
+              "who": "juno",
+              "e": "teasing",
+              "text": "Last napkin. It just says: don't fall for the new guy."
+            },
+            {
+              "who": "juno",
+              "e": "shy",
+              "text": "So I'd better win, huh?"
+            }
           ],
           "after": [
-            {"who": "juno", "e": "happy", "text": "I'm keeping that napkin. Framing it, actually."},
-            {"who": "juno", "e": "teasing", "text": "Here's my Ricochet. The trick is to aim at the wall like you mean it. Now lock the door. I want a long, slow angle on you."}
+            {
+              "who": "juno",
+              "e": "happy",
+              "text": "I'm keeping that napkin. Framing it, actually."
+            },
+            {
+              "who": "juno",
+              "e": "teasing",
+              "text": "Here's my Ricochet. The trick is to aim at the wall like you mean it. Now lock the door. I want a long, slow angle on you."
+            }
           ],
           "scene": {
             "id": "juno_6",
@@ -342,24 +736,62 @@
       "perk_text": "Win Kat over to learn her Slingshot: your power shot leaves slow and speeds up all the way to her goal.",
       "unlock": "Win 4 story matches",
       "unlock_wins": 4,
-      "stats": {"speed": 2300, "size": 39, "reaction": 0.13, "aim": 50, "bank": 0.35, "aggression": 0.6},
+      "stats": {
+        "speed": 2300,
+        "size": 39,
+        "reaction": 0.13,
+        "aim": 50,
+        "bank": 0.35,
+        "aggression": 0.6
+      },
       "layers": [
-        {"name": "Leather jacket", "stat": "speed", "value": 0.84, "effect": "-16% paddle speed"},
-        {"name": "Band tee", "stat": "reaction", "value": 0.05, "effect": "Slower reactions"},
-        {"name": "Ripped jeans", "stat": "size", "value": 0.84, "effect": "-16% paddle size"}
+        {
+          "name": "Leather jacket",
+          "stat": "speed",
+          "value": 0.84,
+          "effect": "-16% paddle speed"
+        },
+        {
+          "name": "Band tee",
+          "stat": "reaction",
+          "value": 0.05,
+          "effect": "Slower reactions"
+        },
+        {
+          "name": "Ripped jeans",
+          "stat": "size",
+          "value": 0.84,
+          "effect": "-16% paddle size"
+        }
       ],
       "barks": {
         "hostile": {
-          "her_goal": ["Slow start, big finish. Like me.", "That's for my Thursdays.", "Tape THAT to a door."],
-          "your_goal": ["Beginner's luck.", "The Static has better tables.", "Whatever, flyer boy."],
+          "her_goal": [
+            "Slow start, big finish. Like me.",
+            "That's for my Thursdays.",
+            "Tape THAT to a door."
+          ],
+          "your_goal": [
+            "Beginner's luck.",
+            "The Static has better tables.",
+            "Whatever, flyer boy."
+          ],
           "strip1": "It's a jacket. I own nine. Keep dreaming.",
           "strip2": "My band's on this shirt! Show some respect!",
           "strip3": "...This never happened. Nobody across the street hears about this.",
           "signature": "Here comes the slingshot!"
         },
         "warm": {
-          "her_goal": ["Too slow, flyer boy.", "Gotcha. Buy me a drink.", "That one had extra spin, just for you."],
-          "your_goal": ["Okay, that was hot.", "Show-off. Do it again.", "Fine, fine, you're good."],
+          "her_goal": [
+            "Too slow, flyer boy.",
+            "Gotcha. Buy me a drink.",
+            "That one had extra spin, just for you."
+          ],
+          "your_goal": [
+            "Okay, that was hot.",
+            "Show-off. Do it again.",
+            "Fine, fine, you're good."
+          ],
           "strip1": "You'd better be planning to give that jacket back.",
           "strip2": "Like the band? I'll play you the record. Later.",
           "strip3": "Eyes up here, champ. ...Okay, maybe not.",
@@ -371,16 +803,46 @@
           "level": 4,
           "target": 5,
           "before": [
-            {"who": "narrator", "text": "A woman in a leather jacket slams the door open and slaps a crumpled flyer on the bar."},
-            {"who": "kat", "e": "angry", "text": "'LEAGUE NIGHT AT THE AFTERGLOW. THURSDAYS.' This was taped to MY door. Thursday is MY night."},
-            {"who": "you", "text": "Head office did the flyers. I just..."},
-            {"who": "kat", "e": "angry", "text": "Kat Vance. I own the Static. My regulars are drinking HERE now. So I'm joining your stupid league."},
-            {"who": "kat", "e": "teasing", "text": "I win, the flyers stop. You win... you won't."}
+            {
+              "who": "narrator",
+              "text": "A woman in a leather jacket slams the door open and slaps a crumpled flyer on the bar."
+            },
+            {
+              "who": "kat",
+              "e": "angry",
+              "text": "'LEAGUE NIGHT AT THE AFTERGLOW. THURSDAYS.' This was taped to MY door. Thursday is MY night."
+            },
+            {
+              "who": "you",
+              "text": "Head office did the flyers. I just..."
+            },
+            {
+              "who": "kat",
+              "e": "angry",
+              "text": "Kat Vance. I own the Static. My regulars are drinking HERE now. So I'm joining your stupid league."
+            },
+            {
+              "who": "kat",
+              "e": "teasing",
+              "text": "I win, the flyers stop. You win... you won't."
+            }
           ],
           "after": [
-            {"who": "kat", "e": "surprised", "text": "That table's tilted. That's the only explanation."},
-            {"who": "juno", "e": "teasing", "text": "It's not tilted. I level it every Monday."},
-            {"who": "kat", "e": "angry", "text": "Then I'm coming back next Thursday. And the one after. Until it's tilted my way."}
+            {
+              "who": "kat",
+              "e": "surprised",
+              "text": "That table's tilted. That's the only explanation."
+            },
+            {
+              "who": "juno",
+              "e": "teasing",
+              "text": "It's not tilted. I level it every Monday."
+            },
+            {
+              "who": "kat",
+              "e": "angry",
+              "text": "Then I'm coming back next Thursday. And the one after. Until it's tilted my way."
+            }
           ],
           "scene": {
             "id": "kat_1",
@@ -392,16 +854,45 @@
           "level": 5,
           "target": 5,
           "before": [
-            {"who": "kat", "e": "teasing", "text": "I've been practising on the Static's table. It's older than you and it has a dead spot in the corner."},
-            {"who": "kat", "e": "neutral", "text": "If I can beat THAT table, I can beat you."},
-            {"who": "you", "text": "Why not just get a new table?"},
-            {"who": "kat", "e": "angry", "text": "With what money? Somebody stole my Thursdays."}
+            {
+              "who": "kat",
+              "e": "teasing",
+              "text": "I've been practising on the Static's table. It's older than you and it has a dead spot in the corner."
+            },
+            {
+              "who": "kat",
+              "e": "neutral",
+              "text": "If I can beat THAT table, I can beat you."
+            },
+            {
+              "who": "you",
+              "text": "Why not just get a new table?"
+            },
+            {
+              "who": "kat",
+              "e": "angry",
+              "text": "With what money? Somebody stole my Thursdays."
+            }
           ],
           "after": [
-            {"who": "kat", "e": "sad", "text": "...Okay. It's not the table. It's you. You're annoyingly good."},
-            {"who": "you", "text": "What if the Static hosted league night on Mondays? We're closed Mondays."},
-            {"who": "kat", "e": "surprised", "text": "...You'd send people to my bar? Why would you do that?"},
-            {"who": "you", "text": "Because the league's better with two bars."}
+            {
+              "who": "kat",
+              "e": "sad",
+              "text": "...Okay. It's not the table. It's you. You're annoyingly good."
+            },
+            {
+              "who": "you",
+              "text": "What if the Static hosted league night on Mondays? We're closed Mondays."
+            },
+            {
+              "who": "kat",
+              "e": "surprised",
+              "text": "...You'd send people to my bar? Why would you do that?"
+            },
+            {
+              "who": "you",
+              "text": "Because the league's better with two bars."
+            }
           ],
           "scene": {
             "id": "kat_2",
@@ -413,13 +904,32 @@
           "level": 6,
           "target": 6,
           "before": [
-            {"who": "narrator", "text": "Monday. The Static is packed for its first league night. Kat looks terrified."},
-            {"who": "kat", "e": "surprised", "text": "There are forty people in my bar. I haven't had forty people in my bar since the Super Bowl."},
-            {"who": "kat", "e": "teasing", "text": "Play me first. Make it look good. If I lose in front of them, I'll still kill you."}
+            {
+              "who": "narrator",
+              "text": "Monday. The Static is packed for its first league night. Kat looks terrified."
+            },
+            {
+              "who": "kat",
+              "e": "surprised",
+              "text": "There are forty people in my bar. I haven't had forty people in my bar since the Super Bowl."
+            },
+            {
+              "who": "kat",
+              "e": "teasing",
+              "text": "Play me first. Make it look good. If I lose in front of them, I'll still kill you."
+            }
           ],
           "after": [
-            {"who": "kat", "e": "happy", "text": "They're buying drinks. They're buying SO many drinks."},
-            {"who": "kat", "e": "shy", "text": "You did this. I hate it. I mean I love it. I mean... shut up and have a beer."}
+            {
+              "who": "kat",
+              "e": "happy",
+              "text": "They're buying drinks. They're buying SO many drinks."
+            },
+            {
+              "who": "kat",
+              "e": "shy",
+              "text": "You did this. I hate it. I mean I love it. I mean... shut up and have a beer."
+            }
           ],
           "scene": {
             "id": "kat_3",
@@ -431,14 +941,37 @@
           "level": 8,
           "target": 6,
           "before": [
-            {"who": "kat", "e": "happy", "text": "I got my band back together for the Static's Monday nights. We play after league."},
-            {"who": "kat", "e": "teasing", "text": "Our drummer quit. So, unrelated question: can you keep a beat?"},
-            {"who": "you", "text": "Is that a job offer?"},
-            {"who": "kat", "e": "shy", "text": "It's a dare. Beat me first."}
+            {
+              "who": "kat",
+              "e": "happy",
+              "text": "I got my band back together for the Static's Monday nights. We play after league."
+            },
+            {
+              "who": "kat",
+              "e": "teasing",
+              "text": "Our drummer quit. So, unrelated question: can you keep a beat?"
+            },
+            {
+              "who": "you",
+              "text": "Is that a job offer?"
+            },
+            {
+              "who": "kat",
+              "e": "shy",
+              "text": "It's a dare. Beat me first."
+            }
           ],
           "after": [
-            {"who": "kat", "e": "teasing", "text": "You can't drum. That's fine. Nobody can drum."},
-            {"who": "kat", "e": "shy", "text": "Stay for soundcheck anyway. I want someone to watch who isn't Juno judging my bass."}
+            {
+              "who": "kat",
+              "e": "teasing",
+              "text": "You can't drum. That's fine. Nobody can drum."
+            },
+            {
+              "who": "kat",
+              "e": "shy",
+              "text": "Stay for soundcheck anyway. I want someone to watch who isn't Juno judging my bass."
+            }
           ],
           "scene": {
             "id": "kat_4",
@@ -450,14 +983,37 @@
           "level": 9,
           "target": 7,
           "before": [
-            {"who": "kat", "e": "neutral", "text": "I found something out. The flyer on my door? You didn't tape it there. Head office did."},
-            {"who": "kat", "e": "sad", "text": "You took the blame for two months and never said a word."},
-            {"who": "you", "text": "You needed someone to be mad at."},
-            {"who": "kat", "e": "shy", "text": "That's the most annoying, decent thing anyone's ever done for me. Play me before I cry."}
+            {
+              "who": "kat",
+              "e": "neutral",
+              "text": "I found something out. The flyer on my door? You didn't tape it there. Head office did."
+            },
+            {
+              "who": "kat",
+              "e": "sad",
+              "text": "You took the blame for two months and never said a word."
+            },
+            {
+              "who": "you",
+              "text": "You needed someone to be mad at."
+            },
+            {
+              "who": "kat",
+              "e": "shy",
+              "text": "That's the most annoying, decent thing anyone's ever done for me. Play me before I cry."
+            }
           ],
           "after": [
-            {"who": "kat", "e": "happy", "text": "I tore up the flyer. Kept one piece. The bit with your chain's logo, so I can throw darts at it."},
-            {"who": "kat", "e": "shy", "text": "Walk me home? It's across the street, I know. Walk slow."}
+            {
+              "who": "kat",
+              "e": "happy",
+              "text": "I tore up the flyer. Kept one piece. The bit with your chain's logo, so I can throw darts at it."
+            },
+            {
+              "who": "kat",
+              "e": "shy",
+              "text": "Walk me home? It's across the street, I know. Walk slow."
+            }
           ],
           "scene": {
             "id": "kat_5",
@@ -469,14 +1025,37 @@
           "level": 10,
           "target": 7,
           "before": [
-            {"who": "kat", "e": "shy", "text": "No trash talk tonight. I keep starting sentences and they come out nice. It's horrible."},
-            {"who": "kat", "e": "teasing", "text": "So here's the bet. I win, you play bass in my band forever. You win..."},
-            {"who": "you", "text": "I win?"},
-            {"who": "kat", "e": "shy", "text": "You win, you find out what the Static's upstairs apartment looks like."}
+            {
+              "who": "kat",
+              "e": "shy",
+              "text": "No trash talk tonight. I keep starting sentences and they come out nice. It's horrible."
+            },
+            {
+              "who": "kat",
+              "e": "teasing",
+              "text": "So here's the bet. I win, you play bass in my band forever. You win..."
+            },
+            {
+              "who": "you",
+              "text": "I win?"
+            },
+            {
+              "who": "kat",
+              "e": "shy",
+              "text": "You win, you find out what the Static's upstairs apartment looks like."
+            }
           ],
           "after": [
-            {"who": "kat", "e": "happy", "text": "Okay. You win. Upstairs. Mind the stairs, they're older than the table."},
-            {"who": "kat", "e": "teasing", "text": "And take my Slingshot. Start slow, finish strong. Like I said. ...Like tonight."}
+            {
+              "who": "kat",
+              "e": "happy",
+              "text": "Okay. You win. Upstairs. Mind the stairs, they're older than the table."
+            },
+            {
+              "who": "kat",
+              "e": "teasing",
+              "text": "And take my Slingshot. Start slow, finish strong. Like I said. ...Like tonight."
+            }
           ],
           "scene": {
             "id": "kat_6",
@@ -498,24 +1077,62 @@
       "signature_tip": "Leaves wide and curls back into your goal. Don't chase where it starts; cover where it bends to.",
       "perk_text": "Win Sable over to learn her Hook: your smash curls into the goal from a wide angle.",
       "unlock": "Win over two of the others (all 6 of their matches)",
-      "stats": {"speed": 2350, "size": 42, "reaction": 0.115, "aim": 45, "bank": 0.3, "aggression": 0.55},
+      "stats": {
+        "speed": 2350,
+        "size": 42,
+        "reaction": 0.115,
+        "aim": 45,
+        "bank": 0.3,
+        "aggression": 0.55
+      },
       "layers": [
-        {"name": "Velvet blazer", "stat": "size", "value": 0.84, "effect": "-16% paddle size"},
-        {"name": "Corset top", "stat": "speed", "value": 0.84, "effect": "-16% paddle speed"},
-        {"name": "Stockings", "stat": "reaction", "value": 0.045, "effect": "Slower reactions"}
+        {
+          "name": "Velvet blazer",
+          "stat": "size",
+          "value": 0.84,
+          "effect": "-16% paddle size"
+        },
+        {
+          "name": "Corset top",
+          "stat": "speed",
+          "value": 0.84,
+          "effect": "-16% paddle speed"
+        },
+        {
+          "name": "Stockings",
+          "stat": "reaction",
+          "value": 0.045,
+          "effect": "Slower reactions"
+        }
       ],
       "barks": {
         "hostile": {
-          "her_goal": ["My table. My rules.", "Six years, little manager.", "Is that all the company sent?"],
-          "your_goal": ["Interesting.", "Enjoy it while it lasts.", "Hm."],
+          "her_goal": [
+            "My table. My rules.",
+            "Six years, little manager.",
+            "Is that all the company sent?"
+          ],
+          "your_goal": [
+            "Interesting.",
+            "Enjoy it while it lasts.",
+            "Hm."
+          ],
           "strip1": "Nobody has seen me without this blazer in six years. Enjoy the view. Once.",
           "strip2": "You're starting to annoy me.",
           "strip3": "...Well played. I hate it.",
           "signature": "Watch it bend."
         },
         "warm": {
-          "her_goal": ["Still mine, darling.", "Again. Properly this time.", "You flinched."],
-          "your_goal": ["There he is.", "Better.", "Mm. Do that again."],
+          "her_goal": [
+            "Still mine, darling.",
+            "Again. Properly this time.",
+            "You flinched."
+          ],
+          "your_goal": [
+            "There he is.",
+            "Better.",
+            "Mm. Do that again."
+          ],
           "strip1": "Go on. You've earned a look.",
           "strip2": "My hands are shaking. Your fault.",
           "strip3": "I don't lose. I just... let you have tonight.",
@@ -527,12 +1144,28 @@
           "level": 7,
           "target": 5,
           "before": [
-            {"who": "sable", "e": "angry", "text": "I built this place with my own hands. Sold it to keep the lights on. And they sent you to tidy up what's left."},
-            {"who": "sable", "e": "teasing", "text": "My regulars like you now. I don't. Show me why I should."}
+            {
+              "who": "sable",
+              "e": "angry",
+              "text": "I built this place with my own hands. Sold it to keep the lights on. And they sent you to tidy up what's left."
+            },
+            {
+              "who": "sable",
+              "e": "teasing",
+              "text": "My regulars like you now. I don't. Show me why I should."
+            }
           ],
           "after": [
-            {"who": "sable", "e": "surprised", "text": "Six years. Six years nobody has seen what's under this blazer."},
-            {"who": "sable", "e": "angry", "text": "Don't get comfortable. That was a warm-up."}
+            {
+              "who": "sable",
+              "e": "surprised",
+              "text": "Six years. Six years nobody has seen what's under this blazer."
+            },
+            {
+              "who": "sable",
+              "e": "angry",
+              "text": "Don't get comfortable. That was a warm-up."
+            }
           ],
           "scene": {
             "id": "sable_1",
@@ -544,12 +1177,28 @@
           "level": 8,
           "target": 5,
           "before": [
-            {"who": "sable", "e": "neutral", "text": "I closed early tonight. No audience."},
-            {"who": "sable", "e": "teasing", "text": "Whatever happens on this table stays between us and the security camera I just unplugged."}
+            {
+              "who": "sable",
+              "e": "neutral",
+              "text": "I closed early tonight. No audience."
+            },
+            {
+              "who": "sable",
+              "e": "teasing",
+              "text": "Whatever happens on this table stays between us and the security camera I just unplugged."
+            }
           ],
           "after": [
-            {"who": "sable", "e": "shy", "text": "...My hands are shaking. That hasn't happened since my first tournament."},
-            {"who": "sable", "e": "neutral", "text": "Juno told me about the memo you never sent. Come upstairs. We should talk."}
+            {
+              "who": "sable",
+              "e": "shy",
+              "text": "...My hands are shaking. That hasn't happened since my first tournament."
+            },
+            {
+              "who": "sable",
+              "e": "neutral",
+              "text": "Juno told me about the memo you never sent. Come upstairs. We should talk."
+            }
           ],
           "scene": {
             "id": "sable_2",
@@ -561,13 +1210,32 @@
           "level": 9,
           "target": 6,
           "before": [
-            {"who": "sable", "e": "neutral", "text": "I found the box. Opening night, nine years ago. Photos, the first menu, the original sign."},
-            {"who": "sable", "e": "teasing", "text": "Win, and I'll show you. Lose, and it goes back in the closet with my feelings."}
+            {
+              "who": "sable",
+              "e": "neutral",
+              "text": "I found the box. Opening night, nine years ago. Photos, the first menu, the original sign."
+            },
+            {
+              "who": "sable",
+              "e": "teasing",
+              "text": "Win, and I'll show you. Lose, and it goes back in the closet with my feelings."
+            }
           ],
           "after": [
-            {"who": "sable", "e": "happy", "text": "That's me, twenty-two, with a borrowed table and a terrible haircut."},
-            {"who": "sable", "e": "sad", "text": "...I never wanted to sell. I want you to know that. I want someone to know that."},
-            {"who": "you", "text": "Then let's get it back."}
+            {
+              "who": "sable",
+              "e": "happy",
+              "text": "That's me, twenty-two, with a borrowed table and a terrible haircut."
+            },
+            {
+              "who": "sable",
+              "e": "sad",
+              "text": "...I never wanted to sell. I want you to know that. I want someone to know that."
+            },
+            {
+              "who": "you",
+              "text": "Then let's get it back."
+            }
           ],
           "scene": {
             "id": "sable_3",
@@ -579,13 +1247,32 @@
           "level": 10,
           "target": 6,
           "before": [
-            {"who": "sable", "e": "angry", "text": "Head office wants to turn the Afterglow into a sports bar. Big screens. Wings. No table."},
-            {"who": "you", "text": "Over my dead lanyard."},
-            {"who": "sable", "e": "teasing", "text": "Good answer. Show me you'll fight for it."}
+            {
+              "who": "sable",
+              "e": "angry",
+              "text": "Head office wants to turn the Afterglow into a sports bar. Big screens. Wings. No table."
+            },
+            {
+              "who": "you",
+              "text": "Over my dead lanyard."
+            },
+            {
+              "who": "sable",
+              "e": "teasing",
+              "text": "Good answer. Show me you'll fight for it."
+            }
           ],
           "after": [
-            {"who": "sable", "e": "happy", "text": "You fight dirty. I like that in a co-conspirator."},
-            {"who": "sable", "e": "teasing", "text": "Roof. Now. I think better up there, and I'm not putting the corset back on."}
+            {
+              "who": "sable",
+              "e": "happy",
+              "text": "You fight dirty. I like that in a co-conspirator."
+            },
+            {
+              "who": "sable",
+              "e": "teasing",
+              "text": "Roof. Now. I think better up there, and I'm not putting the corset back on."
+            }
           ],
           "scene": {
             "id": "sable_4",
@@ -597,13 +1284,33 @@
           "level": 11,
           "target": 7,
           "before": [
-            {"who": "sable", "e": "teasing", "text": "I've decided I'm buying the Afterglow back. With your help, my spy inside head office."},
-            {"who": "sable", "e": "neutral", "text": "But I don't partner with people I can beat. Prove it again."}
+            {
+              "who": "sable",
+              "e": "teasing",
+              "text": "I've decided I'm buying the Afterglow back. With your help, my spy inside head office."
+            },
+            {
+              "who": "sable",
+              "e": "neutral",
+              "text": "But I don't partner with people I can beat. Prove it again."
+            }
           ],
           "after": [
-            {"who": "sable", "e": "happy", "text": "Partners, then. Fifty-fifty. I'll even let you keep the lanyard."},
-            {"who": "sable", "e": "neutral", "text": "Head office will sell if we can prove this place makes money. One big night. The Last Call Championship."},
-            {"who": "sable", "e": "teasing", "text": "Partners celebrate. Stay."}
+            {
+              "who": "sable",
+              "e": "happy",
+              "text": "Partners, then. Fifty-fifty. I'll even let you keep the lanyard."
+            },
+            {
+              "who": "sable",
+              "e": "neutral",
+              "text": "Head office will sell if we can prove this place makes money. One big night. The Last Call Championship."
+            },
+            {
+              "who": "sable",
+              "e": "teasing",
+              "text": "Partners celebrate. Stay."
+            }
           ],
           "scene": {
             "id": "sable_5",
@@ -615,12 +1322,28 @@
           "level": 12,
           "target": 7,
           "before": [
-            {"who": "sable", "e": "neutral", "text": "For the title. Winner's name goes at the top of the wall."},
-            {"who": "sable", "e": "shy", "text": "And me. Win or lose, honestly. But don't tell the others I said that."}
+            {
+              "who": "sable",
+              "e": "neutral",
+              "text": "For the title. Winner's name goes at the top of the wall."
+            },
+            {
+              "who": "sable",
+              "e": "shy",
+              "text": "And me. Win or lose, honestly. But don't tell the others I said that."
+            }
           ],
           "after": [
-            {"who": "sable", "e": "happy", "text": "New champion. Your name goes on the wall tomorrow."},
-            {"who": "sable", "e": "teasing", "text": "And the Hook is yours. Tonight, though, you're mine. Champion's privilege works both ways."}
+            {
+              "who": "sable",
+              "e": "happy",
+              "text": "New champion. Your name goes on the wall tomorrow."
+            },
+            {
+              "who": "sable",
+              "e": "teasing",
+              "text": "And the Hook is yours. Tonight, though, you're mine. Champion's privilege works both ways."
+            }
           ],
           "scene": {
             "id": "sable_6",
@@ -630,62 +1353,1102 @@
         }
       ],
       "unlock_done": 2
+    },
+    "rin": {
+      "name": "Rin Takeda",
+      "age": 27,
+      "tagline": "The Afterglow's Friday DJ, until you swapped her set for the chain's playlist.",
+      "grudge": "You replaced her residency with a corporate playlist called 'Upbeat Lounge Vibes 4'.",
+      "style": "Rhythm",
+      "color": "#4F7BFF",
+      "signature": "stutter",
+      "signature_name": "Stutter",
+      "signature_tip": "Stops dead at the centre line for a beat, then leaves twice as fast. Don't lunge at the pause: sit on your goal line and wait for the drop.",
+      "perk_text": "Win Rin over to learn her Stutter: your shot hangs at centre, then drops on her goal.",
+      "unlock": "Win 8 story matches",
+      "unlock_wins": 8,
+      "stats": {
+        "speed": 2400,
+        "size": 38,
+        "reaction": 0.125,
+        "aim": 45,
+        "bank": 0.4,
+        "aggression": 0.6
+      },
+      "layers": [
+        {
+          "name": "Bomber jacket",
+          "stat": "reaction",
+          "value": 0.045,
+          "effect": "Slower reactions"
+        },
+        {
+          "name": "Mesh top",
+          "stat": "speed",
+          "value": 0.84,
+          "effect": "-16% paddle speed"
+        },
+        {
+          "name": "Headphones",
+          "stat": "size",
+          "value": 0.84,
+          "effect": "-16% paddle size"
+        }
+      ],
+      "barks": {
+        "hostile": {
+          "her_goal": [
+            "Drop.",
+            "That's what a beat sounds like.",
+            "Skip track, manager."
+          ],
+          "your_goal": [
+            "Off-beat. Lucky.",
+            "Don't get used to the chorus.",
+            "Ugh. Fine."
+          ],
+          "strip1": "It's a jacket, not an encore. Stop cheering.",
+          "strip2": "Eyes on the puck. The puck. Is down there.",
+          "strip3": "...You owe me a whole new set for this.",
+          "signature": "Wait for the drop."
+        },
+        "warm": {
+          "her_goal": [
+            "Missed the beat, babe.",
+            "Feel that bass?",
+            "Again. From the top."
+          ],
+          "your_goal": [
+            "Okay, that slapped.",
+            "You're finding the rhythm.",
+            "Mm. Play that one back."
+          ],
+          "strip1": "Keep the jacket warm for me.",
+          "strip2": "My heart's at about 140 BPM right now. Your fault.",
+          "strip3": "Turn the lights down. ...No, leave them up.",
+          "signature": "Hold... hold... now."
+        }
+      },
+      "matches": [
+        {
+          "level": 5,
+          "target": 5,
+          "before": [
+            {
+              "who": "rin",
+              "e": "angry",
+              "text": "You're the one who put 'Upbeat Lounge Vibes 4' on the speakers. On a Friday."
+            },
+            {
+              "who": "you",
+              "text": "Head office picked it."
+            },
+            {
+              "who": "rin",
+              "e": "teasing",
+              "text": "Head office isn't here. You are. League rules: I win, my decks go back up."
+            }
+          ],
+          "after": [
+            {
+              "who": "rin",
+              "e": "surprised",
+              "text": "My jacket. You took my jacket. To a playlist with a saxophone on it."
+            },
+            {
+              "who": "rin",
+              "e": "angry",
+              "text": "This is a remix, not a defeat. Same time next week."
+            }
+          ],
+          "scene": {
+            "id": "rin_1",
+            "title": "Off the Decks",
+            "brief": "Rin sits on the edge of her unplugged DJ booth in her mesh top, headphones round her neck, glaring at the speaker playing the corporate playlist."
+          }
+        },
+        {
+          "level": 6,
+          "target": 5,
+          "before": [
+            {
+              "who": "rin",
+              "e": "teasing",
+              "text": "I made you a mix. It's called 'Songs To Lose To'. Forty minutes."
+            },
+            {
+              "who": "you",
+              "text": "That's very thoughtful."
+            },
+            {
+              "who": "rin",
+              "e": "angry",
+              "text": "It's not thoughtful, it's psychological warfare."
+            }
+          ],
+          "after": [
+            {
+              "who": "rin",
+              "e": "shy",
+              "text": "...You actually listened to the whole mix, didn't you."
+            },
+            {
+              "who": "rin",
+              "e": "angry",
+              "text": "Track nine was a joke. You weren't supposed to like track nine."
+            }
+          ],
+          "scene": {
+            "id": "rin_2",
+            "title": "Track Nine",
+            "brief": "Rin cross-legged on the table, sharing one pair of earbuds with you, pretending she isn't watching your face for a reaction."
+          }
+        },
+        {
+          "level": 7,
+          "target": 6,
+          "before": [
+            {
+              "who": "rin",
+              "e": "neutral",
+              "text": "I heard you told head office the playlist was 'bad for revenue'. Is that true?"
+            },
+            {
+              "who": "you",
+              "text": "Sales went down eleven percent. Nobody dances to a saxophone."
+            },
+            {
+              "who": "rin",
+              "e": "teasing",
+              "text": "...That's the most romantic spreadsheet I've ever heard. Still beating you."
+            }
+          ],
+          "after": [
+            {
+              "who": "rin",
+              "e": "happy",
+              "text": "Okay. Okay! Fridays are mine again. You're not completely awful."
+            },
+            {
+              "who": "rin",
+              "e": "teasing",
+              "text": "Don't tell anyone I said that. It ruins my mystique."
+            }
+          ],
+          "scene": {
+            "id": "rin_3",
+            "title": "Friday Again",
+            "brief": "Rin back behind her decks on a packed Friday, arms in the air, the crowd lit blue, catching your eye across the room and grinning."
+          }
+        },
+        {
+          "level": 8,
+          "target": 6,
+          "before": [
+            {
+              "who": "rin",
+              "e": "shy",
+              "text": "I play better when you're watching the booth. That's a problem."
+            },
+            {
+              "who": "you",
+              "text": "Why is that a problem?"
+            },
+            {
+              "who": "rin",
+              "e": "angry",
+              "text": "Because I'm supposed to hate you, and my sets keep getting... soft."
+            }
+          ],
+          "after": [
+            {
+              "who": "rin",
+              "e": "shy",
+              "text": "I put a song in tonight's set for you. You'll know which one."
+            },
+            {
+              "who": "rin",
+              "e": "teasing",
+              "text": "If you guess wrong I'm never speaking to you again."
+            }
+          ],
+          "scene": {
+            "id": "rin_4",
+            "title": "Dedication",
+            "brief": "After closing, Rin in her headphones and a borrowed Afterglow staff shirt, slow-dancing alone on the empty floor until she pulls you in."
+          }
+        },
+        {
+          "level": 9,
+          "target": 7,
+          "before": [
+            {
+              "who": "rin",
+              "e": "teasing",
+              "text": "A label wants to sign me. They heard Fridays. Your fault again."
+            },
+            {
+              "who": "you",
+              "text": "That's amazing. Are you leaving?"
+            },
+            {
+              "who": "rin",
+              "e": "shy",
+              "text": "Depends. Give me a reason to keep a residency in a tiny arcade bar."
+            }
+          ],
+          "after": [
+            {
+              "who": "rin",
+              "e": "happy",
+              "text": "That's a reason. That's a really good reason."
+            },
+            {
+              "who": "rin",
+              "e": "shy",
+              "text": "I'm staying. Don't make a big deal of it. ...Okay, make a small deal of it."
+            }
+          ],
+          "scene": {
+            "id": "rin_5",
+            "title": "The Booth",
+            "brief": "Rin in the DJ booth after hours, down to a sports top and her headphones, leaning back against you while a new track loops softly."
+          }
+        },
+        {
+          "level": 10,
+          "target": 7,
+          "before": [
+            {
+              "who": "rin",
+              "e": "shy",
+              "text": "Last match. I made a mix for after. It's not called 'Songs To Lose To'."
+            },
+            {
+              "who": "you",
+              "text": "What's it called?"
+            },
+            {
+              "who": "rin",
+              "e": "teasing",
+              "text": "You'll see the title when you win. If you win."
+            }
+          ],
+          "after": [
+            {
+              "who": "rin",
+              "e": "happy",
+              "text": "It's called 'Stay'. Forty minutes. Don't skip any."
+            },
+            {
+              "who": "rin",
+              "e": "teasing",
+              "text": "And take my Stutter. Make them wait for it. Like I made you wait."
+            }
+          ],
+          "scene": {
+            "id": "rin_6",
+            "title": "Stay",
+            "brief": "Rin's romance scene in her studio loft above a record shop, vinyl everywhere, one lamp on. Adult scene: write to your content plan."
+          }
+        }
+      ]
+    },
+    "tess": {
+      "name": "Tess Brannigan",
+      "age": 29,
+      "tagline": "Ran the door for five years. Your memo replaced her with a cheaper firm.",
+      "grudge": "You signed the memo that swapped her for a security contractor called SafeGuard Lite.",
+      "style": "Wall",
+      "color": "#A8E04F",
+      "signature": "knuckle",
+      "signature_name": "Knuckleball",
+      "signature_tip": "Wobbles side to side all the way down. Don't chase each swing: stay big in the middle of your goal and let it come to you.",
+      "perk_text": "Win Tess over to learn her Knuckleball: your shot wobbles its way into her goal.",
+      "unlock": "Win 14 story matches",
+      "unlock_wins": 14,
+      "stats": {
+        "speed": 2050,
+        "size": 45,
+        "reaction": 0.14,
+        "aim": 50,
+        "bank": 0.2,
+        "aggression": 0.35
+      },
+      "layers": [
+        {
+          "name": "Security vest",
+          "stat": "size",
+          "value": 0.8,
+          "effect": "-20% paddle size"
+        },
+        {
+          "name": "Hoodie",
+          "stat": "speed",
+          "value": 0.85,
+          "effect": "-15% paddle speed"
+        },
+        {
+          "name": "Cargo pants",
+          "stat": "reaction",
+          "value": 0.05,
+          "effect": "Slower reactions"
+        }
+      ],
+      "barks": {
+        "hostile": {
+          "her_goal": [
+            "Not on my door.",
+            "Denied.",
+            "You're not on the list."
+          ],
+          "your_goal": [
+            "Hm. Slipped past.",
+            "Won't happen twice.",
+            "Lucky."
+          ],
+          "strip1": "The vest stays off for now. Doesn't mean you get in.",
+          "strip2": "Still bigger than you. Still meaner.",
+          "strip3": "...Nobody at the door hears about this. Ever.",
+          "signature": "Try and read this one."
+        },
+        "warm": {
+          "her_goal": [
+            "Bounced, sweetheart.",
+            "Rookie.",
+            "Come on, I'm going easy."
+          ],
+          "your_goal": [
+            "Nice. Real nice.",
+            "Okay, VIP move.",
+            "Do that again and I'll blush."
+          ],
+          "strip1": "You can hold the vest. Don't wear it, you'll drown.",
+          "strip2": "Hoodie's yours if you want it. It smells like the door. And me.",
+          "strip3": "Fine. You're on the list. Top of it.",
+          "signature": "Wobble wobble, manager."
+        }
+      },
+      "matches": [
+        {
+          "level": 8,
+          "target": 5,
+          "before": [
+            {
+              "who": "tess",
+              "e": "angry",
+              "text": "Five years on that door. Nobody got hurt on my watch. Then a memo. Your signature."
+            },
+            {
+              "who": "you",
+              "text": "The contractor was half the price."
+            },
+            {
+              "who": "tess",
+              "e": "teasing",
+              "text": "Their guy fell asleep in the coat check. Let's play."
+            }
+          ],
+          "after": [
+            {
+              "who": "tess",
+              "e": "surprised",
+              "text": "Huh. You got through. Nobody gets through."
+            },
+            {
+              "who": "tess",
+              "e": "angry",
+              "text": "Don't celebrate. The door's still closed."
+            }
+          ],
+          "scene": {
+            "id": "tess_1",
+            "title": "The Door",
+            "brief": "Tess leaning in the Afterglow's doorway in her hoodie and cargo pants, arms folded, the security vest slung over the rope, sizing you up."
+          }
+        },
+        {
+          "level": 9,
+          "target": 5,
+          "before": [
+            {
+              "who": "tess",
+              "e": "neutral",
+              "text": "SafeGuard Lite let a man in wearing a traffic cone. As a hat."
+            },
+            {
+              "who": "you",
+              "text": "I saw. I'm working on it."
+            },
+            {
+              "who": "tess",
+              "e": "teasing",
+              "text": "Work faster. Or lose faster. Your pick."
+            }
+          ],
+          "after": [
+            {
+              "who": "tess",
+              "e": "shy",
+              "text": "You stood up to the cone guy yourself. That was stupid. ...It was a bit brave."
+            },
+            {
+              "who": "tess",
+              "e": "angry",
+              "text": "Still stupid. Next time call me."
+            }
+          ],
+          "scene": {
+            "id": "tess_2",
+            "title": "Traffic Cone",
+            "brief": "Tess on the curb outside at closing, hood down, patching a scrape on your hand with the first-aid kit and pretending to be annoyed."
+          }
+        },
+        {
+          "level": 10,
+          "target": 6,
+          "before": [
+            {
+              "who": "tess",
+              "e": "neutral",
+              "text": "Heard you cancelled the SafeGuard contract."
+            },
+            {
+              "who": "you",
+              "text": "I'd like you back on the door. Full pay. Back pay."
+            },
+            {
+              "who": "tess",
+              "e": "teasing",
+              "text": "Beat me first. I don't take jobs from people I can bounce."
+            }
+          ],
+          "after": [
+            {
+              "who": "tess",
+              "e": "happy",
+              "text": "Fine. I'm back. The door missed me. The regulars missed me."
+            },
+            {
+              "who": "tess",
+              "e": "shy",
+              "text": "...You missed me. I could tell."
+            }
+          ],
+          "scene": {
+            "id": "tess_3",
+            "title": "Back on the Door",
+            "brief": "Tess back in her vest under the neon sign on a busy night, laughing with the regulars in the queue, giving you a two-finger salute."
+          }
+        },
+        {
+          "level": 11,
+          "target": 6,
+          "before": [
+            {
+              "who": "tess",
+              "e": "shy",
+              "text": "I keep letting you skip the queue. People are noticing."
+            },
+            {
+              "who": "you",
+              "text": "I'm the manager. I don't queue."
+            },
+            {
+              "who": "tess",
+              "e": "teasing",
+              "text": "You do on my door. Or you would, if I didn't like you. Which I don't."
+            }
+          ],
+          "after": [
+            {
+              "who": "tess",
+              "e": "shy",
+              "text": "I got you a pass. Laminated. Says 'Always'."
+            },
+            {
+              "who": "tess",
+              "e": "angry",
+              "text": "It's a security thing. It means nothing. Put it in your wallet."
+            }
+          ],
+          "scene": {
+            "id": "tess_4",
+            "title": "Always",
+            "brief": "Tess in the back office in a tank top, sitting on the desk with her boots up, pretending to read the rota while you read the laminated pass."
+          }
+        },
+        {
+          "level": 12,
+          "target": 7,
+          "before": [
+            {
+              "who": "tess",
+              "e": "neutral",
+              "text": "A club downtown offered me head of security. Big money."
+            },
+            {
+              "who": "you",
+              "text": "Are you taking it?"
+            },
+            {
+              "who": "tess",
+              "e": "shy",
+              "text": "I'm asking you to talk me out of it. Badly. With a puck."
+            }
+          ],
+          "after": [
+            {
+              "who": "tess",
+              "e": "happy",
+              "text": "Yeah. I'm staying. Downtown doesn't have you."
+            },
+            {
+              "who": "tess",
+              "e": "shy",
+              "text": "Don't make that face. I'll bounce you."
+            }
+          ],
+          "scene": {
+            "id": "tess_5",
+            "title": "Last One Out",
+            "brief": "Tess locking up at dawn in a sports top and her hoodie tied round her waist, the keys in her teeth, leaning against you while the shutter comes down."
+          }
+        },
+        {
+          "level": 13,
+          "target": 7,
+          "before": [
+            {
+              "who": "tess",
+              "e": "shy",
+              "text": "Five years I kept people out. I'm not great at letting someone in."
+            },
+            {
+              "who": "you",
+              "text": "We can go slow."
+            },
+            {
+              "who": "tess",
+              "e": "teasing",
+              "text": "Slow? No. Win, and the door's open. All the way."
+            }
+          ],
+          "after": [
+            {
+              "who": "tess",
+              "e": "happy",
+              "text": "Door's open. Come in."
+            },
+            {
+              "who": "tess",
+              "e": "teasing",
+              "text": "Take my Knuckleball. Nobody can read it. Nobody could read me either, till you."
+            }
+          ],
+          "scene": {
+            "id": "tess_6",
+            "title": "The List",
+            "brief": "Tess's romance scene in her small flat full of houseplants and gym gear, rain on the window. Adult scene: write to your content plan."
+          }
+        }
+      ]
+    },
+    "ivy": {
+      "name": "Ivy Sterling",
+      "age": 30,
+      "tagline": "Head office's closer. Sent to shut the Afterglow down, and you with it.",
+      "grudge": "Your league nights are the reason she has to fly in and fire somebody.",
+      "style": "Mind games",
+      "color": "#E8506A",
+      "signature": "phantom",
+      "signature_name": "Phantom",
+      "signature_tip": "Goes nearly invisible across the middle of the table. Watch where it left her paddle, then cover that line: it doesn't curve.",
+      "perk_text": "Win Ivy over to learn her Phantom: your shot vanishes mid-table, and she loses track of it.",
+      "unlock": "Win over four of the others (all 6 of their matches)",
+      "unlock_done": 4,
+      "stats": {
+        "speed": 2450,
+        "size": 40,
+        "reaction": 0.11,
+        "aim": 40,
+        "bank": 0.35,
+        "aggression": 0.65
+      },
+      "layers": [
+        {
+          "name": "Tailored coat",
+          "stat": "speed",
+          "value": 0.84,
+          "effect": "-16% paddle speed"
+        },
+        {
+          "name": "Silk blouse",
+          "stat": "reaction",
+          "value": 0.045,
+          "effect": "Slower reactions"
+        },
+        {
+          "name": "Pencil skirt",
+          "stat": "size",
+          "value": 0.84,
+          "effect": "-16% paddle size"
+        }
+      ],
+      "barks": {
+        "hostile": {
+          "her_goal": [
+            "Noted in your review.",
+            "That's a performance issue.",
+            "Disappointing."
+          ],
+          "your_goal": [
+            "An outlier.",
+            "Don't let it go to your head.",
+            "...Hm."
+          ],
+          "strip1": "The coat is company property. So, technically, are you.",
+          "strip2": "This is going in the minutes.",
+          "strip3": "...Strike that from the minutes.",
+          "signature": "Now you see it."
+        },
+        "warm": {
+          "her_goal": [
+            "Too slow, partner.",
+            "I'm still management.",
+            "Try again. I'll wait."
+          ],
+          "your_goal": [
+            "Exceeds expectations.",
+            "Well. That was attractive.",
+            "Promotion pending."
+          ],
+          "strip1": "Hang that up properly. It cost more than your car.",
+          "strip2": "I've stopped taking notes. Draw your own conclusions.",
+          "strip3": "Off the record? I wanted you to win.",
+          "signature": "Watch closely. Or don't."
+        }
+      },
+      "matches": [
+        {
+          "level": 11,
+          "target": 5,
+          "before": [
+            {
+              "who": "narrator",
+              "text": "A black car outside. Heels on the stairs. The regulars go quiet."
+            },
+            {
+              "who": "ivy",
+              "e": "neutral",
+              "text": "Ivy Sterling, head office. Your venue is unprofitable, unruly and, according to this, hosting a strip air hockey league."
+            },
+            {
+              "who": "you",
+              "text": "It's a very popular league."
+            },
+            {
+              "who": "ivy",
+              "e": "teasing",
+              "text": "I read the rules. I'm told the only way to argue with the league is to play it. Fine. I win, I close you tonight."
+            }
+          ],
+          "after": [
+            {
+              "who": "ivy",
+              "e": "surprised",
+              "text": "You... took my coat. In front of the staff."
+            },
+            {
+              "who": "ivy",
+              "e": "angry",
+              "text": "One reprieve. I'm extending my stay. Don't read anything into it."
+            }
+          ],
+          "scene": {
+            "id": "ivy_1",
+            "title": "Site Visit",
+            "brief": "Ivy at the bar in her silk blouse, coat over a stool, tablet in hand, giving you a look that could close a branch on its own."
+          }
+        },
+        {
+          "level": 12,
+          "target": 5,
+          "before": [
+            {
+              "who": "ivy",
+              "e": "neutral",
+              "text": "I went through your numbers. League nights are your best nights by three hundred percent."
+            },
+            {
+              "who": "you",
+              "text": "So you're not closing us?"
+            },
+            {
+              "who": "ivy",
+              "e": "teasing",
+              "text": "I didn't say that. I said your numbers are interesting. So is your backhand."
+            }
+          ],
+          "after": [
+            {
+              "who": "ivy",
+              "e": "shy",
+              "text": "I told the board I need another week of 'observation'."
+            },
+            {
+              "who": "ivy",
+              "e": "angry",
+              "text": "Of the venue. Obviously."
+            }
+          ],
+          "scene": {
+            "id": "ivy_2",
+            "title": "Observation",
+            "brief": "Ivy alone at the table after close in her blouse and stockinged feet, heels kicked off, practising shots and failing to hide that she's having fun."
+          }
+        },
+        {
+          "level": 13,
+          "target": 6,
+          "before": [
+            {
+              "who": "ivy",
+              "e": "neutral",
+              "text": "The board wants a decision by Friday. I have a recommendation drafted. Two, actually."
+            },
+            {
+              "who": "you",
+              "text": "What's the difference?"
+            },
+            {
+              "who": "ivy",
+              "e": "teasing",
+              "text": "Win, and I'll show you the one I like."
+            }
+          ],
+          "after": [
+            {
+              "who": "ivy",
+              "e": "happy",
+              "text": "This one says 'keep it open, keep the manager'. I wrote it on day two."
+            },
+            {
+              "who": "ivy",
+              "e": "shy",
+              "text": "Don't look at me like that. It was a good business decision."
+            }
+          ],
+          "scene": {
+            "id": "ivy_3",
+            "title": "The Recommendation",
+            "brief": "Ivy in the back office in her blouse, sleeves rolled up, sharing takeaway noodles with you over a stack of printed spreadsheets at midnight."
+          }
+        },
+        {
+          "level": 14,
+          "target": 6,
+          "before": [
+            {
+              "who": "ivy",
+              "e": "shy",
+              "text": "The board said yes. I'm supposed to fly home tomorrow."
+            },
+            {
+              "who": "you",
+              "text": "Are you going?"
+            },
+            {
+              "who": "ivy",
+              "e": "teasing",
+              "text": "That depends on whether someone gives me a reason to file for a transfer."
+            }
+          ],
+          "after": [
+            {
+              "who": "ivy",
+              "e": "happy",
+              "text": "Transfer request sent. Regional office. Which is, coincidentally, two streets away."
+            },
+            {
+              "who": "ivy",
+              "e": "teasing",
+              "text": "Purely strategic."
+            }
+          ],
+          "scene": {
+            "id": "ivy_4",
+            "title": "Transfer",
+            "brief": "Ivy at the airport-hotel bar in a loosened blouse, laughing at something you said, boarding pass torn in half on the counter."
+          }
+        },
+        {
+          "level": 14,
+          "target": 7,
+          "before": [
+            {
+              "who": "ivy",
+              "e": "neutral",
+              "text": "Sable told me she wants to buy the Afterglow back. The board will sell, if the price is right."
+            },
+            {
+              "who": "you",
+              "text": "Can you help?"
+            },
+            {
+              "who": "ivy",
+              "e": "teasing",
+              "text": "I'm the person who sets the price. Beat me and I'll make it very reasonable."
+            }
+          ],
+          "after": [
+            {
+              "who": "ivy",
+              "e": "happy",
+              "text": "Very reasonable. I may have also lost the paperwork for the playlist contract."
+            },
+            {
+              "who": "ivy",
+              "e": "shy",
+              "text": "I've never done anything unprofessional before you. I'm enjoying it."
+            }
+          ],
+          "scene": {
+            "id": "ivy_5",
+            "title": "Off the Record",
+            "brief": "Ivy on the rooftop of the Afterglow at night, coat round both your shoulders, down to her slip and the city lights, finally off the clock."
+          }
+        },
+        {
+          "level": 15,
+          "target": 7,
+          "before": [
+            {
+              "who": "ivy",
+              "e": "shy",
+              "text": "No more reviews. No more minutes. Just me asking."
+            },
+            {
+              "who": "you",
+              "text": "Asking what?"
+            },
+            {
+              "who": "ivy",
+              "e": "teasing",
+              "text": "Win, and I'll stop being your boss and start being something better."
+            }
+          ],
+          "after": [
+            {
+              "who": "ivy",
+              "e": "happy",
+              "text": "Resignation from 'your supervisor' accepted. Effective immediately."
+            },
+            {
+              "who": "ivy",
+              "e": "teasing",
+              "text": "Take my Phantom. Let them see it leave and never see it land."
+            }
+          ],
+          "scene": {
+            "id": "ivy_6",
+            "title": "Effective Immediately",
+            "brief": "Ivy's romance scene in her hotel suite overlooking the neon street, the closing order shredded on the floor. Adult scene: write to your content plan."
+          }
+        }
+      ]
     }
   },
   "finale": {
     "title": "Last Call Championship",
-    "level": 12,
-    "unlock": "Win over all four",
-    "target": 6,
-    "boost": [0.0, 0.04, 0.08, 0.12],
+    "level": 15,
+    "unlock": "Win over all seven",
+    "target": 5,
+    "boost": [
+      0.0,
+      0.02,
+      0.04,
+      0.06,
+      0.08,
+      0.1,
+      0.12
+    ],
     "before": [
-      {"who": "narrator", "text": "Championship night. Head office agreed: if the Afterglow sells out tonight, Sable can buy it back."},
-      {"who": "sable", "e": "happy", "text": "Every ticket's gone. The Static's sold out too. Kat's running a screen over there."},
-      {"who": "juno", "e": "teasing", "text": "There's a line round the block. I made a cocktail called The Lanyard. It's mostly regret and gin."},
-      {"who": "mila", "e": "happy", "text": "Couriers on the roof, couriers on the bar. Dex brought a drum."},
-      {"who": "kat", "e": "teasing", "text": "League rules: the champion has to beat all four of us. Back to back. No breaks."},
-      {"who": "you", "text": "In front of everyone?"},
-      {"who": "sable", "e": "neutral", "text": "In front of everyone. Last call, partner. Make it count."}
+      {
+        "who": "narrator",
+        "text": "Championship night. Head office agreed: if the Afterglow sells out tonight, Sable can buy it back."
+      },
+      {
+        "who": "ivy",
+        "e": "neutral",
+        "text": "I set the price myself. It's very reasonable. Don't tell the board."
+      },
+      {
+        "who": "sable",
+        "e": "happy",
+        "text": "Every ticket's gone. The Static's sold out too. Kat's running a screen over there."
+      },
+      {
+        "who": "rin",
+        "e": "teasing",
+        "text": "I'm on the decks all night. If you lose, I'm playing the saxophone playlist. Loud."
+      },
+      {
+        "who": "tess",
+        "e": "neutral",
+        "text": "Line's round the block. I've bounced two reporters and a man in a traffic cone."
+      },
+      {
+        "who": "juno",
+        "e": "teasing",
+        "text": "I made a cocktail called The Lanyard. It's mostly regret and gin."
+      },
+      {
+        "who": "mila",
+        "e": "happy",
+        "text": "Couriers on the roof, couriers on the bar. Dex brought a drum."
+      },
+      {
+        "who": "kat",
+        "e": "teasing",
+        "text": "League rules: the champion has to beat all seven of us. Back to back. No breaks."
+      },
+      {
+        "who": "you",
+        "text": "In front of everyone?"
+      },
+      {
+        "who": "sable",
+        "e": "neutral",
+        "text": "In front of everyone. Last call, partner. Make it count."
+      }
     ],
     "rounds": [
       {
         "id": "mila",
         "before": [
-          {"who": "mila", "e": "teasing", "text": "First up! No mercy, no breakfast bets. Just the Bullet."}
+          {
+            "who": "mila",
+            "e": "teasing",
+            "text": "First up! No mercy, no breakfast bets. Just the Bullet."
+          }
         ]
       },
       {
         "id": "juno",
         "before": [
-          {"who": "juno", "e": "teasing", "text": "I drew this match on a napkin. You lose on it. Prove the napkin wrong."}
+          {
+            "who": "juno",
+            "e": "teasing",
+            "text": "I drew this match on a napkin. You lose on it. Prove the napkin wrong."
+          }
         ]
       },
       {
         "id": "kat",
         "before": [
-          {"who": "kat", "e": "shy", "text": "Half the Static's watching on a screen. Don't make me look bad. Or do. Either way."}
+          {
+            "who": "kat",
+            "e": "shy",
+            "text": "Half the Static's watching on a screen. Don't make me look bad. Or do. Either way."
+          }
         ]
       },
       {
         "id": "sable",
         "before": [
-          {"who": "sable", "e": "neutral", "text": "Six years undefeated, until you. Let's see if it was a fluke."}
+          {
+            "who": "sable",
+            "e": "neutral",
+            "text": "Six years undefeated, until you. Let's see if it was a fluke."
+          }
+        ]
+      },
+      {
+        "id": "rin",
+        "before": [
+          {
+            "who": "rin",
+            "e": "teasing",
+            "text": "This one's got a drop. You know when. Or you think you do."
+          }
+        ]
+      },
+      {
+        "id": "tess",
+        "before": [
+          {
+            "who": "tess",
+            "e": "teasing",
+            "text": "Last door you'll ever need to get through. Make it good."
+          }
+        ]
+      },
+      {
+        "id": "ivy",
+        "before": [
+          {
+            "who": "ivy",
+            "e": "neutral",
+            "text": "Final review. I'm grading on a curve. A very steep one."
+          }
         ]
       }
     ],
     "after": [
-      {"who": "narrator", "text": "The bar explodes. Someone sprays champagne. Dex's drum breaks."},
-      {"who": "sable", "e": "happy", "text": "We did it. Head office signed the papers ten minutes ago. The Afterglow's ours."},
-      {"who": "juno", "e": "happy", "text": "Ours. As in, I'm a co-owner now? I want that in writing. On a napkin."},
-      {"who": "mila", "e": "teasing", "text": "Does this mean I get free fries forever?"},
-      {"who": "kat", "e": "happy", "text": "The Static's officially the Afterglow's sister bar. We're making T-shirts."},
-      {"who": "sable", "e": "teasing", "text": "Last call, everyone. Not you four. You five. Stay."},
-      {"who": "narrator", "text": "The lounge empties. The neon hums. Nobody goes home."}
+      {
+        "who": "narrator",
+        "text": "The bar explodes. Someone sprays champagne. Dex's drum breaks. Rin drops the loudest track she owns."
+      },
+      {
+        "who": "ivy",
+        "e": "happy",
+        "text": "Papers signed ten minutes ago. The Afterglow belongs to Sable again. And, apparently, to all of you."
+      },
+      {
+        "who": "sable",
+        "e": "happy",
+        "text": "We did it. It's ours."
+      },
+      {
+        "who": "juno",
+        "e": "happy",
+        "text": "Ours. As in, I'm a co-owner now? I want that in writing. On a napkin."
+      },
+      {
+        "who": "mila",
+        "e": "teasing",
+        "text": "Does this mean I get free fries forever?"
+      },
+      {
+        "who": "kat",
+        "e": "happy",
+        "text": "The Static's officially the Afterglow's sister bar. We're making T-shirts."
+      },
+      {
+        "who": "tess",
+        "e": "teasing",
+        "text": "I'm on the door for life. Nobody's getting in without my say. Except you."
+      },
+      {
+        "who": "rin",
+        "e": "shy",
+        "text": "Fridays forever. And this mix is called 'Last Call'. It's for you."
+      },
+      {
+        "who": "sable",
+        "e": "teasing",
+        "text": "Last call, everyone. Not you seven. You eight. Stay."
+      },
+      {
+        "who": "narrator",
+        "text": "The lounge empties. The neon hums. Nobody goes home."
+      }
     ],
     "scene": {
       "id": "finale",
       "title": "Afterglow",
-      "brief": "Dawn after the championship. You and all four heroines on the championship table under the neon sign, the 'SOLD' banner torn in half on the floor. Adult group scene: write to your content plan."
+      "brief": "Dawn after the championship. You and all seven heroines on the championship table under the neon sign, the 'SOLD' banner torn in half on the floor. Adult group scene: write to your content plan."
     }
   }
 }

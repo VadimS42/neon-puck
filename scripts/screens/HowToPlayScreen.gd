@@ -17,15 +17,16 @@ func _ready() -> void:
 		m.add_theme_constant_override("margin_" + k, 28 if k in ["top", "bottom"] else 50)
 	add_child(m)
 	var v := VBoxContainer.new()
-	v.add_theme_constant_override("separation", 6)
+	v.add_theme_constant_override("separation", 4)
 	m.add_child(v)
 	v.add_child(UI.label("How to play", 34, UI.PINK))
 	var rows := [
-		["Story", "The regulars hate you: you're the chain's new manager. Beat each one six times to win her over. Every win changes what she thinks of you and unlocks a scene; win her over completely and she teaches you her signature shot. Win over all four for the championship."],
+		["Story", "The regulars hate you: you're the chain's new manager. Beat each one six times to win her over. Every win changes what she thinks of you and unlocks a scene; win her over completely and she teaches you her signature shot. Win over all seven for the championship."],
 		["Level up", "Every match pays XP and tips, win or lose. Later story matches need a level: pickup games and cups get you there. Spend tips in the Pro Shop on gear (for good) and power-ups (one match each)."],
 		["Move", "Your paddle follows the mouse (or your finger). Keys / left stick work too. You can't cross the centre line."],
 		["Score", "First to the match target wins. Shots are pure physics: where and how hard you hit is where the puck goes. Nothing is rolled."],
 		["Heat", "Hits, saves and goals fill your Heat meter. When it's full, click, press Space / A, or tap SMASH to arm a power smash: your next hit flies at top speed."],
+		["Powers", "Two powers only you have, each on its own recharge. MAGNET (Q, or the button): pulls the puck to your paddle while it's on your side and holds it; press again to fling it at her goal. SLOW-MO (E): for 3 seconds the puck and her paddle crawl while you move at full speed."],
 		["Strip", "She has Composure pips. Each goal you score knocks one off; a smash that scores knocks off a whole layer. Each layer she loses lowers one of her stats (shown on her card), so she gets weaker as she strips."],
 		["Her shot", "When her meter fills she arms her signature shot and the game tells you. Each heroine always uses the same one, so you can learn to stop it. Block it and you gain Heat; let it in and your Heat drains."],
 		["Difficulty", "Story, Normal or Hard in Settings, any time. Story slows her down and fills your Heat faster. The gallery can be unlocked outright in Settings."],

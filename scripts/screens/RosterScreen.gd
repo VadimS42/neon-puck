@@ -8,6 +8,7 @@ extends Control
 
 var main
 var shot_btns := {}
+var scroll: ScrollContainer
 
 
 func _init(m) -> void:
@@ -42,10 +43,25 @@ func _ready() -> void:
 		fb.disabled = GameState.level < fl and not GameState.unlock_all
 		hub.add_child(fb)
 		hub.position.x = 560
+	# Seven heroines don't fit side by side: the cards scroll sideways
+	# (mouse wheel, drag, or the arrow buttons).
+	scroll = ScrollContainer.new()
+	scroll.position = Vector2(40, 112)
+	scroll.size = Vector2(1200, 614)
+	scroll.vertical_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_SHOW_ALWAYS
+	add_child(scroll)
 	var row := HBoxContainer.new()
-	row.position = Vector2(40, 112)
 	row.add_theme_constant_override("separation", 16)
-	add_child(row)
+	scroll.add_child(row)
+	var la := UI.button("<", func(): _scroll_by(-608), 22, UI.LINE)
+	la.position = Vector2(4, 380)
+	la.focus_mode = Control.FOCUS_NONE
+	add_child(la)
+	var ra := UI.button(">", func(): _scroll_by(608), 22, UI.LINE)
+	ra.position = Vector2(1244, 380)
+	ra.focus_mode = Control.FOCUS_NONE
+	add_child(ra)
 	var first: Button = null
 	for id in GameState.order():
 		var b := _card(row, id)
@@ -53,7 +69,7 @@ func _ready() -> void:
 			first = b
 	_shot_picker()
 	var back := UI.button("Back", main.show_menu, 20, UI.LINE, "return")
-	back.position = Vector2(1170, 735)
+	back.position = Vector2(1170, 740)
 	add_child(back)
 	if first:
 		first.call_deferred("grab_focus")
@@ -140,6 +156,21 @@ func _card(row: HBoxContainer, id: String) -> Button:
 	return main_btn
 
 
+func _scroll_by(px: int) -> void:
+	scroll.scroll_horizontal += px
+
+
+## The mouse wheel scrolls the cards sideways.
+func _input(e: InputEvent) -> void:
+	if e is InputEventMouseButton and e.pressed and scroll and scroll.get_global_rect().has_point(get_global_mouse_position()):
+		if e.button_index == MOUSE_BUTTON_WHEEL_DOWN:
+			_scroll_by(80)
+			get_viewport().set_input_as_handled()
+		elif e.button_index == MOUSE_BUTTON_WHEEL_UP:
+			_scroll_by(-80)
+			get_viewport().set_input_as_handled()
+
+
 func _xp_until(lv: int) -> int:
 	var n := GameState.xp_to_next() - GameState.xp
 	for l in range(GameState.level + 1, lv):
@@ -152,7 +183,8 @@ func _shot_picker() -> void:
 	row.position = Vector2(40, 735)
 	row.add_theme_constant_override("separation", 10)
 	add_child(row)
-	row.add_child(UI.label("Your power shot:", 18, UI.INK_SOFT))
+	row.add_theme_constant_override("separation", 6)
+	row.add_child(UI.label("Power shot:", 16, UI.INK_SOFT))
 	var learned := {}
 	for sh in GameState.shots():
 		learned[sh["kind"]] = true
@@ -163,8 +195,7 @@ func _shot_picker() -> void:
 	for sh in all:
 		var kind: String = sh["kind"]
 		var ok := learned.has(kind)
-		var text: String = sh["name"] if ok else "%s (%s)" % [sh["name"], UI.first_name(sh["from"])]
-		var b := UI.button(text, func(): _pick(kind), 16, UI.GOLD if ok else UI.LINE)
+		var b := UI.button(String(sh["name"]), func(): _pick(kind), 14, UI.GOLD if ok else UI.LINE)
 		b.toggle_mode = true
 		b.disabled = not ok
 		b.button_pressed = ok and GameState.player_shot == kind

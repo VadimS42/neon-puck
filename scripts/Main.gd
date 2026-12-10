@@ -132,7 +132,7 @@ func start_cup_round() -> void:
 	prematch(id, GameState.side_match_index(id, ctx), ctx)
 
 
-## The Last Call Championship: all four, back to back. A lost round is
+## The Last Call Championship: all seven, back to back. A lost round is
 ## replayed; rounds already won stay won.
 func start_finale() -> void:
 	var f := GameState.finale()

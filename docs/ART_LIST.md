@@ -7,27 +7,27 @@ falls back to the placeholder you see now, so art can arrive piece by piece.
 
 This file is generated from the game data: `python3 tools/gen_art_list.py`.
 
-All characters are adults (24, 27, 28, 31). Sizes are recommended export
+All characters are adults (24, 27, 28, 31, 27, 29, 30). Sizes are recommended export
 sizes; keep the aspect ratio. Use transparent backgrounds for characters,
 paddles and the puck.
 
 ## Priority order
 
-1. **Strip stages** for each heroine (16 images). The match is where players
+1. **Strip stages** for each heroine (28 images). The match is where players
    spend their time, and the portrait changing is the core reward.
-2. **Story scenes** (24 CGs). One per story match win, 6 per heroine.
-3. **Table, puck and paddles** (7 images). Cheap, and they lift the whole look.
-4. **Dialogue expressions** (up to 28). Start with `vn_neutral` per heroine;
+2. **Story scenes** (42 CGs). One per story match win, 6 per heroine.
+3. **Table, puck and paddles** (10 images). Cheap, and they lift the whole look.
+4. **Dialogue expressions** (up to 49). Start with `vn_neutral` per heroine;
    every missing expression falls back to it.
 5. **Cup and championship scenes** (4 CGs). Rewards for side content and the ending.
 6. **Backgrounds and logo** (3 images).
 
 Minimum set for a good-looking demo: items 1, 3, the first two scenes per
-heroine, and `vn_neutral` for each heroine (35 files).
+heroine, and `vn_neutral` for each heroine (59 files).
 
 ## Per heroine
 
-Replace `<id>` with `mila`, `juno`, `kat`, `sable`.
+Replace `<id>` with `mila`, `juno`, `kat`, `sable`, `rin`, `tess`, `ivy`.
 
 | File | Size | Shown where | Notes |
 | --- | --- | --- | --- |
@@ -100,6 +100,51 @@ Scenes (her mood goes from hostile to in love across them):
 5. **Partners** (`art/scenes/sable_5.png`): Sable in lingerie sits on the edge of her desk signing a napkin contract, pulling you in by your tie.
 6. **Champion's Privilege** (`art/scenes/sable_6.png`): Sable's romance scene on the lounge's championship table. Adult scene: write to your content plan.
 
+### Rin Takeda (27), `rin`, colour #4F7BFF
+
+The Afterglow's Friday DJ, until you swapped her set for the chain's playlist. She starts out hating you: you replaced her residency with a corporate playlist called 'Upbeat Lounge Vibes 4'. Plays a rhythm style; her signature shot is the Stutter.
+
+Layers, in the order they come off: **Bomber jacket**, **Mesh top**, **Headphones**.
+
+Scenes (her mood goes from hostile to in love across them):
+
+1. **Off the Decks** (`art/scenes/rin_1.png`): Rin sits on the edge of her unplugged DJ booth in her mesh top, headphones round her neck, glaring at the speaker playing the corporate playlist.
+2. **Track Nine** (`art/scenes/rin_2.png`): Rin cross-legged on the table, sharing one pair of earbuds with you, pretending she isn't watching your face for a reaction.
+3. **Friday Again** (`art/scenes/rin_3.png`): Rin back behind her decks on a packed Friday, arms in the air, the crowd lit blue, catching your eye across the room and grinning.
+4. **Dedication** (`art/scenes/rin_4.png`): After closing, Rin in her headphones and a borrowed Afterglow staff shirt, slow-dancing alone on the empty floor until she pulls you in.
+5. **The Booth** (`art/scenes/rin_5.png`): Rin in the DJ booth after hours, down to a sports top and her headphones, leaning back against you while a new track loops softly.
+6. **Stay** (`art/scenes/rin_6.png`): Rin's romance scene in her studio loft above a record shop, vinyl everywhere, one lamp on. Adult scene: write to your content plan.
+
+### Tess Brannigan (29), `tess`, colour #A8E04F
+
+Ran the door for five years. Your memo replaced her with a cheaper firm. She starts out hating you: you signed the memo that swapped her for a security contractor called SafeGuard Lite. Plays a wall style; her signature shot is the Knuckleball.
+
+Layers, in the order they come off: **Security vest**, **Hoodie**, **Cargo pants**.
+
+Scenes (her mood goes from hostile to in love across them):
+
+1. **The Door** (`art/scenes/tess_1.png`): Tess leaning in the Afterglow's doorway in her hoodie and cargo pants, arms folded, the security vest slung over the rope, sizing you up.
+2. **Traffic Cone** (`art/scenes/tess_2.png`): Tess on the curb outside at closing, hood down, patching a scrape on your hand with the first-aid kit and pretending to be annoyed.
+3. **Back on the Door** (`art/scenes/tess_3.png`): Tess back in her vest under the neon sign on a busy night, laughing with the regulars in the queue, giving you a two-finger salute.
+4. **Always** (`art/scenes/tess_4.png`): Tess in the back office in a tank top, sitting on the desk with her boots up, pretending to read the rota while you read the laminated pass.
+5. **Last One Out** (`art/scenes/tess_5.png`): Tess locking up at dawn in a sports top and her hoodie tied round her waist, the keys in her teeth, leaning against you while the shutter comes down.
+6. **The List** (`art/scenes/tess_6.png`): Tess's romance scene in her small flat full of houseplants and gym gear, rain on the window. Adult scene: write to your content plan.
+
+### Ivy Sterling (30), `ivy`, colour #E8506A
+
+Head office's closer. Sent to shut the Afterglow down, and you with it. She starts out hating you: your league nights are the reason she has to fly in and fire somebody. Plays a mind games style; her signature shot is the Phantom.
+
+Layers, in the order they come off: **Tailored coat**, **Silk blouse**, **Pencil skirt**.
+
+Scenes (her mood goes from hostile to in love across them):
+
+1. **Site Visit** (`art/scenes/ivy_1.png`): Ivy at the bar in her silk blouse, coat over a stool, tablet in hand, giving you a look that could close a branch on its own.
+2. **Observation** (`art/scenes/ivy_2.png`): Ivy alone at the table after close in her blouse and stockinged feet, heels kicked off, practising shots and failing to hide that she's having fun.
+3. **The Recommendation** (`art/scenes/ivy_3.png`): Ivy in the back office in her blouse, sleeves rolled up, sharing takeaway noodles with you over a stack of printed spreadsheets at midnight.
+4. **Transfer** (`art/scenes/ivy_4.png`): Ivy at the airport-hotel bar in a loosened blouse, laughing at something you said, boarding pass torn in half on the counter.
+5. **Off the Record** (`art/scenes/ivy_5.png`): Ivy on the rooftop of the Afterglow at night, coat round both your shoulders, down to her slip and the city lights, finally off the clock.
+6. **Effective Immediately** (`art/scenes/ivy_6.png`): Ivy's romance scene in her hotel suite overlooking the neon street, the closing order shredded on the floor. Adult scene: write to your content plan.
+
 ## Cup and championship scenes
 
 | File | Title | Brief |
@@ -107,7 +152,7 @@ Scenes (her mood goes from hostile to in love across them):
 | `art/scenes/cup_bronze.png` | Bronze Cup Night | The three regulars, mid-celebration in their league jerseys and not much else, crowd around you and the bronze trophy at the bar. |
 | `art/scenes/cup_silver.png` | Silver Cup Afterparty | Afterparty in the lounge: the heroines in lingerie and party hats, a pile of silver confetti, everyone a little tipsy. |
 | `art/scenes/cup_gold.png` | Gold Cup Champions | Group romance scene on the championship table after the Gold Cup. Adult scene: write to your content plan. |
-| `art/scenes/finale.png` | Afterglow | Dawn after the championship. You and all four heroines on the championship table under the neon sign, the 'SOLD' banner torn in half on the floor. Adult group scene: write to your content plan. |
+| `art/scenes/finale.png` | Afterglow | Dawn after the championship. You and all seven heroines on the championship table under the neon sign, the 'SOLD' banner torn in half on the floor. Adult group scene: write to your content plan. |
 
 ## Shared
 
@@ -143,10 +188,10 @@ click, win, lose. Missing files play a synthesized blip.
 
 | Group | Files |
 | --- | --- |
-| Strip stages | 16 |
-| Story scenes | 24 |
+| Strip stages | 28 |
+| Story scenes | 42 |
 | Cup and championship scenes | 4 |
-| Dialogue expressions | 4 to 28 |
-| Paddles, puck, table | 7 |
+| Dialogue expressions | 7 to 49 |
+| Paddles, puck, table | 10 |
 | Backgrounds and logo | 3 |
-| **Total** | **58 to 82** |
+| **Total** | **94 to 136** |

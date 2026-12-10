@@ -12,6 +12,7 @@ var portrait: HeroinePortrait
 var name_lbl: Label
 var text_lbl: Label
 var _finished := false
+var skip_btn: Button
 
 
 func _init(m, id: String, ls: Array, on_done: Callable) -> void:
@@ -41,9 +42,9 @@ func _ready() -> void:
 	text_lbl = UI.wrap_label("", 24)
 	text_lbl.custom_minimum_size = Vector2(1080, 0)
 	v.add_child(text_lbl)
-	var skip := UI.button("Skip", _finish, 18, UI.LINE)
-	skip.position = Vector2(1150, 20)
-	add_child(skip)
+	skip_btn = UI.button("Skip", _finish, 18, UI.LINE)
+	skip_btn.position = Vector2(1150, 20)
+	add_child(skip_btn)
 	var hint := UI.label("Click or press Space to continue", 15, UI.INK_SOFT)
 	hint.position = Vector2(960, 770)
 	add_child(hint)
@@ -84,9 +85,22 @@ func _finish() -> void:
 	done.call()
 
 
-func _unhandled_input(e: InputEvent) -> void:
-	if e.is_action_pressed("ui_accept") or (e is InputEventKey and e.pressed and e.keycode == KEY_SPACE):
+## Clicks are read in _input, before any Control can swallow them: the
+## portrait and the screen host would otherwise eat every click, which is
+## why clicking did nothing in the browser build.
+func _input(e: InputEvent) -> void:
+	if _finished:
+		return
+	var click := false
+	if e is InputEventMouseButton and e.pressed and e.button_index == MOUSE_BUTTON_LEFT:
+		click = true
+	elif e is InputEventScreenTouch and e.pressed and not ProjectSettings.get_setting("input_devices/pointing/emulate_mouse_from_touch", true):
+		click = true
+	if click:
+		if skip_btn and skip_btn.get_global_rect().has_point(get_global_mouse_position()):
+			return
 		_next()
 		get_viewport().set_input_as_handled()
-	elif e is InputEventMouseButton and e.pressed and e.button_index == MOUSE_BUTTON_LEFT:
+	elif e.is_action_pressed("ui_accept") or (e is InputEventKey and e.pressed and not e.echo and e.keycode == KEY_SPACE):
 		_next()
+		get_viewport().set_input_as_handled()

@@ -1,4 +1,4 @@
-# Neon Puck (working title): prototype v0.2
+# Neon Puck (working title): prototype v0.3
 
 An 18+ arcade air hockey game in Godot 4.3, built the same way as Charm
 Combo: one `Main.tscn`, every screen built in code, data in JSON, art found
@@ -38,6 +38,20 @@ instead. Keep the same key file between builds or phones refuse the update.
 Controls: the paddle follows the mouse or your finger (WASD / arrows / left
 stick also work). Click the table, press Space or A, or tap SMASH to arm a
 power smash when your Heat is full. Esc pauses.
+
+## What's new in v0.3
+
+- Clicking now advances dialogue (the screen host swallowed clicks before).
+- A slower table: lower puck top speed, more friction, slower power shots
+  and a longer pause after goals; her paddle slows to match.
+- Three new heroines: Rin (DJ, Stutter), Tess (bouncer, Knuckleball) and
+  Ivy (head office's closer, Phantom). The roster scrolls sideways and the
+  championship is now all seven back to back, first to 5.
+- Two powers only you get, each on its own recharge: MAGNET (Q) pulls the
+  puck to your paddle and holds it, press again to fling it; SLOW-MO (E)
+  slows the puck and her paddle for 3 seconds while you keep full speed.
+- `export_presets.cfg` has a Web preset (no threads, so it runs without
+  special server headers).
 
 ## How it plays
 

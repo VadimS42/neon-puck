@@ -29,6 +29,8 @@ var her_bar: ProgressBar
 var her_sig_lbl: Label
 var my_bar: ProgressBar
 var smash_btn: Button
+var magnet_btn: Button
+var slow_btn: Button
 var hint_lbl: Label
 var banners: VBoxContainer
 var pause_layer: Control
@@ -198,10 +200,19 @@ func _build_bottom() -> void:
 	row.add_child(left)
 	left.add_child(UI.label("Your Heat", 20, UI.CYAN))
 	my_bar = _bar(UI.CYAN)
-	my_bar.custom_minimum_size = Vector2(560, 26)
+	my_bar.custom_minimum_size = Vector2(330, 26)
 	left.add_child(my_bar)
-	smash_btn = UI.button("SMASH", _try_arm, 30, UI.GOLD)
-	smash_btn.custom_minimum_size = Vector2(220, 70)
+	# Your two powers: yours alone, on their own recharge.
+	magnet_btn = UI.button("MAGNET [Q]", _try_magnet, 18, UI.PINK)
+	magnet_btn.custom_minimum_size = Vector2(150, 70)
+	magnet_btn.focus_mode = Control.FOCUS_NONE
+	row.add_child(magnet_btn)
+	slow_btn = UI.button("SLOW-MO [E]", _try_slow, 18, UI.CYAN)
+	slow_btn.custom_minimum_size = Vector2(150, 70)
+	slow_btn.focus_mode = Control.FOCUS_NONE
+	row.add_child(slow_btn)
+	smash_btn = UI.button("SMASH", _try_arm, 26, UI.GOLD)
+	smash_btn.custom_minimum_size = Vector2(170, 70)
 	smash_btn.focus_mode = Control.FOCUS_NONE
 	row.add_child(smash_btn)
 	hint_lbl = UI.wrap_label("", 16, UI.INK_SOFT)
@@ -290,6 +301,26 @@ func _try_arm() -> void:
 	rules.sim.arm(0)
 
 
+func _try_magnet() -> void:
+	if paused or countdown > 0.0 or ending >= 0.0:
+		return
+	rules.use_magnet()
+
+
+func _try_slow() -> void:
+	if paused or countdown > 0.0 or ending >= 0.0:
+		return
+	rules.use_slow()
+
+
+func _power_label(name: String, key: String, active: float, cool: float) -> String:
+	if active > 0.0:
+		return "%s\n%.1fs" % [name, active]
+	if cool > 0.0:
+		return "%s\n%ds" % [name, int(ceil(cool))]
+	return "%s\n[%s]" % [name, key]
+
+
 # ---------------------------------------------------------------- input
 
 func to_table(screen_pos: Vector2) -> Vector2:
@@ -336,6 +367,12 @@ func _input(e: InputEvent) -> void:
 		get_viewport().set_input_as_handled()
 	elif (e is InputEventKey and e.pressed and not e.echo and e.keycode == KEY_SPACE) or (e is InputEventJoypadButton and e.pressed and e.button_index == JOY_BUTTON_A):
 		_try_arm()
+		get_viewport().set_input_as_handled()
+	elif (e is InputEventKey and e.pressed and not e.echo and e.keycode == KEY_Q) or (e is InputEventJoypadButton and e.pressed and e.button_index == JOY_BUTTON_X):
+		_try_magnet()
+		get_viewport().set_input_as_handled()
+	elif (e is InputEventKey and e.pressed and not e.echo and e.keycode == KEY_E) or (e is InputEventJoypadButton and e.pressed and e.button_index == JOY_BUTTON_Y):
+		_try_slow()
 		get_viewport().set_input_as_handled()
 
 
@@ -402,8 +439,19 @@ func _process(_d: float) -> void:
 	her_bar.value = her.heat
 	smash_btn.disabled = me.heat < PuckSim.HEAT_MAX and not me.armed
 	smash_btn.text = "ARMED!" if me.armed else _shot_name().to_upper()
+	var sim := rules.sim
+	magnet_btn.text = _power_label("MAGNET", "Q", sim.magnet_left, rules.magnet_cool)
+	magnet_btn.disabled = sim.magnet_left <= 0.0 and rules.magnet_cool > 0.0
+	slow_btn.text = _power_label("SLOW-MO", "E", sim.slow_left, rules.slow_cool)
+	slow_btn.disabled = sim.slow_left <= 0.0 and rules.slow_cool > 0.0
 	if countdown > 0.0:
 		hint_lbl.text = "Get ready... %d" % int(ceil(countdown - 0.2))
+	elif rules.sim.magnet_hold:
+		hint_lbl.text = "Holding the puck. Line up your shot, then press Q (or MAGNET) to fling it at her goal."
+	elif rules.sim.magnet_left > 0.0:
+		hint_lbl.text = "Magnet on: the puck is pulled to your paddle while it's on your side."
+	elif rules.sim.slow_left > 0.0:
+		hint_lbl.text = "Slow-mo: the puck and her paddle crawl, you don't."
 	elif me.armed:
 		hint_lbl.text = ("Smash armed: your next hit flies at top speed." if rules.sim.paddle(0).power_kind == "smash" else "%s armed: your next touch fires it at her goal." % _shot_name()) + " Score with it to take a whole layer."
 	elif me.heat >= PuckSim.HEAT_MAX:
@@ -436,6 +484,14 @@ func _on_event(e: Dictionary) -> void:
 				_banner("%s ARMED" % _shot_name().to_upper(), UI.GOLD)
 		"power_shot":
 			SFX.play("smash")
+		"magnet_on":
+			_banner("MAGNET", UI.PINK, 1.0)
+		"magnet_catch":
+			SFX.play("hit", 0.6)
+		"slow_on":
+			_banner("SLOW-MO", UI.CYAN, 1.0)
+		"stutter":
+			SFX.play("warn")
 		"power_saved":
 			if e.side == 0:
 				_banner("Blocked her %s! +Heat" % sig, UI.CYAN)
@@ -563,11 +619,20 @@ class _TableView extends Control:
 			draw_arc(Vector2(0, H / 2), 120 * s, -PI / 2, PI / 2, 32, Color(UI.CYAN, 0.35), 2)
 			draw_arc(Vector2(W, H / 2), 120 * s, PI / 2, PI * 1.5, 32, Color(her_col, 0.35), 2)
 			draw_rect(Rect2(0, 0, W, H), UI.CYAN.lerp(her_col, 0.5), false, 4)
+		if sim.slow_left > 0.0:
+			draw_rect(Rect2(0, 0, W, H), Color(0.3, 0.8, 1.0, 0.08))
+			draw_rect(Rect2(0, 0, W, H), Color(UI.CYAN, 0.6), false, 8)
+		if sim.magnet_left > 0.0:
+			var mp := sim.paddle(0).pos * s
+			var pulse2 := fmod(t * 2.5, 1.0)
+			draw_arc(mp, (60.0 + 90.0 * (1.0 - pulse2)) * s, 0, TAU, 40, Color(UI.PINK, 0.5 * pulse2), 3)
+			draw_line(Vector2(W / 2 + 40 * s, 0), Vector2(W / 2 + 40 * s, H), Color(UI.PINK, 0.15), 2)
 		var gw := PuckSim.GOAL_W * s
 		draw_rect(Rect2(-8, H / 2 - gw / 2, 10, gw), UI.CYAN)
 		draw_rect(Rect2(W - 2, H / 2 - gw / 2, 10, gw), her_col)
-		# Puck trail.
-		for i in trail.size():
+		var hidden := sim.phantom_hidden()
+		# Puck trail (a Phantom shot leaves none while it is hidden).
+		for i in (0 if hidden else trail.size()):
 			var tp: Vector2 = trail[i][0] * s
 			var a := float(i) / trail.size()
 			var c := Color(1, 1, 1, 0.12 * a)
@@ -597,7 +662,11 @@ class _TableView extends Control:
 		var pr := PuckSim.PUCK_R * s
 		var puck_tex := ArtAssets.table("puck")
 		var pcol := UI.GOLD if sim.powered == 0 else (her_col if sim.powered == 1 else Color("#F4F4F8"))
-		if puck_tex:
+		if hidden:
+			# Phantom: a faint shimmer, not quite gone.
+			var flick := 0.06 + 0.06 * sin(t * 40.0)
+			draw_circle(pk, pr, Color(pcol, flick))
+		elif puck_tex:
 			draw_texture_rect(puck_tex, Rect2(pk - Vector2(pr, pr), Vector2(pr, pr) * 2), false, pcol if sim.powered >= 0 else Color.WHITE)
 		else:
 			draw_circle(pk, pr, pcol)

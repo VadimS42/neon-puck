@@ -19,18 +19,32 @@ const W := 960.0
 const H := 540.0
 const GOAL_W := 230.0
 const PUCK_R := 17.0
-const PUCK_MAX := 1850.0
+const PUCK_MAX := 1700.0
 ## Fraction of the puck's speed lost per second (air table: low).
-const FRICTION := 0.22
+const FRICTION := 0.26
 const WALL_E := 0.9
-const PADDLE_E := 0.85
+const PADDLE_E := 0.84
 const HEAT_MAX := 100.0
 const SUBSTEPS := 4
 ## Pause after a goal before the puck is live again.
-const GOAL_PAUSE := 1.3
+const GOAL_PAUSE := 1.4
 ## Slingshot signature: launch speed and how fast it picks up (px/s^2).
 const SLING_START := 420.0
 const SLING_ACCEL := 1900.0
+## Stutter signature: where it stops (fraction of the way), for how long,
+## and how much faster it leaves again.
+const STUTTER_HOLD := 0.38
+const STUTTER_KICK := 1.6
+## Knuckle signature: how far its heading swings (radians) and how fast.
+const KNUCKLE_AMP := 0.25
+const KNUCKLE_FREQ := 11.0
+## Player-only powers. Slow-time runs the puck and her paddle at this
+## fraction of normal speed while your paddle keeps full speed.
+const SLOW_FACTOR := 0.4
+## Magnet: pull (px/s^2) toward your paddle while the puck is on your half.
+const MAGNET_ACCEL := 5200.0
+## Speed a held puck is flung toward her goal when the magnet lets go.
+const MAGNET_FLING := 900.0
 
 
 class Paddle:
@@ -76,6 +90,16 @@ var paused := 0.0
 var time := 0.0
 var slow_time := 0.0
 var events: Array = []
+## Player-only powers (side 0): seconds left on each.
+var slow_left := 0.0
+var magnet_left := 0.0
+## True while the magnet holds the puck against your paddle.
+var magnet_hold := false
+var _hold_off := Vector2.ZERO
+var stutter_state := 0
+var stutter_t := 0.0
+var stutter_vel := Vector2.ZERO
+var knuckle_t := 0.0
 ## The largest puck speed reached this rally (for the "fast goal" bonus).
 var rally_hits := 0
 
@@ -115,6 +139,8 @@ func place_puck(serve_side: int) -> void:
 	last_hitter = -1
 	bounces_since_hit = 0
 	rally_hits = 0
+	magnet_hold = false
+	stutter_state = 0
 
 
 ## Spends a full meter: the side's next hit becomes its power shot.
@@ -128,20 +154,60 @@ func arm(side: int) -> bool:
 	return true
 
 
+## World speed: below 1 while your slow-time power runs.
+func world_scale() -> float:
+	return SLOW_FACTOR if slow_left > 0.0 else 1.0
+
+
+func start_slow(seconds: float) -> void:
+	slow_left = seconds
+	events.append({"kind": "slow_on"})
+
+
+func start_magnet(seconds: float) -> void:
+	magnet_left = seconds
+	events.append({"kind": "magnet_on"})
+
+
+## Lets go of a held puck: it flies with your paddle's swing plus a push
+## toward her goal.
+func release_magnet() -> void:
+	magnet_left = 0.0
+	if not magnet_hold:
+		return
+	magnet_hold = false
+	var p: Paddle = paddles[0]
+	var aim := (Vector2(W + 20.0, H * 0.5) - puck_pos).normalized()
+	var fling := p.vel + aim * MAGNET_FLING
+	if fling.x < 200.0:
+		fling.x = 200.0
+	puck_vel = fling.limit_length(puck_cap)
+	events.append({"kind": "magnet_release"})
+
+
 func step(dt: float) -> void:
-	time += dt
+	var ws := world_scale()
+	time += dt * ws
+	if slow_left > 0.0:
+		slow_left -= dt
+		if slow_left <= 0.0:
+			events.append({"kind": "slow_off"})
+	if magnet_left > 0.0:
+		magnet_left -= dt
+		if magnet_left <= 0.0:
+			release_magnet()
 	var h := dt / SUBSTEPS
 	for i in SUBSTEPS:
-		_move_paddles(h)
+		_move_paddles(h, ws)
 		if paused > 0.0:
 			continue
-		if _move_puck(h):
+		if _move_puck(h * ws):
 			break
 	if paused > 0.0:
 		paused -= dt
 	# Unstick a puck that died where nobody is pushing it.
-	if paused <= 0.0 and puck_vel.length() < 25.0:
-		slow_time += dt
+	if paused <= 0.0 and puck_vel.length() < 25.0 and not magnet_hold and stutter_state != 1:
+		slow_time += dt * ws
 		if slow_time > 3.5:
 			slow_time = 0.0
 			var c := Vector2(W * 0.5, H * 0.5)
@@ -157,8 +223,10 @@ func _bounds(p: Paddle) -> Rect2:
 	return Rect2(W * 0.5 + r, r, W * 0.5 - 2.0 * r, H - 2.0 * r)
 
 
-func _move_paddles(h: float) -> void:
+func _move_paddles(real_h: float, ws: float = 1.0) -> void:
 	for p: Paddle in paddles:
+		# Your paddle ignores slow-time; hers slows with the world.
+		var h := real_h if p.side == 0 else real_h * ws
 		var b := _bounds(p)
 		var want := Vector2(clampf(p.target.x, b.position.x, b.end.x), clampf(p.target.y, b.position.y, b.end.y))
 		var d := want - p.pos
@@ -185,6 +253,37 @@ func _move_paddles(h: float) -> void:
 
 ## Returns true when a goal ended the rally.
 func _move_puck(h: float) -> bool:
+	if magnet_hold:
+		var me: Paddle = paddles[0]
+		puck_pos = me.pos + _hold_off
+		puck_vel = me.vel
+		puck_pos.y = clampf(puck_pos.y, PUCK_R, H - PUCK_R)
+		puck_pos.x = clampf(puck_pos.x, PUCK_R, W * 0.5 + PUCK_R)
+		return false
+	if magnet_left > 0.0 and puck_pos.x < W * 0.5 + 40.0:
+		_magnet_pull(h)
+		if magnet_hold:
+			return false
+	if powered >= 0 and power_kind == "stutter":
+		if stutter_state == 0 and (puck_pos.x < W * 0.5 if powered == 1 else puck_pos.x > W * 0.5):
+			stutter_state = 1
+			stutter_t = STUTTER_HOLD
+			stutter_vel = puck_vel * STUTTER_KICK
+			puck_vel = Vector2.ZERO
+			events.append({"kind": "stutter"})
+		if stutter_state == 1:
+			stutter_t -= h
+			if stutter_t <= 0.0:
+				stutter_state = 2
+				puck_vel = stutter_vel.limit_length(puck_cap)
+			else:
+				_collide_walls()
+				for p: Paddle in paddles:
+					_collide_paddle(p)
+				return false
+	if powered >= 0 and power_kind == "knuckle":
+		knuckle_t += h
+		puck_vel = puck_vel.rotated(KNUCKLE_AMP * KNUCKLE_FREQ * cos(KNUCKLE_FREQ * knuckle_t) * h)
 	if powered >= 0 and power_kind == "hook" and hook_time > 0.0:
 		hook_time -= h
 		puck_vel = puck_vel.rotated(hook_curv * puck_vel.length() * h)
@@ -208,6 +307,44 @@ func _move_puck(h: float) -> bool:
 		_goal(0)
 		return true
 	return false
+
+
+## Pulls the puck toward your paddle; close and slow enough, it sticks.
+func _magnet_pull(h: float) -> void:
+	var me: Paddle = paddles[0]
+	var d := me.pos - puck_pos
+	var dist := d.length()
+	var contact := me.radius + PUCK_R
+	if dist < contact + 10.0 and (puck_vel - me.vel).length() < 900.0:
+		magnet_hold = true
+		_hold_off = -d.normalized() * (contact + 1.0) if dist > 0.01 else Vector2(contact + 1.0, 0)
+		if powered == 1:
+			events.append({"kind": "power_saved", "side": 0, "power": power_kind})
+			me.heat = minf(HEAT_MAX, me.heat + 15.0 * me.heat_mult)
+		powered = -1
+		power_kind = ""
+		hook_time = 0.0
+		puck_cap = PUCK_MAX
+		last_hitter = 0
+		bounces_since_hit = 0
+		events.append({"kind": "magnet_catch"})
+		return
+	if dist > 0.01:
+		puck_vel += d / dist * MAGNET_ACCEL * h
+		# Damp the part of its motion that is not toward you, so it homes in.
+		var toward := d / dist
+		var along := puck_vel.dot(toward)
+		var side_v := puck_vel - toward * along
+		puck_vel = toward * along + side_v * maxf(0.0, 1.0 - 4.0 * h)
+
+
+## True while a Phantom shot is in its invisible stretch (drawn faint, and
+## the AI loses track of it).
+func phantom_hidden() -> bool:
+	if powered < 0 or power_kind != "phantom":
+		return false
+	var f := puck_pos.x / W
+	return f > 0.22 and f < 0.78
 
 
 func _in_mouth(y: float) -> bool:
@@ -343,13 +480,21 @@ func _launch_power(p: Paddle) -> void:
 			var dir := puck_vel.normalized() if speed > 1.0 else Vector2(1, 0)
 			if p.side == 1 and dir.x > 0.0:
 				dir.x = -dir.x
-			puck_vel = dir * clampf(maxf(speed * 1.6, 1650.0) * k, 0.0, puck_cap)
+			puck_vel = dir * clampf(maxf(speed * 1.6, 1550.0) * k, 0.0, puck_cap)
 		"bullet":
-			puck_vel = (p.power_aim - puck_pos).normalized() * 1650.0 * k
+			puck_vel = (p.power_aim - puck_pos).normalized() * 1550.0 * k
 		"ricochet":
-			puck_vel = (p.power_aim - puck_pos).normalized() * 1450.0 * k
+			puck_vel = (p.power_aim - puck_pos).normalized() * 1350.0 * k
 		"slingshot":
 			puck_vel = (p.power_aim - puck_pos).normalized() * SLING_START * k
+		"stutter":
+			stutter_state = 0
+			puck_vel = (p.power_aim - puck_pos).normalized() * 1080.0 * k
+		"knuckle":
+			knuckle_t = 0.0
+			puck_vel = (p.power_aim - puck_pos).normalized() * 1180.0 * k
+		"phantom":
+			puck_vel = (p.power_aim - puck_pos).normalized() * 1250.0 * k
 		"hook":
 			# Leaves at an angle off the goal line and bends back into the
 			# mouth on a constant-curvature arc.
@@ -360,9 +505,9 @@ func _launch_power(p: Paddle) -> void:
 				sgn = -sgn
 			var chord := to_goal.length()
 			var radius := chord / (2.0 * sin(theta))
-			puck_vel = to_goal.normalized().rotated(-sgn * theta) * 1150.0
+			puck_vel = to_goal.normalized().rotated(-sgn * theta) * 1080.0
 			hook_curv = sgn / radius
-			hook_time = radius * 2.0 * theta / 1150.0 * 1.4
+			hook_time = radius * 2.0 * theta / 1080.0 * 1.4
 		_:
 			pass
 	events.append({"kind": "power_shot", "side": p.side, "power": power_kind})

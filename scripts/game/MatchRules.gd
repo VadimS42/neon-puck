@@ -36,6 +36,14 @@ var ctx: Dictionary = {}
 ## Cup rounds make her sharper: + this fraction of speed, faster reactions.
 var boost := 0.0
 var _comeback_ready := false
+## Player-only powers: how long each lasts, its recharge, and the time
+## left before it can be used again (0 = ready). She never gets these.
+const MAGNET_TIME := 2.5
+const MAGNET_COOL := 11.0
+const SLOW_TIME := 3.0
+const SLOW_COOL := 15.0
+var magnet_cool := 0.0
+var slow_cool := 0.0
 
 
 ## The GameState autoload, looked up at run time so the headless test can
@@ -102,12 +110,40 @@ func apply_her(layers: int) -> void:
 func step(dt: float) -> void:
 	if over:
 		return
-	brain.think(sim, dt)
+	if magnet_cool > 0.0:
+		magnet_cool = maxf(0.0, magnet_cool - dt)
+	if slow_cool > 0.0:
+		slow_cool = maxf(0.0, slow_cool - dt)
+	# Her brain runs on world time, so slow-time slows her thinking too.
+	brain.think(sim, dt * sim.world_scale())
 	_aim_player_signature()
 	sim.step(dt)
 	for e in sim.events:
 		_on_sim_event(e)
 	sim.events.clear()
+
+
+## Magnet: press to pull the puck to your paddle and hold it; press again
+## (or wait) to fling it. Returns true if something happened.
+func use_magnet() -> bool:
+	if over:
+		return false
+	if sim.magnet_left > 0.0:
+		sim.release_magnet()
+		return true
+	if magnet_cool > 0.0:
+		return false
+	sim.start_magnet(MAGNET_TIME)
+	magnet_cool = MAGNET_COOL + MAGNET_TIME
+	return true
+
+
+func use_slow() -> bool:
+	if over or slow_cool > 0.0 or sim.slow_left > 0.0:
+		return false
+	sim.start_slow(SLOW_TIME)
+	slow_cool = SLOW_COOL + SLOW_TIME
+	return true
 
 
 func _on_sim_event(e: Dictionary) -> void:

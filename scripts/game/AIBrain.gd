@@ -52,7 +52,10 @@ func _mv(v: Vector2) -> Vector2:
 
 
 func think(sim: PuckSim, dt: float) -> void:
-	_history.append([sim.time, sim.puck_pos, sim.puck_vel])
+	# A Phantom shot is invisible mid-table: she keeps reacting to where it
+	# was last seen.
+	if not (sim.phantom_hidden() and sim.powered != side) or _history.is_empty():
+		_history.append([sim.time, sim.puck_pos, sim.puck_vel])
 	while _history.size() > 2 and _history[1][0] <= sim.time - reaction:
 		_history.pop_front()
 	var seen: Array = _history[0]
