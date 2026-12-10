@@ -13,6 +13,10 @@
     "pickup_streak_bonus": 0.15,
     "pickup_streak_max": 5
   },
+  "powers": [
+    { "kind": "magnet", "name": "Magnet", "level": 3, "seconds": 3.0, "desc": "Space with full Heat: for 3 seconds the puck is pulled to your paddle and held. Press Space again to fling it at her goal." },
+    { "kind": "slowmo", "name": "Slow-mo", "level": 5, "seconds": 3.5, "desc": "Space with full Heat: for 3.5 seconds the puck and her paddle crawl while you keep full speed." }
+  ],
   "powerup_slots": [ { "level": 1, "slots": 1 }, { "level": 3, "slots": 2 }, { "level": 8, "slots": 3 } ],
   "powerups": [
     { "id": "energy",   "name": "Energy Drink",  "icon": "energy", "price": 60,  "level": 1, "desc": "Start the match with a full Heat meter." },

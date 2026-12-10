@@ -114,11 +114,28 @@ func attitude(id: String) -> String:
 ## learned by finishing a heroine's story.
 func shots() -> Array:
 	var out := [{"kind": "smash", "name": "Smash", "from": ""}]
+	for pw in powers():
+		if level >= int(pw.get("level", 1)) or unlock_all:
+			out.append({"kind": String(pw["kind"]), "name": String(pw["name"]), "from": ""})
 	for id in order():
 		if story_done(id) or unlock_all:
 			var h := heroine(id)
 			out.append({"kind": String(h.get("signature", "")), "name": String(h.get("signature_name", "")), "from": id})
 	return out
+
+
+## Player-only powers (progression.json "powers"): unlocked by level,
+## picked like a power shot, fired with Space when your Heat is full.
+## The heroines never get these.
+func powers() -> Array:
+	return prog.get("powers", [])
+
+
+func power_info(kind: String) -> Dictionary:
+	for pw in powers():
+		if String(pw.get("kind", "")) == kind:
+			return pw
+	return {}
 
 
 func record_win(id: String, match_index: int) -> void:
@@ -565,6 +582,9 @@ func unlocks_between(a: int, b: int) -> Array:
 	for c in prog.get("tournaments", []):
 		if int(c["level"]) > a and int(c["level"]) <= b:
 			out.append(String(c["name"]))
+	for pw in powers():
+		if int(pw["level"]) > a and int(pw["level"]) <= b:
+			out.append("Power: " + String(pw["name"]) + " (pick it on the roster)")
 	for p in prog.get("powerups", []):
 		if int(p["level"]) > a and int(p["level"]) <= b:
 			out.append("Power-up: " + String(p["name"]))

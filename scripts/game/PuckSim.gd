@@ -154,6 +154,29 @@ func arm(side: int) -> bool:
 	return true
 
 
+## Before the puck is live (countdown, pause after a goal): paddles move,
+## and a paddle that reaches the puck nudges it aside instead of passing
+## through it.
+func step_frozen(dt: float) -> void:
+	var h := dt / SUBSTEPS
+	for i in SUBSTEPS:
+		_move_paddles(h, 1.0)
+		_separate()
+
+
+func _separate() -> void:
+	for p: Paddle in paddles:
+		var d := puck_pos - p.pos
+		var dist := d.length()
+		var min_d: float = PUCK_R + p.radius
+		if dist >= min_d:
+			continue
+		var n := d / dist if dist > 0.001 else Vector2(1 if p.side == 0 else -1, 0)
+		puck_pos = p.pos + n * min_d
+		puck_pos.x = clampf(puck_pos.x, PUCK_R, W - PUCK_R)
+		puck_pos.y = clampf(puck_pos.y, PUCK_R, H - PUCK_R)
+
+
 ## World speed: below 1 while your slow-time power runs.
 func world_scale() -> float:
 	return SLOW_FACTOR if slow_left > 0.0 else 1.0
@@ -200,6 +223,7 @@ func step(dt: float) -> void:
 	for i in SUBSTEPS:
 		_move_paddles(h, ws)
 		if paused > 0.0:
+			_separate()
 			continue
 		if _move_puck(h * ws):
 			break

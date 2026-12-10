@@ -29,8 +29,6 @@ var her_bar: ProgressBar
 var her_sig_lbl: Label
 var my_bar: ProgressBar
 var smash_btn: Button
-var magnet_btn: Button
-var slow_btn: Button
 var hint_lbl: Label
 var banners: VBoxContainer
 var pause_layer: Control
@@ -200,19 +198,10 @@ func _build_bottom() -> void:
 	row.add_child(left)
 	left.add_child(UI.label("Your Heat", 20, UI.CYAN))
 	my_bar = _bar(UI.CYAN)
-	my_bar.custom_minimum_size = Vector2(330, 26)
+	my_bar.custom_minimum_size = Vector2(560, 26)
 	left.add_child(my_bar)
-	# Your two powers: yours alone, on their own recharge.
-	magnet_btn = UI.button("MAGNET [Q]", _try_magnet, 18, UI.PINK)
-	magnet_btn.custom_minimum_size = Vector2(150, 70)
-	magnet_btn.focus_mode = Control.FOCUS_NONE
-	row.add_child(magnet_btn)
-	slow_btn = UI.button("SLOW-MO [E]", _try_slow, 18, UI.CYAN)
-	slow_btn.custom_minimum_size = Vector2(150, 70)
-	slow_btn.focus_mode = Control.FOCUS_NONE
-	row.add_child(slow_btn)
 	smash_btn = UI.button("SMASH", _try_arm, 26, UI.GOLD)
-	smash_btn.custom_minimum_size = Vector2(170, 70)
+	smash_btn.custom_minimum_size = Vector2(220, 70)
 	smash_btn.focus_mode = Control.FOCUS_NONE
 	row.add_child(smash_btn)
 	hint_lbl = UI.wrap_label("", 16, UI.INK_SOFT)
@@ -295,30 +284,19 @@ func _toggle_pause() -> void:
 		(pause_layer.get_child(0).get_child(0).get_child(0).get_child(1) as Button).grab_focus()
 
 
+var _last_power_ms := -1000
+
+
 func _try_arm() -> void:
 	if paused or countdown > 0.0 or ending >= 0.0:
 		return
-	rules.sim.arm(0)
-
-
-func _try_magnet() -> void:
-	if paused or countdown > 0.0 or ending >= 0.0:
+	# A tap on SMASH arrives twice on touch screens (touch + emulated click):
+	# without this the magnet would switch on and straight off again.
+	var now := Time.get_ticks_msec()
+	if now - _last_power_ms < 200:
 		return
-	rules.use_magnet()
-
-
-func _try_slow() -> void:
-	if paused or countdown > 0.0 or ending >= 0.0:
-		return
-	rules.use_slow()
-
-
-func _power_label(name: String, key: String, active: float, cool: float) -> String:
-	if active > 0.0:
-		return "%s\n%.1fs" % [name, active]
-	if cool > 0.0:
-		return "%s\n%ds" % [name, int(ceil(cool))]
-	return "%s\n[%s]" % [name, key]
+	_last_power_ms = now
+	rules.use_power()
 
 
 # ---------------------------------------------------------------- input
@@ -368,12 +346,7 @@ func _input(e: InputEvent) -> void:
 	elif (e is InputEventKey and e.pressed and not e.echo and e.keycode == KEY_SPACE) or (e is InputEventJoypadButton and e.pressed and e.button_index == JOY_BUTTON_A):
 		_try_arm()
 		get_viewport().set_input_as_handled()
-	elif (e is InputEventKey and e.pressed and not e.echo and e.keycode == KEY_Q) or (e is InputEventJoypadButton and e.pressed and e.button_index == JOY_BUTTON_X):
-		_try_magnet()
-		get_viewport().set_input_as_handled()
-	elif (e is InputEventKey and e.pressed and not e.echo and e.keycode == KEY_E) or (e is InputEventJoypadButton and e.pressed and e.button_index == JOY_BUTTON_Y):
-		_try_slow()
-		get_viewport().set_input_as_handled()
+
 
 
 func _key_vector() -> Vector2:
@@ -401,6 +374,9 @@ func _physics_process(delta: float) -> void:
 		countdown -= delta
 		if countdown <= 0.0:
 			_banner("GO!", UI.GOLD)
+		# Your paddle follows you during the countdown, and pushes the puck
+		# aside rather than sliding through it.
+		rules.sim.step_frozen(delta)
 		return
 	var kv := _key_vector()
 	if kv != Vector2.ZERO:
@@ -437,23 +413,26 @@ func _process(_d: float) -> void:
 	var her: PuckSim.Paddle = rules.sim.paddle(1)
 	my_bar.value = me.heat
 	her_bar.value = her.heat
-	smash_btn.disabled = me.heat < PuckSim.HEAT_MAX and not me.armed
-	smash_btn.text = "ARMED!" if me.armed else _shot_name().to_upper()
 	var sim := rules.sim
-	magnet_btn.text = _power_label("MAGNET", "Q", sim.magnet_left, rules.magnet_cool)
-	magnet_btn.disabled = sim.magnet_left <= 0.0 and rules.magnet_cool > 0.0
-	slow_btn.text = _power_label("SLOW-MO", "E", sim.slow_left, rules.slow_cool)
-	slow_btn.disabled = sim.slow_left <= 0.0 and rules.slow_cool > 0.0
+	smash_btn.disabled = me.heat < PuckSim.HEAT_MAX and not me.armed and sim.magnet_left <= 0.0
+	if sim.magnet_left > 0.0:
+		smash_btn.text = "LET GO" if sim.magnet_hold else "MAGNET %.1f" % sim.magnet_left
+	elif sim.slow_left > 0.0:
+		smash_btn.text = "SLOW %.1f" % sim.slow_left
+	else:
+		smash_btn.text = "ARMED!" if me.armed else _shot_name().to_upper()
 	if countdown > 0.0:
 		hint_lbl.text = "Get ready... %d" % int(ceil(countdown - 0.2))
 	elif rules.sim.magnet_hold:
-		hint_lbl.text = "Holding the puck. Line up your shot, then press Q (or MAGNET) to fling it at her goal."
+		hint_lbl.text = "Holding the puck. Line up your shot, then press Space (or LET GO) to fling it at her goal."
 	elif rules.sim.magnet_left > 0.0:
 		hint_lbl.text = "Magnet on: the puck is pulled to your paddle while it's on your side."
 	elif rules.sim.slow_left > 0.0:
 		hint_lbl.text = "Slow-mo: the puck and her paddle crawl, you don't."
 	elif me.armed:
 		hint_lbl.text = ("Smash armed: your next hit flies at top speed." if rules.sim.paddle(0).power_kind == "smash" else "%s armed: your next touch fires it at her goal." % _shot_name()) + " Score with it to take a whole layer."
+	elif me.heat >= PuckSim.HEAT_MAX and me.power_kind in ["magnet", "slowmo"]:
+		hint_lbl.text = "Heat full! Press Space, click the table, or tap %s to use it." % _shot_name().to_upper()
 	elif me.heat >= PuckSim.HEAT_MAX:
 		hint_lbl.text = "Heat full! Click the table, press Space / A, or tap SMASH to arm a power smash."
 	elif her.armed:

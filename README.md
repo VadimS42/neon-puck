@@ -47,9 +47,11 @@ power smash when your Heat is full. Esc pauses.
 - Three new heroines: Rin (DJ, Stutter), Tess (bouncer, Knuckleball) and
   Ivy (head office's closer, Phantom). The roster scrolls sideways and the
   championship is now all seven back to back, first to 5.
-- Two powers only you get, each on its own recharge: MAGNET (Q) pulls the
-  puck to your paddle and holds it, press again to fling it; SLOW-MO (E)
-  slows the puck and her paddle for 3 seconds while you keep full speed.
+- Two powers only you get, unlocked by level (Magnet at 3, Slow-mo at 5,
+  in `progression.json` "powers"). Pick one on the roster in place of your
+  smash; Space with full Heat fires it. MAGNET pulls the puck to your
+  paddle and holds it (Space again flings it); SLOW-MO slows the puck and
+  her paddle for 3.5 seconds while you keep full speed.
 - `export_presets.cfg` has a Web preset (no threads, so it runs without
   special server headers).
 

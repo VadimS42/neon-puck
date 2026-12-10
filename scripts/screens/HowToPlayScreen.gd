@@ -26,7 +26,7 @@ func _ready() -> void:
 		["Move", "Your paddle follows the mouse (or your finger). Keys / left stick work too. You can't cross the centre line."],
 		["Score", "First to the match target wins. Shots are pure physics: where and how hard you hit is where the puck goes. Nothing is rolled."],
 		["Heat", "Hits, saves and goals fill your Heat meter. When it's full, click, press Space / A, or tap SMASH to arm a power smash: your next hit flies at top speed."],
-		["Powers", "Two powers only you have, each on its own recharge. MAGNET (Q, or the button): pulls the puck to your paddle while it's on your side and holds it; press again to fling it at her goal. SLOW-MO (E): for 3 seconds the puck and her paddle crawl while you move at full speed."],
+		["Powers", "Unlock MAGNET at level 3 and SLOW-MO at level 5, then pick one on the roster instead of your smash. Space with full Heat fires it. Magnet pulls the puck to your paddle and holds it (Space again flings it at her goal); Slow-mo makes the puck and her paddle crawl while you keep full speed. Only you get these."],
 		["Strip", "She has Composure pips. Each goal you score knocks one off; a smash that scores knocks off a whole layer. Each layer she loses lowers one of her stats (shown on her card), so she gets weaker as she strips."],
 		["Her shot", "When her meter fills she arms her signature shot and the game tells you. Each heroine always uses the same one, so you can learn to stop it. Block it and you gain Heat; let it in and your Heat drains."],
 		["Difficulty", "Story, Normal or Hard in Settings, any time. Story slows her down and fills your Heat faster. The gallery can be unlocked outright in Settings."],

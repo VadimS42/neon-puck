@@ -189,6 +189,8 @@ func _shot_picker() -> void:
 	for sh in GameState.shots():
 		learned[sh["kind"]] = true
 	var all := [{"kind": "smash", "name": "Smash", "from": ""}]
+	for pw in GameState.powers():
+		all.append({"kind": String(pw["kind"]), "name": String(pw["name"]), "from": "", "level": int(pw["level"])})
 	for id in GameState.order():
 		var h := GameState.heroine(id)
 		all.append({"kind": String(h.get("signature", "")), "name": String(h.get("signature_name", "")), "from": id})
@@ -199,7 +201,13 @@ func _shot_picker() -> void:
 		b.toggle_mode = true
 		b.disabled = not ok
 		b.button_pressed = ok and GameState.player_shot == kind
-		if not ok:
+		if sh.has("level"):
+			var info := GameState.power_info(kind)
+			b.tooltip_text = String(info.get("desc", ""))
+			if not ok:
+				b.text = "%s Lv%d" % [sh["name"], sh["level"]]
+				b.tooltip_text = "Unlocks at level %d. " % sh["level"] + b.tooltip_text
+		elif not ok:
 			b.tooltip_text = String(GameState.heroine(sh["from"]).get("perk_text", ""))
 		row.add_child(b)
 		shot_btns[kind] = b
