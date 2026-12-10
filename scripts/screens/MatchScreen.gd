@@ -629,7 +629,7 @@ class _TableView extends Control:
 		if tex:
 			draw_texture_rect(tex, Rect2(0, 0, W, H), false)
 		else:
-			draw_rect(Rect2(0, 0, W, H), Color("#120C24"))
+			draw_rect(Rect2(0, 0, W, H), Color("#0C1114"))
 			for i in range(1, 12):
 				var x := W * i / 12.0
 				draw_line(Vector2(x, 0), Vector2(x, H), Color(1, 1, 1, 0.03), 1)
@@ -643,7 +643,7 @@ class _TableView extends Control:
 			var bc: Vector2 = bp[0] * s
 			var br: float = float(bp[1]) * s
 			draw_circle(bc, br + 4, Color(UI.GOLD, 0.25))
-			draw_circle(bc, br, Color("#2A1F45"))
+			draw_circle(bc, br, Color("#1C2629"))
 			draw_arc(bc, br, 0, TAU, 32, UI.GOLD, 3)
 		draw_rect(Rect2(-8, H / 2 - gw / 2, 10, gw), UI.CYAN)
 		draw_rect(Rect2(W - 2, H / 2 - gw / 2, 10, gw), her_col)
