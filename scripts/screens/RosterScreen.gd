@@ -205,6 +205,8 @@ func _shot_picker() -> void:
 		var ok := learned.has(kind)
 		var b := UI.button(String(sh["name"]), func(): _pick(kind), 14, UI.GOLD if ok else UI.LINE)
 		b.toggle_mode = true
+		b.icon = ArtAssets.power_icon(kind)
+		b.add_theme_constant_override("icon_max_width", 18)
 		b.disabled = not ok
 		b.button_pressed = ok and GameState.player_shot == kind
 		if sh.has("level"):

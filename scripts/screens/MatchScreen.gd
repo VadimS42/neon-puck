@@ -47,6 +47,9 @@ var use_keys := false
 ## (on a phone every touch is also a click, which would arm the smash).
 var _drag_idx := -1
 var _touch := DisplayServer.is_touchscreen_available()
+## Mobile: a joystick in the bottom-left of the HUD steers the paddle.
+var joy: Joystick
+var _joy_idx := -1
 var _h: Dictionary
 
 
@@ -210,9 +213,29 @@ func _build_bottom() -> void:
 	smash_btn = UI.button("SMASH", _try_arm, 26, UI.GOLD)
 	smash_btn.custom_minimum_size = Vector2(220, 70)
 	smash_btn.focus_mode = Control.FOCUS_NONE
+	smash_btn.icon = ArtAssets.power_icon(rules.sim.paddle(0).power_kind)
+	smash_btn.add_theme_constant_override("icon_max_width", 30)
 	row.add_child(smash_btn)
 	hint_lbl = UI.wrap_label("", 16, UI.INK_SOFT)
 	v.add_child(hint_lbl)
+	if _touch or OS.has_feature("mobile"):
+		# Make room on the left for the joystick.
+		var pad := Control.new()
+		pad.custom_minimum_size = Vector2(170, 0)
+		row.add_child(pad)
+		row.move_child(pad, 0)
+		my_bar.custom_minimum_size.x = 390
+		hint_lbl.custom_minimum_size = Vector2(0, 0)
+		var m := MarginContainer.new()
+		m.add_theme_constant_override("margin_left", 186)
+		v.remove_child(hint_lbl)
+		m.add_child(hint_lbl)
+		v.add_child(m)
+		hint_lbl.add_theme_font_size_override("font_size", 14)
+		joy = Joystick.new()
+		joy.position = Vector2(40, 610)
+		joy.size = Vector2(168, 168)
+		add_child(joy)
 
 
 func _bar(col: Color) -> ProgressBar:
@@ -327,7 +350,13 @@ func _input(e: InputEvent) -> void:
 			_toggle_pause()
 			get_viewport().set_input_as_handled()
 		return
+	if joy != null and _joy_input(e):
+		get_viewport().set_input_as_handled()
+		return
 	if e is InputEventMouseMotion:
+		# Touch screens also send mouse moves: only the table steers.
+		if (_touch or joy != null) and not _on_table(e.position):
+			return
 		use_keys = false
 		rules.sim.paddle(0).target = to_table(e.position)
 	elif e is InputEventScreenTouch:
@@ -367,6 +396,27 @@ func _input(e: InputEvent) -> void:
 
 
 
+## Joystick touches: a finger that lands on the joystick stays its own until
+## it lifts. Returns true when the event belonged to the joystick.
+func _joy_input(e: InputEvent) -> bool:
+	if e is InputEventScreenTouch:
+		if e.pressed and _joy_idx < 0 and joy.get_global_rect().grow(30).has_point(e.position):
+			_joy_idx = e.index
+			joy.set_finger(e.position)
+			return true
+		if not e.pressed and e.index == _joy_idx:
+			_joy_idx = -1
+			joy.release()
+			return true
+	elif e is InputEventScreenDrag and e.index == _joy_idx:
+		joy.set_finger(e.position)
+		return true
+	elif e is InputEventMouseButton or e is InputEventMouseMotion:
+		# The mouse copies of joystick touches.
+		return _joy_idx >= 0 or (e is InputEventMouseButton and joy.get_global_rect().grow(30).has_point(e.position))
+	return false
+
+
 func _key_vector() -> Vector2:
 	var v := Vector2.ZERO
 	if Input.is_key_pressed(KEY_A) or Input.is_key_pressed(KEY_LEFT):
@@ -396,7 +446,7 @@ func _physics_process(delta: float) -> void:
 		# aside rather than sliding through it.
 		rules.sim.step_frozen(delta)
 		return
-	var kv := table.key_dir(_key_vector())
+	var kv := table.key_dir((_key_vector() + (joy.value if joy != null else Vector2.ZERO)).limit_length(1.0))
 	if kv != Vector2.ZERO:
 		use_keys = true
 	if use_keys:
@@ -498,6 +548,7 @@ func _process(_d: float) -> void:
 func _on_event(e: Dictionary) -> void:
 	var her_name := UI.first_name(heroine_id)
 	var sig := String(_h.get("signature_name", ""))
+	_fx(e)
 	match String(e.kind):
 		"hit":
 			SFX.play("hit", clampf(0.7 + float(e.speed) / 2000.0, 0.7, 1.6))
@@ -534,19 +585,19 @@ func _on_event(e: Dictionary) -> void:
 		"magnet_on":
 			_banner("MAGNET", UI.PINK, 1.0)
 		"magnet_catch":
-			SFX.play("hit", 0.6)
+			SFX.play("catch")
 		"slow_on":
 			_banner("SLOW-MO", UI.CYAN, 1.0)
 		"stutter":
 			SFX.play("warn")
 		"swerve":
-			SFX.play("warn")
+			SFX.play("swerve")
 		"knocked":
-			SFX.play("wall", 0.6)
+			SFX.play("knock", 1.0 if e.get("strong", false) else 1.4)
 			if e.side == 0 and e.get("strong", false):
 				_banner("POWER STRIKE! Your paddle got blown back.", UI.hcolor(heroine_id), 1.2)
 		"decoy_pop":
-			SFX.play("hit", 1.5)
+			SFX.play("decoy")
 		"power_saved":
 			if e.side == 0:
 				_banner("Blocked her %s! +Heat" % sig, UI.CYAN)
@@ -591,6 +642,83 @@ func _on_event(e: Dictionary) -> void:
 			else:
 				_banner("%s wins this one" % her_name, UI.BAD, 2.5)
 				SFX.play("lose")
+
+
+## Table effects for game events: rings, sparks and a little shake.
+func _fx(e: Dictionary) -> void:
+	var sim := rules.sim
+	var pp := sim.puck_pos
+	var her_col := UI.hcolor(heroine_id)
+	var side_col := UI.GOLD if int(e.get("side", 0)) == 0 else her_col
+	match String(e.kind):
+		"hit":
+			var sp := float(e.speed)
+			table.spark(pp, Color.WHITE if sp < 1100.0 else side_col, 8 if sp < 1100.0 else 16, clampf(sp / 1200.0, 0.5, 1.4))
+			if sp > 900.0:
+				table.burst(pp, Color(0.8, 0.95, 1.0), 20.0, 55.0, 0.2)
+		"wall":
+			if float(e.speed) > 700.0:
+				table.spark(pp, Color(0.6, 0.9, 1.0), 6, 0.6)
+		"power_shot":
+			table.burst(pp, side_col, 25.0, 170.0, 0.45)
+			table.spark(pp, side_col, 24, 1.6)
+			table.shake(5.0)
+		"goal":
+			var g := Vector2(PuckSim.W if int(e.scorer) == 0 else 0.0, PuckSim.H * 0.5)
+			var gc := UI.CYAN if int(e.scorer) == 0 else her_col
+			table.burst(g, gc, 30.0, 260.0, 0.6)
+			table.burst(g, Color.WHITE, 10.0, 140.0, 0.4)
+			table.spark(g, gc, 30, 1.8)
+			table.shake(9.0 if e.get("power", false) else 6.0)
+		"heat_full":
+			if int(e.side) == 0:
+				SFX.play("ready")
+		"magnet_on":
+			SFX.play("pull")
+		"armed":
+			var kind := String(e.get("power", ""))
+			var who: PuckSim.Paddle = sim.paddle(int(e.side))
+			match kind:
+				"twin_pull", "recall":
+					SFX.play("pull")
+				"twin_push", "repel":
+					SFX.play("push")
+				"hex", "vanish":
+					SFX.play(kind)
+			match kind:
+				"hex":
+					var tgt: PuckSim.Paddle = sim.paddle(1 - int(e.side))
+					table.burst(tgt.pos, Color(0.7, 0.2, 1.0), 120.0, 20.0, 0.5)
+					table.burst(tgt.pos, Color(0.7, 0.2, 1.0), 160.0, 30.0, 0.7)
+				"vanish":
+					table.burst(pp, Color(1, 1, 1), 15.0, 110.0, 0.4)
+					table.spark(pp, side_col, 20, 0.8)
+				"swerve":
+					table.burst(pp, side_col, 15.0, 90.0, 0.3)
+				"burnout":
+					table.burst(Vector2(0, PuckSim.H * 0.5), side_col, 20.0, 200.0, 0.6)
+					table.burst(Vector2(PuckSim.W, PuckSim.H * 0.5), side_col, 20.0, 200.0, 0.6)
+					table.shake(4.0)
+				"intercept":
+					table.burst(who.pos, Color.WHITE, 60.0, 15.0, 0.3)
+				_:
+					table.burst(who.pos, side_col, 30.0, 110.0, 0.4)
+		"swerve":
+			table.spark(pp, side_col, 14, 1.0)
+		"decoy_pop":
+			table.burst(e.pos, Color(0.5, 1.0, 0.4), 10.0, 60.0, 0.25)
+			table.spark(e.pos, Color(0.5, 1.0, 0.4), 12, 0.7)
+		"knocked":
+			table.burst(e.pos, Color.WHITE, 20.0, 120.0 if e.get("strong", false) else 60.0, 0.35)
+			if e.get("strong", false):
+				table.shake(7.0)
+		"magnet_catch":
+			table.burst(pp, UI.PINK, 40.0, 10.0, 0.25)
+		"power_saved":
+			table.burst(pp, UI.CYAN, 20.0, 120.0, 0.4)
+			table.spark(pp, UI.CYAN, 16, 1.0)
+		"strip":
+			table.burst(Vector2(PuckSim.W * 0.5, PuckSim.H * 0.5), UI.PINK, 40.0, 320.0, 0.8)
 
 
 func _power_label(kind: String) -> String:
@@ -658,3 +786,39 @@ func _banner(text: String, color: Color, life: float = 1.6) -> void:
 	tw.tween_interval(life)
 	tw.tween_property(l, "modulate:a", 0.0, 0.4)
 	tw.tween_callback(l.queue_free)
+
+
+
+## On-screen stick: drag the knob; `value` is -1..1 on each axis, in screen
+## directions (up is up), turned into table directions like the keyboard.
+class Joystick:
+	extends Control
+	var value := Vector2.ZERO
+	var _knob := Vector2.ZERO
+
+	func _ready() -> void:
+		mouse_filter = Control.MOUSE_FILTER_IGNORE
+
+	func set_finger(global_pos: Vector2) -> void:
+		var c := global_position + size * 0.5
+		var r := size.x * 0.5 - 22.0
+		var d := (global_pos - c).limit_length(r)
+		_knob = d
+		var v := d / r
+		# Small dead zone so a resting thumb doesn't drift.
+		value = v if v.length() > 0.12 else Vector2.ZERO
+		queue_redraw()
+
+	func release() -> void:
+		value = Vector2.ZERO
+		_knob = Vector2.ZERO
+		queue_redraw()
+
+	func _draw() -> void:
+		var c := size * 0.5
+		var r := size.x * 0.5
+		draw_circle(c, r, Color(0.05, 0.9, 1.0, 0.08))
+		draw_arc(c, r - 2.0, 0.0, TAU, 64, Color(0.2, 0.9, 1.0, 0.7), 3.0, true)
+		draw_arc(c, r * 0.45, 0.0, TAU, 48, Color(0.2, 0.9, 1.0, 0.25), 2.0, true)
+		draw_circle(c + _knob, 30.0, Color(0.2, 0.95, 1.0, 0.85 if value != Vector2.ZERO else 0.55))
+		draw_arc(c + _knob, 30.0, 0.0, TAU, 40, Color(1, 1, 1, 0.8), 2.0, true)

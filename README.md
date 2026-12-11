@@ -39,6 +39,15 @@ Controls: the paddle follows the mouse or your finger (WASD / arrows / left
 stick also work). Click the table, press Space or A, or tap SMASH to arm a
 power smash when your Heat is full. Esc pauses.
 
+## What's new in v0.6.1
+
+- Power effects: waves flow in to a paddle that pulls (Magnet, Lux's Pull, Come Back) and out from one that pushes (Repel, Nyx's Push). Hits throw sparks, goals burst, power shots and goals shake the screen.
+- New sound effects for every power, made in code by tools/make_sfx.py. To replace one, drop a real file with the same name into audio/sfx/ (.ogg or .wav).
+- Power icons from Tabler Icons (MIT, license in art/ui/powers/).
+- Paddles on the same half now bump into each other instead of overlapping (the twins, and you and Lily).
+- Touch screens get a joystick in the bottom-left of the HUD.
+- Test mode (Settings): play any girl's match straight away.
+
 ## What's new in v0.6
 
 - The full roster: nine girls. After Mila come Brooke (sport), the twins Lux & Nyx, Roxie (party girl), Ada (hacker), Lily (yandere), Hana (shy), Vesper (goth) and Celeste (purist champion).

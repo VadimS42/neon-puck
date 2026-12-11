@@ -320,6 +320,8 @@ func step_frozen(dt: float) -> void:
 	var h := dt / SUBSTEPS
 	for i in SUBSTEPS:
 		_move_paddles(h, 1.0)
+		if not extras.is_empty():
+			_bump_paddles()
 		_separate()
 
 
@@ -448,6 +450,8 @@ func step(dt: float) -> void:
 	var h := dt / SUBSTEPS
 	for i in SUBSTEPS:
 		_move_paddles(h, ws)
+		if not extras.is_empty():
+			_bump_paddles()
 		if paused > 0.0:
 			_separate()
 			continue
@@ -537,6 +541,34 @@ func _intercept_target(p: Paddle) -> Vector2:
 	if p.pos.distance_to(behind) < 18.0:
 		return puck_pos + dir * 70.0
 	return behind
+
+
+## Paddles on the same half (the twins; you and Lily) bump instead of
+## overlapping.
+func _bump_paddles() -> void:
+	var all := all_paddles()
+	for i in all.size():
+		for j in range(i + 1, all.size()):
+			var a: Paddle = all[i]
+			var b: Paddle = all[j]
+			if a.side != b.side:
+				continue
+			var d := b.pos - a.pos
+			var dist := d.length()
+			var min_d := a.radius + b.radius
+			if dist >= min_d:
+				continue
+			var n := d / dist if dist > 0.001 else Vector2(0, 1)
+			var push := (min_d - dist) * 0.5
+			a.pos -= n * push
+			b.pos += n * push
+			var rel := (b.vel - a.vel).dot(n)
+			if rel < 0.0:
+				a.vel += n * rel * 0.5
+				b.vel -= n * rel * 0.5
+			for p: Paddle in [a, b]:
+				var r := _bounds(p)
+				p.pos = Vector2(clampf(p.pos.x, r.position.x, r.end.x), clampf(p.pos.y, r.position.y, r.end.y))
 
 
 ## Returns true when a goal ended the rally.
@@ -730,7 +762,7 @@ func _move_decoys(h: float) -> void:
 					dc.vel -= (1.0 + PADDLE_E) * vn * n
 				if dc.hit_t <= 0.0:
 					dc.hit_t = 0.25
-					events.append({"kind": "decoy_pop"})
+					events.append({"kind": "decoy_pop", "pos": dc.pos})
 
 
 ## Pulls the puck toward your paddle; close and slow enough, it sticks.
@@ -863,14 +895,14 @@ func _collide_paddle(p: Paddle) -> void:
 		p.vel = before.normalized() * 2000.0
 		puck_vel = (before.normalized().lerp(puck_vel.normalized(), 0.3)).normalized() * before.length() * 0.75
 		p.hit_cool = 0.4
-		events.append({"kind": "knocked", "side": p.team, "strong": true})
+		events.append({"kind": "knocked", "side": p.team, "strong": true, "pos": p.pos})
 		return
 	# Shoulder Check: returning her passes jars your paddle back.
 	if knockback_from >= 0 and p.team != knockback_from and last_hitter == knockback_from and before.length() > 350.0:
 		_on_hit(p, before)
 		p.stun = 0.1
 		p.vel = -n * minf(650.0, before.length() * 0.5)
-		events.append({"kind": "knocked", "side": p.team, "strong": false})
+		events.append({"kind": "knocked", "side": p.team, "strong": false, "pos": p.pos})
 		return
 	_on_hit(p, before)
 

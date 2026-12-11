@@ -109,7 +109,7 @@ func think(sim: PuckSim, dt: float) -> void:
 				sim.arm(side)
 		else:
 			var guard_x := W - 110.0 - aggression * 120.0
-			target = Vector2(guard_x, lerpf(H * 0.5, pp.y, 0.45))
+			target = Vector2(guard_x, lerpf(home.y, pp.y, 0.45))
 	if lane != 0:
 		var r2 := r + 4.0
 		if lane < 0:

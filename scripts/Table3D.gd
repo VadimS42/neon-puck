@@ -52,6 +52,17 @@ var decoy_meshes: Array = []
 ## Field rings: [your Repel, her Push, her Pull].
 var field_rings: Array = []
 var _flick := 0.0
+## Power waves: rings flowing IN to a paddle that pulls (Magnet, Lux's Pull,
+## Come Back) and OUT from one that pushes (Repel, Nyx's Push).
+const WAVE_EMITTERS := 4
+const WAVE_RINGS := 3
+var wave_rings: Array = []
+## One-shot rings (hits, goals, power shots) and spark sprays.
+var bursts: Array = []
+var sparks: Array = []
+var _spark_i := 0
+var _shake := 0.0
+var _base_pos := Vector2.INF
 var _ptex: Texture2D
 
 
@@ -381,7 +392,12 @@ func _build_pieces() -> void:
 		var dm := _disc(pr, 0.012, puck_mat, vp)
 		dm.visible = false
 		decoy_meshes.append(dm)
-	field_rings = [_ring(UI.CYAN), _ring(_her_col), _ring(_her_col.lightened(0.3))]
+	for i in WAVE_EMITTERS * WAVE_RINGS:
+		wave_rings.append(_ring(Color.WHITE))
+	for i in 18:
+		bursts.append({"mi": _ring(Color.WHITE), "life": 0.0})
+	for i in 4:
+		sparks.append(_make_sparks())
 	for i in 10:
 		var tm := _mat(Color(1, 1, 1, 0.0), 1.5, null, true)
 		tm.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
@@ -460,8 +476,8 @@ func _process(d: float) -> void:
 		c.a = (0.45 if sim.powered >= 0 else 0.14) * a
 		tm.albedo_color = c
 	# Magnet: a pulsing ring around your paddle.
-	magnet_ring.visible = sim.magnet_left > 0.0
-	if magnet_ring.visible:
+	magnet_ring.visible = false
+	if false:
 		var ph := fmod(t * 2.5, 1.0)
 		var rr := (60.0 + 90.0 * (1.0 - ph)) * S
 		magnet_ring.position = sim_to_world(sim.paddle(0).pos, TOP_Y + 0.02)
@@ -534,22 +550,13 @@ func _draw_extras(sim: PuckSim) -> void:
 
 ## Fields, the drunk sway and the hacker's flicker.
 func _effects(sim: PuckSim, d: float) -> void:
-	var ph := fmod(t * 2.0, 1.0)
-	for k in 3:
-		var ring: MeshInstance3D = field_rings[k]
-		var pad: PuckSim.Paddle = null
-		var rad := PuckSim.REPEL_R
-		if k < 2 and sim.repel_left[k] > 0.0:
-			pad = sim.repel_pad[k]
-		elif k == 2 and sim.her_magnet_left > 0.0:
-			pad = sim.her_magnet_pad
-			rad = 60.0 + 110.0 * (1.0 - ph)
-		ring.visible = pad != null
-		if pad != null:
-			var rr := (rad if k == 2 else rad * (0.85 + 0.15 * ph)) * S
-			ring.position = sim_to_world(pad.pos, TOP_Y + 0.02)
-			ring.scale = Vector3(rr, rr, rr)
-			(ring.material_override as StandardMaterial3D).albedo_color.a = 0.25 + 0.4 * (1.0 - ph if k < 2 else ph)
+	_waves(sim)
+	_tick_bursts(d)
+	if _shake > 0.0:
+		_shake = maxf(0.0, _shake - d * 30.0)
+		position = _base_pos + Vector2(randf_range(-1, 1), randf_range(-1, 1)) * _shake
+	elif position != _base_pos and _base_pos != Vector2.INF:
+		position = _base_pos
 	var passive: String = screen.rules.passive
 	if sim.drunk:
 		# Tipsy: the whole view rolls and breathes.
@@ -563,3 +570,114 @@ func _effects(sim: PuckSim, d: float) -> void:
 		var on := _flick > 0.0
 		modulate = Color(0.35, 0.5, 0.4) if on else Color.WHITE
 		puck.visible = not on
+
+
+
+func _waves(sim: PuckSim) -> void:
+	# [paddle, inward?, colour, reach in px]
+	var em: Array = []
+	if sim.magnet_left > 0.0:
+		em.append([sim.paddle(0), true, UI.PINK, 190.0])
+	if sim.recall_side >= 0:
+		em.append([sim.paddle(sim.recall_side), true, UI.CYAN if sim.recall_side == 0 else _her_col, 230.0])
+	if sim.her_magnet_left > 0.0 and sim.her_magnet_pad != null:
+		em.append([sim.her_magnet_pad, true, _her_col.lightened(0.25), 190.0])
+	for k in 2:
+		if sim.repel_left[k] > 0.0 and sim.repel_pad[k] != null:
+			em.append([sim.repel_pad[k], false, UI.CYAN if k == 0 else _her_col, PuckSim.REPEL_R])
+	for e in WAVE_EMITTERS:
+		for j in WAVE_RINGS:
+			var ring: MeshInstance3D = wave_rings[e * WAVE_RINGS + j]
+			ring.visible = e < em.size()
+			if not ring.visible:
+				continue
+			var spec: Array = em[e]
+			var pad: PuckSim.Paddle = spec[0]
+			var inward: bool = spec[1]
+			var col: Color = spec[2]
+			var ph := fmod(t * 1.6 + float(j) / WAVE_RINGS, 1.0)
+			var f := 1.0 - ph if inward else ph
+			var rr: float = (pad.radius + 6.0 + (float(spec[3]) - pad.radius) * f) * S
+			ring.position = sim_to_world(pad.pos, TOP_Y + 0.015)
+			ring.scale = Vector3(rr, rr * 0.4, rr)
+			# Brightest where the wave is going: at the paddle for a pull,
+			# at the start for a push.
+			var a := (0.15 + 0.7 * ph) if inward else (0.85 * (1.0 - ph))
+			(ring.material_override as StandardMaterial3D).albedo_color = Color(col.r * 2.2, col.g * 2.2, col.b * 2.2, a)
+
+
+## A ring that grows from r0 to r1 px and fades over `dur` seconds.
+func burst(p: Vector2, col: Color, r0: float, r1: float, dur: float = 0.35) -> void:
+	for b: Dictionary in bursts:
+		if b.life <= 0.0:
+			b.life = dur
+			b.dur = dur
+			b.r0 = r0
+			b.r1 = r1
+			b.col = col
+			var mi: MeshInstance3D = b.mi
+			mi.position = sim_to_world(p, TOP_Y + 0.02)
+			mi.visible = true
+			return
+
+
+func _tick_bursts(d: float) -> void:
+	for b: Dictionary in bursts:
+		if b.life <= 0.0:
+			continue
+		b.life -= d
+		var mi: MeshInstance3D = b.mi
+		if b.life <= 0.0:
+			mi.visible = false
+			continue
+		var k: float = 1.0 - b.life / b.dur
+		var e := 1.0 - pow(1.0 - k, 3.0)
+		var rr: float = lerpf(b.r0, b.r1, e) * S
+		mi.scale = Vector3(rr, rr * 0.4, rr)
+		var c: Color = b.col
+		(mi.material_override as StandardMaterial3D).albedo_color = Color(c.r * 2.4, c.g * 2.4, c.b * 2.4, 0.9 * (1.0 - k))
+
+
+func _make_sparks() -> CPUParticles3D:
+	var cp := CPUParticles3D.new()
+	cp.emitting = false
+	cp.one_shot = true
+	cp.amount = 18
+	cp.lifetime = 0.45
+	cp.explosiveness = 1.0
+	cp.direction = Vector3(0, 1, 0)
+	cp.spread = 80.0
+	cp.initial_velocity_min = 0.4
+	cp.initial_velocity_max = 1.2
+	cp.gravity = Vector3(0, -3.0, 0)
+	cp.scale_amount_min = 0.6
+	cp.scale_amount_max = 1.2
+	var qm := SphereMesh.new()
+	qm.radius = 0.006
+	qm.height = 0.012
+	qm.radial_segments = 6
+	qm.rings = 3
+	cp.mesh = qm
+	var m := _mat(Color.WHITE, 2.5, null, true)
+	m.vertex_color_use_as_albedo = true
+	cp.material_override = m
+	vp.add_child(cp)
+	return cp
+
+
+## A spray of sparks at a table point.
+func spark(p: Vector2, col: Color, amount: int = 18, power: float = 1.0) -> void:
+	var cp: CPUParticles3D = sparks[_spark_i]
+	_spark_i = (_spark_i + 1) % sparks.size()
+	cp.position = sim_to_world(p, TOP_Y + 0.02)
+	cp.amount = amount
+	cp.color = Color(col.r * 2.0, col.g * 2.0, col.b * 2.0)
+	cp.initial_velocity_max = 1.2 * power
+	cp.restart()
+	cp.emitting = true
+
+
+func shake(amount: float) -> void:
+	if _base_pos == Vector2.INF:
+		_base_pos = position
+	_shake = maxf(_shake, amount)

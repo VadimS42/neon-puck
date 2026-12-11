@@ -23,6 +23,12 @@ static func _try(path: String) -> Texture2D:
 	return null
 
 
+## Power icon: res://art/ui/powers/<kind>.svg (Tabler Icons, MIT).
+static func power_icon(kind: String) -> Texture2D:
+	var path := "res://art/ui/powers/%s.svg" % kind
+	return load(path) if ResourceLoader.exists(path) else null
+
+
 ## 3D table texture: res://art/3d/<name>.png (floor, wall, table_top,
 ## table_body, rail, paddle_top, puck_top). Placeholders ship in that folder;
 ## docs/ART_LIST_3D.md says what the artist replaces.
