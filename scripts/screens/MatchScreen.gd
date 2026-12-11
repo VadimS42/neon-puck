@@ -7,9 +7,13 @@
 class_name MatchScreen
 extends Control
 
-const TABLE_POS := Vector2(24, 92)
+## Layout for a 1280x800 screen; wider screens widen the table (see _layout).
+var TABLE_POS := Vector2(24, 92)
 ## The 3D table's on-screen box (Table3D draws into it).
-const VIEW_SIZE := Vector2(864, 500)
+var VIEW_SIZE := Vector2(864, 500)
+## Extra width beyond 16:10, and the vertical offset on taller screens.
+var wide := 0.0
+var off_y := 0.0
 
 var main
 var heroine_id := ""
@@ -66,6 +70,11 @@ func _init(m, id: String, mi: int, context: Dictionary = {}) -> void:
 func _ready() -> void:
 	_h = GameState.heroine(heroine_id)
 	rules.setup(heroine_id, match_index, ctx)
+	var vs := get_viewport_rect().size
+	wide = maxf(0.0, vs.x - 1280.0)
+	off_y = maxf(0.0, (vs.y - 800.0) * 0.5)
+	TABLE_POS = Vector2(24, 92 + off_y)
+	VIEW_SIZE = Vector2(864 + wide, 500)
 	add_child(UI.background())
 	_build_top()
 	table = Table3D.new()
@@ -100,8 +109,8 @@ func _apply_debug_stage() -> void:
 
 func _build_top() -> void:
 	var bar := HBoxContainer.new()
-	bar.position = Vector2(24, 14)
-	bar.size = Vector2(864, 60)
+	bar.position = Vector2(24, 14 + off_y)
+	bar.size = Vector2(864 + wide, 60)
 	bar.add_theme_constant_override("separation", 20)
 	add_child(bar)
 	score_lbl = UI.label("", 40, UI.INK)
@@ -124,7 +133,7 @@ func _build_top() -> void:
 func _build_side() -> void:
 	var col := UI.hcolor(heroine_id)
 	var p := UI.panel(UI.PANEL, 16, col)
-	p.position = Vector2(906, 14)
+	p.position = Vector2(906 + wide, 14 + off_y)
 	p.size = Vector2(354, 772)
 	add_child(p)
 	var v := VBoxContainer.new()
@@ -165,7 +174,7 @@ func _build_side() -> void:
 ## Her speech bubble over the portrait: taunts, reactions, strip lines.
 func _build_bubble() -> void:
 	bubble = UI.panel(Color(UI.BG, 0.92), 12, UI.hcolor(heroine_id))
-	bubble.position = Vector2(922, 64)
+	bubble.position = Vector2(922 + wide, 64 + off_y)
 	bubble.custom_minimum_size = Vector2(322, 0)
 	bubble.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	bubble.visible = false
@@ -194,8 +203,8 @@ func _bark(key: String) -> void:
 
 func _build_bottom() -> void:
 	var p := UI.panel(UI.PANEL, 16, UI.CYAN)
-	p.position = Vector2(24, 600)
-	p.size = Vector2(864, 186)
+	p.position = Vector2(24, 600 + off_y)
+	p.size = Vector2(864 + wide, 186)
 	add_child(p)
 	var v := VBoxContainer.new()
 	v.add_theme_constant_override("separation", 8)
@@ -221,20 +230,22 @@ func _build_bottom() -> void:
 	if _touch or OS.has_feature("mobile"):
 		# Make room on the left for the joystick.
 		var pad := Control.new()
-		pad.custom_minimum_size = Vector2(170, 0)
+		pad.custom_minimum_size = Vector2(230, 0)
 		row.add_child(pad)
 		row.move_child(pad, 0)
-		my_bar.custom_minimum_size.x = 390
+		my_bar.custom_minimum_size.x = 330 + wide
 		hint_lbl.custom_minimum_size = Vector2(0, 0)
 		var m := MarginContainer.new()
-		m.add_theme_constant_override("margin_left", 186)
+		m.add_theme_constant_override("margin_left", 246)
 		v.remove_child(hint_lbl)
 		m.add_child(hint_lbl)
 		v.add_child(m)
 		hint_lbl.add_theme_font_size_override("font_size", 14)
 		joy = Joystick.new()
-		joy.position = Vector2(40, 610)
-		joy.size = Vector2(168, 168)
+		# The touch zone: the bottom-left corner, a bit up into the table's
+		# margin. The stick's base jumps to wherever your thumb lands in it.
+		joy.position = Vector2(0, 520 + off_y)
+		joy.size = Vector2(270, 280)
 		add_child(joy)
 
 
@@ -400,9 +411,9 @@ func _input(e: InputEvent) -> void:
 ## it lifts. Returns true when the event belonged to the joystick.
 func _joy_input(e: InputEvent) -> bool:
 	if e is InputEventScreenTouch:
-		if e.pressed and _joy_idx < 0 and joy.get_global_rect().grow(30).has_point(e.position):
+		if e.pressed and _joy_idx < 0 and joy.get_global_rect().has_point(e.position):
 			_joy_idx = e.index
-			joy.set_finger(e.position)
+			joy.press(e.position)
 			return true
 		if not e.pressed and e.index == _joy_idx:
 			_joy_idx = -1
@@ -413,7 +424,7 @@ func _joy_input(e: InputEvent) -> bool:
 		return true
 	elif e is InputEventMouseButton or e is InputEventMouseMotion:
 		# The mouse copies of joystick touches.
-		return _joy_idx >= 0 or (e is InputEventMouseButton and joy.get_global_rect().grow(30).has_point(e.position))
+		return _joy_idx >= 0 or (e is InputEventMouseButton and joy.get_global_rect().has_point(e.position))
 	return false
 
 
@@ -451,7 +462,7 @@ func _physics_process(delta: float) -> void:
 		use_keys = true
 	if use_keys:
 		var me: PuckSim.Paddle = rules.sim.paddle(0)
-		me.target = me.pos + kv * 220.0
+		me.target = me.pos + kv * (300.0 if joy != null and joy.value != Vector2.ZERO else 220.0)
 	if autoplay:
 		if _bot == null:
 			_bot = AIBrain.new()
@@ -805,36 +816,66 @@ func _banner(text: String, color: Color, life: float = 1.6) -> void:
 
 
 
-## On-screen stick: drag the knob; `value` is -1..1 on each axis, in screen
-## directions (up is up), turned into table directions like the keyboard.
+## On-screen stick for touch screens. Floating: the base appears where
+## your thumb lands inside its zone, so you never have to find the centre.
+## `value` is -1..1 on each axis in screen directions (up is up), with a soft
+## response curve so small moves are precise and a full push is full speed.
 class Joystick:
 	extends Control
+	const BASE_R := 105.0
+	const KNOB_R := 44.0
 	var value := Vector2.ZERO
 	var _knob := Vector2.ZERO
+	var _center := Vector2.ZERO
+	var _active := false
 
 	func _ready() -> void:
 		mouse_filter = Control.MOUSE_FILTER_IGNORE
+		_center = _home()
+
+	func _home() -> Vector2:
+		return Vector2(BASE_R + 24.0, size.y - BASE_R - 22.0)
+
+	func press(global_pos: Vector2) -> void:
+		var lp := global_pos - global_position
+		# Keep the whole base on screen.
+		_center = Vector2(clampf(lp.x, BASE_R + 6.0, size.x - BASE_R * 0.6), clampf(lp.y, BASE_R * 0.6, size.y - BASE_R - 6.0))
+		_active = true
+		set_finger(global_pos)
 
 	func set_finger(global_pos: Vector2) -> void:
-		var c := global_position + size * 0.5
-		var r := size.x * 0.5 - 22.0
-		var d := (global_pos - c).limit_length(r)
-		_knob = d
-		var v := d / r
-		# Small dead zone so a resting thumb doesn't drift.
-		value = v if v.length() > 0.12 else Vector2.ZERO
+		var d := (global_pos - global_position - _center)
+		var reach := BASE_R
+		if d.length() > reach * 1.25:
+			# Thumb slid far past the edge: drag the base along behind it.
+			_center += d.normalized() * (d.length() - reach * 1.25)
+			d = d.normalized() * reach * 1.25
+		_knob = d.limit_length(reach)
+		var v := _knob / reach
+		var m := v.length()
+		if m < 0.08:
+			value = Vector2.ZERO
+		else:
+			value = v / m * pow((m - 0.08) / 0.92, 1.3)
 		queue_redraw()
 
 	func release() -> void:
 		value = Vector2.ZERO
 		_knob = Vector2.ZERO
+		_active = false
+		_center = _home()
 		queue_redraw()
 
 	func _draw() -> void:
-		var c := size * 0.5
-		var r := size.x * 0.5
-		draw_circle(c, r, Color(0.05, 0.9, 1.0, 0.08))
-		draw_arc(c, r - 2.0, 0.0, TAU, 64, Color(0.2, 0.9, 1.0, 0.7), 3.0, true)
-		draw_arc(c, r * 0.45, 0.0, TAU, 48, Color(0.2, 0.9, 1.0, 0.25), 2.0, true)
-		draw_circle(c + _knob, 30.0, Color(0.2, 0.95, 1.0, 0.85 if value != Vector2.ZERO else 0.55))
-		draw_arc(c + _knob, 30.0, 0.0, TAU, 40, Color(1, 1, 1, 0.8), 2.0, true)
+		var c := _center
+		var a := 1.0 if _active else 0.7
+		draw_circle(c, BASE_R, Color(0.05, 0.9, 1.0, 0.10 * a))
+		draw_arc(c, BASE_R - 2.0, 0.0, TAU, 72, Color(0.2, 0.9, 1.0, 0.8 * a), 4.0, true)
+		draw_arc(c, BASE_R * 0.5, 0.0, TAU, 48, Color(0.2, 0.9, 1.0, 0.25 * a), 2.0, true)
+		for k in 4:
+			var dir := Vector2.RIGHT.rotated(k * PI * 0.5)
+			draw_line(c + dir * (BASE_R - 18.0), c + dir * (BASE_R - 8.0), Color(0.2, 0.9, 1.0, 0.6 * a), 3.0, true)
+		var kc := c + _knob
+		draw_circle(kc, KNOB_R + 8.0, Color(0.2, 0.95, 1.0, 0.15 * a))
+		draw_circle(kc, KNOB_R, Color(0.2, 0.95, 1.0, 0.9 if value != Vector2.ZERO else 0.6))
+		draw_arc(kc, KNOB_R, 0.0, TAU, 48, Color(1, 1, 1, 0.9), 3.0, true)

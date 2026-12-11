@@ -14,9 +14,12 @@ var current: Control
 
 func _ready() -> void:
 	set_anchors_preset(Control.PRESET_FULL_RECT)
+	# A full-window backdrop behind the centred screens on wide displays.
+	add_child(UI.background())
 	host = Control.new()
 	host.set_anchors_preset(Control.PRESET_FULL_RECT)
 	add_child(host)
+	get_viewport().size_changed.connect(_on_resized)
 	if GameState.fullscreen:
 		DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_FULLSCREEN)
 	var args := OS.get_cmdline_user_args()
@@ -61,8 +64,25 @@ func _show(screen: Control) -> void:
 	if current and is_instance_valid(current):
 		current.queue_free()
 	current = screen
-	screen.set_anchors_preset(Control.PRESET_FULL_RECT)
 	host.add_child(screen)
+	_place(screen)
+
+
+## Wide or tall screens: the match screen uses the whole window (a wider
+## table); every other screen is laid out for 1280x800 and sits centred.
+func _place(screen: Control) -> void:
+	if screen is MatchScreen:
+		screen.set_anchors_preset(Control.PRESET_FULL_RECT)
+		return
+	var vs := get_viewport().get_visible_rect().size
+	screen.set_anchors_preset(Control.PRESET_TOP_LEFT)
+	screen.size = Vector2(1280, 800)
+	screen.position = ((vs - Vector2(1280, 800)) * 0.5).floor()
+
+
+func _on_resized() -> void:
+	if current and is_instance_valid(current):
+		_place(current)
 
 
 func show_menu() -> void:

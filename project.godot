@@ -8,7 +8,7 @@ config/quit_on_go_back=false
 
 config/name="Neon Puck"
 config/description="An 18+ arcade air hockey game. Beat the regulars of an after-hours lounge one-on-one: every power smash that scores takes a layer, and every layer she loses makes her weaker."
-config/version="0.6.2"
+config/version="0.6.3"
 run/main_scene="res://scenes/Main.tscn"
 config/icon="res://icon.png"
 config/features=PackedStringArray("4.3", "GL Compatibility")
@@ -28,7 +28,7 @@ Music="*res://autoload/Music.gd"
 window/size/viewport_width=1280
 window/size/viewport_height=800
 window/stretch/mode="canvas_items"
-window/stretch/aspect="keep"
+window/stretch/aspect="expand"
 window/handheld/orientation=4
 
 [input_devices]
