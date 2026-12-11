@@ -45,6 +45,12 @@ const SLOW_FACTOR := 0.4
 const MAGNET_ACCEL := 5200.0
 ## Speed a held puck is flung toward her goal when the magnet lets go.
 const MAGNET_FLING := 900.0
+## Sticky (your starter power): a held puck leaves a bit slower.
+const STICKY_FLING := 750.0
+## Burnout signature: the user's own goal shrinks to this, the other grows.
+const BURNOUT_SHRINK := 0.6
+const BURNOUT_GROW := 1.45
+const BURNOUT_TIME := 6.0
 
 
 class Paddle:
@@ -100,6 +106,13 @@ var stutter_state := 0
 var stutter_t := 0.0
 var stutter_vel := Vector2.ZERO
 var knuckle_t := 0.0
+## Sticky: seconds left on your sticky paddle (catches the puck on contact).
+var sticky_left := 0.0
+var _hold_fling := MAGNET_FLING
+## Goal mouth width multiplier per side (Burnout changes them for a while).
+var goal_scale := [1.0, 1.0]
+var burnout_left := 0.0
+var burnout_side := -1
 ## The largest puck speed reached this rally (for the "fast goal" bonus).
 var rally_hits := 0
 
@@ -149,6 +162,11 @@ func arm(side: int) -> bool:
 	if p.heat < HEAT_MAX or p.armed:
 		return false
 	p.heat = 0.0
+	if p.power_kind == "burnout":
+		# Instant: no shot to aim, the goals change right away.
+		start_burnout(side)
+		events.append({"kind": "armed", "side": side, "power": "burnout"})
+		return true
 	p.armed = true
 	events.append({"kind": "armed", "side": side, "power": p.power_kind})
 	return true
@@ -187,7 +205,28 @@ func start_slow(seconds: float) -> void:
 	events.append({"kind": "slow_on"})
 
 
+## Your paddle turns sticky: the next touch catches the puck and holds it
+## until you press again (or the time runs out).
+func start_sticky(seconds: float) -> void:
+	sticky_left = seconds
+	_hold_fling = STICKY_FLING
+	events.append({"kind": "sticky_on"})
+
+
+func goal_w(side: int) -> float:
+	return GOAL_W * float(goal_scale[side])
+
+
+## Burnout: `side`'s own goal shrinks and the other goal grows for a while.
+func start_burnout(side: int) -> void:
+	burnout_side = side
+	burnout_left = BURNOUT_TIME
+	goal_scale[side] = BURNOUT_SHRINK
+	goal_scale[1 - side] = BURNOUT_GROW
+
+
 func start_magnet(seconds: float) -> void:
+	_hold_fling = MAGNET_FLING
 	magnet_left = seconds
 	events.append({"kind": "magnet_on"})
 
@@ -196,12 +235,13 @@ func start_magnet(seconds: float) -> void:
 ## toward her goal.
 func release_magnet() -> void:
 	magnet_left = 0.0
+	sticky_left = 0.0
 	if not magnet_hold:
 		return
 	magnet_hold = false
 	var p: Paddle = paddles[0]
 	var aim := (Vector2(W + 20.0, H * 0.5) - puck_pos).normalized()
-	var fling := p.vel + aim * MAGNET_FLING
+	var fling := p.vel + aim * _hold_fling
 	if fling.x < 200.0:
 		fling.x = 200.0
 	puck_vel = fling.limit_length(puck_cap)
@@ -219,6 +259,20 @@ func step(dt: float) -> void:
 		magnet_left -= dt
 		if magnet_left <= 0.0:
 			release_magnet()
+	if sticky_left > 0.0 and not magnet_hold:
+		sticky_left -= dt
+		if sticky_left <= 0.0:
+			events.append({"kind": "sticky_off"})
+	elif sticky_left > 0.0:
+		# Holding: you get a few seconds to line it up, then it lets go.
+		sticky_left -= dt
+		if sticky_left <= 0.0:
+			release_magnet()
+	if burnout_left > 0.0:
+		burnout_left -= dt
+		if burnout_left <= 0.0:
+			goal_scale = [1.0, 1.0]
+			events.append({"kind": "burnout_end", "side": burnout_side})
 	var h := dt / SUBSTEPS
 	for i in SUBSTEPS:
 		_move_paddles(h, ws)
@@ -340,18 +394,7 @@ func _magnet_pull(h: float) -> void:
 	var dist := d.length()
 	var contact := me.radius + PUCK_R
 	if dist < contact + 10.0 and (puck_vel - me.vel).length() < 900.0:
-		magnet_hold = true
-		_hold_off = -d.normalized() * (contact + 1.0) if dist > 0.01 else Vector2(contact + 1.0, 0)
-		if powered == 1:
-			events.append({"kind": "power_saved", "side": 0, "power": power_kind})
-			me.heat = minf(HEAT_MAX, me.heat + 15.0 * me.heat_mult)
-		powered = -1
-		power_kind = ""
-		hook_time = 0.0
-		puck_cap = PUCK_MAX
-		last_hitter = 0
-		bounces_since_hit = 0
-		events.append({"kind": "magnet_catch"})
+		_catch()
 		return
 	if dist > 0.01:
 		puck_vel += d / dist * MAGNET_ACCEL * h
@@ -360,6 +403,27 @@ func _magnet_pull(h: float) -> void:
 		var along := puck_vel.dot(toward)
 		var side_v := puck_vel - toward * along
 		puck_vel = toward * along + side_v * maxf(0.0, 1.0 - 4.0 * h)
+
+
+## Magnet or sticky paddle: the puck stops against your paddle and rides
+## with it.
+func _catch() -> void:
+	var me: Paddle = paddles[0]
+	var d := me.pos - puck_pos
+	var dist := d.length()
+	var contact := me.radius + PUCK_R
+	magnet_hold = true
+	_hold_off = -d.normalized() * (contact + 1.0) if dist > 0.01 else Vector2(contact + 1.0, 0)
+	if powered == 1:
+		events.append({"kind": "power_saved", "side": 0, "power": power_kind})
+		me.heat = minf(HEAT_MAX, me.heat + 15.0 * me.heat_mult)
+	powered = -1
+	power_kind = ""
+	hook_time = 0.0
+	puck_cap = PUCK_MAX
+	last_hitter = 0
+	bounces_since_hit = 0
+	events.append({"kind": "magnet_catch"})
 
 
 ## True while a Phantom shot is in its invisible stretch (drawn faint, and
@@ -371,8 +435,10 @@ func phantom_hidden() -> bool:
 	return f > 0.22 and f < 0.78
 
 
-func _in_mouth(y: float) -> bool:
-	return absf(y - H * 0.5) < GOAL_W * 0.5
+func _in_mouth(y: float, side: int = -1) -> bool:
+	if side < 0:
+		side = 0 if puck_pos.x < W * 0.5 else 1
+	return absf(y - H * 0.5) < goal_w(side) * 0.5
 
 
 func _collide_walls() -> void:
@@ -386,7 +452,8 @@ func _collide_walls() -> void:
 		puck_pos.y = H - PUCK_R
 		puck_vel.y = -absf(puck_vel.y) * e
 		bounced = true
-	if not _in_mouth(puck_pos.y):
+	var mouth_open := _in_mouth(puck_pos.y)
+	if not mouth_open:
 		if puck_pos.x < PUCK_R and puck_pos.x > -PUCK_R:
 			puck_pos.x = PUCK_R
 			puck_vel.x = absf(puck_vel.x) * e
@@ -396,7 +463,9 @@ func _collide_walls() -> void:
 			puck_vel.x = -absf(puck_vel.x) * e
 			bounced = true
 	# Goal posts: points at the mouth's edges.
-	for post: Vector2 in [Vector2(0, H * 0.5 - GOAL_W * 0.5), Vector2(0, H * 0.5 + GOAL_W * 0.5), Vector2(W, H * 0.5 - GOAL_W * 0.5), Vector2(W, H * 0.5 + GOAL_W * 0.5)]:
+	var g0 := goal_w(0) * 0.5
+	var g1 := goal_w(1) * 0.5
+	for post: Vector2 in [Vector2(0, H * 0.5 - g0), Vector2(0, H * 0.5 + g0), Vector2(W, H * 0.5 - g1), Vector2(W, H * 0.5 + g1)]:
 		var d: Vector2 = puck_pos - post
 		var dist := d.length()
 		if dist < PUCK_R and dist > 0.001:
@@ -417,6 +486,13 @@ func _collide_paddle(p: Paddle) -> void:
 	var dist := d.length()
 	var min_d: float = PUCK_R + p.radius
 	if dist >= min_d or dist < 0.001:
+		return
+	# Sticky catches anything slower than a power shot; a really hot puck
+	# just bounces off (it's the starter power, not a magnet).
+	if p.side == 0 and sticky_left > 0.0 and not magnet_hold and (puck_vel - p.vel).length() < 1300.0:
+		_catch()
+		if sticky_left < 2.5:
+			sticky_left = 2.5
 		return
 	var n := d / dist
 	puck_pos = p.pos + n * min_d

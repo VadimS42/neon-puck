@@ -188,7 +188,7 @@ func _shot_picker() -> void:
 	var learned := {}
 	for sh in GameState.shots():
 		learned[sh["kind"]] = true
-	var all := [{"kind": "smash", "name": "Smash", "from": ""}]
+	var all := [{"kind": "sticky", "name": "Sticky", "from": ""}]
 	for pw in GameState.powers():
 		all.append({"kind": String(pw["kind"]), "name": String(pw["name"]), "from": "", "level": int(pw["level"])})
 	for id in GameState.order():
@@ -212,7 +212,7 @@ func _shot_picker() -> void:
 		row.add_child(b)
 		shot_btns[kind] = b
 	if not learned.has(GameState.player_shot):
-		(shot_btns["smash"] as Button).button_pressed = true
+		(shot_btns["sticky"] as Button).button_pressed = true
 
 
 func _pick(kind: String) -> void:

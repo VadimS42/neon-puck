@@ -1,4 +1,4 @@
-# Neon Puck (working title): prototype v0.4
+# Neon Puck (working title): prototype v0.5
 
 An 18+ arcade air hockey game in Godot 4.3, built the same way as Charm
 Combo: one `Main.tscn`, every screen built in code, data in JSON, art found
@@ -38,6 +38,19 @@ instead. Keep the same key file between builds or phones refuse the update.
 Controls: the paddle follows the mouse or your finger (WASD / arrows / left
 stick also work). Click the table, press Space or A, or tap SMASH to arm a
 power smash when your Heat is full. Esc pauses.
+
+## What's new in v0.5
+
+- New setup: you walk into the Afterglow and Mila, a biker who has held
+  number one on the high-score board for two years, mocks you. You vow to
+  take her spot. Mila is rewritten as that arrogant biker (hostile to a
+  consensual hookup across her six matches). The other six girls are
+  unchanged for now and still carry the old "night manager" story.
+- Starter power **Sticky** (costs a third of the Heat meter): Space turns
+  your paddle sticky, the puck sticks on contact, Space again launches it.
+  Smash now unlocks at level 2, Magnet at 3, Slow-mo at 5.
+- Mila's signature is **Burnout**: for 6 seconds her goal shrinks and yours
+  widens (the sim's goal mouths and the 3D rails both change).
 
 ## What's new in v0.4
 

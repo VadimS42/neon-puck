@@ -37,6 +37,11 @@ var trail_pos: Array = []
 var magnet_ring: MeshInstance3D
 var slow_sheet: MeshInstance3D
 var count_lbl: Label
+## Per side: [segment -z, segment +z, goal slot], resized when Burnout
+## changes the goal mouths.
+var ends: Array = [[], []]
+var _seg0 := 0.0
+var _gw0 := 0.0
 var t := 0.0
 var _cam_tw: Tween
 var _her_col := Color.WHITE
@@ -263,13 +268,16 @@ func _build_table() -> void:
 	for sz in [-1, 1]:
 		_box(Vector3(tw + 2 * RAIL_W, RAIL_H, RAIL_W), Vector3(0, TOP_Y + RAIL_H * 0.5, sz * (td + RAIL_W) * 0.5), long_m)
 	var seg := (td - gw) * 0.5
+	_seg0 = seg
+	_gw0 = gw
 	for sx in [-1, 1]:
 		var col := UI.CYAN if sx < 0 else _her_col
 		var end_m := _mat(col, 1.6, rail_tex)
+		var side := 0 if sx < 0 else 1
 		for sz in [-1, 1]:
-			_box(Vector3(RAIL_W, RAIL_H, seg), Vector3(sx * (tw + RAIL_W) * 0.5, TOP_Y + RAIL_H * 0.5, sz * (gw + seg) * 0.5), end_m)
+			ends[side].append(_box(Vector3(RAIL_W, RAIL_H, seg), Vector3(sx * (tw + RAIL_W) * 0.5, TOP_Y + RAIL_H * 0.5, sz * (gw + seg) * 0.5), end_m))
 		# Goal slot: a glowing bar low in the mouth.
-		_box(Vector3(RAIL_W * 0.6, 0.012, gw), Vector3(sx * (tw + RAIL_W) * 0.5, TOP_Y - 0.01, 0), _mat(col, 3.0, null, true))
+		ends[side].append(_box(Vector3(RAIL_W * 0.6, 0.012, gw), Vector3(sx * (tw + RAIL_W) * 0.5, TOP_Y - 0.01, 0), _mat(col, 3.0, null, true)))
 
 
 func _disc(radius: float, height: float, m: Material, parent: Node) -> MeshInstance3D:
@@ -394,6 +402,24 @@ func _process(d: float) -> void:
 		magnet_ring.scale = Vector3(rr, rr, rr)
 		(magnet_ring.material_override as StandardMaterial3D).albedo_color.a = 0.7 * ph
 	slow_sheet.visible = sim.slow_left > 0.0
+	# Goal mouths (Burnout shrinks one and widens the other).
+	var td := PuckSim.H * S
+	for side in 2:
+		var gw := sim.goal_w(side) * S
+		var seg := (td - gw) * 0.5
+		var e: Array = ends[side]
+		for k in 2:
+			var b: MeshInstance3D = e[k]
+			b.scale.z = seg / _seg0
+			b.position.z = (-1.0 if k == 0 else 1.0) * (gw + seg) * 0.5
+		(e[2] as MeshInstance3D).scale.z = gw / _gw0
+	# Sticky paddle: a pink halo while it's ready to catch.
+	var h0: MeshInstance3D = halos[0]
+	if (sim.sticky_left > 0.0 or sim.magnet_hold) and not sim.paddle(0).armed:
+		h0.visible = true
+		(h0.material_override as StandardMaterial3D).albedo_color = Color(UI.PINK.r * 2.0, UI.PINK.g * 2.0, UI.PINK.b * 2.0, 0.4)
+	elif sim.paddle(0).armed:
+		(h0.material_override as StandardMaterial3D).albedo_color = Color(UI.GOLD.r * 2.5, UI.GOLD.g * 2.5, UI.GOLD.b * 2.5, 0.35)
 	# Countdown over the table.
 	if screen.countdown > 0.0:
 		var n := int(ceil(screen.countdown - 0.2))

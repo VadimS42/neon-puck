@@ -432,8 +432,13 @@ func _process(_d: float) -> void:
 	my_bar.value = me.heat
 	her_bar.value = her.heat
 	var sim := rules.sim
-	smash_btn.disabled = me.heat < PuckSim.HEAT_MAX and not me.armed and sim.magnet_left <= 0.0
-	if sim.magnet_left > 0.0:
+	var need := MatchRules.STICKY_COST if me.power_kind == "sticky" else PuckSim.HEAT_MAX
+	smash_btn.disabled = me.heat < need and not me.armed and sim.magnet_left <= 0.0 and not sim.magnet_hold
+	if sim.magnet_hold:
+		smash_btn.text = "LAUNCH!"
+	elif sim.sticky_left > 0.0:
+		smash_btn.text = "STICKY %.1f" % sim.sticky_left
+	elif sim.magnet_left > 0.0:
 		smash_btn.text = "LET GO" if sim.magnet_hold else "MAGNET %.1f" % sim.magnet_left
 	elif sim.slow_left > 0.0:
 		smash_btn.text = "SLOW %.1f" % sim.slow_left
@@ -442,13 +447,19 @@ func _process(_d: float) -> void:
 	if countdown > 0.0:
 		hint_lbl.text = "Get ready... %d" % int(ceil(countdown - 0.2))
 	elif rules.sim.magnet_hold:
-		hint_lbl.text = "Holding the puck. Line up your shot, then press Space (or LET GO) to fling it at her goal."
+		hint_lbl.text = "The puck is stuck to your paddle. Line up, then press Space (or LAUNCH) to fire it at her goal."
+	elif rules.sim.sticky_left > 0.0:
+		hint_lbl.text = "Sticky paddle! Touch the puck to catch it."
+	elif rules.sim.burnout_left > 0.0:
+		hint_lbl.text = ("BURNOUT: her goal is wide open and yours is tiny. Shoot now!" if rules.sim.burnout_side == 0 else "%s's BURNOUT: your goal is huge and hers is tiny for a few seconds. Defend!" % UI.first_name(heroine_id))
 	elif rules.sim.magnet_left > 0.0:
 		hint_lbl.text = "Magnet on: the puck is pulled to your paddle while it's on your side."
 	elif rules.sim.slow_left > 0.0:
 		hint_lbl.text = "Slow-mo: the puck and her paddle crawl, you don't."
 	elif me.armed:
 		hint_lbl.text = ("Smash armed: your next hit flies at top speed." if rules.sim.paddle(0).power_kind == "smash" else "%s armed: your next touch fires it at her goal." % _shot_name()) + " Score with it to take a whole layer."
+	elif me.power_kind == "sticky" and me.heat >= MatchRules.STICKY_COST:
+		hint_lbl.text = "Sticky ready: press Space, click the table, or tap STICKY. Catch the puck, then Space again to launch."
 	elif me.heat >= PuckSim.HEAT_MAX and me.power_kind in ["magnet", "slowmo"]:
 		hint_lbl.text = "Heat full! Press Space, click the table, or tap %s to use it." % _shot_name().to_upper()
 	elif me.heat >= PuckSim.HEAT_MAX:
@@ -473,7 +484,14 @@ func _on_event(e: Dictionary) -> void:
 		"wall":
 			SFX.play("wall")
 		"armed":
-			if e.side == 1:
+			if String(e.get("power", "")) == "burnout":
+				if e.side == 1:
+					_banner("%s hits BURNOUT! Your goal grows, hers shrinks." % her_name, UI.hcolor(heroine_id), 2.2)
+					SFX.play("warn")
+					_bark("signature")
+				else:
+					_banner("BURNOUT! Her goal is wide open.", UI.GOLD, 2.2)
+			elif e.side == 1:
 				_banner("%s readies %s!" % [her_name, sig.to_upper()], UI.hcolor(heroine_id))
 				SFX.play("warn")
 				_bark("signature")
@@ -481,6 +499,10 @@ func _on_event(e: Dictionary) -> void:
 				_banner("%s ARMED" % _shot_name().to_upper(), UI.GOLD)
 		"power_shot":
 			SFX.play("smash")
+		"sticky_on":
+			_banner("STICKY", UI.PINK, 0.9)
+		"burnout_end":
+			_banner("Goals back to normal", UI.INK_SOFT, 1.0)
 		"magnet_on":
 			_banner("MAGNET", UI.PINK, 1.0)
 		"magnet_catch":

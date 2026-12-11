@@ -47,7 +47,7 @@ var no_save := false
 var prologue_seen := false
 ## Your power shot: "smash", or a heroine's signature once you've won her
 ## over ("bullet", "ricochet", "hook").
-var player_shot := "smash"
+var player_shot := "sticky"
 ## All-ages mode: art lookups prefer *_sfw.png files (the separate SFW build
 ## the research recommends). Placeholders keep everyone covered.
 var sfw := false
@@ -115,7 +115,7 @@ func attitude(id: String) -> String:
 ## Power shots you can pick: your own smash plus every signature you've
 ## learned by finishing a heroine's story.
 func shots() -> Array:
-	var out := [{"kind": "smash", "name": "Smash", "from": ""}]
+	var out := [{"kind": "sticky", "name": "Sticky", "from": ""}]
 	for pw in powers():
 		if level >= int(pw.get("level", 1)) or unlock_all:
 			out.append({"kind": String(pw["kind"]), "name": String(pw["name"]), "from": ""})
@@ -215,7 +215,7 @@ func apply_player(pad: PuckSim.Paddle) -> void:
 	for sh in shots():
 		if sh["kind"] == player_shot:
 			ok = true
-	pad.power_kind = player_shot if ok else "smash"
+	pad.power_kind = player_shot if ok else "sticky"
 
 
 func save() -> void:
@@ -268,7 +268,7 @@ func load_save() -> void:
 	fullscreen = bool(d.get("fullscreen", false))
 	camera_view = int(d.get("camera_view", 1))
 	prologue_seen = bool(d.get("prologue_seen", false))
-	player_shot = String(d.get("player_shot", "smash"))
+	player_shot = String(d.get("player_shot", "sticky"))
 	sfw = bool(d.get("sfw", false))
 	if d.has("tips"):
 		tips = int(d.get("tips", 0))
@@ -291,7 +291,7 @@ func reset_progress() -> void:
 	scenes_seen = {}
 	stages_seen = {}
 	prologue_seen = false
-	player_shot = "smash"
+	player_shot = "sticky"
 	_new_economy()
 	save()
 

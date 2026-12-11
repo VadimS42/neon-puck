@@ -119,6 +119,15 @@ func use_power() -> bool:
 		return false
 	var me: PuckSim.Paddle = sim.paddle(0)
 	match me.power_kind:
+		"sticky":
+			if sim.magnet_hold:
+				sim.release_magnet()
+				return true
+			if sim.sticky_left > 0.0 or me.heat < STICKY_COST:
+				return false
+			me.heat -= STICKY_COST
+			sim.start_sticky(_power_seconds("sticky", 5.0))
+			return true
 		"magnet":
 			if sim.magnet_left > 0.0:
 				sim.release_magnet()
@@ -136,6 +145,10 @@ func use_power() -> bool:
 			return true
 		_:
 			return sim.arm(0)
+
+
+## Sticky costs a third of the Heat meter: weak, but you get it often.
+const STICKY_COST := 35.0
 
 
 func _power_seconds(kind: String, fallback: float) -> float:
@@ -190,7 +203,7 @@ func _hit_composure(dmg: int) -> void:
 ## far wall so it has room to bank.
 func _aim_player_signature() -> void:
 	var me: PuckSim.Paddle = sim.paddle(0)
-	if me.power_kind in ["smash", "magnet", "slowmo"]:
+	if me.power_kind in ["smash", "magnet", "slowmo", "sticky", "burnout"]:
 		return
 	var H := PuckSim.H
 	var R := PuckSim.PUCK_R

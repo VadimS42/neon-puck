@@ -39,43 +39,46 @@
   "prologue": [
     {
       "who": "narrator",
-      "text": "The Afterglow: a neon arcade lounge that stays open past three. Last month a bar chain bought it. Tonight they sent their new night manager."
+      "text": "The Afterglow. A neon arcade that stays open past three. One air hockey table in the back, and a high-score board above it."
     },
     {
       "who": "narrator",
-      "text": "That's you. Your first memo from head office says to shut down the regulars' after-hours game."
-    },
-    {
-      "who": "mila",
-      "e": "angry",
-      "text": "So YOU'RE the suit. You towed my bike this morning, by the way."
-    },
-    {
-      "who": "you",
-      "text": "It was in the fire lane."
-    },
-    {
-      "who": "juno",
-      "e": "angry",
-      "text": "And you got the manager job I've been doing for free for two years. Congratulations. Everyone hates you."
+      "text": "Every slot on the board says the same three letters. MLA. MLA. MLA."
     },
     {
       "who": "mila",
       "e": "teasing",
-      "text": "Here's the deal. The Last Call League has rules, and everyone on the whiteboard signed them. First to five on the table. Score a power smash and the other player loses a layer."
-    },
-    {
-      "who": "juno",
-      "e": "neutral",
-      "text": "Beat us at our own game and maybe the league lets you stay. Lose, and you write head office a letter saying you quit."
+      "text": "Lost, new guy? Claw machine's by the door. That table's mine."
     },
     {
       "who": "you",
-      "text": "...Where do I sign?"
+      "text": "Says who?"
+    },
+    {
+      "who": "mila",
+      "e": "angry",
+      "text": "Says the board. Two years at number one. Nobody's even close. Run along before you embarrass yourself."
     },
     {
       "who": "narrator",
-      "text": "Win them over one match at a time. Each win changes what they think of you and unlocks a scene. Across the street, the owner of the Static has heard about league night. And Sable, who founded the Afterglow, is watching."
+      "text": "A crowd starts to gather. Someone whispers that the last guy who challenged her left without his jacket."
+    },
+    {
+      "who": "you",
+      "text": "I'm taking that top spot. And I'm putting my name over yours."
+    },
+    {
+      "who": "mila",
+      "e": "teasing",
+      "text": "Oh, I like it when they think they've got a chance. League rules, then: first to five, every power shot that scores costs the loser a layer. Everybody here signed them. You in?"
+    },
+    {
+      "who": "you",
+      "text": "I'm in."
+    },
+    {
+      "who": "narrator",
+      "text": "Knock her off the top of the board, one match at a time. Your paddle isn't much yet: Sticky catches the puck and lets you aim. Win, level up, and better powers open up."
     }
   ],
   "order": [
@@ -90,15 +93,15 @@
   "heroines": {
     "mila": {
       "name": "Mila Reyes",
-      "age": 24,
-      "tagline": "Bike courier. Plays fast, talks faster. You towed her bike.",
-      "grudge": "You towed her bike on your first morning.",
+      "age": 25,
+      "tagline": "Biker. Number one on the board for two years, and she'll tell you about it.",
+      "grudge": "You walked into her arcade and said you'd take her spot.",
       "style": "Speed",
       "color": "#FF4F8B",
-      "signature": "bullet",
-      "signature_name": "Bullet",
-      "signature_tip": "A dead-straight rocket at the middle of your goal. Park your paddle in the centre of the mouth when you see the warning.",
-      "perk_text": "Win Mila over to learn her Bullet: your smash flies straight at the middle of her goal.",
+      "signature": "burnout",
+      "signature_name": "Burnout",
+      "signature_tip": "For 6 seconds her goal shrinks and yours gets huge. Stop attacking and park in front of your goal until the rails go back to normal.",
+      "perk_text": "Win Mila over to learn her Burnout: her goal shrinks and yours widens for 6 seconds.",
       "stats": {
         "speed": 2500,
         "size": 37,
@@ -109,19 +112,19 @@
       },
       "layers": [
         {
-          "name": "Racer jacket",
+          "name": "Leather jacket",
           "stat": "speed",
           "value": 0.82,
           "effect": "-18% paddle speed"
         },
         {
-          "name": "Crop top",
+          "name": "Tank top",
           "stat": "reaction",
           "value": 0.05,
           "effect": "Slower reactions"
         },
         {
-          "name": "Bike shorts",
+          "name": "Riding jeans",
           "stat": "size",
           "value": 0.82,
           "effect": "-18% paddle size"
@@ -130,35 +133,35 @@
       "barks": {
         "hostile": {
           "her_goal": [
-            "Ha! Go back to your spreadsheet.",
-            "That's for my bike.",
-            "Too slow, suit."
+            "Number one. Say it.",
+            "Go home, new guy.",
+            "Is that it? Pathetic."
           ],
           "your_goal": [
-            "That was a fluke.",
-            "Ugh. Lucky.",
-            "Don't smile at me."
+            "Fluke.",
+            "Don't you dare smile.",
+            "That doesn't count."
           ],
-          "strip1": "You did NOT just... fine. FINE. I'm still faster.",
-          "strip2": "Stop staring and play, you creep!",
-          "strip3": "This is not happening. This is NOT happening.",
-          "signature": "Eat this, suit!"
+          "strip1": "It's a jacket. Stop staring, creep.",
+          "strip2": "You're dead. You hear me? Dead.",
+          "strip3": "...Enjoy it. It's the last thing you'll ever win.",
+          "signature": "Eat my exhaust."
         },
         "warm": {
           "her_goal": [
-            "Gotcha! Don't pout.",
-            "Keep up, cutie.",
-            "That one's for breakfast."
+            "Still mine.",
+            "Try harder. I like it when you try.",
+            "Too slow, number two."
           ],
           "your_goal": [
-            "Okay, that was good.",
-            "Show-off.",
-            "Do that again. No, wait, don't."
+            "Ugh. Do that again.",
+            "Lucky. ...Okay, not lucky.",
+            "You're getting on my nerves. In a good way. Shut up."
           ],
-          "strip1": "Heh. You've been waiting for that one, huh?",
-          "strip2": "Eyes on the puck. ...Or don't. Your call.",
-          "strip3": "Okay, you win this round. Mostly.",
-          "signature": "Here comes the fast one!"
+          "strip1": "Take it, then. You earned it. Barely.",
+          "strip2": "I hate how you're looking at me. Don't stop.",
+          "strip3": "Fine. You win this one. Don't get smug about it.",
+          "signature": "Burnout. Try and stop it."
         }
       },
       "matches": [
@@ -168,39 +171,35 @@
           "before": [
             {
               "who": "mila",
-              "e": "angry",
-              "text": "Twenty-eight bucks to get my bike out of the impound. I'm taking it out of your dignity."
+              "e": "teasing",
+              "text": "Two years. Four hundred and twelve challengers. You know how many beat me?"
             },
             {
               "who": "you",
-              "text": "I'll pay you back if you win."
+              "text": "Let me guess."
             },
             {
               "who": "mila",
-              "e": "teasing",
-              "text": "Oh, I'm winning. And then you're writing that letter."
+              "e": "angry",
+              "text": "Zero. Try not to cry on my table."
             }
           ],
           "after": [
             {
               "who": "mila",
               "e": "surprised",
-              "text": "No. No way. Best of three!"
-            },
-            {
-              "who": "you",
-              "text": "League rules say one match a night."
+              "text": "...No. No, no. That was a glitch. The table's sticky. YOU'RE sticky."
             },
             {
               "who": "mila",
               "e": "angry",
-              "text": "Then I'll be back tomorrow. Don't you dare tow anything."
+              "text": "One win. The board still says MLA. Come back tomorrow so I can fix this."
             }
           ],
           "scene": {
             "id": "mila_1",
-            "title": "Sore Loser",
-            "brief": "Mila sits on the edge of the table in whatever she has left, arms crossed, glaring at you and refusing to admit she's blushing."
+            "title": "Glitch",
+            "brief": "Mila sits on the edge of the table in her tank top, leather jacket thrown over the scoreboard, glaring at you like she wants to set you on fire."
           }
         },
         {
@@ -208,41 +207,40 @@
           "target": 5,
           "before": [
             {
-              "who": "mila",
-              "e": "angry",
-              "text": "I watched replays of myself all day. I lean left when I panic. Not tonight."
+              "who": "narrator",
+              "text": "Her motorcycle is parked right across the arcade's front door. On purpose."
             },
             {
               "who": "mila",
               "e": "teasing",
-              "text": "Also I wore an extra layer. Strategy."
+              "text": "Oh, did my bike block you? Shame. Go round the back, new guy."
             },
             {
               "who": "you",
-              "text": "That's... actually smart."
+              "text": "I climbed over it."
             },
             {
               "who": "mila",
-              "e": "shy",
-              "text": "Don't compliment me. It's weird."
+              "e": "angry",
+              "text": "You TOUCHED my bike? You're dead."
             }
           ],
           "after": [
             {
               "who": "mila",
-              "e": "sad",
-              "text": "I leaned left. I leaned SO left."
+              "e": "angry",
+              "text": "Stop grinning. I can see you grinning."
             },
             {
               "who": "mila",
-              "e": "shy",
-              "text": "...You're not totally awful. For a suit. Walk me to my bike? I'm not exactly dressed for the street."
+              "e": "teasing",
+              "text": "Second place. Still second place. Enjoy the view from down there."
             }
           ],
           "scene": {
             "id": "mila_2",
-            "title": "Borrowed Jacket",
-            "brief": "Outside under the neon sign, Mila wears your work jacket and nothing much under it, leaning on her bike, still pretending to be annoyed."
+            "title": "Kickstand",
+            "brief": "Mila leans on her matte-black motorcycle outside the arcade in her tank top and riding jeans, arms folded, refusing to move it."
           }
         },
         {
@@ -251,43 +249,35 @@
           "before": [
             {
               "who": "mila",
-              "e": "teasing",
-              "text": "I brought backup. Every courier in the city is watching tonight."
-            },
-            {
-              "who": "narrator",
-              "text": "Six couriers in rain gear crowd the bar, chanting her name and booing yours."
+              "e": "angry",
+              "text": "My friends keep asking who you are. I keep telling them nobody."
             },
             {
               "who": "you",
-              "text": "Is that a sign with my face crossed out?"
+              "text": "Nobody's beaten you twice."
             },
             {
               "who": "mila",
-              "e": "shy",
-              "text": "Dex made it. He's very proud. Don't embarrass me in front of my people."
+              "e": "teasing",
+              "text": "Nobody's going to beat me three times. I'll make you sorry you ever walked in here."
             }
           ],
           "after": [
             {
-              "who": "narrator",
-              "text": "The couriers go quiet. Then Dex starts a slow clap, and the whole crew joins in."
+              "who": "mila",
+              "e": "shy",
+              "text": "Okay. Okay. You're... not terrible."
             },
             {
               "who": "mila",
               "e": "angry",
-              "text": "Traitors. All of them. They're asking if you're single."
-            },
-            {
-              "who": "mila",
-              "e": "shy",
-              "text": "...I told them you're terrible. Hands off."
+              "text": "That's not a compliment! Get out of my face. ...Not that far."
             }
           ],
           "scene": {
             "id": "mila_3",
-            "title": "Courier Crowd",
-            "brief": "Mila in her crop top and bike shorts stands on the table rail, pointing at you in mock outrage while her courier friends cheer offscreen. She's fighting a grin."
+            "title": "Not Terrible",
+            "brief": "Mila in her tank top on the arcade's back steps, helmet on her knee, pretending she isn't waiting for you to come out."
           }
         },
         {
@@ -295,54 +285,36 @@
           "target": 6,
           "before": [
             {
-              "who": "narrator",
-              "text": "It's pouring. Mila walks in soaked, wheeling her bike. The back tyre is flat."
+              "who": "mila",
+              "e": "teasing",
+              "text": "I've been watching your matches. Purely to find your weaknesses."
+            },
+            {
+              "who": "you",
+              "text": "Find any?"
             },
             {
               "who": "mila",
               "e": "angry",
-              "text": "Don't. Say. Anything."
-            },
-            {
-              "who": "you",
-              "text": "I have a patch kit in the office."
-            },
-            {
-              "who": "mila",
-              "e": "surprised",
-              "text": "...Why do you have a patch kit?"
-            },
-            {
-              "who": "you",
-              "text": "I bought one after the towing thing. In case."
-            },
-            {
-              "who": "mila",
-              "e": "shy",
-              "text": "That's either really sweet or really creepy. Play me while I decide."
+              "text": "You've got a stupid face when you concentrate. It's distracting. That's a weakness."
             }
           ],
           "after": [
             {
               "who": "mila",
-              "e": "surprised",
-              "text": "You patched it while I was changing, didn't you? It's fixed."
-            },
-            {
-              "who": "mila",
               "e": "shy",
-              "text": "Okay. Sweet. I decided sweet."
+              "text": "I can't stand you. You know that?"
             },
             {
               "who": "mila",
               "e": "teasing",
-              "text": "Stay till the rain stops? I'm not riding home like this, and the towel only covers so much."
+              "text": "I think about beating you constantly. Constantly. It's ruining my sleep."
             }
           ],
           "scene": {
             "id": "mila_4",
-            "title": "Rain Check",
-            "brief": "Mila sits on the bar wrapped in a lounge towel, hair dripping, watching you patch her bike tyre on the floor. Her wet clothes hang off a bar stool."
+            "title": "Can't Stand You",
+            "brief": "After closing, Mila pins you against the claw machine with one finger to your chest, nose to nose, mid-argument, neither of you backing down."
           }
         },
         {
@@ -351,31 +323,35 @@
           "before": [
             {
               "who": "mila",
-              "e": "teasing",
-              "text": "Dex keeps asking when you're coming to courier trivia night. I keep telling him never."
+              "e": "neutral",
+              "text": "The board. Your name's one slot under mine now."
+            },
+            {
+              "who": "you",
+              "text": "One more slot."
             },
             {
               "who": "mila",
-              "e": "shy",
-              "text": "...Because I want you to myself. Forget I said that. Rack the puck."
+              "e": "angry",
+              "text": "Over my dead body. Or over my... whatever. Just play."
             }
           ],
           "after": [
             {
               "who": "mila",
-              "e": "happy",
-              "text": "Okay, I give up pretending I'm still mad at you. It's exhausting."
+              "e": "shy",
+              "text": "I hate you. I hate you so much I can't think about anything else."
             },
             {
               "who": "mila",
               "e": "teasing",
-              "text": "Buy me fries. Big ones. We're... whatever we are now."
+              "text": "Next match is for number one. Winner takes the board. And whatever else they want."
             }
           ],
           "scene": {
             "id": "mila_5",
-            "title": "Fries at 4 AM",
-            "brief": "Mila in her sports bra and your jacket, sharing fries with you on the lounge's back steps at dawn, leaning on your shoulder."
+            "title": "One Slot",
+            "brief": "Mila in her riding jeans and sports bra, leather jacket around your shoulders, both of you breathless and furious, foreheads almost touching under the scoreboard."
           }
         },
         {
@@ -384,35 +360,62 @@
           "before": [
             {
               "who": "mila",
-              "e": "neutral",
-              "text": "No jokes tonight. If I win, you buy breakfast for a week."
+              "e": "angry",
+              "text": "For the top spot. And if you win..."
             },
             {
               "who": "you",
-              "text": "And if I win?"
-            },
-            {
-              "who": "mila",
-              "e": "shy",
-              "text": "Then I stop pretending I keep coming back for the hockey."
-            }
-          ],
-          "after": [
-            {
-              "who": "mila",
-              "e": "happy",
-              "text": "Fine. You win. I like you. There, I said it."
+              "text": "If I win?"
             },
             {
               "who": "mila",
               "e": "teasing",
-              "text": "Here, have my Bullet. I'll teach you the wrist thing. Later. The blinds are down and you owe me a different kind of rematch."
+              "text": "If you win, you find out whether I hate you as much as I say I do. Only if you want to. I'm asking."
+            },
+            {
+              "who": "you",
+              "text": "I want to."
+            },
+            {
+              "who": "mila",
+              "e": "angry",
+              "text": "Good. Now I'm going to destroy you."
+            }
+          ],
+          "after": [
+            {
+              "who": "narrator",
+              "text": "The board flickers. For the first time in two years, the top slot doesn't say MLA."
+            },
+            {
+              "who": "mila",
+              "e": "angry",
+              "text": "You did it. You actually did it. I could kill you."
+            },
+            {
+              "who": "mila",
+              "e": "teasing",
+              "text": "Still want to? Say it."
+            },
+            {
+              "who": "you",
+              "text": "Yes."
+            },
+            {
+              "who": "mila",
+              "e": "shy",
+              "text": "...Yes. Me too. This doesn't mean I like you. Upstairs. Now."
+            },
+            {
+              "who": "mila",
+              "e": "teasing",
+              "text": "And take my Burnout. If you ever lose that spot to someone else, I'm taking it back. And you."
             }
           ],
           "scene": {
             "id": "mila_6",
-            "title": "After Hours",
-            "brief": "Mila's romance scene in the closed lounge. Adult scene: write to your content plan."
+            "title": "Number One",
+            "brief": "Mila's adult scene in the arcade's back room, all rivalry and heat: she asks, you both say yes, and the fight turns into something else. Consensual throughout. Adult scene: write to your content plan."
           }
         }
       ]
