@@ -23,6 +23,13 @@ static func _try(path: String) -> Texture2D:
 	return null
 
 
+## 3D table texture: res://art/3d/<name>.png (floor, wall, table_top,
+## table_body, rail, paddle_top, puck_top). Placeholders ship in that folder;
+## docs/ART_LIST_3D.md says what the artist replaces.
+static func tex3d(name: String) -> Texture2D:
+	return _try("res://art/3d/%s.png" % name)
+
+
 ## UI icon: res://art/ui/icons/<name>.png (Kenney CC0 icons from Charm Combo
 ## plus our own from tools/make_icons.py; see data/credits.txt).
 static func icon(name: String) -> Texture2D:

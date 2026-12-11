@@ -1,4 +1,4 @@
-# Neon Puck (working title): prototype v0.3
+# Neon Puck (working title): prototype v0.4
 
 An 18+ arcade air hockey game in Godot 4.3, built the same way as Charm
 Combo: one `Main.tscn`, every screen built in code, data in JSON, art found
@@ -38,6 +38,17 @@ instead. Keep the same key file between builds or phones refuse the update.
 Controls: the paddle follows the mouse or your finger (WASD / arrows / left
 stick also work). Click the table, press Space or A, or tap SMASH to arm a
 power smash when your Heat is full. Esc pauses.
+
+## What's new in v0.4
+
+- The match table is 3D (`scripts/Table3D.gd`): lounge floor, walls and a
+  neon sign, the table, paddles and puck, all neon. Switch any time between
+  a top view and a player view (standing behind your goal) with V, C, Tab or
+  the VIEW button; the choice is saved. Mouse and touch steer the paddle in
+  both views (a ray from the camera onto the table top), and the arrow keys
+  turn with the view. The physics is unchanged: `PuckSim` is still 2D.
+- Placeholder textures in `art/3d/` (`tools/make_3d_placeholders.py`);
+  `docs/ART_LIST_3D.md` is the brief for the artist.
 
 ## What's new in v0.3
 
@@ -133,6 +144,8 @@ power smash when your Heat is full. Esc pauses.
 | `scripts/screens/*.gd` | Age gate, menu, how to play, roster, loadout, Pro Shop, cups, dialogue, match, results, scene viewer, gallery, settings |
 | `scripts/ArtAssets.gd` | Every art path the game looks for |
 | `scripts/HeroinePortrait.gd` | Her art, or the placeholder figure |
+| `scripts/Table3D.gd` | The 3D table, cameras and mouse-to-table mapping |
+| `docs/ART_LIST_3D.md` | Textures and models for the 3D table, with sizes and the look |
 | `docs/ART_LIST.md` | Everything to commission, with paths, sizes and briefs (regenerate with `python3 tools/gen_art_list.py`) |
 | `tools/sim_test.gd` | Headless balance check (bot vs every heroine at every difficulty) |
 | `tools/playthrough_test.gd` | Headless playthrough: a bot plays the whole game and it prints the time |

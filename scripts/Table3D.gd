@@ -1,0 +1,402 @@
+## Table3D.gd: the match table in 3D.
+##
+## A SubViewportContainer holding a small 3D scene built in code: lounge
+## floor, back walls and neon sign, the table (surface, rails, goals, legs),
+## both paddles and the puck. It only draws: PuckSim stays the 2D math, and
+## this maps sim pixels onto the table top (1 px = S metres).
+##
+## Two cameras, switchable any time (V, C, Tab or the VIEW button): TOP looks
+## straight down with you on the left, like the old 2D table; PLAYER stands
+## behind your goal looking down the table. Mouse and touch are turned into
+## table positions by casting a ray from the active camera onto the table
+## top, so steering works the same in both views.
+##
+## Textures come from res://art/3d/ (placeholders from
+## tools/make_3d_placeholders.py; docs/ART_LIST_3D.md lists what the artist
+## replaces).
+class_name Table3D
+extends SubViewportContainer
+
+const S := 0.0025
+const TOP_Y := 0.8
+const RAIL_H := 0.05
+const RAIL_W := 0.07
+enum View { TOP, PLAYER }
+
+var screen  # MatchScreen
+var view: int = View.PLAYER
+var vp: SubViewport
+var cam: Camera3D
+var env: Environment
+var paddles: Array = []  # [Node3D, Node3D]
+var halos: Array = []    # armed glow under each paddle
+var puck: MeshInstance3D
+var puck_mat: StandardMaterial3D
+var trail: Array = []
+var trail_pos: Array = []
+var magnet_ring: MeshInstance3D
+var slow_sheet: MeshInstance3D
+var count_lbl: Label
+var t := 0.0
+var _cam_tw: Tween
+var _her_col := Color.WHITE
+
+
+func _ready() -> void:
+	stretch = true
+	mouse_filter = Control.MOUSE_FILTER_IGNORE
+	vp = SubViewport.new()
+	vp.msaa_3d = Viewport.MSAA_DISABLED
+	vp.own_world_3d = true
+	vp.transparent_bg = false
+	add_child(vp)
+	_her_col = UI.hcolor(screen.heroine_id)
+	_build_world()
+	_build_room()
+	_build_table()
+	_build_pieces()
+	count_lbl = UI.label("", 120, UI.GOLD, HORIZONTAL_ALIGNMENT_CENTER)
+	count_lbl.add_theme_color_override("font_outline_color", Color(0, 0, 0, 0.8))
+	count_lbl.add_theme_constant_override("outline_size", 12)
+	count_lbl.set_anchors_preset(Control.PRESET_FULL_RECT)
+	count_lbl.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	count_lbl.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(count_lbl)
+	view = GameState.camera_view
+	_apply_view(false)
+
+
+# ---------------------------------------------------------------- mapping
+
+static func sim_to_world(p: Vector2, y: float = TOP_Y) -> Vector3:
+	return Vector3((p.x - PuckSim.W * 0.5) * S, y, (p.y - PuckSim.H * 0.5) * S)
+
+
+static func world_to_sim(v: Vector3) -> Vector2:
+	return Vector2(v.x / S + PuckSim.W * 0.5, v.z / S + PuckSim.H * 0.5)
+
+
+## A point inside this control (pixels) to a sim position on the table top.
+## Returns `fallback` when the ray misses the table plane.
+func screen_to_sim(local: Vector2, fallback: Vector2) -> Vector2:
+	if cam == null:
+		return fallback
+	var o := cam.project_ray_origin(local)
+	var n := cam.project_ray_normal(local)
+	if absf(n.y) < 0.0001:
+		return fallback
+	var k := (TOP_Y - o.y) / n.y
+	if k <= 0.0:
+		return fallback
+	return world_to_sim(o + n * k)
+
+
+## Keys / stick in the player view: up moves away from you, down the table.
+func key_dir(v: Vector2) -> Vector2:
+	if view == View.PLAYER:
+		return Vector2(-v.y, v.x)
+	return v
+
+
+# ---------------------------------------------------------------- cameras
+
+func toggle_view() -> void:
+	view = View.TOP if view == View.PLAYER else View.PLAYER
+	GameState.camera_view = view
+	GameState.save()
+	_apply_view(true)
+
+
+func view_name() -> String:
+	return "TOP VIEW" if view == View.TOP else "PLAYER VIEW"
+
+
+func _view_xform() -> Array:
+	# [position, look target, up, fov]
+	if view == View.TOP:
+		return [Vector3(0, TOP_Y + 2.05, 0.0), Vector3(0, TOP_Y, 0.0), Vector3(0, 0, -1), 42.0]
+	return [Vector3(-2.15, TOP_Y + 1.2, 0.0), Vector3(0.3, TOP_Y - 0.2, 0.0), Vector3.UP, 50.0]
+
+
+func _apply_view(animate: bool) -> void:
+	var v := _view_xform()
+	var target := Transform3D(Basis(), v[0]).looking_at(v[1], v[2])
+	if _cam_tw:
+		_cam_tw.kill()
+	if not animate:
+		cam.global_transform = target
+		cam.fov = v[3]
+		return
+	_cam_tw = create_tween().set_parallel(true).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+	_cam_tw.tween_property(cam, "global_transform", target, 0.45)
+	_cam_tw.tween_property(cam, "fov", v[3], 0.45)
+
+
+# ---------------------------------------------------------------- building
+
+## Flat, unshaded materials: the neon look lives in the textures and the
+## colours, so what the artist paints is exactly what shows (lighting in the
+## web renderer washed everything out). `boost` above 1 pushes a colour past
+## white so the glow pass picks it up.
+func _mat(col: Color, boost: float = 1.0, tex: Texture2D = null, _unused: bool = true) -> StandardMaterial3D:
+	var m := StandardMaterial3D.new()
+	m.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	var c := col
+	if boost > 1.0:
+		c = Color(col.r * boost, col.g * boost, col.b * boost, col.a)
+	m.albedo_color = c
+	if tex:
+		m.albedo_texture = tex
+	return m
+
+
+func _box(size: Vector3, pos: Vector3, m: Material, parent: Node3D = null) -> MeshInstance3D:
+	var mi := MeshInstance3D.new()
+	var bm := BoxMesh.new()
+	bm.size = size
+	mi.mesh = bm
+	mi.material_override = m
+	mi.position = pos
+	(parent if parent else vp).add_child(mi)
+	return mi
+
+
+func _plane(size: Vector2, pos: Vector3, m: Material, parent: Node3D = null) -> MeshInstance3D:
+	var mi := MeshInstance3D.new()
+	var pm := PlaneMesh.new()
+	pm.size = size
+	mi.mesh = pm
+	mi.material_override = m
+	mi.position = pos
+	(parent if parent else vp).add_child(mi)
+	return mi
+
+
+func _build_world() -> void:
+	var we := WorldEnvironment.new()
+	env = Environment.new()
+	env.background_mode = Environment.BG_COLOR
+	env.background_color = Color("#07040F")
+	env.ambient_light_source = Environment.AMBIENT_SOURCE_COLOR
+	env.ambient_light_color = Color("#3A2A66")
+	env.ambient_light_energy = 0.6
+	env.glow_enabled = true
+	env.glow_intensity = 0.6
+	env.glow_bloom = 0.0
+	env.glow_hdr_threshold = 1.0
+	env.glow_blend_mode = Environment.GLOW_BLEND_MODE_SCREEN
+	env.fog_enabled = false
+	env.fog_light_color = Color("#140A26")
+	env.fog_density = 0.05
+	we.environment = env
+	vp.add_child(we)
+	cam = Camera3D.new()
+	cam.near = 0.05
+	cam.far = 60.0
+	vp.add_child(cam)
+	cam.current = true
+	var key := OmniLight3D.new()
+	key.position = Vector3(0, TOP_Y + 1.8, 0)
+	key.light_color = Color("#E6D8FF")
+	key.light_energy = 1.4
+	key.omni_range = 5.0
+	vp.add_child(key)
+	for side in [-1, 1]:
+		var l := OmniLight3D.new()
+		l.position = Vector3(side * 1.6, TOP_Y + 0.7, 0)
+		l.light_color = UI.CYAN if side < 0 else _her_col
+		l.light_energy = 1.2
+		l.omni_range = 3.0
+		vp.add_child(l)
+
+
+func _build_room() -> void:
+	var floor_m := _mat(Color(1, 1, 1), 1.4, ArtAssets.tex3d("floor"))
+	floor_m.uv1_scale = Vector3(10, 10, 1)
+	floor_m.texture_filter = BaseMaterial3D.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS_ANISOTROPIC
+	_plane(Vector2(16, 16), Vector3.ZERO, floor_m)
+	var wall_m := _mat(Color(1, 1, 1), 1.0, ArtAssets.tex3d("wall"))
+	wall_m.uv1_scale = Vector3(4, 1, 1)
+	# Back wall (behind her) and side walls.
+	var back := _box(Vector3(0.2, 4.0, 16.0), Vector3(6.0, 2.0, 0), wall_m)
+	back.name = "BackWall"
+	_box(Vector3(16.0, 4.0, 0.2), Vector3(0, 2.0, -4.5), wall_m)
+	_box(Vector3(16.0, 4.0, 0.2), Vector3(0, 2.0, 4.5), wall_m)
+	# Neon sign on the back wall and two tube strips.
+	var sign := Label3D.new()
+	sign.text = "AFTERGLOW"
+	sign.font_size = 160
+	sign.pixel_size = 0.006
+	sign.modulate = UI.PINK * 1.6
+	sign.outline_modulate = Color(UI.PINK, 0.35)
+	sign.outline_size = 24
+	sign.shaded = false
+	sign.position = Vector3(5.88, 1.3, 0)
+	sign.rotation_degrees = Vector3(0, -90, 0)
+	vp.add_child(sign)
+	var tube_c := _mat(UI.CYAN, 3.0, null, true)
+	_box(Vector3(0.04, 0.04, 6.0), Vector3(5.86, 0.9, 0), tube_c)
+	var tube_p := _mat(UI.PINK, 3.0, null, true)
+	_box(Vector3(10.0, 0.04, 0.04), Vector3(0, 3.2, -4.36), tube_p)
+	_box(Vector3(10.0, 0.04, 0.04), Vector3(0, 3.2, 4.36), tube_c)
+
+
+func _build_table() -> void:
+	var tw := PuckSim.W * S
+	var td := PuckSim.H * S
+	var gw := PuckSim.GOAL_W * S
+	var top_m := _mat(Color(1, 1, 1), 1.3, ArtAssets.tex3d("table_top"))
+	top_m.texture_filter = BaseMaterial3D.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS_ANISOTROPIC
+	_plane(Vector2(tw, td), Vector3(0, TOP_Y, 0), top_m)
+	var body_m := _mat(Color(1, 1, 1), 1.2, ArtAssets.tex3d("table_body"))
+	_box(Vector3(tw + 2 * RAIL_W, 0.16, td + 2 * RAIL_W), Vector3(0, TOP_Y - 0.08 - 0.001, 0), body_m)
+	var leg_m := _mat(Color("#1A1426"))
+	for sx in [-1, 1]:
+		for sz in [-1, 1]:
+			_box(Vector3(0.09, TOP_Y - 0.16, 0.09), Vector3(sx * (tw * 0.5 - 0.1), (TOP_Y - 0.16) * 0.5, sz * (td * 0.5 - 0.1)), leg_m)
+	# Neon base strip under the table.
+	_box(Vector3(tw - 0.1, 0.02, td - 0.1), Vector3(0, 0.06, 0), _mat(Color("#7A4DFF"), 2.5, null, true))
+	# Rails: long sides, and the ends split around the goal mouth.
+	var rail_tex := ArtAssets.tex3d("rail")
+	var mid := UI.CYAN.lerp(_her_col, 0.5)
+	var long_m := _mat(mid, 1.6, rail_tex)
+	for sz in [-1, 1]:
+		_box(Vector3(tw + 2 * RAIL_W, RAIL_H, RAIL_W), Vector3(0, TOP_Y + RAIL_H * 0.5, sz * (td + RAIL_W) * 0.5), long_m)
+	var seg := (td - gw) * 0.5
+	for sx in [-1, 1]:
+		var col := UI.CYAN if sx < 0 else _her_col
+		var end_m := _mat(col, 1.6, rail_tex)
+		for sz in [-1, 1]:
+			_box(Vector3(RAIL_W, RAIL_H, seg), Vector3(sx * (tw + RAIL_W) * 0.5, TOP_Y + RAIL_H * 0.5, sz * (gw + seg) * 0.5), end_m)
+		# Goal slot: a glowing bar low in the mouth.
+		_box(Vector3(RAIL_W * 0.6, 0.012, gw), Vector3(sx * (tw + RAIL_W) * 0.5, TOP_Y - 0.01, 0), _mat(col, 3.0, null, true))
+
+
+func _disc(radius: float, height: float, m: Material, parent: Node) -> MeshInstance3D:
+	var mi := MeshInstance3D.new()
+	var cm := CylinderMesh.new()
+	cm.top_radius = radius
+	cm.bottom_radius = radius
+	cm.height = height
+	cm.radial_segments = 40
+	mi.mesh = cm
+	mi.material_override = m
+	parent.add_child(mi)
+	return mi
+
+
+func _build_pieces() -> void:
+	var ptex := ArtAssets.tex3d("paddle_top")
+	for side in 2:
+		var col := UI.CYAN if side == 0 else _her_col
+		var root := Node3D.new()
+		vp.add_child(root)
+		# Base disc, then the handle knob. Radius 1 m, scaled per frame to the
+		# sim radius so gear, power-ups and lost layers show.
+		var base := _disc(1.0, 0.03, _mat(col.darkened(0.45)), root)
+		base.position.y = 0.015
+		var top := MeshInstance3D.new()
+		var qm := PlaneMesh.new()
+		qm.size = Vector2(2.0, 2.0)
+		top.mesh = qm
+		var top_m := _mat(col, 1.7, ptex)
+		top_m.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA_SCISSOR
+		top.material_override = top_m
+		top.position.y = 0.031
+		root.add_child(top)
+		var knob := _disc(0.38, 0.07, _mat(col.lightened(0.3), 1.3), root)
+		knob.position.y = 0.065
+		paddles.append(root)
+		var halo_m := _mat(UI.GOLD if side == 0 else col, 2.5, null, true)
+		halo_m.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+		halo_m.albedo_color.a = 0.35
+		var halo := _disc(1.4, 0.004, halo_m, root)
+		halo.position.y = 0.003
+		halo.visible = false
+		halos.append(halo)
+	var pr := PuckSim.PUCK_R * S
+	var holder := Node3D.new()
+	vp.add_child(holder)
+	puck_mat = _mat(Color.WHITE, 1.6, ArtAssets.tex3d("puck_top"))
+	puck_mat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+	puck = _disc(pr, 0.012, puck_mat, holder)
+	puck.position.y = 0.006
+	for i in 10:
+		var tm := _mat(Color(1, 1, 1, 0.0), 1.5, null, true)
+		tm.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+		var d := _disc(pr, 0.002, tm, vp)
+		trail.append(d)
+	var ring_mi := MeshInstance3D.new()
+	var tor := TorusMesh.new()
+	tor.inner_radius = 0.96
+	tor.outer_radius = 1.0
+	ring_mi.mesh = tor
+	var ring_m := _mat(UI.PINK, 2.5, null, true)
+	ring_m.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+	ring_mi.material_override = ring_m
+	ring_mi.visible = false
+	vp.add_child(ring_mi)
+	magnet_ring = ring_mi
+	var sheet_m := _mat(Color(0.3, 0.85, 1.0, 0.1), 0.6, null, true)
+	sheet_m.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+	slow_sheet = _plane(Vector2(PuckSim.W * S, PuckSim.H * S), Vector3(0, TOP_Y + 0.004, 0), sheet_m)
+	slow_sheet.visible = false
+
+
+# ---------------------------------------------------------------- per frame
+
+func _process(d: float) -> void:
+	t += d
+	var sim: PuckSim = screen.rules.sim
+	for side in 2:
+		var p: PuckSim.Paddle = sim.paddle(side)
+		var root: Node3D = paddles[side]
+		root.position = sim_to_world(p.pos)
+		var r := p.radius * S
+		root.scale = Vector3(r, 1.0, r)
+		var halo: MeshInstance3D = halos[side]
+		halo.visible = p.armed
+		if p.armed:
+			var pulse := 1.0 + 0.12 * sin(t * 14.0)
+			halo.scale = Vector3(pulse, 1, pulse)
+	# Puck: colour shows whose power shot is flying; Phantom fades it out.
+	var hidden := sim.phantom_hidden()
+	var pcol := Color.WHITE
+	if sim.powered == 0:
+		pcol = UI.GOLD
+	elif sim.powered == 1:
+		pcol = _her_col
+	pcol.a = (0.06 + 0.06 * sin(t * 40.0)) if hidden else 1.0
+	puck_mat.albedo_color = pcol if hidden else Color(pcol.r * 1.6, pcol.g * 1.6, pcol.b * 1.6, 1.0)
+	puck.get_parent().position = sim_to_world(sim.puck_pos)
+	trail_pos.append(sim.puck_pos)
+	if trail_pos.size() > trail.size():
+		trail_pos.pop_front()
+	for i in trail.size():
+		var tr: MeshInstance3D = trail[i]
+		if hidden or i >= trail_pos.size():
+			tr.visible = false
+			continue
+		tr.visible = true
+		var a := float(i + 1) / trail.size()
+		tr.position = sim_to_world(trail_pos[i], TOP_Y + 0.001)
+		tr.scale = Vector3(0.5 + 0.5 * a, 1, 0.5 + 0.5 * a)
+		var tm: StandardMaterial3D = tr.material_override
+		var c := pcol if sim.powered >= 0 else Color(1, 1, 1)
+		c.a = (0.45 if sim.powered >= 0 else 0.14) * a
+		tm.albedo_color = c
+	# Magnet: a pulsing ring around your paddle.
+	magnet_ring.visible = sim.magnet_left > 0.0
+	if magnet_ring.visible:
+		var ph := fmod(t * 2.5, 1.0)
+		var rr := (60.0 + 90.0 * (1.0 - ph)) * S
+		magnet_ring.position = sim_to_world(sim.paddle(0).pos, TOP_Y + 0.02)
+		magnet_ring.scale = Vector3(rr, rr, rr)
+		(magnet_ring.material_override as StandardMaterial3D).albedo_color.a = 0.7 * ph
+	slow_sheet.visible = sim.slow_left > 0.0
+	# Countdown over the table.
+	if screen.countdown > 0.0:
+		var n := int(ceil(screen.countdown - 0.2))
+		count_lbl.text = str(n) if n > 0 else "GO"
+	else:
+		count_lbl.text = ""

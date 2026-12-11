@@ -8,7 +8,8 @@ class_name MatchScreen
 extends Control
 
 const TABLE_POS := Vector2(24, 92)
-const TABLE_SCALE := 0.9
+## The 3D table's on-screen box (Table3D draws into it).
+const VIEW_SIZE := Vector2(864, 500)
 
 var main
 var heroine_id := ""
@@ -19,7 +20,8 @@ var debug_stage := 0
 var autoplay := false
 var _bot: AIBrain
 
-var table: _TableView
+var table: Table3D
+var view_btn: Button
 var portrait: HeroinePortrait
 var score_lbl: Label
 var target_lbl: Label
@@ -63,14 +65,14 @@ func _ready() -> void:
 	rules.setup(heroine_id, match_index, ctx)
 	add_child(UI.background())
 	_build_top()
-	table = _TableView.new()
+	table = Table3D.new()
 	table.screen = self
 	table.position = TABLE_POS
-	table.size = Vector2(PuckSim.W, PuckSim.H) * TABLE_SCALE
+	table.size = VIEW_SIZE
 	add_child(table)
 	banners = VBoxContainer.new()
 	banners.position = TABLE_POS + Vector2(0, 30)
-	banners.size = Vector2(PuckSim.W * TABLE_SCALE, 200)
+	banners.size = Vector2(VIEW_SIZE.x, 200)
 	banners.alignment = BoxContainer.ALIGNMENT_BEGIN
 	banners.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(banners)
@@ -78,6 +80,7 @@ func _ready() -> void:
 	_build_bubble()
 	_build_bottom()
 	_build_pause()
+	view_btn.text = table.view_name()
 	if debug_stage > 0:
 		call_deferred("_apply_debug_stage")
 	_refresh_side()
@@ -106,6 +109,10 @@ func _build_top() -> void:
 	target_lbl = UI.label(_mode_text(), 20, UI.INK_SOFT)
 	target_lbl.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	bar.add_child(target_lbl)
+	view_btn = UI.button("VIEW", _toggle_view, 18, UI.CYAN)
+	view_btn.focus_mode = Control.FOCUS_NONE
+	view_btn.tooltip_text = "Switch between top view and player view (V)"
+	bar.add_child(view_btn)
 	var pause_btn := UI.button("Pause", _toggle_pause, 18, UI.LINE)
 	pause_btn.focus_mode = Control.FOCUS_NONE
 	bar.add_child(pause_btn)
@@ -302,7 +309,16 @@ func _try_arm() -> void:
 # ---------------------------------------------------------------- input
 
 func to_table(screen_pos: Vector2) -> Vector2:
-	return (screen_pos - TABLE_POS) / TABLE_SCALE
+	return table.screen_to_sim(screen_pos - TABLE_POS, rules.sim.paddle(0).target)
+
+
+func _on_table(pos: Vector2) -> bool:
+	return Rect2(TABLE_POS, VIEW_SIZE).grow(20).has_point(pos)
+
+
+func _toggle_view() -> void:
+	table.toggle_view()
+	view_btn.text = table.view_name()
 
 
 func _input(e: InputEvent) -> void:
@@ -318,7 +334,7 @@ func _input(e: InputEvent) -> void:
 		# Touch: the first finger on the table steers the paddle; a tap on
 		# SMASH, or a second finger anywhere on the table, arms the smash.
 		use_keys = false
-		var on_table: bool = e.position.x < TABLE_POS.x + PuckSim.W * TABLE_SCALE and e.position.y > TABLE_POS.y - 40
+		var on_table: bool = _on_table(e.position)
 		if e.pressed:
 			if smash_btn.get_global_rect().has_point(e.position):
 				_try_arm()
@@ -331,17 +347,19 @@ func _input(e: InputEvent) -> void:
 			_drag_idx = -1
 	elif e is InputEventScreenDrag:
 		use_keys = false
-		if e.index == _drag_idx or (_drag_idx < 0 and e.position.x < TABLE_POS.x + PuckSim.W * TABLE_SCALE and e.position.y > TABLE_POS.y - 40):
+		if e.index == _drag_idx or (_drag_idx < 0 and _on_table(e.position)):
 			_drag_idx = e.index
 			rules.sim.paddle(0).target = to_table(e.position)
 	elif e is InputEventMouseButton and e.pressed and e.button_index == MOUSE_BUTTON_LEFT and not _touch:
-		var tr := Rect2(TABLE_POS, Vector2(PuckSim.W, PuckSim.H) * TABLE_SCALE)
-		if tr.has_point(e.position):
+		if Rect2(TABLE_POS, VIEW_SIZE).has_point(e.position):
 			_try_arm()
 	elif e is InputEventMouseButton and e.pressed and e.button_index == MOUSE_BUTTON_RIGHT:
 		_try_arm()
 	elif e.is_action_pressed("ui_cancel") or (e is InputEventJoypadButton and e.pressed and e.button_index == JOY_BUTTON_START):
 		_toggle_pause()
+		get_viewport().set_input_as_handled()
+	elif (e is InputEventKey and e.pressed and not e.echo and e.keycode in [KEY_V, KEY_C, KEY_TAB]) or (e is InputEventJoypadButton and e.pressed and e.button_index == JOY_BUTTON_BACK):
+		_toggle_view()
 		get_viewport().set_input_as_handled()
 	elif (e is InputEventKey and e.pressed and not e.echo and e.keycode == KEY_SPACE) or (e is InputEventJoypadButton and e.pressed and e.button_index == JOY_BUTTON_A):
 		_try_arm()
@@ -378,7 +396,7 @@ func _physics_process(delta: float) -> void:
 		# aside rather than sliding through it.
 		rules.sim.step_frozen(delta)
 		return
-	var kv := _key_vector()
+	var kv := table.key_dir(_key_vector())
 	if kv != Vector2.ZERO:
 		use_keys = true
 	if use_keys:
@@ -440,7 +458,7 @@ func _process(_d: float) -> void:
 	else:
 		hint_lbl.text = "Hits, saves and goals build Heat. Bank shots off the wall build it fastest."
 	# Hide the system cursor over the table: your paddle is the cursor.
-	var over := Rect2(TABLE_POS, Vector2(PuckSim.W, PuckSim.H) * TABLE_SCALE).has_point(get_local_mouse_position())
+	var over := Rect2(TABLE_POS, VIEW_SIZE).has_point(get_local_mouse_position())
 	var want := Input.MOUSE_MODE_HIDDEN if over and not paused and ending < 0.0 else Input.MOUSE_MODE_VISIBLE
 	if Input.mouse_mode != want and DisplayServer.get_name() != "headless":
 		Input.mouse_mode = want
@@ -559,99 +577,3 @@ func _banner(text: String, color: Color, life: float = 1.6) -> void:
 	tw.tween_interval(life)
 	tw.tween_property(l, "modulate:a", 0.0, 0.4)
 	tw.tween_callback(l.queue_free)
-
-
-## Draws the table, puck, paddles and trails. Uses art from res://art/table
-## when present, flat neon shapes otherwise.
-class _TableView extends Control:
-	var screen: MatchScreen
-	var trail: Array = []
-	var t := 0.0
-
-	func _ready() -> void:
-		mouse_filter = Control.MOUSE_FILTER_IGNORE
-
-	func _process(d: float) -> void:
-		t += d
-		var sim := screen.rules.sim
-		trail.append([sim.puck_pos, sim.powered])
-		if trail.size() > 12:
-			trail.pop_front()
-		queue_redraw()
-
-	func _draw() -> void:
-		var s := MatchScreen.TABLE_SCALE
-		var sim := screen.rules.sim
-		var W := PuckSim.W * s
-		var H := PuckSim.H * s
-		var her_col := UI.hcolor(screen.heroine_id)
-		var tex := ArtAssets.table("table")
-		if tex:
-			draw_texture_rect(tex, Rect2(0, 0, W, H), false)
-		else:
-			draw_rect(Rect2(0, 0, W, H), Color("#120C24"))
-			for i in range(1, 12):
-				var x := W * i / 12.0
-				draw_line(Vector2(x, 0), Vector2(x, H), Color(1, 1, 1, 0.03), 1)
-			draw_line(Vector2(W / 2, 0), Vector2(W / 2, H), Color(UI.PINK, 0.5), 3)
-			draw_arc(Vector2(W / 2, H / 2), 70 * s, 0, TAU, 48, Color(UI.PINK, 0.5), 3)
-			draw_arc(Vector2(0, H / 2), 120 * s, -PI / 2, PI / 2, 32, Color(UI.CYAN, 0.35), 2)
-			draw_arc(Vector2(W, H / 2), 120 * s, PI / 2, PI * 1.5, 32, Color(her_col, 0.35), 2)
-			draw_rect(Rect2(0, 0, W, H), UI.CYAN.lerp(her_col, 0.5), false, 4)
-		if sim.slow_left > 0.0:
-			draw_rect(Rect2(0, 0, W, H), Color(0.3, 0.8, 1.0, 0.08))
-			draw_rect(Rect2(0, 0, W, H), Color(UI.CYAN, 0.6), false, 8)
-		if sim.magnet_left > 0.0:
-			var mp := sim.paddle(0).pos * s
-			var pulse2 := fmod(t * 2.5, 1.0)
-			draw_arc(mp, (60.0 + 90.0 * (1.0 - pulse2)) * s, 0, TAU, 40, Color(UI.PINK, 0.5 * pulse2), 3)
-			draw_line(Vector2(W / 2 + 40 * s, 0), Vector2(W / 2 + 40 * s, H), Color(UI.PINK, 0.15), 2)
-		var gw := PuckSim.GOAL_W * s
-		draw_rect(Rect2(-8, H / 2 - gw / 2, 10, gw), UI.CYAN)
-		draw_rect(Rect2(W - 2, H / 2 - gw / 2, 10, gw), her_col)
-		var hidden := sim.phantom_hidden()
-		# Puck trail (a Phantom shot leaves none while it is hidden).
-		for i in (0 if hidden else trail.size()):
-			var tp: Vector2 = trail[i][0] * s
-			var a := float(i) / trail.size()
-			var c := Color(1, 1, 1, 0.12 * a)
-			if trail[i][1] == 0:
-				c = Color(UI.GOLD, 0.45 * a)
-			elif trail[i][1] == 1:
-				c = Color(her_col, 0.5 * a)
-			draw_circle(tp, PuckSim.PUCK_R * s * (0.5 + 0.5 * a), c)
-		# Paddles.
-		for side in 2:
-			var p: PuckSim.Paddle = sim.paddle(side)
-			var col := UI.CYAN if side == 0 else her_col
-			var pos := p.pos * s
-			var r := p.radius * s
-			if p.armed:
-				var pulse := 0.5 + 0.5 * sin(t * 14.0)
-				draw_circle(pos, r * (1.35 + 0.15 * pulse), Color(UI.GOLD if side == 0 else her_col, 0.35))
-			var ptex := ArtAssets.table("paddle_player" if side == 0 else "paddle_" + screen.heroine_id)
-			if ptex:
-				draw_texture_rect(ptex, Rect2(pos - Vector2(r, r), Vector2(r, r) * 2), false)
-			else:
-				draw_circle(pos, r, col.darkened(0.3))
-				draw_circle(pos, r * 0.78, col)
-				draw_circle(pos, r * 0.35, col.lightened(0.5))
-		# Puck.
-		var pk := sim.puck_pos * s
-		var pr := PuckSim.PUCK_R * s
-		var puck_tex := ArtAssets.table("puck")
-		var pcol := UI.GOLD if sim.powered == 0 else (her_col if sim.powered == 1 else Color("#F4F4F8"))
-		if hidden:
-			# Phantom: a faint shimmer, not quite gone.
-			var flick := 0.06 + 0.06 * sin(t * 40.0)
-			draw_circle(pk, pr, Color(pcol, flick))
-		elif puck_tex:
-			draw_texture_rect(puck_tex, Rect2(pk - Vector2(pr, pr), Vector2(pr, pr) * 2), false, pcol if sim.powered >= 0 else Color.WHITE)
-		else:
-			draw_circle(pk, pr, pcol)
-			draw_circle(pk, pr * 0.6, pcol.darkened(0.25))
-		if screen.countdown > 0.0:
-			var n := int(ceil(screen.countdown - 0.2))
-			var font := ThemeDB.fallback_font
-			var txt := str(n) if n > 0 else "GO"
-			draw_string(font, Vector2(0, H / 2 + 40), txt, HORIZONTAL_ALIGNMENT_CENTER, W, 120, Color(UI.GOLD, 0.9))

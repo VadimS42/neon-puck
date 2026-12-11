@@ -40,6 +40,8 @@ var difficulty := "normal"
 var unlock_all := false
 var age_ok := false
 var fullscreen := false
+## Match camera: 0 = top view, 1 = player view (Table3D.View).
+var camera_view := 1
 ## Set by the headless test so it never touches your save.
 var no_save := false
 var prologue_seen := false
@@ -230,6 +232,7 @@ func save() -> void:
 		"unlock_all": unlock_all,
 		"age_ok": age_ok,
 		"fullscreen": fullscreen,
+		"camera_view": camera_view,
 		"prologue_seen": prologue_seen,
 		"player_shot": player_shot,
 		"sfw": sfw,
@@ -263,6 +266,7 @@ func load_save() -> void:
 	unlock_all = bool(d.get("unlock_all", false))
 	age_ok = bool(d.get("age_ok", false))
 	fullscreen = bool(d.get("fullscreen", false))
+	camera_view = int(d.get("camera_view", 1))
 	prologue_seen = bool(d.get("prologue_seen", false))
 	player_shot = String(d.get("player_shot", "smash"))
 	sfw = bool(d.get("sfw", false))
