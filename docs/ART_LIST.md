@@ -7,27 +7,27 @@ falls back to the placeholder you see now, so art can arrive piece by piece.
 
 This file is generated from the game data: `python3 tools/gen_art_list.py`.
 
-All characters are adults (24, 27, 28, 31, 27, 29, 30). Sizes are recommended export
+All characters are adults (25, 27, 24, 29, 23, 22, 23, 26, 30). Sizes are recommended export
 sizes; keep the aspect ratio. Use transparent backgrounds for characters,
 paddles and the puck.
 
 ## Priority order
 
-1. **Strip stages** for each heroine (28 images). The match is where players
+1. **Strip stages** for each heroine (36 images). The match is where players
    spend their time, and the portrait changing is the core reward.
-2. **Story scenes** (42 CGs). One per story match win, 6 per heroine.
-3. **Table, puck and paddles** (10 images). Cheap, and they lift the whole look.
-4. **Dialogue expressions** (up to 49). Start with `vn_neutral` per heroine;
+2. **Story scenes** (54 CGs). One per story match win, 6 per heroine.
+3. **Table, puck and paddles** (12 images). Cheap, and they lift the whole look.
+4. **Dialogue expressions** (up to 63). Start with `vn_neutral` per heroine;
    every missing expression falls back to it.
 5. **Cup and championship scenes** (4 CGs). Rewards for side content and the ending.
 6. **Backgrounds and logo** (3 images).
 
 Minimum set for a good-looking demo: items 1, 3, the first two scenes per
-heroine, and `vn_neutral` for each heroine (59 files).
+heroine, and `vn_neutral` for each heroine (75 files).
 
 ## Per heroine
 
-Replace `<id>` with `mila`, `juno`, `kat`, `sable`, `rin`, `tess`, `ivy`.
+Replace `<id>` with `mila`, `brooke`, `twins`, `roxie`, `ada`, `lily`, `hana`, `vesper`, `celeste`.
 
 | File | Size | Shown where | Notes |
 | --- | --- | --- | --- |
@@ -40,110 +40,140 @@ Replace `<id>` with `mila`, `juno`, `kat`, `sable`, `rin`, `tess`, `ivy`.
 | `art/table/paddle_<id>.png` | 256x256 | Her paddle | Round, top-down, in her colour. |
 | `art/scenes/<id>_1.png` ... `<id>_6.png` | 1920x1080 | Reward after each story match | See scene briefs below. The last one is her romance scene: a good candidate for animation later. |
 
-### Mila Reyes (24), `mila`, colour #FF4F8B
+### Mila Reyes (25), `mila`, colour #FF4F8B
 
-Bike courier. Plays fast, talks faster. You towed her bike. She starts out hating you: you towed her bike on your first morning. Plays a speed style; her signature shot is the Bullet.
+Biker. Number one on the board for two years, and she'll tell you about it. She starts out hating you: you walked into her arcade and said you'd take her spot. Plays a speed style; her signature shot is the Burnout.
 
-Layers, in the order they come off: **Racer jacket**, **Crop top**, **Bike shorts**.
-
-Scenes (her mood goes from hostile to in love across them):
-
-1. **Sore Loser** (`art/scenes/mila_1.png`): Mila sits on the edge of the table in whatever she has left, arms crossed, glaring at you and refusing to admit she's blushing.
-2. **Borrowed Jacket** (`art/scenes/mila_2.png`): Outside under the neon sign, Mila wears your work jacket and nothing much under it, leaning on her bike, still pretending to be annoyed.
-3. **Courier Crowd** (`art/scenes/mila_3.png`): Mila in her crop top and bike shorts stands on the table rail, pointing at you in mock outrage while her courier friends cheer offscreen. She's fighting a grin.
-4. **Rain Check** (`art/scenes/mila_4.png`): Mila sits on the bar wrapped in a lounge towel, hair dripping, watching you patch her bike tyre on the floor. Her wet clothes hang off a bar stool.
-5. **Fries at 4 AM** (`art/scenes/mila_5.png`): Mila in her sports bra and your jacket, sharing fries with you on the lounge's back steps at dawn, leaning on your shoulder.
-6. **After Hours** (`art/scenes/mila_6.png`): Mila's romance scene in the closed lounge. Adult scene: write to your content plan.
-
-### Juno Hart (27), `juno`, colour #4FE3B0
-
-Bartender. Never hits the puck straight. You took her job. She starts out hating you: you got the manager job she'd been doing for free. Plays a banks style; her signature shot is the Ricochet.
-
-Layers, in the order they come off: **Bar vest**, **Silk shirt**, **Pencil skirt**.
+Layers, in the order they come off: **Leather jacket**, **Tank top**, **Riding jeans**.
 
 Scenes (her mood goes from hostile to in love across them):
 
-1. **Behind the Bar** (`art/scenes/juno_1.png`): Juno, half out of her uniform, slams a drink down in front of you, furious, and refuses to admit she lost.
-2. **The Memo** (`art/scenes/juno_2.png`): Juno in her slip on the office desk, reading your unsent memo by lamplight, looking up at you differently for the first time.
-3. **Stockroom** (`art/scenes/juno_3.png`): Juno in her silk shirt, half buttoned with the sleeves rolled up, sits on a stack of beer crates in the stockroom with a clipboard and a pen between her teeth, eating cherries from the jar.
-4. **Credit Where Due** (`art/scenes/juno_4.png`): Juno in her slip and your blazer lounges on the office couch, popping a stolen bottle of champagne, laughing as the cork hits the ceiling.
-5. **Off the Menu** (`art/scenes/juno_5.png`): Juno sits on the bar in her underwear and your tie, sliding you a glowing cocktail with a small smile.
-6. **Perfect Angle** (`art/scenes/juno_6.png`): Juno's romance scene behind the bar. Adult scene: write to your content plan.
+1. **Glitch** (`art/scenes/mila_1.png`): Mila sits on the edge of the table in her tank top, leather jacket thrown over the scoreboard, glaring at you like she wants to set you on fire.
+2. **Kickstand** (`art/scenes/mila_2.png`): Mila leans on her matte-black motorcycle outside the arcade in her tank top and riding jeans, arms folded, refusing to move it.
+3. **Not Terrible** (`art/scenes/mila_3.png`): Mila in her tank top on the arcade's back steps, helmet on her knee, pretending she isn't waiting for you to come out.
+4. **Can't Stand You** (`art/scenes/mila_4.png`): After closing, Mila pins you against the claw machine with one finger to your chest, nose to nose, mid-argument, neither of you backing down.
+5. **One Slot** (`art/scenes/mila_5.png`): Mila in her riding jeans and sports bra, leather jacket around your shoulders, both of you breathless and furious, foreheads almost touching under the scoreboard.
+6. **Number One** (`art/scenes/mila_6.png`): Mila's adult scene in the arcade's back room, all rivalry and heat: she asks, you both say yes, and the fight turns into something else. Consensual throughout. Adult scene: write to your content plan.
 
-### Kat Vance (28), `kat`, colour #FF9F43
+### Brooke Steele (27), `brooke`, colour #FF9F43
 
-Owns the Static, the dive bar across the street. Your league night stole her crowd. She starts out hating you: your chain's league night flyers stole her Thursday crowd, and one ended up taped to her door. Plays a tricks style; her signature shot is the Slingshot.
+Gym coach and ex-rugby captain. Thinks air hockey is cardio and you're the warm-up. She starts out hating you: she trained six months to take Mila's spot. You took it first. Plays a power style; her signature shot is the Power Strike.
 
-Layers, in the order they come off: **Leather jacket**, **Band tee**, **Ripped jeans**.
-
-Scenes (her mood goes from hostile to in love across them):
-
-1. **Wrong Bar** (`art/scenes/kat_1.png`): Kat stands at the table in her band tee and jeans, leather jacket thrown on the floor, jabbing a finger at you, furious and flushed.
-2. **Dead Spot** (`art/scenes/kat_2.png`): Kat in her band tee and ripped jeans sits on the bar of the empty Static across the street, its old table behind her, arms folded, studying you suspiciously.
-3. **Monday Night** (`art/scenes/kat_3.png`): Kat behind the bar of the packed Static in her band tee and jeans, pulling two pints at once and laughing, the crowd a neon blur behind her.
-4. **Soundcheck** (`art/scenes/kat_4.png`): Kat on the Static's tiny stage in a cropped band tee and jeans, bass guitar slung low, grinning at you over the mic stand under red stage lights.
-5. **Across the Street** (`art/scenes/kat_5.png`): Kat in her band tee and your work jacket stands in the middle of the empty street between the two bars at 4 AM, both neon signs glowing behind her, reaching for your hand.
-6. **Upstairs at the Static** (`art/scenes/kat_6.png`): Kat's romance scene in her apartment above the Static. Adult scene: write to your content plan.
-
-### Sable Marchetti (31), `sable`, colour #B98CFF
-
-Founded the Afterglow, sold it to your chain. Undefeated for six years. She starts out hating you: you're the face of the company that bought her lounge. Plays a curves style; her signature shot is the Hook.
-
-Layers, in the order they come off: **Velvet blazer**, **Corset top**, **Stockings**.
+Layers, in the order they come off: **Zip hoodie**, **Compression top**, **Gym shorts**.
 
 Scenes (her mood goes from hostile to in love across them):
 
-1. **Under the Blazer** (`art/scenes/sable_1.png`): Sable leans back on the table, blazer gone, eyes narrowed, studying you like a problem she plans to destroy.
-2. **The Office** (`art/scenes/sable_2.png`): Sable in her old office in stockings and little else, lit pink by the neon sign through the window, pouring two drinks.
-3. **Opening Night** (`art/scenes/sable_3.png`): Sable in her corset top sits on her office floor surrounded by old photos of the Afterglow's opening night, laughing at one of them, eyes a little wet.
-4. **Rooftop** (`art/scenes/sable_4.png`): Sable in stockings and your dress shirt sits on the roof ledge beside the buzzing neon sign, city lights behind her, holding a candy cigarette like a real one.
-5. **Partners** (`art/scenes/sable_5.png`): Sable in lingerie sits on the edge of her desk signing a napkin contract, pulling you in by your tie.
-6. **Champion's Privilege** (`art/scenes/sable_6.png`): Sable's romance scene on the lounge's championship table. Adult scene: write to your content plan.
+1. **Double Session** (`art/scenes/brooke_1.png`): Brooke in her compression top and gym shorts, towel over her shoulders, chugging water and glaring at you over the bottle.
+2. **Fifty** (`art/scenes/brooke_2.png`): Brooke mid push-up beside the air hockey table, hoodie tied around her waist, looking up at you with pure competitive spite.
+3. **Research** (`art/scenes/brooke_3.png`): Brooke on a bench in the arcade, replaying your matches on her phone, scowling at the screen and not at all embarrassed you caught her.
+4. **Carry** (`art/scenes/brooke_4.png`): Brooke with your gym bag slung over her shoulder outside the arcade at night, pretending to be furious, clearly having fun.
+5. **Spot Me** (`art/scenes/brooke_5.png`): Brooke on a weight bench behind the arcade in her sports top and shorts, you spotting the bar, both glaring, faces close, the tension thick.
+6. **Final Rep** (`art/scenes/brooke_6.png`): Brooke's adult scene in the arcade's empty locker room after hours, all rivalry and heat: she asks, you both say yes, and neither of you backs down. Consensual throughout. Adult scene: write to your content plan.
 
-### Rin Takeda (27), `rin`, colour #4F7BFF
+### Lux & Nyx Moreau (24), `twins`, colour #3DE8FF
 
-The Afterglow's Friday DJ, until you swapped her set for the chain's playlist. She starts out hating you: you replaced her residency with a corporate playlist called 'Upbeat Lounge Vibes 4'. Plays a rhythm style; her signature shot is the Stutter.
+Twin sisters. Two paddles, one meter. They finish each other's insults. She starts out hating you: you knocked them out of the board's top three and laughed. It was a nervous laugh. They don't care. Plays a two paddles style; her signature shot is the Pull & Push.
 
-Layers, in the order they come off: **Bomber jacket**, **Mesh top**, **Headphones**.
-
-Scenes (her mood goes from hostile to in love across them):
-
-1. **Off the Decks** (`art/scenes/rin_1.png`): Rin sits on the edge of her unplugged DJ booth in her mesh top, headphones round her neck, glaring at the speaker playing the corporate playlist.
-2. **Track Nine** (`art/scenes/rin_2.png`): Rin cross-legged on the table, sharing one pair of earbuds with you, pretending she isn't watching your face for a reaction.
-3. **Friday Again** (`art/scenes/rin_3.png`): Rin back behind her decks on a packed Friday, arms in the air, the crowd lit blue, catching your eye across the room and grinning.
-4. **Dedication** (`art/scenes/rin_4.png`): After closing, Rin in her headphones and a borrowed Afterglow staff shirt, slow-dancing alone on the empty floor until she pulls you in.
-5. **The Booth** (`art/scenes/rin_5.png`): Rin in the DJ booth after hours, down to a sports top and her headphones, leaning back against you while a new track loops softly.
-6. **Stay** (`art/scenes/rin_6.png`): Rin's romance scene in her studio loft above a record shop, vinyl everywhere, one lamp on. Adult scene: write to your content plan.
-
-### Tess Brannigan (29), `tess`, colour #A8E04F
-
-Ran the door for five years. Your memo replaced her with a cheaper firm. She starts out hating you: you signed the memo that swapped her for a security contractor called SafeGuard Lite. Plays a wall style; her signature shot is the Knuckleball.
-
-Layers, in the order they come off: **Security vest**, **Hoodie**, **Cargo pants**.
+Layers, in the order they come off: **Matching jackets**, **Matching crop tops**, **Matching skirts**.
 
 Scenes (her mood goes from hostile to in love across them):
 
-1. **The Door** (`art/scenes/tess_1.png`): Tess leaning in the Afterglow's doorway in her hoodie and cargo pants, arms folded, the security vest slung over the rope, sizing you up.
-2. **Traffic Cone** (`art/scenes/tess_2.png`): Tess on the curb outside at closing, hood down, patching a scrape on your hand with the first-aid kit and pretending to be annoyed.
-3. **Back on the Door** (`art/scenes/tess_3.png`): Tess back in her vest under the neon sign on a busy night, laughing with the regulars in the queue, giving you a two-finger salute.
-4. **Always** (`art/scenes/tess_4.png`): Tess in the back office in a tank top, sitting on the desk with her boots up, pretending to read the rota while you read the laminated pass.
-5. **Last One Out** (`art/scenes/tess_5.png`): Tess locking up at dawn in a sports top and her hoodie tied round her waist, the keys in her teeth, leaning against you while the shutter comes down.
-6. **The List** (`art/scenes/tess_6.png`): Tess's romance scene in her small flat full of houseplants and gym gear, rain on the window. Adult scene: write to your content plan.
+1. **Both Copies** (`art/scenes/twins_1.png`): Lux and Nyx in matching neon jackets, sitting on the air hockey table back to back, arms crossed, identical glares.
+2. **Darts** (`art/scenes/twins_2.png`): The twins at the dartboard in crop tops and skirts, one mid-throw, one pointing at you, both smirking.
+3. **Split** (`art/scenes/twins_3.png`): Lux and Nyx arguing nose to nose in front of the claw machine about which of them said it, while you try very hard not to laugh.
+4. **Who First** (`art/scenes/twins_4.png`): The twins on either side of your booth, each stealing your fries, each pretending they can't stand you.
+5. **Agree** (`art/scenes/twins_5.png`): Lux and Nyx on the arcade's rooftop at night in matching crop tops, sharing one jacket between them, waiting for you.
+6. **Two Nights** (`art/scenes/twins_6.png`): Two separate adult scenes, one with Lux and one with Nyx, on different nights: each asks, each hears yes, and each finally drops the act. The twins are never in a scene together. Consensual throughout. Adult scene: write to your content plan.
 
-### Ivy Sterling (30), `ivy`, colour #E8506A
+### Roxie Blake (29), `roxie`, colour #FF5E7A
 
-Head office's closer. Sent to shut the Afterglow down, and you with it. She starts out hating you: your league nights are the reason she has to fly in and fire somebody. Plays a mind games style; her signature shot is the Phantom.
+Party girl. Plays three drinks deep and still wins. Calls it a strategy. She starts out hating you: your win streak cost her a bar bet. A big one. Plays a chaos style; her signature shot is the Last Round.
 
-Layers, in the order they come off: **Tailored coat**, **Silk blouse**, **Pencil skirt**.
+Layers, in the order they come off: **Sequin jacket**, **Party top**, **Mini skirt**.
 
 Scenes (her mood goes from hostile to in love across them):
 
-1. **Site Visit** (`art/scenes/ivy_1.png`): Ivy at the bar in her silk blouse, coat over a stool, tablet in hand, giving you a look that could close a branch on its own.
-2. **Observation** (`art/scenes/ivy_2.png`): Ivy alone at the table after close in her blouse and stockinged feet, heels kicked off, practising shots and failing to hide that she's having fun.
-3. **The Recommendation** (`art/scenes/ivy_3.png`): Ivy in the back office in her blouse, sleeves rolled up, sharing takeaway noodles with you over a stack of printed spreadsheets at midnight.
-4. **Transfer** (`art/scenes/ivy_4.png`): Ivy at the airport-hotel bar in a loosened blouse, laughing at something you said, boarding pass torn in half on the counter.
-5. **Off the Record** (`art/scenes/ivy_5.png`): Ivy on the rooftop of the Afterglow at night, coat round both your shoulders, down to her slip and the city lights, finally off the clock.
-6. **Effective Immediately** (`art/scenes/ivy_6.png`): Ivy's romance scene in her hotel suite overlooking the neon street, the closing order shredded on the floor. Adult scene: write to your content plan.
+1. **Tab** (`art/scenes/roxie_1.png`): Roxie perched on a bar stool by the air hockey table in a sequin jacket, cocktail in hand, pointing an accusing finger at you.
+2. **Pinball** (`art/scenes/roxie_2.png`): Roxie on top of a pinball machine in her party top and mini skirt, mid-dance, sticking her tongue out at you.
+3. **Soda Water** (`art/scenes/roxie_3.png`): Roxie in a booth with a glass of soda water and a straw, sequin jacket off, scowling at you over the rim and clearly enjoying herself.
+4. **Nemesis** (`art/scenes/roxie_4.png`): Roxie walking you home under the neon signs, sober and steady, bumping your shoulder, still insulting you.
+5. **Clear** (`art/scenes/roxie_5.png`): Roxie on the arcade's back steps at dawn in her party top and skirt, sober, fiddling with a bottle cap, actually looking at you.
+6. **Last Round** (`art/scenes/roxie_6.png`): Roxie's adult scene at her apartment, both of you completely sober: she asks clearly, you both say yes, and the rivalry burns into something better. Consensual throughout. Adult scene: write to your content plan.
+
+### Ada "Glitch" Kim (23), `ada`, colour #7CFF4F
+
+Hacker. Runs the arcade's scoreboard server, and edits it when she's bored. She starts out hating you: your name keeps overwriting her edits on the board. She takes it personally. Plays a tricks style; her signature shot is the Ghost Pucks.
+
+Layers, in the order they come off: **Oversized hoodie**, **Band tee**, **Plaid skirt**.
+
+Scenes (her mood goes from hostile to in love across them):
+
+1. **Patch** (`art/scenes/ada_1.png`): Ada in her oversized hoodie on the arcade floor with a laptop wired into the scoreboard, glaring up at you through her glasses.
+2. **Feature** (`art/scenes/ada_2.png`): Ada leaning on the scoreboard cabinet in her band tee, panel open, cables everywhere, smirking.
+3. **Outlier** (`art/scenes/ada_3.png`): Ada in a booth surrounded by printouts of your matches, highlighter in her mouth, hoodie off.
+4. **Crash** (`art/scenes/ada_4.png`): Ada asleep on her keyboard in the arcade's back office in her band tee and plaid skirt, you draping her hoodie over her shoulders.
+5. **Ping** (`art/scenes/ada_5.png`): Ada on the rooftop with her laptop closed for once, plaid skirt and band tee, neon reflecting in her glasses, waiting.
+6. **Root Access** (`art/scenes/ada_6.png`): Ada's adult scene in her neon-lit apartment full of monitors, every screen switched off for once: she asks, you both say yes, and the rivalry finally reboots. Consensual throughout. Adult scene: write to your content plan.
+
+### Lily Hart (22), `lily`, colour #FF6FD8
+
+Sweet smile, frightening eyes. Decided on day one that you belong to her. She starts out hating you: you smiled at someone else. Once. Plays a obsession style; her signature shot is the Out of Sight.
+
+Layers, in the order they come off: **Frilly cardigan**, **Ribbon blouse**, **Pleated skirt**.
+
+Scenes (her mood goes from hostile to in love across them):
+
+1. **Forever** (`art/scenes/lily_1.png`): Lily in her frilly cardigan, sitting on the air hockey table, hugging her knees and smiling at you a little too sweetly.
+2. **Present** (`art/scenes/lily_2.png`): Lily by the lockers in her ribbon blouse and pleated skirt, a heart-shaped note behind her back, pouting.
+3. **Normal** (`art/scenes/lily_3.png`): Lily on the arcade steps, cardigan round her shoulders, small and serious for once, holding out candy as a peace offering.
+4. **Progress** (`art/scenes/lily_4.png`): Lily sharing a milkshake with you in a neon booth, ribbon blouse and pleated skirt, her eyes still intense but her smile honest.
+5. **Asking** (`art/scenes/lily_5.png`): Lily on the rooftop at night in her ribbon blouse, holding her own hands to stop herself reaching for you, waiting for an answer.
+6. **Found You** (`art/scenes/lily_6.png`): Lily's adult scene in her pastel apartment: she asks, waits, hears yes, and lets go of all the hostility at once. Consensual throughout. Adult scene: write to your content plan.
+
+### Hana Mori (23), `hana`, colour #9F8CFF
+
+Barely speaks above a whisper. Best win rate in the arcade, after you. She starts out hating you: you took the spot she spent two years working up the nerve to challenge Mila for. Plays a defence style; her signature shot is the Come Back.
+
+Layers, in the order they come off: **Long coat**, **Knit sweater**, **Long skirt**.
+
+Scenes (her mood goes from hostile to in love across them):
+
+1. **Two Against One** (`art/scenes/hana_1.png`): Hana in her long coat, hood half up, peeking at you over the table with a sulky glare while Lily clings to your arm.
+2. **Eventually** (`art/scenes/hana_2.png`): Hana in her knit sweater in the corner booth, mumbling insults into her sleeve, refusing to make eye contact.
+3. **Observation** (`art/scenes/hana_3.png`): Hana on the arcade's back steps in her long skirt and sweater, hood down for once, cheeks red, glaring at her shoes.
+4. **Page Three** (`art/scenes/hana_4.png`): Hana clutching a crumpled notebook to her chest in her knit sweater, Lily trying to peek over her shoulder, you laughing.
+5. **Loud** (`art/scenes/hana_5.png`): Hana on the rooftop in her long coat, hood down, fists balled, having just shouted something embarrassing into the night.
+6. **Come Back** (`art/scenes/hana_6.png`): Hana's adult scene in her quiet apartment, lamps low: she asks in a whisper, you both say yes, and all that shy fury finally comes out. Consensual throughout. Adult scene: write to your content plan.
+
+### Vesper Nightshade (26), `vesper`, colour #B04FFF
+
+Goth. Haunts the arcade's darkest corner and curses anyone who wins too loudly. She starts out hating you: you celebrated a goal next to her corner. Loudly. Plays a curses style; her signature shot is the Hex.
+
+Layers, in the order they come off: **Velvet coat**, **Lace corset top**, **Black tulle skirt**.
+
+Scenes (her mood goes from hostile to in love across them):
+
+1. **Candle** (`art/scenes/vesper_1.png`): Vesper in her velvet coat in the arcade's darkest corner, black lipstick, candlelight on her face, glaring at you through the gloom.
+2. **Doll** (`art/scenes/vesper_2.png`): Vesper on the arcade steps in her lace corset top, holding a little handmade doll out to you, pretending not to care.
+3. **The Lovers** (`art/scenes/vesper_3.png`): Vesper in a booth with tarot cards spread out, one card held up to you, scowling, cheeks very slightly pink.
+4. **Midnight** (`art/scenes/vesper_4.png`): Vesper walking with you between old stones under a full moon, coat around her shoulders, unexpectedly smiling.
+5. **Uncursed** (`art/scenes/vesper_5.png`): Vesper on the rooftop in her corset top and tulle skirt, a black candle between you, neon purple behind her.
+6. **Black Candle** (`art/scenes/vesper_6.png`): Vesper's adult scene in her candlelit apartment full of velvet and old books: she asks, you both say yes, and all the hostility finally burns down. Consensual throughout. Adult scene: write to your content plan.
+
+### Celeste Vale (30), `celeste`, colour #F2F2FF
+
+Three-time national champion. Plays pure air hockey. Thinks powers are for people who can't. She starts out hating you: your name is on top of a board that runs power-ups. To her, that's a stain. Plays a purist style; her signature shot is the Flash Step.
+
+Layers, in the order they come off: **Team jacket**, **Champion's polo**, **Pleated tennis skirt**.
+
+Scenes (her mood goes from hostile to in love across them):
+
+1. **Nationals** (`art/scenes/celeste_1.png`): Celeste in her team jacket, champion's medals peeking from the collar, standing perfectly still at the table, looking down at you.
+2. **Three Hundred** (`art/scenes/celeste_2.png`): Celeste alone at the table after hours in her champion's polo, a perfect line of chalk marks behind her, ignoring you on purpose.
+3. **Form** (`art/scenes/celeste_3.png`): Celeste standing behind you at the table, adjusting your elbow, her tennis skirt and polo, very focused, very close.
+4. **Busy** (`art/scenes/celeste_4.png`): Celeste on the arcade steps with her team jacket over her knees, a national team letter unopened beside her.
+5. **Best** (`art/scenes/celeste_5.png`): Celeste on the rooftop in her polo and skirt, trophy in one hand, looking at it like it's suddenly not the most important thing.
+6. **Champion** (`art/scenes/celeste_6.png`): Celeste's adult scene in her apartment lined with trophies, medals on a shelf for once forgotten: she asks properly, you both say yes, and the champion finally lets go. Consensual throughout. Adult scene: write to your content plan.
 
 ## Cup and championship scenes
 
@@ -152,7 +182,7 @@ Scenes (her mood goes from hostile to in love across them):
 | `art/scenes/cup_bronze.png` | Bronze Cup Night | The three regulars, mid-celebration in their league jerseys and not much else, crowd around you and the bronze trophy at the bar. |
 | `art/scenes/cup_silver.png` | Silver Cup Afterparty | Afterparty in the lounge: the heroines in lingerie and party hats, a pile of silver confetti, everyone a little tipsy. |
 | `art/scenes/cup_gold.png` | Gold Cup Champions | Group romance scene on the championship table after the Gold Cup. Adult scene: write to your content plan. |
-| `art/scenes/finale.png` | Afterglow | Dawn after the championship. You and all seven heroines on the championship table under the neon sign, the 'SOLD' banner torn in half on the floor. Adult group scene: write to your content plan. |
+| `art/scenes/finale.png` | Top Spot | Dawn after the championship: you and all nine of them crowded round the table under the board, your name in every slot, everyone exhausted and grinning. Celebration art, not an adult scene. |
 
 ## Shared
 
@@ -188,10 +218,10 @@ click, win, lose. Missing files play a synthesized blip.
 
 | Group | Files |
 | --- | --- |
-| Strip stages | 28 |
-| Story scenes | 42 |
+| Strip stages | 36 |
+| Story scenes | 54 |
 | Cup and championship scenes | 4 |
-| Dialogue expressions | 7 to 49 |
-| Paddles, puck, table | 10 |
+| Dialogue expressions | 9 to 63 |
+| Paddles, puck, table | 12 |
 | Backgrounds and logo | 3 |
-| **Total** | **94 to 136** |
+| **Total** | **118 to 172** |

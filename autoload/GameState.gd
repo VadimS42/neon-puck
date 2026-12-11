@@ -122,7 +122,8 @@ func shots() -> Array:
 	for id in order():
 		if story_done(id) or unlock_all:
 			var h := heroine(id)
-			out.append({"kind": String(h.get("signature", "")), "name": String(h.get("signature_name", "")), "from": id})
+			# Your version of her power (the twins teach you Repel).
+			out.append({"kind": String(h.get("player_power", h.get("signature", ""))), "name": String(h.get("player_power_name", h.get("signature_name", ""))), "from": id})
 	return out
 
 
@@ -335,7 +336,7 @@ func finale_open() -> bool:
 
 
 func max_level() -> int:
-	return int(prog.get("level_xp", {}).get("max_level", 15))
+	return int(prog.get("level_xp", {}).get("max_level", 20))
 
 
 ## XP needed to go from level `lv` to `lv + 1`.

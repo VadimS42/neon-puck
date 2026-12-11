@@ -51,6 +51,14 @@ const STICKY_FLING := 750.0
 const BURNOUT_SHRINK := 0.6
 const BURNOUT_GROW := 1.45
 const BURNOUT_TIME := 6.0
+## Powers that act the moment the meter is spent (no shot to aim).
+const INSTANT_KINDS := ["burnout", "swerve", "vanish", "recall", "repel", "twins", "hex", "intercept"]
+const HEX_TIME := 3.0
+const INTERCEPT_TIME := 2.5
+const VANISH_TIME := 2.5
+const REPEL_TIME := 3.0
+const REPEL_R := 170.0
+const DECOY_LIFE := 4.0
 
 
 class Paddle:
@@ -78,6 +86,15 @@ class Paddle:
 	var power_mult := 1.0
 	## Gear: multiplies the speed (and cap) of your power shot.
 	var smash_mult := 1.0
+	## Who a hit counts for (heat, last hitter). Same as side, except for
+	## the shy girl's match, where the yandere's paddle on YOUR half plays
+	## for her.
+	var team := 0
+	## Seconds the paddle is knocked out of control (Power Strike, Shoulder
+	## Check): it slides with `vel` and ignores its target.
+	var stun := 0.0
+	## Twins: which twin power fires next.
+	var twin_flip := false
 
 
 var puck_pos := Vector2(W * 0.5, H * 0.5)
@@ -115,18 +132,65 @@ var burnout_left := 0.0
 var burnout_side := -1
 ## The largest puck speed reached this rally (for the "fast goal" bonus).
 var rally_hits := 0
+## Extra paddles: the second twin (side 1), or the yandere's paddle on your
+## half in the shy girl's matches (side 0 bounds, team 1).
+var extras: Array = []
+## Passives (set per heroine by MatchRules).
+var knockback_from := -1   # Shoulder Check: her passes knock your paddle back
+var drunk := false         # Tipsy: your paddle sways and responds late
+var clingy := false        # Clingy: the puck drifts toward her paddle on her half
+## Actives in play.
+var vanish_left := 0.0     # Out of Sight: the puck is invisible
+var vanish_side := -1
+var repel_left := [0.0, 0.0]
+var repel_pad: Array = [null, null]
+var her_magnet_left := 0.0
+var her_magnet_pad: Paddle
+var recall_side := -1      # Come Back: the puck homes to this side's paddle
+var recall_left := 0.0
+var her_hold := 0.0        # seconds left before she fires a held puck
+var her_hold_pad: Paddle
+var swerve_window := 0.0   # Last Round: your Space press also swerves the puck
+## Ghost Pucks: decoys that look like the puck; they never score.
+var decoys: Array = []
+var decoy_owner := -1
+var decoy_pending := -1    # the side whose next hit spawns them
+var ai_fooled := -1        # which decoy her brain is chasing (your Ghost Pucks)
+## Hex: seconds this team's paddles are slowed. Flash Step: seconds this
+## side's paddle snaps behind the puck on its own half.
+var hex_left := [0.0, 0.0]
+var intercept_left := [0.0, 0.0]
+var drain := false         # Withering: your Heat drains while the puck is on her half
 
 
 func _init() -> void:
 	for s in 2:
 		var p := Paddle.new()
 		p.side = s
+		p.team = s
 		paddles.append(p)
 	reset_positions(0)
 
 
 func paddle(side: int) -> Paddle:
 	return paddles[side]
+
+
+## Every paddle on the table, extras included.
+func all_paddles() -> Array:
+	return paddles + extras
+
+
+## A small extra paddle. side = which half it lives on, team = who it plays for.
+func add_extra(side: int, team: int, radius: float) -> Paddle:
+	var p := Paddle.new()
+	p.side = side
+	p.team = team
+	p.radius = radius
+	p.pos = Vector2(W - 90, H * 0.75) if side == 1 else Vector2(W * 0.3, H * 0.2)
+	p.target = p.pos
+	extras.append(p)
+	return p
 
 
 ## Puts both paddles at home and the puck in front of `serve_side`.
@@ -139,6 +203,16 @@ func reset_positions(serve_side: int) -> void:
 	b.target = b.pos
 	a.vel = Vector2.ZERO
 	b.vel = Vector2.ZERO
+	for e: Paddle in extras:
+		e.vel = Vector2.ZERO
+		if e.side == 1:
+			# The twins start one in each lane.
+			b.pos.y = H * 0.3
+			b.target = b.pos
+			e.pos = Vector2(W - 90, H * 0.7)
+		else:
+			e.pos = Vector2(W * 0.33, H * 0.5)
+		e.target = e.pos
 	place_puck(serve_side)
 
 
@@ -154,22 +228,89 @@ func place_puck(serve_side: int) -> void:
 	rally_hits = 0
 	magnet_hold = false
 	stutter_state = 0
+	her_hold = 0.0
+	recall_side = -1
+	decoys.clear()
+	ai_fooled = -1
 
 
 ## Spends a full meter: the side's next hit becomes its power shot.
 func arm(side: int) -> bool:
 	var p: Paddle = paddles[side]
-	if p.heat < HEAT_MAX or p.armed:
+	if p.heat < HEAT_MAX or p.armed or p.power_kind == "none":
 		return false
 	p.heat = 0.0
-	if p.power_kind == "burnout":
-		# Instant: no shot to aim, the goals change right away.
-		start_burnout(side)
-		events.append({"kind": "armed", "side": side, "power": "burnout"})
+	if p.power_kind in INSTANT_KINDS:
+		_instant(side, p)
 		return true
 	p.armed = true
 	events.append({"kind": "armed", "side": side, "power": p.power_kind})
 	return true
+
+
+## Powers that happen the moment they're used.
+func _instant(side: int, p: Paddle) -> void:
+	var kind := p.power_kind
+	match kind:
+		"burnout":
+			start_burnout(side)
+		"swerve":
+			swerve(side)
+			if side == 1:
+				swerve_window = 5.0
+		"vanish":
+			vanish_left = VANISH_TIME
+			vanish_side = side
+		"recall":
+			recall_side = side
+			recall_left = 1.6
+			magnet_hold = false
+		"hex":
+			hex_left[1 - side] = HEX_TIME
+		"intercept":
+			intercept_left[side] = INTERCEPT_TIME
+		"repel":
+			repel_left[side] = REPEL_TIME
+			repel_pad[side] = p
+		"twins":
+			# The twins share one meter and take turns: Pull, then Push.
+			p.twin_flip = not p.twin_flip
+			if p.twin_flip:
+				kind = "twin_pull"
+				her_magnet_left = 2.5
+				her_magnet_pad = p
+			else:
+				kind = "twin_push"
+				repel_left[side] = REPEL_TIME
+				repel_pad[side] = extras[0] if not extras.is_empty() else p
+	events.append({"kind": "armed", "side": side, "power": kind, "instant": true})
+
+
+## Last Round: the puck turns and heads for the middle of the other goal.
+func swerve(side: int) -> void:
+	if magnet_hold or her_hold > 0.0:
+		return
+	var goal := Vector2(W + 20.0, H * 0.5) if side == 0 else Vector2(-20.0, H * 0.5)
+	var sp := maxf(puck_vel.length(), 950.0)
+	puck_vel = (goal - puck_pos).normalized() * minf(sp, puck_cap)
+	powered = side
+	power_kind = "swerve"
+	events.append({"kind": "swerve", "side": side})
+
+
+## What `side`'s brain sees: the real puck, or a Ghost Puck it was fooled by.
+func ai_view(side: int) -> Array:
+	if decoy_owner >= 0 and decoy_owner != side and ai_fooled >= 0 and ai_fooled < decoys.size():
+		var d: Dictionary = decoys[ai_fooled]
+		return [d.pos, d.vel]
+	return [puck_pos, puck_vel]
+
+
+## True when `side`'s brain can't see the puck (Phantom, or your Out of Sight).
+func hidden_from(side: int) -> bool:
+	if phantom_hidden() and powered != side:
+		return true
+	return vanish_left > 0.0 and vanish_side != side
 
 
 ## Before the puck is live (countdown, pause after a goal): paddles move,
@@ -183,7 +324,7 @@ func step_frozen(dt: float) -> void:
 
 
 func _separate() -> void:
-	for p: Paddle in paddles:
+	for p: Paddle in all_paddles():
 		var d := puck_pos - p.pos
 		var dist := d.length()
 		var min_d: float = PUCK_R + p.radius
@@ -268,6 +409,37 @@ func step(dt: float) -> void:
 		sticky_left -= dt
 		if sticky_left <= 0.0:
 			release_magnet()
+	for sd in 2:
+		if repel_left[sd] > 0.0:
+			repel_left[sd] -= dt
+		if hex_left[sd] > 0.0:
+			hex_left[sd] -= dt
+		if intercept_left[sd] > 0.0:
+			intercept_left[sd] -= dt
+	if drain and paused <= 0.0 and puck_pos.x > W * 0.5:
+		var me0: Paddle = paddles[0]
+		me0.heat = maxf(0.0, me0.heat - 4.0 * dt)
+	if vanish_left > 0.0:
+		vanish_left -= dt
+	if swerve_window > 0.0:
+		swerve_window -= dt
+	if her_magnet_left > 0.0:
+		her_magnet_left -= dt
+	if recall_left > 0.0:
+		recall_left -= dt
+		if recall_left <= 0.0:
+			recall_side = -1
+	for i in range(decoys.size() - 1, -1, -1):
+		var dc: Dictionary = decoys[i]
+		dc.life -= dt * ws
+		if dc.hit_t > 0.0:
+			dc.hit_t -= dt * ws
+			if dc.hit_t <= 0.0:
+				dc.life = 0.0
+		if dc.life <= 0.0:
+			decoys.remove_at(i)
+	if decoys.is_empty():
+		ai_fooled = -1
 	if burnout_left > 0.0:
 		burnout_left -= dt
 		if burnout_left <= 0.0:
@@ -302,20 +474,49 @@ func _bounds(p: Paddle) -> Rect2:
 
 
 func _move_paddles(real_h: float, ws: float = 1.0) -> void:
-	for p: Paddle in paddles:
+	for p: Paddle in all_paddles():
 		# Your paddle ignores slow-time; hers slows with the world.
-		var h := real_h if p.side == 0 else real_h * ws
+		var h := real_h if p.team == 0 else real_h * ws
 		var b := _bounds(p)
-		var want := Vector2(clampf(p.target.x, b.position.x, b.end.x), clampf(p.target.y, b.position.y, b.end.y))
+		if p.stun > 0.0:
+			# Knocked: slide, slow down, no control.
+			p.stun -= h
+			p.vel *= maxf(0.0, 1.0 - 5.0 * h)
+			var np := p.pos + p.vel * h
+			var cp := Vector2(clampf(np.x, b.position.x, b.end.x), clampf(np.y, b.position.y, b.end.y))
+			if cp.x != np.x:
+				p.vel.x = -p.vel.x * 0.4
+			if cp.y != np.y:
+				p.vel.y = -p.vel.y * 0.4
+			p.pos = cp
+			p.hit_cool = maxf(0.0, p.hit_cool - h)
+			continue
+		var tgt := p.target
+		var accel_cap: float = p.max_accel
+		var top_speed: float = p.max_speed
+		if hex_left[p.team] > 0.0:
+			# Hex: heavy, slow paddle.
+			top_speed *= 0.45
+			accel_cap *= 0.35
+		if p == paddles[p.side] and p.side == p.team and intercept_left[p.side] > 0.0 and paused <= 0.0 and (puck_pos.x < W * 0.5) == (p.side == 0):
+			# Flash Step: snap behind the puck, lined up on the other goal.
+			tgt = _intercept_target(p)
+			top_speed = maxf(top_speed, 4200.0)
+			accel_cap = maxf(accel_cap, 90000.0)
+		if drunk and p == paddles[0]:
+			# Tipsy: your paddle sways off your aim and answers late.
+			tgt += Vector2(sin(time * 1.7) * 30.0, cos(time * 1.3) * 24.0)
+			accel_cap = minf(accel_cap, 7000.0)
+		var want := Vector2(clampf(tgt.x, b.position.x, b.end.x), clampf(tgt.y, b.position.y, b.end.y))
 		var d := want - p.pos
 		var dist := d.length()
 		# Arrive: fastest speed that can still stop on the target.
-		var top := minf(p.max_speed, sqrt(2.0 * p.max_accel * dist) + 1.0)
+		var top := minf(top_speed, sqrt(2.0 * accel_cap * dist) + 1.0)
 		var desired := d / dist * top if dist > 0.5 else Vector2.ZERO
 		if dist / h < top:
 			desired = d / h
 		var dv := desired - p.vel
-		var max_dv: float = p.max_accel * h
+		var max_dv: float = accel_cap * h
 		if dv.length() > max_dv:
 			dv = dv.normalized() * max_dv
 		p.vel += dv
@@ -329,6 +530,15 @@ func _move_paddles(real_h: float, ws: float = 1.0) -> void:
 		p.hit_cool = maxf(0.0, p.hit_cool - h)
 
 
+func _intercept_target(p: Paddle) -> Vector2:
+	var goal := Vector2(W + 20.0, H * 0.5) if p.side == 0 else Vector2(-20.0, H * 0.5)
+	var dir := (goal - puck_pos).normalized()
+	var behind := puck_pos - dir * (p.radius + PUCK_R + 10.0)
+	if p.pos.distance_to(behind) < 18.0:
+		return puck_pos + dir * 70.0
+	return behind
+
+
 ## Returns true when a goal ended the rally.
 func _move_puck(h: float) -> bool:
 	if magnet_hold:
@@ -337,6 +547,9 @@ func _move_puck(h: float) -> bool:
 		puck_vel = me.vel
 		puck_pos.y = clampf(puck_pos.y, PUCK_R, H - PUCK_R)
 		puck_pos.x = clampf(puck_pos.x, PUCK_R, W * 0.5 + PUCK_R)
+		return false
+	if her_hold > 0.0 and her_hold_pad != null:
+		_ride_her_hold(h)
 		return false
 	if magnet_left > 0.0 and puck_pos.x < W * 0.5 + 40.0:
 		_magnet_pull(h)
@@ -356,7 +569,7 @@ func _move_puck(h: float) -> bool:
 				puck_vel = stutter_vel.limit_length(puck_cap)
 			else:
 				_collide_walls()
-				for p: Paddle in paddles:
+				for p: Paddle in all_paddles():
 					_collide_paddle(p)
 				return false
 	if powered >= 0 and power_kind == "knuckle":
@@ -372,10 +585,12 @@ func _move_puck(h: float) -> bool:
 			puck_vel = puck_vel / sp * minf(sp + SLING_ACCEL * h, puck_cap)
 	else:
 		puck_vel *= maxf(0.0, 1.0 - FRICTION * h)
+	_power_fields(h)
 	puck_pos += puck_vel * h
 	_collide_walls()
-	for p: Paddle in paddles:
+	for p: Paddle in all_paddles():
 		_collide_paddle(p)
+	_move_decoys(h)
 	if puck_vel.length() > puck_cap:
 		puck_vel = puck_vel.normalized() * puck_cap
 	if puck_pos.x < -PUCK_R:
@@ -385,6 +600,137 @@ func _move_puck(h: float) -> bool:
 		_goal(0)
 		return true
 	return false
+
+
+## The puck rides her paddle (Come Back, the twins' Pull), then she fires it.
+func _ride_her_hold(h: float) -> void:
+	var hp := her_hold_pad
+	var dir := -1.0 if hp.side == 1 else 1.0
+	puck_pos = hp.pos + Vector2(dir * (hp.radius + PUCK_R + 1.0), 0.0)
+	puck_pos.y = clampf(puck_pos.y, PUCK_R, H - PUCK_R)
+	puck_vel = hp.vel
+	her_hold -= h
+	if her_hold > 0.0:
+		return
+	her_hold = 0.0
+	var owner: Paddle = paddles[hp.team]
+	var aim := owner.power_aim
+	var goal_x := -20.0 if hp.team == 1 else W + 20.0
+	if aim == Vector2.ZERO or signf(aim.x - puck_pos.x) != signf(goal_x - puck_pos.x):
+		aim = Vector2(goal_x, H * 0.5 + (H * 0.5 - hp.pos.y) * 0.3)
+	puck_vel = (aim - puck_pos).normalized() * 1150.0
+	powered = hp.team
+	power_kind = "recall"
+	last_hitter = hp.team
+	bounces_since_hit = 0
+	events.append({"kind": "power_shot", "side": hp.team, "power": "recall"})
+
+
+## Fields that bend the puck: Come Back homing, the twins' Pull and Push
+## (and your Repel), and the yandere's Clingy drift.
+func _power_fields(h: float) -> void:
+	if recall_side >= 0:
+		var rp: Paddle = paddles[recall_side]
+		var d := rp.pos - puck_pos
+		var dist := d.length()
+		if dist < rp.radius + PUCK_R + 10.0:
+			_recall_arrive(rp)
+		elif dist > 0.01:
+			puck_vel = puck_vel.lerp(d / dist * 1150.0, minf(1.0, 7.0 * h))
+	if her_magnet_left > 0.0 and her_magnet_pad != null and puck_pos.x > W * 0.5 - 40.0:
+		var mp := her_magnet_pad
+		var d2 := mp.pos - puck_pos
+		var dist2 := d2.length()
+		if dist2 < mp.radius + PUCK_R + 10.0 and (puck_vel - mp.vel).length() < 950.0:
+			if powered == 0:
+				events.append({"kind": "power_saved", "side": 1, "power": power_kind})
+			_clear_power()
+			her_magnet_left = 0.0
+			her_hold = 0.6
+			her_hold_pad = mp
+			last_hitter = 1
+		elif dist2 > 0.01:
+			var toward := d2 / dist2
+			puck_vel += toward * MAGNET_ACCEL * h
+			var along := puck_vel.dot(toward)
+			puck_vel = toward * along + (puck_vel - toward * along) * maxf(0.0, 1.0 - 4.0 * h)
+	for sd in 2:
+		if repel_left[sd] <= 0.0 or repel_pad[sd] == null:
+			continue
+		var pad: Paddle = repel_pad[sd]
+		var d3 := puck_pos - pad.pos
+		var dist3 := d3.length()
+		if dist3 < REPEL_R and dist3 > 0.01:
+			var push := d3 / dist3
+			# Always push toward the other side's half, never into your own goal.
+			if (sd == 0 and push.x < 0.2) or (sd == 1 and push.x > -0.2):
+				push = (push + Vector2(0.9 if sd == 0 else -0.9, 0.0)).normalized()
+			puck_vel += push * (3000.0 + 9000.0 * (1.0 - dist3 / REPEL_R)) * h
+	if clingy and puck_pos.x > W * 0.5 and powered != 1:
+		var d4: Vector2 = paddles[1].pos - puck_pos
+		if d4.length() > 1.0:
+			puck_vel += d4.normalized() * 520.0 * h
+
+
+func _recall_arrive(rp: Paddle) -> void:
+	recall_side = -1
+	recall_left = 0.0
+	if rp.side == 0:
+		_catch()
+		_hold_fling = STICKY_FLING * 1.4
+		sticky_left = 3.0
+	else:
+		if powered == 0:
+			events.append({"kind": "power_saved", "side": 1, "power": power_kind})
+		_clear_power()
+		her_hold = 0.5
+		her_hold_pad = rp
+		last_hitter = 1
+
+
+func _clear_power() -> void:
+	powered = -1
+	power_kind = ""
+	hook_time = 0.0
+	puck_cap = PUCK_MAX
+	bounces_since_hit = 0
+
+
+## Ghost Pucks glide, bounce off the side walls, vanish at the goal lines
+## (they never score) and fade right after a paddle touches them.
+func _move_decoys(h: float) -> void:
+	for dc: Dictionary in decoys:
+		if dc.life <= 0.0:
+			continue
+		dc.vel *= maxf(0.0, 1.0 - FRICTION * h)
+		dc.pos += dc.vel * h
+		if dc.pos.y < PUCK_R:
+			dc.pos.y = PUCK_R
+			dc.vel.y = absf(dc.vel.y)
+		elif dc.pos.y > H - PUCK_R:
+			dc.pos.y = H - PUCK_R
+			dc.vel.y = -absf(dc.vel.y)
+		if dc.pos.x < PUCK_R or dc.pos.x > W - PUCK_R:
+			if _in_mouth(dc.pos.y, 0 if dc.pos.x < W * 0.5 else 1):
+				dc.life = 0.0
+				continue
+			dc.pos.x = clampf(dc.pos.x, PUCK_R, W - PUCK_R)
+			dc.vel.x = -dc.vel.x
+		for p: Paddle in all_paddles():
+			if p.team == decoy_owner:
+				continue
+			var d: Vector2 = dc.pos - p.pos
+			var dist := d.length()
+			var min_d: float = PUCK_R + p.radius
+			if dist < min_d and dist > 0.001:
+				var n := d / dist
+				dc.pos = p.pos + n * min_d
+				var vn: float = (dc.vel - p.vel).dot(n)
+				if vn < 0.0:
+					dc.vel -= (1.0 + PADDLE_E) * vn * n
+				if dc.hit_t <= 0.0:
+					dc.hit_t = 0.25
+					events.append({"kind": "decoy_pop"})
 
 
 ## Pulls the puck toward your paddle; close and slow enough, it sticks.
@@ -487,9 +833,12 @@ func _collide_paddle(p: Paddle) -> void:
 	var min_d: float = PUCK_R + p.radius
 	if dist >= min_d or dist < 0.001:
 		return
+	# A knocked paddle has lost control: the puck slips past it.
+	if p.stun > 0.0:
+		return
 	# Sticky catches anything slower than a power shot; a really hot puck
 	# just bounces off (it's the starter power, not a magnet).
-	if p.side == 0 and sticky_left > 0.0 and not magnet_hold and (puck_vel - p.vel).length() < 1300.0:
+	if p == paddles[0] and sticky_left > 0.0 and not magnet_hold and (puck_vel - p.vel).length() < 1300.0:
 		_catch()
 		if sticky_left < 2.5:
 			sticky_left = 2.5
@@ -507,6 +856,22 @@ func _collide_paddle(p: Paddle) -> void:
 	if p.hit_cool > 0.0:
 		return
 	p.hit_cool = 0.1
+	# Power Strike: the paddle in the way is blown back and the puck keeps
+	# almost all of its line.
+	if powered >= 0 and power_kind == "powerstrike" and p.team != powered and before.length() > 300.0:
+		p.stun = 0.55
+		p.vel = before.normalized() * 2000.0
+		puck_vel = (before.normalized().lerp(puck_vel.normalized(), 0.3)).normalized() * before.length() * 0.75
+		p.hit_cool = 0.4
+		events.append({"kind": "knocked", "side": p.team, "strong": true})
+		return
+	# Shoulder Check: returning her passes jars your paddle back.
+	if knockback_from >= 0 and p.team != knockback_from and last_hitter == knockback_from and before.length() > 350.0:
+		_on_hit(p, before)
+		p.stun = 0.1
+		p.vel = -n * minf(650.0, before.length() * 0.5)
+		events.append({"kind": "knocked", "side": p.team, "strong": false})
+		return
 	_on_hit(p, before)
 
 
@@ -536,8 +901,9 @@ func _unpin(p: Paddle, min_d: float) -> void:
 			puck_vel.y = sy * maxf(absf(puck_vel.y), p.vel.length() + 300.0)
 
 
-func _on_hit(p: Paddle, before: Vector2) -> void:
-	var opp: Paddle = paddles[1 - p.side]
+func _on_hit(hitter: Paddle, before: Vector2) -> void:
+	# A hit counts for the paddle's team (the twins share one meter).
+	var p: Paddle = paddles[hitter.team]
 	# Stopping the other side's power shot.
 	if powered >= 0 and powered != p.side:
 		events.append({"kind": "power_saved", "side": p.side, "power": power_kind})
@@ -565,7 +931,6 @@ func _on_hit(p: Paddle, before: Vector2) -> void:
 	events.append({"kind": "hit", "side": p.side, "speed": speed})
 	if not was_full and p.heat >= HEAT_MAX:
 		events.append({"kind": "heat_full", "side": p.side})
-	var _unused := opp
 
 
 func _launch_power(p: Paddle) -> void:
@@ -595,6 +960,17 @@ func _launch_power(p: Paddle) -> void:
 			puck_vel = (p.power_aim - puck_pos).normalized() * 1180.0 * k
 		"phantom":
 			puck_vel = (p.power_aim - puck_pos).normalized() * 1250.0 * k
+		"powerstrike":
+			puck_vel = (p.power_aim - puck_pos).normalized() * 1300.0 * k
+		"decoy":
+			var v := (p.power_aim - puck_pos).normalized() * 1250.0 * k
+			puck_vel = v
+			decoys.clear()
+			for a: float in [-0.32, 0.3]:
+				decoys.append({"pos": puck_pos, "vel": v.rotated(a) * 0.97, "life": DECOY_LIFE, "hit_t": 0.0})
+			decoy_owner = p.side
+			# Your Ghost Pucks: her eyes lock onto one of the three.
+			ai_fooled = (int(time * 7.0) % 3) - 1 if p.side == 0 else -1
 		"hook":
 			# Leaves at an angle off the goal line and bends back into the
 			# mouth on a constant-curvature arc.

@@ -60,7 +60,7 @@ func _ready() -> void:
 	var fs: Dictionary = GameState.finale().get("scene", {})
 	if not fs.is_empty():
 		var okf := GameState.scene_unlocked(String(fs.get("id", "")))
-		var bf := UI.button(String(fs.get("title", "")) if okf else "Win the championship", func(): main.open_scene("sable", fs), 16, UI.PINK if okf else UI.LINE)
+		var bf := UI.button(String(fs.get("title", "")) if okf else "Win the championship", func(): main.open_scene("mila", fs), 16, UI.PINK if okf else UI.LINE)
 		bf.custom_minimum_size = Vector2(220, 90)
 		bf.disabled = not okf
 		crow.add_child(bf)

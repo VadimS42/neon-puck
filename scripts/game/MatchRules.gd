@@ -36,6 +36,14 @@ var ctx: Dictionary = {}
 ## Cup rounds make her sharper: + this fraction of speed, faster reactions.
 var boost := 0.0
 var _comeback_ready := false
+## Her passive (heroines.json "passive"): knockback, twins, drunk, flicker,
+## clingy, shadow, or "".
+var passive := ""
+## The twins: the second twin's paddle and brain.
+var twin: PuckSim.Paddle = null
+var twin_brain: AIBrain = null
+## The shy girl's matches: the yandere's paddle on your half.
+var shadow: PuckSim.Paddle = null
 
 
 ## The GameState autoload, looked up at run time so the headless test can
@@ -58,9 +66,36 @@ func setup(id: String, mi: int, context: Dictionary = {}) -> void:
 	brain.side = 1
 	brain.setup(hash(id) + mi * 7919)
 	gs.apply_player(sim.paddle(0))
-	sim.paddle(1).heat_mult = 0.6
+	sim.paddle(1).heat_mult = 0.6 * float(h.get("stats", {}).get("heat", 1.0))
 	_apply_powerups(ctx.get("powerups", []))
+	passive = String(h.get("passive", ""))
+	_setup_passive()
 	apply_her(0)
+
+
+func _setup_passive() -> void:
+	match passive:
+		"knockback":
+			sim.knockback_from = 1
+		"drunk":
+			sim.drunk = true
+		"clingy":
+			sim.clingy = true
+		"drain":
+			sim.drain = true
+		"twins":
+			twin = sim.add_extra(1, 1, 30.0)
+			twin_brain = AIBrain.new()
+			twin_brain.side = 1
+			twin_brain.setup(hash(heroine_id) + 31)
+			twin_brain.pad_override = twin
+			twin_brain.lane = 1
+			brain.lane = -1
+		"shadow":
+			shadow = sim.add_extra(0, 1, 28.0)
+			shadow.power_mult = 0.6
+			shadow.max_speed = 900.0
+			shadow.max_accel = 3200.0
 
 
 func has_powerup(pid: String) -> bool:
@@ -92,11 +127,25 @@ func _apply_powerups(ids: Array) -> void:
 ## Her paddle and brain with `layers` layers off, plus any cup boost.
 func apply_her(layers: int) -> void:
 	gs.apply_opponent(heroine_id, match_index, layers, brain, sim.paddle(1))
+	# The champion plays straight until her last story match (and the
+	# championship): no power at all before that.
+	var h: Dictionary = gs.heroine(heroine_id)
+	if h.has("power_from_match") and match_index < int(h["power_from_match"]) and String(ctx.get("mode", "")) != "finale":
+		sim.paddle(1).power_kind = "none"
 	if boost > 0.0:
 		var her: PuckSim.Paddle = sim.paddle(1)
 		her.max_speed *= 1.0 + boost
 		her.max_accel *= 1.0 + boost
 		brain.reaction = maxf(0.04, brain.reaction - boost * 0.15)
+	if twin != null:
+		# Two small paddles instead of one big one.
+		var her2: PuckSim.Paddle = sim.paddle(1)
+		her2.radius *= 0.74
+		twin.radius = her2.radius
+		twin.max_speed = her2.max_speed
+		twin.max_accel = her2.max_accel
+		for k in ["reaction", "anticipation", "aim_spread", "bank_pref", "aggression"]:
+			twin_brain.set(k, brain.get(k))
 
 
 func step(dt: float) -> void:
@@ -104,6 +153,10 @@ func step(dt: float) -> void:
 		return
 	# Her brain runs on world time, so slow-time slows her thinking too.
 	brain.think(sim, dt * sim.world_scale())
+	if twin_brain != null:
+		twin_brain.think(sim, dt * sim.world_scale())
+	if shadow != null:
+		_drive_shadow()
 	_aim_player_signature()
 	sim.step(dt)
 	for e in sim.events:
@@ -118,11 +171,18 @@ func use_power() -> bool:
 	if over:
 		return false
 	var me: PuckSim.Paddle = sim.paddle(0)
+	# Last Round: for a few seconds after she uses it, your Space press
+	# swerves the puck into YOUR goal instead.
+	if sim.swerve_window > 0.0:
+		sim.swerve_window = 0.0
+		sim.swerve(1)
+		return true
+	# Anything held on your paddle (Sticky, Magnet, Come Back) launches.
+	if sim.magnet_hold:
+		sim.release_magnet()
+		return true
 	match me.power_kind:
 		"sticky":
-			if sim.magnet_hold:
-				sim.release_magnet()
-				return true
 			if sim.sticky_left > 0.0 or me.heat < STICKY_COST:
 				return false
 			me.heat -= STICKY_COST
@@ -203,7 +263,7 @@ func _hit_composure(dmg: int) -> void:
 ## far wall so it has room to bank.
 func _aim_player_signature() -> void:
 	var me: PuckSim.Paddle = sim.paddle(0)
-	if me.power_kind in ["smash", "magnet", "slowmo", "sticky", "burnout"]:
+	if me.power_kind in ["smash", "magnet", "slowmo", "sticky"] or me.power_kind in PuckSim.INSTANT_KINDS:
 		return
 	var H := PuckSim.H
 	var R := PuckSim.PUCK_R
@@ -211,3 +271,22 @@ func _aim_player_signature() -> void:
 	if me.power_kind == "ricochet":
 		aim.y = 2.0 * R - aim.y if sim.puck_pos.y > H * 0.5 else 2.0 * (H - R) - aim.y
 	me.power_aim = aim
+
+
+## Hana's matches: Lily plays on YOUR half and tries to knock the puck into
+## your own goal. She is slower than you, so you can shove past her.
+func _drive_shadow() -> void:
+	var W := PuckSim.W
+	var H := PuckSim.H
+	var pp := sim.puck_pos
+	if sim.paused > 0.0 or sim.last_hitter < 0 or pp.x > W * 0.5 + 20.0 or pp.x < 170.0:
+		shadow.target = Vector2(W * 0.4, H * 0.5 + sin(sim.time * 0.9) * 150.0)
+		return
+	var goal := Vector2(-20.0, H * 0.5)
+	var dir := (goal - pp).normalized()
+	var contact: float = shadow.radius + PuckSim.PUCK_R
+	var behind := pp - dir * (contact + 12.0)
+	if shadow.pos.distance_to(behind) < 22.0:
+		shadow.target = pp + dir * 70.0
+	else:
+		shadow.target = behind

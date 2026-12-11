@@ -140,7 +140,7 @@ func _card(row: HBoxContainer, id: String) -> Button:
 			v.add_child(lk2)
 			v.add_child(UI.label("%d XP to go (pickups, cups)" % _xp_until(need), 13, UI.INK_SOFT))
 	else:
-		v.add_child(UI.label("Won over! %s learned." % String(h.get("signature_name", "")), 15, UI.GOOD))
+		v.add_child(UI.label("Won over! %s learned." % String(h.get("player_power_name", h.get("signature_name", ""))), 15, UI.GOOD))
 	if wins > 0:
 		var rr := HBoxContainer.new()
 		rr.add_theme_constant_override("separation", 4)
@@ -179,10 +179,14 @@ func _xp_until(lv: int) -> int:
 
 
 func _shot_picker() -> void:
+	# Thirteen powers don't fit in one row: it scrolls sideways.
+	var sc := ScrollContainer.new()
+	sc.position = Vector2(40, 728)
+	sc.size = Vector2(1120, 58)
+	sc.vertical_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	add_child(sc)
 	var row := HBoxContainer.new()
-	row.position = Vector2(40, 735)
-	row.add_theme_constant_override("separation", 10)
-	add_child(row)
+	sc.add_child(row)
 	row.add_theme_constant_override("separation", 6)
 	row.add_child(UI.label("Power shot:", 16, UI.INK_SOFT))
 	var learned := {}
@@ -193,7 +197,7 @@ func _shot_picker() -> void:
 		all.append({"kind": String(pw["kind"]), "name": String(pw["name"]), "from": "", "level": int(pw["level"])})
 	for id in GameState.order():
 		var h := GameState.heroine(id)
-		all.append({"kind": String(h.get("signature", "")), "name": String(h.get("signature_name", "")), "from": id})
+		all.append({"kind": String(h.get("player_power", h.get("signature", ""))), "name": String(h.get("player_power_name", h.get("signature_name", ""))), "from": id})
 	for sh in all:
 		var kind: String = sh["kind"]
 		var ok := learned.has(kind)

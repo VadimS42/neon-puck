@@ -123,7 +123,10 @@ static func hcolor(id: String) -> Color:
 
 
 static func first_name(id: String) -> String:
-	return String(GameState.heroine(id).get("name", id)).split(" ")[0]
+	var h := GameState.heroine(id)
+	if h.has("short_name"):
+		return String(h["short_name"])
+	return String(h.get("name", id)).split(" ")[0]
 
 
 ## Your level, XP to the next level and tips, for the top of hub screens.

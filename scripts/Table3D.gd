@@ -45,6 +45,14 @@ var _gw0 := 0.0
 var t := 0.0
 var _cam_tw: Tween
 var _her_col := Color.WHITE
+## Extra paddles (the second twin, Lily on your half): [root, halo] each.
+var extra_nodes: Array = []
+## Ghost Pucks: drawn exactly like the real puck.
+var decoy_meshes: Array = []
+## Field rings: [your Repel, her Push, her Pull].
+var field_rings: Array = []
+var _flick := 0.0
+var _ptex: Texture2D
 
 
 func _ready() -> void:
@@ -293,8 +301,48 @@ func _disc(radius: float, height: float, m: Material, parent: Node) -> MeshInsta
 	return mi
 
 
+func _make_paddle(col: Color, gold_halo: bool) -> Array:
+	var root := Node3D.new()
+	vp.add_child(root)
+	var base := _disc(1.0, 0.03, _mat(col.darkened(0.45)), root)
+	base.position.y = 0.015
+	var top := MeshInstance3D.new()
+	var qm := PlaneMesh.new()
+	qm.size = Vector2(2.0, 2.0)
+	top.mesh = qm
+	var top_m := _mat(col, 1.7, _ptex)
+	top_m.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA_SCISSOR
+	top.material_override = top_m
+	top.position.y = 0.031
+	root.add_child(top)
+	var knob := _disc(0.38, 0.07, _mat(col.lightened(0.3), 1.3), root)
+	knob.position.y = 0.065
+	var halo_m := _mat(UI.GOLD if gold_halo else col, 2.5, null, true)
+	halo_m.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+	halo_m.albedo_color.a = 0.35
+	var halo := _disc(1.4, 0.004, halo_m, root)
+	halo.position.y = 0.003
+	halo.visible = false
+	return [root, halo]
+
+
+func _ring(col: Color) -> MeshInstance3D:
+	var mi := MeshInstance3D.new()
+	var tor := TorusMesh.new()
+	tor.inner_radius = 0.95
+	tor.outer_radius = 1.0
+	mi.mesh = tor
+	var m := _mat(col, 2.5, null, true)
+	m.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+	mi.material_override = m
+	mi.visible = false
+	vp.add_child(mi)
+	return mi
+
+
 func _build_pieces() -> void:
 	var ptex := ArtAssets.tex3d("paddle_top")
+	_ptex = ptex
 	for side in 2:
 		var col := UI.CYAN if side == 0 else _her_col
 		var root := Node3D.new()
@@ -329,6 +377,11 @@ func _build_pieces() -> void:
 	puck_mat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
 	puck = _disc(pr, 0.012, puck_mat, holder)
 	puck.position.y = 0.006
+	for i in 2:
+		var dm := _disc(pr, 0.012, puck_mat, vp)
+		dm.visible = false
+		decoy_meshes.append(dm)
+	field_rings = [_ring(UI.CYAN), _ring(_her_col), _ring(_her_col.lightened(0.3))]
 	for i in 10:
 		var tm := _mat(Color(1, 1, 1, 0.0), 1.5, null, true)
 		tm.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
@@ -367,16 +420,29 @@ func _process(d: float) -> void:
 		if p.armed:
 			var pulse := 1.0 + 0.12 * sin(t * 14.0)
 			halo.scale = Vector3(pulse, 1, pulse)
-	# Puck: colour shows whose power shot is flying; Phantom fades it out.
-	var hidden := sim.phantom_hidden()
+	_draw_extras(sim)
+	# Puck: colour shows whose power shot is flying; Phantom fades it out,
+	# Out of Sight hides it completely, the hacker's Glitch flickers it.
+	var vanished := sim.vanish_left > 0.0
+	var hidden := sim.phantom_hidden() or vanished
 	var pcol := Color.WHITE
 	if sim.powered == 0:
 		pcol = UI.GOLD
 	elif sim.powered == 1:
 		pcol = _her_col
 	pcol.a = (0.06 + 0.06 * sin(t * 40.0)) if hidden else 1.0
+	if vanished:
+		pcol.a = 0.0
 	puck_mat.albedo_color = pcol if hidden else Color(pcol.r * 1.6, pcol.g * 1.6, pcol.b * 1.6, 1.0)
 	puck.get_parent().position = sim_to_world(sim.puck_pos)
+	# Ghost Pucks look exactly like the real one (same material).
+	for i in decoy_meshes.size():
+		var dm: MeshInstance3D = decoy_meshes[i]
+		dm.visible = i < sim.decoys.size() and not vanished
+		if dm.visible:
+			var dc: Dictionary = sim.decoys[i]
+			dm.position = sim_to_world(dc.pos, TOP_Y + 0.006)
+	_effects(sim, d)
 	trail_pos.append(sim.puck_pos)
 	if trail_pos.size() > trail.size():
 		trail_pos.pop_front()
@@ -426,3 +492,74 @@ func _process(d: float) -> void:
 		count_lbl.text = str(n) if n > 0 else "GO"
 	else:
 		count_lbl.text = ""
+
+
+## The second twin and Lily's paddle on your half.
+func _draw_extras(sim: PuckSim) -> void:
+	while extra_nodes.size() < sim.extras.size():
+		var e: PuckSim.Paddle = sim.extras[extra_nodes.size()]
+		var col := _her_col if e.side == 1 else UI.hcolor("lily")
+		extra_nodes.append(_make_paddle(col, false))
+	for i in sim.extras.size():
+		var e2: PuckSim.Paddle = sim.extras[i]
+		var root: Node3D = extra_nodes[i][0]
+		root.position = sim_to_world(e2.pos)
+		var r := e2.radius * S
+		root.scale = Vector3(r, 1.0, r)
+		var halo: MeshInstance3D = extra_nodes[i][1]
+		halo.visible = sim.hex_left[e2.team] > 0.0 or e2.stun > 0.0
+	# Hex (purple) and knocked (white flash) halos on the main paddles.
+	for side in 2:
+		var p: PuckSim.Paddle = sim.paddle(side)
+		var h: MeshInstance3D = halos[side]
+		var m := h.material_override as StandardMaterial3D
+		if p.armed or (side == 0 and (sim.sticky_left > 0.0 or sim.magnet_hold)):
+			if side == 1:
+				m.albedo_color = Color(_her_col.r * 2.5, _her_col.g * 2.5, _her_col.b * 2.5, 0.35)
+			continue
+		if p.stun > 0.0:
+			h.visible = true
+			m.albedo_color = Color(2.5, 2.5, 2.5, 0.5)
+		elif sim.hex_left[side] > 0.0:
+			h.visible = true
+			m.albedo_color = Color(1.4, 0.4, 2.6, 0.45)
+		elif sim.intercept_left[side] > 0.0:
+			h.visible = true
+			m.albedo_color = Color(2.6, 2.6, 2.6, 0.3)
+		elif side == 0:
+			m.albedo_color = Color(UI.GOLD.r * 2.5, UI.GOLD.g * 2.5, UI.GOLD.b * 2.5, 0.35)
+		else:
+			m.albedo_color = Color(_her_col.r * 2.5, _her_col.g * 2.5, _her_col.b * 2.5, 0.35)
+
+
+## Fields, the drunk sway and the hacker's flicker.
+func _effects(sim: PuckSim, d: float) -> void:
+	var ph := fmod(t * 2.0, 1.0)
+	for k in 3:
+		var ring: MeshInstance3D = field_rings[k]
+		var pad: PuckSim.Paddle = null
+		var rad := PuckSim.REPEL_R
+		if k < 2 and sim.repel_left[k] > 0.0:
+			pad = sim.repel_pad[k]
+		elif k == 2 and sim.her_magnet_left > 0.0:
+			pad = sim.her_magnet_pad
+			rad = 60.0 + 110.0 * (1.0 - ph)
+		ring.visible = pad != null
+		if pad != null:
+			var rr := (rad if k == 2 else rad * (0.85 + 0.15 * ph)) * S
+			ring.position = sim_to_world(pad.pos, TOP_Y + 0.02)
+			ring.scale = Vector3(rr, rr, rr)
+			(ring.material_override as StandardMaterial3D).albedo_color.a = 0.25 + 0.4 * (1.0 - ph if k < 2 else ph)
+	var passive: String = screen.rules.passive
+	if sim.drunk:
+		# Tipsy: the whole view rolls and breathes.
+		pivot_offset = size * 0.5
+		rotation = sin(t * 0.8) * 0.03
+		scale = Vector2.ONE * (1.03 + 0.015 * sin(t * 1.3))
+	if passive == "flicker":
+		_flick -= d
+		if _flick <= -0.15 and randf() < 0.035:
+			_flick = randf_range(0.05, 0.13)
+		var on := _flick > 0.0
+		modulate = Color(0.35, 0.5, 0.4) if on else Color.WHITE
+		puck.visible = not on

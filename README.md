@@ -1,4 +1,4 @@
-# Neon Puck (working title): prototype v0.5
+# Neon Puck (working title): prototype v0.6
 
 An 18+ arcade air hockey game in Godot 4.3, built the same way as Charm
 Combo: one `Main.tscn`, every screen built in code, data in JSON, art found
@@ -38,6 +38,13 @@ instead. Keep the same key file between builds or phones refuse the update.
 Controls: the paddle follows the mouse or your finger (WASD / arrows / left
 stick also work). Click the table, press Space or A, or tap SMASH to arm a
 power smash when your Heat is full. Esc pauses.
+
+## What's new in v0.6
+
+- The full roster: nine girls. After Mila come Brooke (sport), the twins Lux & Nyx, Roxie (party girl), Ada (hacker), Lily (yandere), Hana (shy), Vesper (goth) and Celeste (purist champion).
+- Every girl has a passive rule and an active power: Shoulder Check / Power Strike, Two Paddles / Pull & Push, Tipsy / Last Round, Glitch / Ghost Pucks, Clingy / Out of Sight, Third Wheel (Lily plays on your side against you) / Come Back, Withering / Hex, and Celeste's Flash Step, which she only uses in her last match.
+- Win a girl over and you learn your version of her power (the twins teach Repel).
+- Finale is now the Top Spot Championship: all nine, back to back, at level 20.
 
 ## What's new in v0.5
 

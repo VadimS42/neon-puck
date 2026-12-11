@@ -31,6 +31,10 @@ var aggression := 0.4
 ## Seconds between her picking a new aim.
 var replan_every := 0.9
 var rng := RandomNumberGenerator.new()
+## The twins: the second twin's brain drives an extra paddle and keeps to
+## one lane (-1 top half, 1 bottom half, 0 whole table).
+var pad_override: PuckSim.Paddle = null
+var lane := 0
 
 var _history: Array = []
 var _aim_y := 0.0
@@ -54,8 +58,10 @@ func _mv(v: Vector2) -> Vector2:
 func think(sim: PuckSim, dt: float) -> void:
 	# A Phantom shot is invisible mid-table: she keeps reacting to where it
 	# was last seen.
-	if not (sim.phantom_hidden() and sim.powered != side) or _history.is_empty():
-		_history.append([sim.time, sim.puck_pos, sim.puck_vel])
+	# The same goes for Out of Sight, and your Ghost Pucks can fool her.
+	if not sim.hidden_from(side) or _history.is_empty():
+		var view: Array = sim.ai_view(side)
+		_history.append([sim.time, view[0], view[1]])
 	while _history.size() > 2 and _history[1][0] <= sim.time - reaction:
 		_history.pop_front()
 	var seen: Array = _history[0]
@@ -63,7 +69,8 @@ func think(sim: PuckSim, dt: float) -> void:
 	var pv: Vector2 = seen[2]
 	pp = _mx(pp)
 	pv = _mv(pv)
-	var me: PuckSim.Paddle = sim.paddle(side)
+	var me: PuckSim.Paddle = pad_override if pad_override != null else sim.paddle(side)
+	var meter: PuckSim.Paddle = sim.paddle(side)
 	var my_pos := _mx(me.pos)
 	var r: float = me.radius
 	var W := PuckSim.W
@@ -80,7 +87,7 @@ func think(sim: PuckSim, dt: float) -> void:
 		if rng.randf() < bank_pref:
 			_bank = 1 if rng.randf() < 0.5 else -1
 
-	var home := Vector2(W - 85, H * 0.5)
+	var home := Vector2(W - 85, H * 0.5 + lane * H * 0.22)
 	var target := home
 	if sim.paused > 0.0:
 		target = home
@@ -98,12 +105,20 @@ func think(sim: PuckSim, dt: float) -> void:
 		elif in_my_half:
 			target = _attack(pp, pv, my_pos, r)
 			# Signature shot: arm it when she is about to strike.
-			if me.heat >= PuckSim.HEAT_MAX and not me.armed:
+			if meter.heat >= PuckSim.HEAT_MAX and not meter.armed:
 				sim.arm(side)
 		else:
 			var guard_x := W - 110.0 - aggression * 120.0
 			target = Vector2(guard_x, lerpf(H * 0.5, pp.y, 0.45))
+	if lane != 0:
+		var r2 := r + 4.0
+		if lane < 0:
+			target.y = clampf(target.y, r2, H * 0.5 + r * 0.2)
+		else:
+			target.y = clampf(target.y, H * 0.5 - r * 0.2, H - r2)
 	me.target = _mx(target)
+	if pad_override != null:
+		return
 	var aim := _aim_point()
 	if me.power_kind == "ricochet":
 		# Her signature always banks off the far wall: it has room to land.

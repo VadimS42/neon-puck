@@ -452,6 +452,24 @@ func _process(_d: float) -> void:
 		hint_lbl.text = "Sticky paddle! Touch the puck to catch it."
 	elif rules.sim.burnout_left > 0.0:
 		hint_lbl.text = ("BURNOUT: her goal is wide open and yours is tiny. Shoot now!" if rules.sim.burnout_side == 0 else "%s's BURNOUT: your goal is huge and hers is tiny for a few seconds. Defend!" % UI.first_name(heroine_id))
+	elif rules.sim.swerve_window > 0.0:
+		hint_lbl.text = "LAST ROUND: hands off Space! Pressing it now swerves the puck into YOUR goal."
+	elif rules.sim.vanish_left > 0.0:
+		hint_lbl.text = "OUT OF SIGHT: the puck is invisible. Remember its line." if rules.sim.vanish_side == 1 else "OUT OF SIGHT: she can't see it either. Shoot!"
+	elif rules.sim.hex_left[0] > 0.0:
+		hint_lbl.text = "HEXED: your paddle is slow and heavy. Stay in front of your goal."
+	elif rules.sim.hex_left[1] > 0.0:
+		hint_lbl.text = "HEX: her paddle is slow. Attack now!"
+	elif not rules.sim.decoys.is_empty() and rules.sim.decoy_owner == 1:
+		hint_lbl.text = "GHOST PUCKS: only one is real. Fakes pop when you touch them."
+	elif rules.sim.intercept_left[1] > 0.0:
+		hint_lbl.text = "FLASH STEP: she snaps behind anything on her side. Keep it on yours."
+	elif rules.sim.intercept_left[0] > 0.0:
+		hint_lbl.text = "FLASH STEP: your paddle snaps behind the puck on your side."
+	elif rules.sim.recall_side == 1 or rules.sim.her_hold > 0.0:
+		hint_lbl.text = "The puck is going back to her paddle. Get between it and your goal!"
+	elif rules.sim.repel_left[0] > 0.0:
+		hint_lbl.text = "REPEL: the puck is batted away from your paddle."
 	elif rules.sim.magnet_left > 0.0:
 		hint_lbl.text = "Magnet on: the puck is pulled to your paddle while it's on your side."
 	elif rules.sim.slow_left > 0.0:
@@ -460,12 +478,14 @@ func _process(_d: float) -> void:
 		hint_lbl.text = ("Smash armed: your next hit flies at top speed." if rules.sim.paddle(0).power_kind == "smash" else "%s armed: your next touch fires it at her goal." % _shot_name()) + " Score with it to take a whole layer."
 	elif me.power_kind == "sticky" and me.heat >= MatchRules.STICKY_COST:
 		hint_lbl.text = "Sticky ready: press Space, click the table, or tap STICKY. Catch the puck, then Space again to launch."
-	elif me.heat >= PuckSim.HEAT_MAX and me.power_kind in ["magnet", "slowmo"]:
+	elif me.heat >= PuckSim.HEAT_MAX and (me.power_kind in ["magnet", "slowmo"] or me.power_kind in PuckSim.INSTANT_KINDS):
 		hint_lbl.text = "Heat full! Press Space, click the table, or tap %s to use it." % _shot_name().to_upper()
 	elif me.heat >= PuckSim.HEAT_MAX:
 		hint_lbl.text = "Heat full! Click the table, press Space / A, or tap SMASH to arm a power smash."
 	elif her.armed:
 		hint_lbl.text = "%s armed her %s. %s" % [UI.first_name(heroine_id), String(_h.get("signature_name", "")), String(_h.get("signature_tip", ""))]
+	elif String(_h.get("passive_name", "")) != "":
+		hint_lbl.text = "%s: %s" % [String(_h.get("passive_name", "")).to_upper(), String(_h.get("passive_tip", ""))]
 	else:
 		hint_lbl.text = "Hits, saves and goals build Heat. Bank shots off the wall build it fastest."
 	# Hide the system cursor over the table: your paddle is the cursor.
@@ -491,6 +511,14 @@ func _on_event(e: Dictionary) -> void:
 					_bark("signature")
 				else:
 					_banner("BURNOUT! Her goal is wide open.", UI.GOLD, 2.2)
+			elif e.get("instant", false):
+				var pname := _power_label(String(e.get("power", "")))
+				if e.side == 1:
+					_banner("%s uses %s!" % [her_name, pname], UI.hcolor(heroine_id), 1.8)
+					SFX.play("warn")
+					_bark("signature")
+				else:
+					_banner(pname, UI.GOLD, 1.4)
 			elif e.side == 1:
 				_banner("%s readies %s!" % [her_name, sig.to_upper()], UI.hcolor(heroine_id))
 				SFX.play("warn")
@@ -511,6 +539,14 @@ func _on_event(e: Dictionary) -> void:
 			_banner("SLOW-MO", UI.CYAN, 1.0)
 		"stutter":
 			SFX.play("warn")
+		"swerve":
+			SFX.play("warn")
+		"knocked":
+			SFX.play("wall", 0.6)
+			if e.side == 0 and e.get("strong", false):
+				_banner("POWER STRIKE! Your paddle got blown back.", UI.hcolor(heroine_id), 1.2)
+		"decoy_pop":
+			SFX.play("hit", 1.5)
 		"power_saved":
 			if e.side == 0:
 				_banner("Blocked her %s! +Heat" % sig, UI.CYAN)
@@ -555,6 +591,29 @@ func _on_event(e: Dictionary) -> void:
 			else:
 				_banner("%s wins this one" % her_name, UI.BAD, 2.5)
 				SFX.play("lose")
+
+
+func _power_label(kind: String) -> String:
+	match kind:
+		"twin_pull":
+			return "LUX'S PULL"
+		"twin_push":
+			return "NYX'S PUSH"
+		"burnout":
+			return "BURNOUT"
+		"swerve":
+			return "LAST ROUND"
+		"vanish":
+			return "OUT OF SIGHT"
+		"recall":
+			return "COME BACK"
+		"repel":
+			return "REPEL"
+		"hex":
+			return "HEX"
+		"intercept":
+			return "FLASH STEP"
+	return kind.to_upper()
 
 
 func _shot_name() -> String:

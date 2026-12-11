@@ -132,7 +132,7 @@ func start_cup_round() -> void:
 	prematch(id, GameState.side_match_index(id, ctx), ctx)
 
 
-## The Last Call Championship: all seven, back to back. A lost round is
+## The Top Spot Championship: all nine, back to back. A lost round is
 ## replayed; rounds already won stay won.
 func start_finale() -> void:
 	var f := GameState.finale()
@@ -222,9 +222,9 @@ func match_finished(id: String, mi: int, won: bool, rules: MatchRules, ctx: Dict
 				GameState.finale_round = 0
 				var fs: Dictionary = f.get("scene", {})
 				btns.append(["Continue", func():
-					_show(VNScreen.new(self, "sable", f.get("after", []), func():
+					_show(VNScreen.new(self, "mila", f.get("after", []), func():
 						GameState.see_scene(String(fs.get("id", "")))
-						_show(SceneViewer.new(self, "sable", fs, show_roster))))])
+						_show(SceneViewer.new(self, "mila", fs, show_roster))))])
 			else:
 				GameState.finale_round = int(ctx.get("round", 0)) + 1
 				btns.append(["Next round", finale_round])
