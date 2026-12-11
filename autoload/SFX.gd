@@ -3,7 +3,9 @@
 ## Plays res://audio/sfx/<name>.ogg (or .wav) if the file exists; otherwise a
 ## short synthesized blip so the prototype has feedback. Dropping real sound
 ## files in with these names replaces the blips with no code changes:
-## hit, wall, goal, goal_against, smash, strip, warn, click, win, lose.
+## hit, wall, goal, goal_against, smash, strip, warn, click, win, lose,
+## pull, push, hex, vanish, swerve, decoy, knock, catch, ready.
+## Current files: Kenney CC0 packs (audio/sfx/LICENSE_kenney.txt).
 extends Node
 
 const RATE := 22050.0
@@ -28,16 +30,21 @@ func _ready() -> void:
 func play(name: String, pitch: float = 1.0) -> void:
 	if not enabled or DisplayServer.get_name() == "headless":
 		return
-	var stream: AudioStream = _cache.get(name)
-	if stream == null:
-		for ext: String in [".ogg", ".wav"]:
-			var path := "res://audio/sfx/" + name + ext
-			if ResourceLoader.exists(path):
-				stream = load(path)
-				break
-		if stream == null:
-			stream = _tone(name)
-		_cache[name] = stream
+	# name.ogg plus optional name_1.ogg, name_2.ogg... picked at random so
+	# repeated hits don't sound identical.
+	var list: Array = _cache.get(name, [])
+	if list.is_empty():
+		for i in 8:
+			var base := name if i == 0 else "%s_%d" % [name, i]
+			for ext: String in [".ogg", ".wav"]:
+				var path := "res://audio/sfx/" + base + ext
+				if ResourceLoader.exists(path):
+					list.append(load(path))
+					break
+		if list.is_empty():
+			list.append(_tone(name))
+		_cache[name] = list
+	var stream: AudioStream = list[randi() % list.size()]
 	for p: AudioStreamPlayer in _players:
 		if not p.playing:
 			p.stream = stream

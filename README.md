@@ -1,4 +1,4 @@
-# Neon Puck (working title): prototype v0.6
+# Neon Puck (working title): prototype v0.6.2
 
 An 18+ arcade air hockey game in Godot 4.3, built the same way as Charm
 Combo: one `Main.tscn`, every screen built in code, data in JSON, art found
@@ -38,6 +38,11 @@ instead. Keep the same key file between builds or phones refuse the update.
 Controls: the paddle follows the mouse or your finger (WASD / arrows / left
 stick also work). Click the table, press Space or A, or tap SMASH to arm a
 power smash when your Heat is full. Esc pauses.
+
+## What's new in v0.6.2
+
+- Real sound effects from Kenney's CC0 packs (Impact, Interface, Digital Audio, Sci-Fi), with random variants for hits and walls.
+- Neon sparks in the hitting paddle's colour fly off every hit, the puck glows and trails in the last hitter's colour, and fast or powered shots leave embers.
 
 ## What's new in v0.6.1
 

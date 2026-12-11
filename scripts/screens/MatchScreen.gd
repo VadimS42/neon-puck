@@ -652,23 +652,39 @@ func _fx(e: Dictionary) -> void:
 	var side_col := UI.GOLD if int(e.get("side", 0)) == 0 else her_col
 	match String(e.kind):
 		"hit":
+			# Neon sparks in the hitter's colour, thrown the way the puck went.
 			var sp := float(e.speed)
-			table.spark(pp, Color.WHITE if sp < 1100.0 else side_col, 8 if sp < 1100.0 else 16, clampf(sp / 1200.0, 0.5, 1.4))
-			if sp > 900.0:
-				table.burst(pp, Color(0.8, 0.95, 1.0), 20.0, 55.0, 0.2)
+			var pad_col := UI.CYAN if int(e.side) == 0 else her_col
+			table.hit_col = pad_col
+			var hp: PuckSim.Paddle = sim.paddle(int(e.side))
+			var away := pp - hp.pos
+			for x: PuckSim.Paddle in sim.extras:
+				if x.team == int(e.side) and x.pos.distance_to(pp) < away.length():
+					away = pp - x.pos
+					if x.side != x.team:
+						pad_col = UI.hcolor("lily")
+						table.hit_col = pad_col
+			var power := clampf(sp / 1100.0, 0.5, 1.6)
+			table.spark(pp, pad_col, int(clampf(sp / 60.0, 10.0, 34.0)), power, away)
+			table.spark(pp, Color.WHITE, 6, power * 0.7, away)
+			table.burst(pp, pad_col, 16.0, 45.0 + sp * 0.03, 0.22)
 		"wall":
 			if float(e.speed) > 700.0:
 				table.spark(pp, Color(0.6, 0.9, 1.0), 6, 0.6)
 		"power_shot":
 			table.burst(pp, side_col, 25.0, 170.0, 0.45)
-			table.spark(pp, side_col, 24, 1.6)
+			table.burst(pp, Color.WHITE, 10.0, 90.0, 0.3)
+			table.spark(pp, side_col, 34, 1.8, sim.puck_vel)
+			table.spark(pp, side_col, 20, 1.2)
 			table.shake(5.0)
 		"goal":
 			var g := Vector2(PuckSim.W if int(e.scorer) == 0 else 0.0, PuckSim.H * 0.5)
 			var gc := UI.CYAN if int(e.scorer) == 0 else her_col
 			table.burst(g, gc, 30.0, 260.0, 0.6)
 			table.burst(g, Color.WHITE, 10.0, 140.0, 0.4)
-			table.spark(g, gc, 30, 1.8)
+			table.spark(g, gc, 34, 2.0, Vector2(-1 if int(e.scorer) == 0 else 1, 0))
+			table.spark(g, Color.WHITE, 16, 1.4)
+			table.spark(g, gc, 24, 1.6)
 			table.shake(9.0 if e.get("power", false) else 6.0)
 		"heat_full":
 			if int(e.side) == 0:

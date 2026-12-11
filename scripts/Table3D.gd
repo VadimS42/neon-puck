@@ -62,6 +62,10 @@ var bursts: Array = []
 var sparks: Array = []
 var _spark_i := 0
 var _shake := 0.0
+var puck_glow: MeshInstance3D
+var embers: CPUParticles3D
+## Colour of the last paddle to touch the puck (for its glow and trail).
+var hit_col := Color.WHITE
 var _base_pos := Vector2.INF
 var _ptex: Texture2D
 
@@ -396,8 +400,25 @@ func _build_pieces() -> void:
 		wave_rings.append(_ring(Color.WHITE))
 	for i in 18:
 		bursts.append({"mi": _ring(Color.WHITE), "life": 0.0})
-	for i in 4:
+	for i in 8:
 		sparks.append(_make_sparks())
+	# Puck glow: a soft disc under the puck in the colour of whoever hit it
+	# last, and a stream of embers behind it when it's fast or powered.
+	var gm := _mat(Color.WHITE, 2.0, null, true)
+	gm.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+	gm.blend_mode = BaseMaterial3D.BLEND_MODE_ADD
+	puck_glow = _disc(1.0, 0.002, gm, vp)
+	embers = _make_sparks()
+	embers.one_shot = false
+	embers.explosiveness = 0.0
+	embers.amount = 40
+	embers.lifetime = 0.35
+	embers.spread = 180.0
+	embers.direction = Vector3(0, 1, 0)
+	embers.initial_velocity_min = 0.02
+	embers.initial_velocity_max = 0.12
+	embers.gravity = Vector3.ZERO
+	embers.emitting = false
 	for i in 10:
 		var tm := _mat(Color(1, 1, 1, 0.0), 1.5, null, true)
 		tm.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
@@ -460,6 +481,7 @@ func _process(d: float) -> void:
 			dm.position = sim_to_world(dc.pos, TOP_Y + 0.006)
 	_effects(sim, d)
 	trail_pos.append(sim.puck_pos)
+	_puck_glow(sim, pcol, hidden, d)
 	if trail_pos.size() > trail.size():
 		trail_pos.pop_front()
 	for i in trail.size():
@@ -472,8 +494,8 @@ func _process(d: float) -> void:
 		tr.position = sim_to_world(trail_pos[i], TOP_Y + 0.001)
 		tr.scale = Vector3(0.5 + 0.5 * a, 1, 0.5 + 0.5 * a)
 		var tm: StandardMaterial3D = tr.material_override
-		var c := pcol if sim.powered >= 0 else Color(1, 1, 1)
-		c.a = (0.45 if sim.powered >= 0 else 0.14) * a
+		var c := pcol if sim.powered >= 0 else hit_col
+		c.a = (0.5 if sim.powered >= 0 else 0.22) * a
 		tm.albedo_color = c
 	# Magnet: a pulsing ring around your paddle.
 	magnet_ring.visible = false
@@ -653,26 +675,50 @@ func _make_sparks() -> CPUParticles3D:
 	cp.scale_amount_min = 0.6
 	cp.scale_amount_max = 1.2
 	var qm := SphereMesh.new()
-	qm.radius = 0.006
-	qm.height = 0.012
+	qm.radius = 0.011
+	qm.height = 0.022
 	qm.radial_segments = 6
 	qm.rings = 3
 	cp.mesh = qm
-	var m := _mat(Color.WHITE, 2.5, null, true)
+	var m := _mat(Color.WHITE, 1.0, null, true)
+	m.albedo_color = Color(1, 1, 1)
 	m.vertex_color_use_as_albedo = true
+	m.blend_mode = BaseMaterial3D.BLEND_MODE_ADD
 	cp.material_override = m
+	cp.lifetime = 0.5
+	cp.scale_amount_min = 0.5
+	cp.scale_amount_max = 1.4
+	var curve := Curve.new()
+	curve.add_point(Vector2(0, 1))
+	curve.add_point(Vector2(1, 0))
+	cp.scale_amount_curve = curve
 	vp.add_child(cp)
 	return cp
 
 
 ## A spray of sparks at a table point.
-func spark(p: Vector2, col: Color, amount: int = 18, power: float = 1.0) -> void:
+func spark(p: Vector2, col: Color, amount: int = 18, power: float = 1.0, dir: Vector2 = Vector2.ZERO) -> void:
 	var cp: CPUParticles3D = sparks[_spark_i]
 	_spark_i = (_spark_i + 1) % sparks.size()
 	cp.position = sim_to_world(p, TOP_Y + 0.02)
 	cp.amount = amount
-	cp.color = Color(col.r * 2.0, col.g * 2.0, col.b * 2.0)
-	cp.initial_velocity_max = 1.2 * power
+	cp.color = Color(col.r * 1.2, col.g * 1.2, col.b * 1.2)
+	cp.initial_velocity_min = 0.35 * power
+	cp.initial_velocity_max = 1.3 * power
+	if dir != Vector2.ZERO:
+		# A fan of sparks thrown off the hit, skimming the table.
+		var dn := dir.normalized()
+		cp.direction = Vector3(dn.x, 0.35, dn.y)
+		cp.spread = 55.0
+		cp.gravity = Vector3(0, -1.5, 0)
+		cp.damping_min = 1.5
+		cp.damping_max = 3.0
+	else:
+		cp.direction = Vector3(0, 1, 0)
+		cp.spread = 80.0
+		cp.gravity = Vector3(0, -3.0, 0)
+		cp.damping_min = 0.0
+		cp.damping_max = 0.0
 	cp.restart()
 	cp.emitting = true
 
@@ -681,3 +727,21 @@ func shake(amount: float) -> void:
 	if _base_pos == Vector2.INF:
 		_base_pos = position
 	_shake = maxf(_shake, amount)
+
+
+
+func _puck_glow(sim: PuckSim, pcol: Color, hidden: bool, d: float) -> void:
+	if sim.last_hitter < 0:
+		hit_col = hit_col.lerp(Color.WHITE, minf(1.0, d * 3.0))
+	var col := pcol if sim.powered >= 0 else hit_col
+	var sp := sim.puck_vel.length()
+	var r := (PuckSim.PUCK_R * (1.6 + 0.15 * sin(t * 9.0)) + sp * 0.004) * S
+	puck_glow.position = sim_to_world(sim.puck_pos, TOP_Y + 0.003)
+	puck_glow.scale = Vector3(r, 1, r)
+	puck_glow.visible = not hidden and puck.visible
+	var a := 0.1 + (0.18 if sim.powered >= 0 else clampf(sp / 6000.0, 0.0, 0.12))
+	(puck_glow.material_override as StandardMaterial3D).albedo_color = Color(col.r, col.g, col.b, a)
+	embers.position = sim_to_world(sim.puck_pos, TOP_Y + 0.012)
+	embers.emitting = not hidden and (sim.powered >= 0 or sp > 1100.0)
+	embers.color = Color(col.r * 1.4, col.g * 1.4, col.b * 1.4)
+	embers.amount = 40

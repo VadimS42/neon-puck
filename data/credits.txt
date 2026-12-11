@@ -20,4 +20,4 @@ Copyright (c) 2014-present Godot Engine contributors. Copyright (c) 2007-2014 Ju
 Edit this file (data/credits.txt) to fill in names. It is shown on the Credits screen.
 
 Power icons: Tabler Icons by Pawel Kuna (MIT), tabler.io
-Sound effects: synthesized for Neon Puck (tools/make_sfx.py)
+Sound effects: Kenney (kenney.nl), CC0: Impact Sounds, Interface Sounds, Digital Audio, Sci-Fi Sounds
