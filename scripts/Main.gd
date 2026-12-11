@@ -98,7 +98,7 @@ func show_how_to_play() -> void:
 ## Starts match `mi` of a heroine's story: her dialogue, then your
 ## loadout, then the match. A match you already won is a replay.
 func start_story_match(id: String, mi: int) -> void:
-	if GameState.wins(id) > mi:
+	if GameState.wins(id) > mi and not GameState.unlock_all:
 		prematch(id, mi, {"mode": "replay"})
 		return
 	var m: Dictionary = GameState.heroine(id)["matches"][mi]

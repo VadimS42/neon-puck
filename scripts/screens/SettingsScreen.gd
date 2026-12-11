@@ -83,7 +83,7 @@ func _toggle_unlock() -> void:
 func _refresh() -> void:
 	for k in diff_btns:
 		(diff_btns[k] as Button).button_pressed = k == GameState.difficulty
-	unlock_btn.text = "Gallery: everything unlocked" if GameState.unlock_all else "Gallery: unlock as you play (click to unlock all)"
+	unlock_btn.text = "Test mode ON: any girl, any match, every power" if GameState.unlock_all else "Test mode: off (click to unlock every girl, match and power)"
 
 
 func _unhandled_input(e: InputEvent) -> void:

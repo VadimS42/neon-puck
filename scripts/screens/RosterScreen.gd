@@ -141,11 +141,13 @@ func _card(row: HBoxContainer, id: String) -> Button:
 			v.add_child(UI.label("%d XP to go (pickups, cups)" % _xp_until(need), 13, UI.INK_SOFT))
 	else:
 		v.add_child(UI.label("Won over! %s learned." % String(h.get("player_power_name", h.get("signature_name", ""))), 15, UI.GOOD))
-	if wins > 0:
+	# Test mode (Settings): jump straight to any of her matches.
+	var picks: int = (h.get("matches", []) as Array).size() if GameState.unlock_all else wins
+	if picks > 0:
 		var rr := HBoxContainer.new()
 		rr.add_theme_constant_override("separation", 4)
-		rr.add_child(UI.label("Replay", 13, UI.INK_SOFT))
-		for i in wins:
+		rr.add_child(UI.label("Test" if GameState.unlock_all else "Replay", 13, UI.GOLD if GameState.unlock_all else UI.INK_SOFT))
+		for i in picks:
 			var mi := i
 			rr.add_child(UI.button("%d" % (i + 1), func(): main.start_story_match(id, mi), 13, UI.LINE))
 		v.add_child(rr)
