@@ -76,6 +76,10 @@ func _ready() -> void:
 	off_y = maxf(0.0, (vs.y - 800.0) * 0.5)
 	TABLE_POS = Vector2(24, 92 + off_y)
 	VIEW_SIZE = Vector2(864 + wide, 500)
+	if _touch or OS.has_feature("mobile"):
+		# Touch: the power button lives on the table, so the Heat strip
+		# below can be slim and the table gets the height.
+		VIEW_SIZE.y = 590.0
 	add_child(UI.background())
 	_build_top()
 	table = Table3D.new()
@@ -203,9 +207,10 @@ func _bark(key: String) -> void:
 
 
 func _build_bottom() -> void:
+	var slim := _touch or OS.has_feature("mobile")
 	var p := UI.panel(UI.PANEL, 16, UI.CYAN)
-	p.position = Vector2(24, 600 + off_y)
-	p.size = Vector2(864 + wide, 186)
+	p.position = Vector2(24, TABLE_POS.y + VIEW_SIZE.y + 8.0)
+	p.size = Vector2(864 + wide, 186 if not slim else 800.0 + off_y - p.position.y - 10.0)
 	add_child(p)
 	var v := VBoxContainer.new()
 	v.add_theme_constant_override("separation", 8)
@@ -216,18 +221,22 @@ func _build_bottom() -> void:
 	var left := VBoxContainer.new()
 	left.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	row.add_child(left)
-	left.add_child(UI.label("Your Heat", 20, UI.CYAN))
+	if not slim:
+		left.add_child(UI.label("Your Heat", 20, UI.CYAN))
 	my_bar = _bar(UI.CYAN)
-	my_bar.custom_minimum_size = Vector2(560, 26)
+	my_bar.custom_minimum_size = Vector2(560, 26 if not slim else 20)
 	left.add_child(my_bar)
-	smash_btn = UI.button("SMASH", _try_arm, 26, UI.GOLD)
-	smash_btn.custom_minimum_size = Vector2(220, 70)
+	smash_btn = UI.button("SMASH", _try_arm, 26 if not slim else 20, UI.GOLD)
+	smash_btn.custom_minimum_size = Vector2(220, 70) if not slim else Vector2(180, 48)
 	smash_btn.focus_mode = Control.FOCUS_NONE
 	smash_btn.icon = ArtAssets.power_icon(rules.sim.paddle(0).power_kind)
 	smash_btn.add_theme_constant_override("icon_max_width", 30)
 	row.add_child(smash_btn)
-	hint_lbl = UI.wrap_label("", 16, UI.INK_SOFT)
-	v.add_child(hint_lbl)
+	hint_lbl = UI.wrap_label("", 16 if not slim else 14, UI.INK_SOFT)
+	if slim:
+		left.add_child(hint_lbl)
+	else:
+		v.add_child(hint_lbl)
 	if _touch or OS.has_feature("mobile"):
 		_build_touch_controls()
 
@@ -541,7 +550,7 @@ func _process(_d: float) -> void:
 	elif rules.sim.swerve_window > 0.0:
 		hint_lbl.text = "LAST ROUND: hands off Space! Pressing it now swerves the puck into YOUR goal."
 	elif rules.sim.vanish_left > 0.0:
-		hint_lbl.text = "OUT OF SIGHT: the puck is invisible. Remember its line." if rules.sim.vanish_side == 1 else "OUT OF SIGHT: she can't see it either. Shoot!"
+		hint_lbl.text = "OUT OF SIGHT: the puck is invisible. Remember its line." if rules.sim.vanish_side == 1 else "OUT OF SIGHT: she can't see it. Follow the ghost and shoot!"
 	elif rules.sim.hex_left[0] > 0.0:
 		hint_lbl.text = "HEXED: your paddle is slow and heavy. Stay in front of your goal."
 	elif rules.sim.hex_left[1] > 0.0:

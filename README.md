@@ -39,6 +39,14 @@ Controls: the paddle follows the mouse or your finger (WASD / arrows / left
 stick also work). Click the table, press Space or A, or tap SMASH to arm a
 power smash when your Heat is full. Esc pauses.
 
+## What's new in v0.6.6
+
+- Power Strike is weaker: her paddle gets knocked back less and the shot bends more on contact.
+- Hex lasts 4.5 seconds (was 3) and slows the paddle much more.
+- Out of Sight: the puck stays hidden from her, but you see a faint cyan ghost of it.
+- Touch: the power list has bigger buttons, arrow buttons and finger-drag scrolling.
+- The table fills more of the screen in both camera views.
+
 ## What's new in v0.6.5
 
 - Touch: the joystick is bigger and sits at thumb height on the left side of the table view, and a big round POWER button sits on the right side.

@@ -53,7 +53,7 @@ const BURNOUT_GROW := 1.45
 const BURNOUT_TIME := 6.0
 ## Powers that act the moment the meter is spent (no shot to aim).
 const INSTANT_KINDS := ["burnout", "swerve", "vanish", "recall", "repel", "twins", "hex", "intercept"]
-const HEX_TIME := 3.0
+const HEX_TIME := 4.5
 const INTERCEPT_TIME := 2.5
 const VANISH_TIME := 2.5
 const REPEL_TIME := 3.0
@@ -504,8 +504,8 @@ func _move_paddles(real_h: float, ws: float = 1.0) -> void:
 			accel_cap = minf(accel_cap, 9000.0)
 		if hex_left[p.team] > 0.0:
 			# Hex: heavy, slow paddle.
-			top_speed *= 0.45
-			accel_cap *= 0.35
+			top_speed *= 0.3
+			accel_cap *= 0.22
 		if p == paddles[p.side] and p.side == p.team and intercept_left[p.side] > 0.0 and paused <= 0.0 and (puck_pos.x < W * 0.5) == (p.side == 0):
 			# Flash Step: snap behind the puck, lined up on the other goal.
 			tgt = _intercept_target(p)
@@ -895,9 +895,9 @@ func _collide_paddle(p: Paddle) -> void:
 	# Power Strike: the paddle in the way is blown back and the puck keeps
 	# almost all of its line.
 	if powered >= 0 and power_kind == "powerstrike" and p.team != powered and before.length() > 300.0:
-		p.stun = 0.55
-		p.vel = before.normalized() * 2000.0
-		puck_vel = (before.normalized().lerp(puck_vel.normalized(), 0.3)).normalized() * before.length() * 0.75
+		p.stun = 0.3
+		p.vel = before.normalized() * 1200.0
+		puck_vel = (before.normalized().lerp(puck_vel.normalized(), 0.5)).normalized() * before.length() * 0.6
 		p.hit_cool = 0.4
 		events.append({"kind": "knocked", "side": p.team, "strong": true, "pos": p.pos})
 		return
@@ -997,7 +997,7 @@ func _launch_power(p: Paddle) -> void:
 		"phantom":
 			puck_vel = (p.power_aim - puck_pos).normalized() * 1250.0 * k
 		"powerstrike":
-			puck_vel = (p.power_aim - puck_pos).normalized() * 1300.0 * k
+			puck_vel = (p.power_aim - puck_pos).normalized() * 1150.0 * k
 		"decoy":
 			var v := (p.power_aim - puck_pos).normalized() * 1250.0 * k
 			puck_vel = v

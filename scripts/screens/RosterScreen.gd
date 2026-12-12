@@ -9,6 +9,10 @@ extends Control
 var main
 var shot_btns := {}
 var scroll: ScrollContainer
+var shot_scroll: ScrollContainer
+var _drag_x := 0.0
+var _dragging := false
+var _drag_used := false
 
 
 func _init(m) -> void:
@@ -164,6 +168,32 @@ func _scroll_by(px: int) -> void:
 
 ## The mouse wheel scrolls the cards sideways.
 func _input(e: InputEvent) -> void:
+	# Finger-drag the power strip (and the cards) sideways on touch screens.
+	if e is InputEventScreenTouch and e.pressed:
+		_drag_x = 0.0
+		_dragging = false
+		_drag_used = false
+	elif e is InputEventScreenDrag:
+		for sc: ScrollContainer in [shot_scroll, scroll]:
+			if sc and sc.get_global_rect().has_point(e.position):
+				_drag_x += absf(e.relative.x)
+				if _drag_x > 12.0:
+					_dragging = true
+				if _dragging:
+					_drag_used = true
+					sc.scroll_horizontal -= int(e.relative.x)
+					get_viewport().set_input_as_handled()
+				return
+	elif e is InputEventMouseButton and not e.pressed and _dragging:
+		# A drag isn't a tap: release off-screen so the button under the
+		# finger lets go without firing.
+		_dragging = false
+		get_viewport().set_input_as_handled()
+		var off := (e as InputEventMouseButton).duplicate() as InputEventMouseButton
+		off.position = Vector2(-5000, -5000)
+		off.global_position = off.position
+		Input.parse_input_event(off)
+		return
 	if e is InputEventMouseButton and e.pressed and scroll and scroll.get_global_rect().has_point(get_global_mouse_position()):
 		if e.button_index == MOUSE_BUTTON_WHEEL_DOWN:
 			_scroll_by(80)
@@ -182,9 +212,21 @@ func _xp_until(lv: int) -> int:
 
 func _shot_picker() -> void:
 	# Thirteen powers don't fit in one row: it scrolls sideways.
+	var touch := DisplayServer.is_touchscreen_available()
 	var sc := ScrollContainer.new()
-	sc.position = Vector2(40, 728)
-	sc.size = Vector2(1120, 58)
+	sc.position = Vector2(40, 728) if not touch else Vector2(84, 722)
+	sc.size = Vector2(1120, 58) if not touch else Vector2(1000, 74)
+	shot_scroll = sc
+	if touch:
+		# Arrows either side, and the strip drags with a finger (_input).
+		var lb := UI.button("<", func(): sc.scroll_horizontal -= 320, 26, UI.CYAN)
+		lb.position = Vector2(20, 726)
+		lb.custom_minimum_size = Vector2(56, 60)
+		add_child(lb)
+		var rb := UI.button(">", func(): sc.scroll_horizontal += 320, 26, UI.CYAN)
+		rb.position = Vector2(1092, 726)
+		rb.custom_minimum_size = Vector2(56, 60)
+		add_child(rb)
 	sc.vertical_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
 	add_child(sc)
 	var row := HBoxContainer.new()
@@ -203,7 +245,10 @@ func _shot_picker() -> void:
 	for sh in all:
 		var kind: String = sh["kind"]
 		var ok := learned.has(kind)
-		var b := UI.button(String(sh["name"]), func(): _pick(kind), 14, UI.GOLD if ok else UI.LINE)
+		var b := UI.button(String(sh["name"]), func(): _pick(kind), 18 if touch else 14, UI.GOLD if ok else UI.LINE)
+		if touch:
+			b.custom_minimum_size = Vector2(0, 58)
+			b.add_theme_constant_override("icon_max_width", 26)
 		b.toggle_mode = true
 		b.icon = ArtAssets.power_icon(kind)
 		b.add_theme_constant_override("icon_max_width", 18)
@@ -224,6 +269,9 @@ func _shot_picker() -> void:
 
 
 func _pick(kind: String) -> void:
+	if _drag_used:
+		# The finger was scrolling the strip, not choosing: put the picks back.
+		kind = GameState.player_shot if shot_btns.has(GameState.player_shot) else "sticky"
 	GameState.player_shot = kind
 	GameState.save()
 	for k in shot_btns:

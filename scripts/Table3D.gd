@@ -142,8 +142,8 @@ func view_name() -> String:
 func _view_xform() -> Array:
 	# [position, look target, up, fov]
 	if view == View.TOP:
-		return [Vector3(0, TOP_Y + 2.05, 0.0), Vector3(0, TOP_Y, 0.0), Vector3(0, 0, -1), 42.0]
-	return [Vector3(-2.15, TOP_Y + 1.2, 0.0), Vector3(0.3, TOP_Y - 0.2, 0.0), Vector3.UP, 50.0]
+		return [Vector3(0, TOP_Y + 1.86, 0.0), Vector3(0, TOP_Y, 0.0), Vector3(0, 0, -1), 42.0]
+	return [Vector3(-1.98, TOP_Y + 1.08, 0.0), Vector3(0.12, TOP_Y - 0.22, 0.0), Vector3.UP, 47.0]
 
 
 func _apply_view(animate: bool) -> void:
@@ -460,7 +460,10 @@ func _process(d: float) -> void:
 	_draw_extras(sim)
 	# Puck: colour shows whose power shot is flying; Phantom fades it out,
 	# Out of Sight hides it completely, the hacker's Glitch flickers it.
-	var vanished := sim.vanish_left > 0.0
+	# Out of Sight: gone completely when she uses it; when you use it you
+	# still see a faint ghost of the puck (she sees nothing).
+	var vanished := sim.vanish_left > 0.0 and sim.vanish_side != 0
+	var ghosted := sim.vanish_left > 0.0 and sim.vanish_side == 0
 	var hidden := sim.phantom_hidden() or vanished
 	var pcol := Color.WHITE
 	if sim.powered == 0:
@@ -470,6 +473,9 @@ func _process(d: float) -> void:
 	pcol.a = (0.06 + 0.06 * sin(t * 40.0)) if hidden else 1.0
 	if vanished:
 		pcol.a = 0.0
+	elif ghosted:
+		hidden = true
+		pcol = Color(UI.CYAN.r, UI.CYAN.g, UI.CYAN.b, 0.28 + 0.1 * sin(t * 12.0))
 	puck_mat.albedo_color = pcol if hidden else Color(pcol.r * 1.6, pcol.g * 1.6, pcol.b * 1.6, 1.0)
 	puck.get_parent().position = sim_to_world(sim.puck_pos)
 	# Ghost Pucks look exactly like the real one (same material).
