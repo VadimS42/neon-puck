@@ -215,6 +215,15 @@ class _GridFloor extends Control:
 		var h := size.y
 		var hz := h * 0.62
 		var col := Color(UI.PINK, 0.10)
+		# Synthwave horizon: stars, a striped sun, wire mountains, palms.
+		Retro.draw_stars(self, Rect2(0, 0, w, hz * 0.7), t, 0.45)
+		var r := minf(w * 0.13, hz * 0.55)
+		Retro.draw_sun(self, Vector2(w * 0.5, hz - r * 0.3), r, 0.32, t, hz)
+		Retro.draw_mountains(self, 0.0, w * 0.4, hz, r * 0.5, 0.45, UI.CYAN)
+		Retro.draw_mountains(self, w * 0.6, w * 0.4, hz, r * 0.45, 0.45, UI.PINK)
+		var sw := sin(t * 0.7)
+		Retro.draw_palm(self, Vector2(w * 0.05, hz + h * 0.1), h * 0.55, 0.35, 0.6, UI.PINK, sw)
+		Retro.draw_palm(self, Vector2(w * 0.95, hz + h * 0.1), h * 0.5, -0.4, 0.6, UI.CYAN, -sw)
 		# Horizon glow.
 		draw_rect(Rect2(0, hz - 2, w, 2), Color(UI.PINK, 0.25))
 		# Lines running to the vanishing point.

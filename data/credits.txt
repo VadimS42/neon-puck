@@ -4,9 +4,10 @@ Game design, writing, programming: (your name / studio)
 Character and scene art: (artists, once commissioned)
 
 MUSIC
-Lounge theme: "Sexy Scene Instrumentals Vol. 4" by Sascha Ende (ende.app), licensed under CC BY 4.0
+Synthwave soundtrack (default): "Afterglow Drive" (menus) and "Overdrive Hearts" (matches), composed and synthesized for Neon Puck (tools/make_synthwave.py)
+Classic lounge theme: "Sexy Scene Instrumentals Vol. 4" by Sascha Ende (ende.app), licensed under CC BY 4.0
 Scene theme: "Sexy Scene Vol. 3 [With Ultra Sexy Voice]" by Sascha Ende (ende.app), licensed under CC BY 4.0
-Match theme: "Binary Underwater Village" by Alex McCulloch (Pro Sensory), CC0
+Classic match theme: "Binary Underwater Village" by Alex McCulloch (Pro Sensory), CC0
 CC BY 4.0: https://creativecommons.org/licenses/by/4.0/
 
 ICONS
@@ -22,3 +23,5 @@ Edit this file (data/credits.txt) to fill in names. It is shown on the Credits s
 Power icons: Tabler Icons by Pawel Kuna (MIT), tabler.io
 Sound effects: Kenney (kenney.nl), CC0: Impact Sounds, Interface Sounds, Digital Audio, Sci-Fi Sounds
 Fonts: Monoton by Vernon Adams, and Rajdhani by Indian Type Foundry, both SIL Open Font License 1.1 (Google Fonts)
+
+Synthwave scenery (sunset, palms, mountains, chrome logo, back-wall mural): drawn in code for Neon Puck (scripts/Retro.gd, tools/make_sunset_mural.py)

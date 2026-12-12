@@ -42,6 +42,8 @@ var unlock_all := false
 var joy_speed := 0.45
 ## Test toggle: your power meter never runs out.
 var test_power := false
+## "synthwave" (the original retrowave score) or "classic" (the older tracks)
+var soundtrack := "synthwave"
 var age_ok := false
 var fullscreen := false
 ## Match camera: 0 = top view, 1 = player view (Table3D.View).
@@ -239,6 +241,7 @@ func save() -> void:
 		"unlock_all": unlock_all,
 		"joy_speed": joy_speed,
 		"test_power": test_power,
+		"soundtrack": soundtrack,
 		"age_ok": age_ok,
 		"fullscreen": fullscreen,
 		"camera_view": camera_view,
@@ -276,6 +279,7 @@ func load_save() -> void:
 	unlock_all = bool(d.get("unlock_all", false))
 	joy_speed = float(d.get("joy_speed", 0.45))
 	test_power = bool(d.get("test_power", false))
+	soundtrack = String(d.get("soundtrack", "synthwave"))
 	age_ok = bool(d.get("age_ok", false))
 	fullscreen = bool(d.get("fullscreen", false))
 	camera_view = int(d.get("camera_view", 1))

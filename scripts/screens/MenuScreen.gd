@@ -60,6 +60,15 @@ func _ready() -> void:
 	shade.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(shade)
 
+	# A synthwave sunset behind the sign: sun, mountains, palms.
+	var scape := Retro.Scape.new()
+	scape.position = -off
+	scape.size = Vector2(vs.x, (330.0 if not tall else 470.0) + off.y)
+	scape.horizon = 0.97
+	scape.alpha = 0.9
+	scape.sun_r = 150.0 if not tall else 160.0
+	add_child(scape)
+
 	# Title: the neon sign, centred over the table.
 	var top := VBoxContainer.new()
 	top.position = Vector2(340, 26) if not tall else Vector2(vs.x * 0.5 - 300.0, 110)
@@ -76,15 +85,39 @@ func _ready() -> void:
 		lt.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 		top.add_child(lt)
 	else:
-		for pair in [["NEON", UI.PINK], ["PUCK", UI.CYAN]]:
-			var l := UI.heading(pair[0], 104, Color(pair[1]).lightened(0.35), "Monoton-Regular")
-			l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-			l.add_theme_color_override("font_shadow_color", Color(pair[1], 0.85))
-			l.add_theme_constant_override("shadow_outline_size", 16)
-			l.add_theme_constant_override("shadow_offset_x", 0)
-			l.add_theme_constant_override("shadow_offset_y", 0)
-			top.add_child(l)
-			_sign.append(l)
+		# NEON: a pink tube in Monoton. PUCK: slanted 80s chrome over a
+		# pink neon rim.
+		var l := UI.heading("NEON", 104, UI.PINK.lightened(0.35), "Monoton-Regular")
+		l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		l.add_theme_color_override("font_shadow_color", Color(UI.PINK, 0.85))
+		l.add_theme_constant_override("shadow_outline_size", 16)
+		l.add_theme_constant_override("shadow_offset_x", 0)
+		l.add_theme_constant_override("shadow_offset_y", 0)
+		top.add_child(l)
+		_sign.append(l)
+		top.add_theme_constant_override("separation", -18)
+		var chrome := Control.new()
+		chrome.custom_minimum_size = Vector2(600, 128)
+		top.add_child(chrome)
+		for front in [false, true]:
+			var c := UI.heading("PUCK", 128, UI.INK, "Rajdhani-Bold")
+			c.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+			c.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+			c.position = Vector2(-22, 0)
+			c.size = Vector2(600, 128)
+			var m := Retro.chrome_material(0.2, front)
+			m.set_shader_parameter("height", 128.0)
+			c.material = m
+			if not front:
+				c.add_theme_color_override("font_color", Color("#1B0B33"))
+				c.add_theme_color_override("font_outline_color", UI.PINK.lightened(0.2))
+				c.add_theme_constant_override("outline_size", 10)
+				c.add_theme_color_override("font_shadow_color", Color(UI.PINK, 0.7))
+				c.add_theme_constant_override("shadow_outline_size", 22)
+				c.add_theme_constant_override("shadow_offset_x", 0)
+				c.add_theme_constant_override("shadow_offset_y", 0)
+			chrome.add_child(c)
+		_sign.append(chrome)
 	var tag := UI.heading("AFTER HOURS  ·  ONE TABLE  ·  NO LUCK", 20, UI.INK_SOFT, "Rajdhani-SemiBold")
 	tag.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	tag.position = Vector2(340, 300) if not tall else Vector2(vs.x * 0.5 - 300.0, 400)
@@ -218,9 +251,9 @@ func _process(d: float) -> void:
 		if _flick_at < -0.35:
 			_flick_at = randf_range(2.5, 6.0)
 	for i in _sign.size():
-		var l: Label = _sign[i]
+		var l: Control = _sign[i]
 		var hum := 0.92 + 0.08 * sin(_t * 3.0 + i)
-		l.modulate = Color(1, 1, 1, (a if i == 1 else 1.0) * hum)
+		l.modulate = Color(1, 1, 1, (a if i == 0 else 1.0) * (hum if i == 0 else 1.0))
 
 
 ## Two house bots playing a real match, for the attract mode. Table3D reads

@@ -278,6 +278,23 @@ func _build_room() -> void:
 	back.name = "BackWall"
 	_box(Vector3(16.0, 4.0, 0.2), Vector3(0, 2.0, -4.5), wall_m)
 	_box(Vector3(16.0, 4.0, 0.2), Vector3(0, 2.0, 4.5), wall_m)
+	# Synthwave sunset mural on the back wall (tools/make_sunset_mural.py),
+	# framed by two neon tubes, with the sign lit over it.
+	var mural_tex := ArtAssets.tex3d("sunset")
+	if mural_tex:
+		var mm := _mat(Color(0.95, 0.9, 1.0), 1.0, mural_tex)
+		mm.texture_filter = BaseMaterial3D.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
+		var mural := MeshInstance3D.new()
+		var q := QuadMesh.new()
+		q.size = Vector2(7.6, 2.97)
+		mural.mesh = q
+		mural.material_override = mm
+		mural.position = Vector3(5.89, 1.95, 0)
+		mural.rotation_degrees = Vector3(0, -90, 0)
+		vp.add_child(mural)
+		var frame_m := _mat(UI.PINK, 2.6, null, true)
+		_box(Vector3(0.04, 0.04, 7.7), Vector3(5.87, 3.45, 0), frame_m)
+		_box(Vector3(0.04, 0.04, 7.7), Vector3(5.87, 0.45, 0), _mat(UI.CYAN, 2.6, null, true))
 	# Neon sign on the back wall and two tube strips.
 	var sign := Label3D.new()
 	sign.text = "AFTERGLOW"
@@ -291,7 +308,6 @@ func _build_room() -> void:
 	sign.rotation_degrees = Vector3(0, -90, 0)
 	vp.add_child(sign)
 	var tube_c := _mat(UI.CYAN, 3.0, null, true)
-	_box(Vector3(0.04, 0.04, 6.0), Vector3(5.86, 0.9, 0), tube_c)
 	var tube_p := _mat(UI.PINK, 3.0, null, true)
 	_box(Vector3(10.0, 0.04, 0.04), Vector3(0, 3.2, -4.36), tube_p)
 	_box(Vector3(10.0, 0.04, 0.04), Vector3(0, 3.2, 4.36), tube_c)

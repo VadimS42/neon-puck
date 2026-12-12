@@ -3,8 +3,12 @@
 ## Background music, drop-in like the art: a track plays if a file exists at
 ## res://audio/music/<track>.ogg (.mp3 and .wav work too); otherwise nothing
 ## plays. Tracks: "lounge" (menus, roster, shop, dialogue), "match" (on the
-## table), "scene" (reward scenes). Switching crossfades. The current tracks
-## came from Charm Combo; credits are in data/credits.txt.
+## table), "scene" (reward scenes). Switching crossfades. Credits are in
+## data/credits.txt.
+##
+## Soundtrack setting (GameState.soundtrack): "synthwave" swaps "lounge" and
+## "match" for the original retrowave tracks made by tools/make_synthwave.py
+## (menu_synth, match_synth); "classic" plays the older tracks.
 extends Node
 
 const DIR := "res://audio/music/"
@@ -26,13 +30,24 @@ func _ready() -> void:
 		_players.append(p)
 
 
+const SYNTH := {"lounge": "menu_synth", "match": "match_synth"}
+
+var _playing := ""
+
+
 func play(track: String) -> void:
-	if track == current or DisplayServer.get_name() == "headless":
+	if DisplayServer.get_name() == "headless":
 		return
 	current = track
+	var file := track
+	if GameState.soundtrack == "synthwave" and SYNTH.has(track):
+		file = SYNTH[track]
+	if file == _playing:
+		return
+	_playing = file
 	var stream: AudioStream = null
 	for ext: String in ["ogg", "mp3", "wav"]:
-		var path := DIR + track + "." + ext
+		var path := DIR + file + "." + ext
 		if ResourceLoader.exists(path):
 			stream = load(path)
 			break
@@ -53,10 +68,15 @@ func play(track: String) -> void:
 		create_tween().tween_property(nu, "volume_db", VOLUME_DB, FADE)
 
 
+## Re-picks the file for the current track (after the soundtrack setting changes).
+func refresh() -> void:
+	play(current)
+
+
 func set_enabled(on: bool) -> void:
 	enabled = on
 	var t := current
-	current = ""
+	_playing = ""
 	if on:
 		play(t)
 	else:

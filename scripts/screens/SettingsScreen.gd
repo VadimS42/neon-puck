@@ -71,12 +71,25 @@ func _ready() -> void:
 	snd.pressed.connect(func():
 		SFX.enabled = not SFX.enabled
 		snd.text = "Sound: on" if SFX.enabled else "Sound: off")
-	v.add_child(snd)
+	var arow := HBoxContainer.new()
+	arow.add_theme_constant_override("separation", 10)
+	v.add_child(arow)
+	arow.add_child(snd)
 	var mus := UI.button("Music: on" if Music.enabled else "Music: off", func(): pass, 20, UI.CYAN)
 	mus.pressed.connect(func():
 		Music.set_enabled(not Music.enabled)
 		mus.text = "Music: on" if Music.enabled else "Music: off")
-	v.add_child(mus)
+	arow.add_child(mus)
+	var st := UI.button("", func(): pass, 20, UI.PINK)
+	st.text = "Soundtrack: %s" % ("Synthwave" if GameState.soundtrack == "synthwave" else "Classic")
+	st.pressed.connect(func():
+		GameState.soundtrack = "classic" if GameState.soundtrack == "synthwave" else "synthwave"
+		GameState.save()
+		Music.refresh()
+		st.text = "Soundtrack: %s" % ("Synthwave" if GameState.soundtrack == "synthwave" else "Classic"))
+	arow.add_child(st)
+	for b: Button in [snd, mus, st]:
+		b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	v.add_child(UI.button("Reset story progress", func():
 		GameState.reset_progress()
 		main.show_settings(back), 18, UI.BAD))

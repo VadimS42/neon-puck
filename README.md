@@ -39,6 +39,12 @@ Controls: the paddle follows the mouse or your finger (WASD / arrows / left
 stick also work). Click the table, press Space or A, or tap SMASH to arm a
 power smash when your Heat is full. Esc pauses.
 
+## What's new in v0.8.1: synthwave
+
+- **Original synthwave soundtrack.** Two new tracks, composed and synthesized for the game in code (`tools/make_synthwave.py`), so they need no licence: "Afterglow Drive" (100 BPM, menus and story) and "Overdrive Hearts" (120 BPM, matches), with gated-reverb snares, galloping bass, detuned pads and arps. Settings has a **Soundtrack: Synthwave / Classic** switch to go back to the old tracks.
+- **Retrowave look.** A striped sunset sun, wireframe mountains, swaying palm silhouettes and stars behind every screen; the title screen puts the sun behind the sign and turns PUCK into slanted 80s chrome; the 3D lounge has a sunset mural on the back wall.
+- **Free synthwave music shortlist** in `assets/FREE_ASSETS.md` (licences checked) for tracks to try next.
+
 ## What's new in v0.8.0
 
 - Loading screen: a bouncing neon puck over a glowing floor line, with a progress bar (web/loader_head.html, set as the web export's head include).
