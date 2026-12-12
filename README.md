@@ -39,6 +39,18 @@ Controls: the paddle follows the mouse or your finger (WASD / arrows / left
 stick also work). Click the table, press Space or A, or tap SMASH to arm a
 power smash when your Heat is full. Esc pauses.
 
+## What's new in v0.7.0
+
+- New girl: Dr. Nova Lindqvist, a physicist, between Vesper and Celeste.
+  - Passive, Wormhole: the top and bottom walls are portals. The puck leaves through one and comes back through the other at the same speed, and she aims shots through them.
+  - Signature, Remote Control: for 5 seconds whoever uses it steers the puck itself instead of their paddle, and paddles barely push it. Win her over to learn it.
+- The finale is now all ten girls.
+- Menu redesign:
+  - The title screen is an attract mode, with the real table playing itself behind a flickering neon sign.
+  - The main menu is a lit list, and PLAY shows who is next.
+  - Panels and buttons have cut corners, there's a synthwave grid behind every screen, and menus have hover and confirm sounds.
+- Free assets: the Monoton and Rajdhani fonts (OFL) and more Kenney sounds (CC0). They are listed in assets/FREE_ASSETS.md.
+
 ## What's new in v0.6.6
 
 - Power Strike is weaker: her paddle gets knocked back less and the shot bends more on contact.
@@ -77,7 +89,7 @@ power smash when your Heat is full. Esc pauses.
 
 ## What's new in v0.6
 
-- The full roster: nine girls. After Mila come Brooke (sport), the twins Lux & Nyx, Roxie (party girl), Ada (hacker), Lily (yandere), Hana (shy), Vesper (goth) and Celeste (purist champion).
+- The full roster: ten girls. After Mila come Brooke (sport), the twins Lux & Nyx, Roxie (party girl), Ada (hacker), Lily (yandere), Hana (shy), Vesper (goth), Nova (scientist) and Celeste (purist champion).
 - Every girl has a passive rule and an active power: Shoulder Check / Power Strike, Two Paddles / Pull & Push, Tipsy / Last Round, Glitch / Ghost Pucks, Clingy / Out of Sight, Third Wheel (Lily plays on your side against you) / Come Back, Withering / Hex, and Celeste's Flash Step, which she only uses in her last match.
 - Win a girl over and you learn your version of her power (the twins teach Repel).
 - Finale is now the Top Spot Championship: all nine, back to back, at level 20.

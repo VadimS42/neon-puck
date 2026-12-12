@@ -15,9 +15,11 @@ func _init() -> void:
 	await process_frame
 	var gs = root.get_node("GameState")
 	gs.no_save = true
-	for diff in ["story", "normal", "hard"]:
+	for diff in (String(args["diff"]).split(",") if args.has("diff") else ["story", "normal", "hard"]):
 		gs.difficulty = diff
 		for id in gs.order():
+			if args.has("only") and id != String(args["only"]):
+				continue
 			for mi in gs.match_count(id):
 				var won := 0
 				var total_t := 0.0
@@ -47,6 +49,7 @@ func _play(gs, id: String, mi: int, seed_v: int, bot_level: String) -> Dictionar
 	var me := AIBrain.new()
 	me.side = 0
 	me.setup(1000 + seed_v)
+	me.portals = sim.portals
 	match bot_level:
 		"weak":
 			me.reaction = 0.22; me.aim_spread = 70; me.bank_pref = 0.2

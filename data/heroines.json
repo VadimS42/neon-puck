@@ -90,6 +90,7 @@
   "lily",
   "hana",
   "vesper",
+  "nova",
   "celeste"
  ],
  "heroines": {
@@ -2686,8 +2687,8 @@
    "signature_tip": "Only in her last match: for 2.5 seconds her paddle snaps behind the puck whenever it's on her side and fires it straight at your goal. Keep the puck on your side until it wears off, or shoot from far so it's on its way back fast.",
    "perk_text": "Win Celeste over to learn Flash Step: for 2.5 seconds your paddle snaps behind the puck on your half, lined up on her goal.",
    "power_from_match": 5,
-   "unlock": "Win over the other eight (all their matches)",
-   "unlock_done": 8,
+   "unlock": "Win over the other nine (all their matches)",
+   "unlock_done": 9,
    "stats": {
     "speed": 2700,
     "size": 40,
@@ -2986,22 +2987,340 @@
      }
     }
    ]
+  },
+  "nova": {
+   "name": "Dr. Nova Lindqvist",
+   "age": 28,
+   "tagline": "Physicist. Rewired the back table with a prototype portal rig and calls every match an experiment.",
+   "grudge": "You leaned on her table mid-run and wiped three months of trajectory data.",
+   "style": "Physics",
+   "color": "#4F8BFF",
+   "signature": "steer",
+   "signature_name": "Remote Control",
+   "signature_tip": "For 5 seconds she flies the puck herself and paddles barely push it. Don't swing at it: park your paddle in its path and cover the middle of your goal.",
+   "perk_text": "Win Nova over to learn Remote Control: for 5 seconds you steer the puck itself instead of your paddle, and paddles barely push it.",
+   "passive": "portals",
+   "passive_name": "Wormhole",
+   "passive_tip": "The top and bottom walls are portals: the puck goes out one and comes in the other at the same speed. Watch both edges, and shoot through them yourself.",
+   "unlock": "Win over the other eight (all their matches)",
+   "unlock_done": 8,
+   "stats": {
+    "speed": 2300,
+    "size": 39,
+    "reaction": 0.13,
+    "aim": 45,
+    "bank": 0.4,
+    "aggression": 0.55,
+    "heat": 0.75
+   },
+   "layers": [
+    {
+     "name": "Lab coat",
+     "stat": "speed",
+     "value": 0.84,
+     "effect": "-16% paddle speed"
+    },
+    {
+     "name": "Turtleneck",
+     "stat": "reaction",
+     "value": 0.05,
+     "effect": "Slower reactions"
+    },
+    {
+     "name": "Pleated skirt",
+     "stat": "size",
+     "value": 0.84,
+     "effect": "-16% paddle size"
+    }
+   ],
+   "barks": {
+    "hostile": {
+     "her_goal": [
+      "Predicted.",
+      "Data point. You lose.",
+      "Hypothesis confirmed."
+     ],
+     "your_goal": [
+      "Outlier. Discarding it.",
+      "Statistical noise.",
+      "...Recalibrating."
+     ],
+     "strip1": "It's a lab coat. It comes off. That's not science, that's buttons.",
+     "strip2": "Stop staring. I'm writing that down too.",
+     "strip3": "...Fine. Observe all you want. Observation changes nothing.",
+     "signature": "Remote Control. Hands off."
+    },
+    "warm": {
+     "her_goal": [
+      "Peer reviewed. By me.",
+      "Gotcha, lab rat.",
+      "Again. For the sample size."
+     ],
+     "your_goal": [
+      "Okay. That was elegant.",
+      "Show your work. Actually, don't. Just do it again.",
+      "You're breaking my model. I kind of love it."
+     ],
+     "strip1": "You earned that one. Empirically.",
+     "strip2": "My heart rate's up. Purely from exercise.",
+     "strip3": "Results are in. You win. Don't gloat.",
+     "signature": "Remote Control. Watch this."
+    }
+   },
+   "matches": [
+    {
+     "level": 15,
+     "target": 5,
+     "before": [
+      {
+       "who": "nova",
+       "text": "You. Elbow guy. You leaned on my table in the middle of a run.",
+       "e": "angry"
+      },
+      {
+       "who": "you",
+       "text": "It's an air hockey table."
+      },
+      {
+       "who": "nova",
+       "text": "It's a portal rig with an air hockey table on top. Three months of data. Gone. Sit. You're my new test subject.",
+       "e": "teasing"
+      }
+     ],
+     "after": [
+      {
+       "who": "nova",
+       "text": "...You scored through the portal. On purpose?",
+       "e": "surprised"
+      },
+      {
+       "who": "nova",
+       "text": "Don't answer. I need to rerun everything. Tomorrow. Same time.",
+       "e": "angry"
+      }
+     ],
+     "scene": {
+      "id": "nova_1",
+      "title": "Test Subject",
+      "brief": "Nova in her lab coat at the back table, safety goggles pushed up into her hair, clipboard in hand, glaring at you over the rim of her glasses."
+     }
+    },
+    {
+     "level": 16,
+     "target": 5,
+     "before": [
+      {
+       "who": "narrator",
+       "text": "There's a waiver on your seat. Fourteen pages. Your name is already printed on it."
+      },
+      {
+       "who": "nova",
+       "text": "Sign it. Standard procedure.",
+       "e": "neutral"
+      },
+      {
+       "who": "you",
+       "text": "Page nine says 'mild spatial displacement'."
+      },
+      {
+       "who": "nova",
+       "text": "Mild. Probably.",
+       "e": "teasing"
+      }
+     ],
+     "after": [
+      {
+       "who": "nova",
+       "text": "My model said you'd lose by four. My model is never wrong.",
+       "e": "angry"
+      },
+      {
+       "who": "nova",
+       "text": "...Keep the goggles. They suit you. Scientifically.",
+       "e": "shy"
+      }
+     ],
+     "scene": {
+      "id": "nova_2",
+      "title": "Waiver",
+      "brief": "Nova on the arcade steps in her turtleneck, holding out a fat stapled waiver and a pen, pretending she isn't smiling."
+     }
+    },
+    {
+     "level": 17,
+     "target": 6,
+     "before": [
+      {
+       "who": "nova",
+       "e": "neutral",
+       "text": "I modelled every shot you've ever taken. They all curve left."
+      },
+      {
+       "who": "you",
+       "text": "And?"
+      },
+      {
+       "who": "nova",
+       "e": "teasing",
+       "text": "And tonight I'm standing on the left."
+      }
+     ],
+     "after": [
+      {
+       "who": "nova",
+       "e": "surprised",
+       "text": "You curved right. You have never once curved right."
+      },
+      {
+       "who": "nova",
+       "e": "shy",
+       "text": "You changed your game just to beat me? ...That's not in the model. I want to know what else isn't."
+      }
+     ],
+     "scene": {
+      "id": "nova_3",
+      "title": "Curve Right",
+      "brief": "Nova in a booth with a laptop full of shot charts turned toward you, one red arrow curving the wrong way, cheeks very slightly pink."
+     }
+    },
+    {
+     "level": 17,
+     "target": 6,
+     "before": [
+      {
+       "who": "nova",
+       "text": "My lab. After hours. If you're not scared of lasers.",
+       "e": "teasing"
+      },
+      {
+       "who": "you",
+       "text": "For a match?"
+      },
+      {
+       "who": "nova",
+       "text": "For calibration. Then a match. It's a date in the strictly empirical sense.",
+       "e": "angry"
+      }
+     ],
+     "after": [
+      {
+       "who": "nova",
+       "text": "You didn't touch anything you weren't supposed to. Nobody manages that.",
+       "e": "shy"
+      },
+      {
+       "who": "nova",
+       "text": "I'm annoyed at how much I liked having you there.",
+       "e": "teasing"
+      }
+     ],
+     "scene": {
+      "id": "nova_4",
+      "title": "After Hours",
+      "brief": "Nova in her lab at night, blue light from the equipment on her face, showing you the portal rig with obvious pride."
+     }
+    },
+    {
+     "level": 18,
+     "target": 7,
+     "before": [
+      {
+       "who": "nova",
+       "text": "I stopped recording our matches.",
+       "e": "neutral"
+      },
+      {
+       "who": "you",
+       "text": "Why?"
+      },
+      {
+       "who": "nova",
+       "text": "Because I kept rewatching them, and not for the data. That's a confounding variable. Don't tell anyone.",
+       "e": "shy"
+      }
+     ],
+     "after": [
+      {
+       "who": "nova",
+       "text": "Final trial next time. If you win, I ask you something. If you say yes, there's no undoing it. Think it over properly.",
+       "e": "teasing"
+      }
+     ],
+     "scene": {
+      "id": "nova_5",
+      "title": "Confounding Variable",
+      "brief": "Nova on the rooftop in her turtleneck and pleated skirt, notebook closed for once, the city's neon reflected in her glasses."
+     }
+    },
+    {
+     "level": 18,
+     "target": 7,
+     "before": [
+      {
+       "who": "nova",
+       "text": "Final trial. If you win, I want you. Not a test. Not a variable. I'm asking. Do you want me?",
+       "e": "neutral"
+      },
+      {
+       "who": "you",
+       "text": "Yes."
+      },
+      {
+       "who": "nova",
+       "text": "Then I'm throwing every portal I've got at you first.",
+       "e": "teasing"
+      }
+     ],
+     "after": [
+      {
+       "who": "narrator",
+       "text": "The last shot drops out of the top portal, out of the bottom one and into her goal. The rig sparks and goes dark."
+      },
+      {
+       "who": "nova",
+       "text": "You beat my best experiment. With my own physics.",
+       "e": "angry"
+      },
+      {
+       "who": "nova",
+       "text": "Still yes?",
+       "e": "neutral"
+      },
+      {
+       "who": "you",
+       "text": "Still yes."
+      },
+      {
+       "who": "nova",
+       "text": "Yes. ...My lab. And take Remote Control. Steer something for me.",
+       "e": "shy"
+      }
+     ],
+     "scene": {
+      "id": "nova_6",
+      "title": "Final Trial",
+      "brief": "Nova's adult scene in her lab after hours, all blue light and whiteboards full of equations: she asks, you both say yes, and the rivalry finally burns down. Consensual throughout. Adult scene: write to your content plan."
+     }
+    }
+   ],
+   "short_name": "Nova"
   }
  },
  "finale": {
   "title": "Top Spot Championship",
   "level": 20,
-  "unlock": "Win over all nine",
+  "unlock": "Win over all ten",
   "target": 5,
   "boost": [
    0.0,
-   0.015,
-   0.03,
-   0.045,
-   0.06,
-   0.075,
-   0.09,
-   0.105,
+   0.013,
+   0.027,
+   0.04,
+   0.053,
+   0.067,
+   0.08,
+   0.093,
+   0.107,
    0.12
   ],
   "before": [
@@ -3050,8 +3369,13 @@
     "e": "teasing"
    },
    {
+    "who": "nova",
+    "text": "I calculated tonight's odds. I'm not telling you. Play anyway.",
+    "e": "teasing"
+   },
+   {
     "who": "celeste",
-    "text": "Nine back to back. That's a real tournament. Finally.",
+    "text": "Ten back to back. That's a real tournament. Finally.",
     "e": "neutral"
    },
    {
@@ -3202,13 +3526,18 @@
     "e": "shy"
    },
    {
+    "who": "nova",
+    "text": "Result replicated. You're number one. I'll publish.",
+    "e": "happy"
+   },
+   {
     "who": "celeste",
     "text": "Champion. Properly. I'll get you next season.",
     "e": "happy"
    },
    {
     "who": "mila",
-    "text": "Last call, everyone. Not you nine. You ten. Stay.",
+    "text": "Last call, everyone. Not you ten. You eleven. Stay.",
     "e": "teasing"
    },
    {
@@ -3219,7 +3548,7 @@
   "scene": {
    "id": "finale",
    "title": "Top Spot",
-   "brief": "Dawn after the championship: you and all nine of them crowded round the table under the board, your name in every slot, everyone exhausted and grinning. Celebration art, not an adult scene."
+   "brief": "Dawn after the championship: you and all ten of them crowded round the table under the board, your name in every slot, everyone exhausted and grinning. Celebration art, not an adult scene."
   }
  }
 }

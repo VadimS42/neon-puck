@@ -18,6 +18,27 @@ const GOOD := Color("#5BE38F")
 const BAD := Color("#FF6363")
 const LINE := Color("#4A3A75")
 
+## Type: Rajdhani (display, buttons, headings) and Monoton (the neon sign
+## logo), both SIL OFL; body text keeps the engine's default sans for
+## readability. See assets/FREE_ASSETS.md.
+static var _fonts := {}
+
+
+static func font(name: String) -> Font:
+	if not _fonts.has(name):
+		var path := "res://art/fonts/%s.ttf" % name
+		_fonts[name] = load(path) if ResourceLoader.exists(path) else null
+	return _fonts[name]
+
+
+## A big display line (screen titles, scores, the logo).
+static func heading(text: String, size: int = 40, color: Color = INK, face: String = "Rajdhani-Bold") -> Label:
+	var l := label(text, size, color)
+	var f := font(face)
+	if f:
+		l.add_theme_font_override("font", f)
+	return l
+
 
 static func label(text: String, size: int = 20, color: Color = INK, align: int = HORIZONTAL_ALIGNMENT_LEFT) -> Label:
 	var l := Label.new()
@@ -25,6 +46,9 @@ static func label(text: String, size: int = 20, color: Color = INK, align: int =
 	l.horizontal_alignment = align
 	l.add_theme_font_size_override("font_size", size)
 	l.add_theme_color_override("font_color", color)
+	if size >= 26 and font("Rajdhani-Bold"):
+		# Big lines are headings: set them in the display face.
+		l.add_theme_font_override("font", font("Rajdhani-Bold"))
 	return l
 
 
@@ -37,7 +61,11 @@ static func wrap_label(text: String, size: int = 18, color: Color = INK) -> Labe
 static func box(color: Color, radius: int = 14, border: Color = Color(0, 0, 0, 0), border_w: int = 0) -> StyleBoxFlat:
 	var s := StyleBoxFlat.new()
 	s.bg_color = color
-	s.set_corner_radius_all(radius)
+	# Chamfered corners (a corner_detail of 1 cuts them straight), like
+	# arcade cabinet bezels, instead of soft app-style rounding.
+	s.set_corner_radius_all(mini(radius, 10))
+	s.corner_detail = 1
+	s.anti_aliasing = true
 	if border_w > 0:
 		s.border_color = border
 		s.set_border_width_all(border_w)
@@ -50,7 +78,12 @@ static func box(color: Color, radius: int = 14, border: Color = Color(0, 0, 0, 0
 
 static func panel(color: Color = PANEL, radius: int = 16, border: Color = LINE) -> PanelContainer:
 	var p := PanelContainer.new()
-	p.add_theme_stylebox_override("panel", box(color, radius, border, 2))
+	var st := box(Color(color, 0.94), radius, border, 1)
+	# A lit top edge, like a strip of neon along the frame.
+	st.border_width_top = 3
+	st.shadow_color = Color(border, 0.18)
+	st.shadow_size = 10
+	p.add_theme_stylebox_override("panel", st)
 	return p
 
 
@@ -62,17 +95,77 @@ static func button(text: String, cb: Callable, size: int = 22, accent: Color = P
 		b.add_theme_constant_override("icon_max_width", size + 6)
 		b.add_theme_constant_override("h_separation", 10)
 	b.focus_mode = Control.FOCUS_ALL
+	if font("Rajdhani-Bold"):
+		b.add_theme_font_override("font", font("Rajdhani-Bold"))
+		size = int(size * 1.12)
 	b.add_theme_font_size_override("font_size", size)
 	b.add_theme_color_override("font_color", INK)
 	b.add_theme_color_override("font_hover_color", Color.WHITE)
 	b.add_theme_color_override("font_disabled_color", Color(INK_SOFT, 0.5))
-	b.add_theme_stylebox_override("normal", box(PANEL_2, 12, accent, 2))
-	b.add_theme_stylebox_override("hover", box(accent.darkened(0.35), 12, accent, 2))
-	b.add_theme_stylebox_override("pressed", box(accent.darkened(0.5), 12, accent, 2))
-	b.add_theme_stylebox_override("focus", box(Color(0, 0, 0, 0), 12, Color.WHITE, 2))
-	b.add_theme_stylebox_override("disabled", box(PANEL, 12, LINE, 2))
+	var normal := box(Color(PANEL_2, 0.92), 8, Color(accent, 0.75), 1)
+	normal.border_width_left = 4
+	var hover := box(accent.darkened(0.55), 8, accent, 1)
+	hover.border_width_left = 4
+	hover.shadow_color = Color(accent, 0.45)
+	hover.shadow_size = 12
+	var pressed := box(accent.darkened(0.3), 8, accent, 1)
+	pressed.border_width_left = 4
+	var focus := box(Color(0, 0, 0, 0), 8, Color.WHITE, 1)
+	focus.border_width_left = 4
+	b.add_theme_stylebox_override("normal", normal)
+	b.add_theme_stylebox_override("hover", hover)
+	b.add_theme_stylebox_override("hover_pressed", pressed)
+	b.add_theme_stylebox_override("pressed", pressed)
+	b.add_theme_stylebox_override("focus", focus)
+	b.add_theme_stylebox_override("disabled", box(Color(PANEL, 0.8), 8, LINE, 1))
+	b.mouse_entered.connect(func():
+		if not b.disabled:
+			SFX.play("ui_hover"))
 	b.pressed.connect(func():
-		SFX.play("click")
+		SFX.play("ui_confirm")
+		cb.call())
+	return b
+
+
+## A main-menu entry: bare text with a neon bar that lights up on hover or
+## focus, the way arcade cabinets list their modes.
+static func menu_item(text: String, cb: Callable, size: int = 30, accent: Color = CYAN, sub: String = "") -> Button:
+	var b := Button.new()
+	b.text = text
+	b.alignment = HORIZONTAL_ALIGNMENT_LEFT
+	b.focus_mode = Control.FOCUS_ALL
+	if font("Rajdhani-Bold"):
+		b.add_theme_font_override("font", font("Rajdhani-Bold"))
+	b.add_theme_font_size_override("font_size", size)
+	b.add_theme_color_override("font_color", INK_SOFT)
+	b.add_theme_color_override("font_hover_color", Color.WHITE)
+	b.add_theme_color_override("font_focus_color", Color.WHITE)
+	b.add_theme_color_override("font_pressed_color", accent)
+	var idle := StyleBoxFlat.new()
+	idle.bg_color = Color(0, 0, 0, 0)
+	idle.content_margin_left = 22
+	idle.content_margin_right = 16
+	idle.content_margin_top = 2
+	idle.content_margin_bottom = 2
+	var lit := idle.duplicate() as StyleBoxFlat
+	lit.bg_color = Color(accent, 0.12)
+	lit.border_color = accent
+	lit.border_width_left = 5
+	lit.content_margin_left = 30
+	lit.shadow_color = Color(accent, 0.25)
+	lit.shadow_size = 8
+	b.add_theme_stylebox_override("normal", idle)
+	b.add_theme_stylebox_override("hover", lit)
+	b.add_theme_stylebox_override("focus", lit)
+	b.add_theme_stylebox_override("pressed", lit)
+	b.add_theme_stylebox_override("hover_pressed", lit)
+	b.tooltip_text = sub
+	b.mouse_entered.connect(func():
+		SFX.play("ui_hover")
+		b.grab_focus())
+	b.focus_entered.connect(func(): SFX.play("ui_hover"))
+	b.pressed.connect(func():
+		SFX.play("ui_confirm")
 		cb.call())
 	return b
 
@@ -103,7 +196,43 @@ static func background(color_a: Color = BG, color_b: Color = BG_2) -> Control:
 	var tr2 := TextureRect.new()
 	tr2.texture = gt
 	tr2.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-	return fill(tr2)
+	fill(tr2)
+	tr2.add_child(fill(_GridFloor.new()))
+	return tr2
+
+
+## A faint synthwave floor grid and scanlines behind every screen, drawn in
+## code so it stays sharp at any size.
+class _GridFloor extends Control:
+	var t := 0.0
+	func _ready() -> void:
+		mouse_filter = Control.MOUSE_FILTER_IGNORE
+	func _process(d: float) -> void:
+		t += d
+		queue_redraw()
+	func _draw() -> void:
+		var w := size.x
+		var h := size.y
+		var hz := h * 0.62
+		var col := Color(UI.PINK, 0.10)
+		# Horizon glow.
+		draw_rect(Rect2(0, hz - 2, w, 2), Color(UI.PINK, 0.25))
+		# Lines running to the vanishing point.
+		var cx := w * 0.5
+		for i in range(-14, 15):
+			var x := cx + i * w * 0.09
+			draw_line(Vector2(cx + i * 18.0, hz), Vector2(x, h), col, 1.0)
+		# Cross lines scrolling toward you.
+		var k := fmod(t * 0.25, 1.0)
+		for j in 12:
+			var f := (float(j) + k) / 12.0
+			var y := hz + (h - hz) * f * f
+			draw_line(Vector2(0, y), Vector2(w, y), Color(UI.CYAN, 0.04 + 0.08 * f), 1.0)
+		# Scanlines.
+		var y2 := 0.0
+		while y2 < h:
+			draw_line(Vector2(0, y2), Vector2(w, y2), Color(0, 0, 0, 0.12), 1.0)
+			y2 += 4.0
 
 
 ## A small icon next to text, or an empty spacer if the file is missing.

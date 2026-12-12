@@ -494,6 +494,15 @@ func _physics_process(delta: float) -> void:
 		me0.speed_scale = 1.0
 		if use_keys:
 			me0.target = me0.pos + kv * 220.0
+	if rules.sim.steer_side == 0 and rules.sim.steer_left > 0.0:
+		# Remote Control: your input flies the puck instead of the paddle.
+		var sim := rules.sim
+		if kv != Vector2.ZERO:
+			sim.steer_target = sim.puck_pos + kv.normalized() * 320.0 * maxf(kv.length(), 0.4)
+		elif not use_keys and not _touch:
+			sim.steer_target = me0.target
+		else:
+			sim.steer_target = sim.puck_pos
 	if autoplay:
 		if _bot == null:
 			_bot = AIBrain.new()
@@ -534,6 +543,8 @@ func _process(_d: float) -> void:
 		smash_btn.text = "LET GO" if sim.magnet_hold else "MAGNET %.1f" % sim.magnet_left
 	elif sim.slow_left > 0.0:
 		smash_btn.text = "SLOW %.1f" % sim.slow_left
+	elif sim.steer_side == 0 and sim.steer_left > 0.0:
+		smash_btn.text = "STEER %.1f" % sim.steer_left
 	else:
 		smash_btn.text = "ARMED!" if me.armed else _shot_name().to_upper()
 	if power_pad != null:
@@ -549,6 +560,8 @@ func _process(_d: float) -> void:
 		hint_lbl.text = ("BURNOUT: her goal is wide open and yours is tiny. Shoot now!" if rules.sim.burnout_side == 0 else "%s's BURNOUT: your goal is huge and hers is tiny for a few seconds. Defend!" % UI.first_name(heroine_id))
 	elif rules.sim.swerve_window > 0.0:
 		hint_lbl.text = "LAST ROUND: hands off Space! Pressing it now swerves the puck into YOUR goal."
+	elif rules.sim.steer_left > 0.0:
+		hint_lbl.text = ("REMOTE CONTROL: you're flying the puck. Steer it round her paddle and into her goal!" if rules.sim.steer_side == 0 else "REMOTE CONTROL: she's flying the puck and paddles barely push it. Get in its way!")
 	elif rules.sim.vanish_left > 0.0:
 		hint_lbl.text = "OUT OF SIGHT: the puck is invisible. Remember its line." if rules.sim.vanish_side == 1 else "OUT OF SIGHT: she can't see it. Follow the ghost and shoot!"
 	elif rules.sim.hex_left[0] > 0.0:
@@ -746,6 +759,8 @@ func _fx(e: Dictionary) -> void:
 					SFX.play("push")
 				"hex", "vanish":
 					SFX.play(kind)
+				"steer":
+					SFX.play("steer")
 			match kind:
 				"hex":
 					var tgt: PuckSim.Paddle = sim.paddle(1 - int(e.side))
@@ -762,10 +777,23 @@ func _fx(e: Dictionary) -> void:
 					table.shake(4.0)
 				"intercept":
 					table.burst(who.pos, Color.WHITE, 60.0, 15.0, 0.3)
+				"steer":
+					table.burst(pp, side_col, 70.0, 12.0, 0.45)
+					table.burst(pp, Color.WHITE, 12.0, 70.0, 0.35)
+					table.spark(pp, side_col, 18, 0.9)
 				_:
 					table.burst(who.pos, side_col, 30.0, 110.0, 0.4)
 		"swerve":
 			table.spark(pp, side_col, 14, 1.0)
+		"portal":
+			SFX.play("portal")
+			var mint := Color("#7CFFCB")
+			var py: float = e.pos.y
+			var exit_y := 0.0 if py < PuckSim.H * 0.5 else PuckSim.H
+			var x: float = e.pos.x
+			table.burst(Vector2(x, exit_y), mint, 10.0, 70.0, 0.3)
+			table.burst(Vector2(x, PuckSim.H - exit_y), mint, 70.0, 10.0, 0.3)
+			table.spark(Vector2(x, exit_y), mint, 10, 0.7, Vector2(0, 1 if exit_y == 0.0 else -1))
 		"decoy_pop":
 			table.burst(e.pos, Color(0.5, 1.0, 0.4), 10.0, 60.0, 0.25)
 			table.spark(e.pos, Color(0.5, 1.0, 0.4), 12, 0.7)
@@ -802,6 +830,8 @@ func _power_label(kind: String) -> String:
 			return "HEX"
 		"intercept":
 			return "FLASH STEP"
+		"steer":
+			return "REMOTE CONTROL"
 	return kind.to_upper()
 
 

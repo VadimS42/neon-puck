@@ -37,7 +37,7 @@ var ctx: Dictionary = {}
 var boost := 0.0
 var _comeback_ready := false
 ## Her passive (heroines.json "passive"): knockback, twins, drunk, flicker,
-## clingy, shadow, or "".
+## clingy, shadow, drain, portals, or "".
 var passive := ""
 ## The twins: the second twin's paddle and brain.
 var twin: PuckSim.Paddle = null
@@ -83,6 +83,9 @@ func _setup_passive() -> void:
 			sim.clingy = true
 		"drain":
 			sim.drain = true
+		"portals":
+			sim.portals = true
+			brain.portals = true
 		"twins":
 			twin = sim.add_extra(1, 1, 30.0)
 			twin_brain = AIBrain.new()

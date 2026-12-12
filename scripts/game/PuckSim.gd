@@ -52,13 +52,18 @@ const BURNOUT_SHRINK := 0.6
 const BURNOUT_GROW := 1.45
 const BURNOUT_TIME := 6.0
 ## Powers that act the moment the meter is spent (no shot to aim).
-const INSTANT_KINDS := ["burnout", "swerve", "vanish", "recall", "repel", "twins", "hex", "intercept"]
+const INSTANT_KINDS := ["burnout", "swerve", "vanish", "recall", "repel", "twins", "hex", "intercept", "steer"]
 const HEX_TIME := 4.5
 const INTERCEPT_TIME := 2.5
 const VANISH_TIME := 2.5
 const REPEL_TIME := 3.0
 const REPEL_R := 170.0
 const DECOY_LIFE := 4.0
+## Remote Control: the user steers the puck itself; paddles only nudge it.
+const STEER_TIME := 5.0
+const STEER_SPEED := 820.0
+const STEER_GRIP := 3.2
+const STEER_PADDLE_E := 0.2
 
 
 class Paddle:
@@ -163,6 +168,12 @@ var ai_fooled := -1        # which decoy her brain is chasing (your Ghost Pucks)
 var hex_left := [0.0, 0.0]
 var intercept_left := [0.0, 0.0]
 var drain := false         # Withering: your Heat drains while the puck is on her half
+## Wormhole: the long walls are portals, the puck wraps top <-> bottom.
+var portals := false
+## Remote Control: who steers the puck, seconds left, and where to.
+var steer_side := -1
+var steer_left := 0.0
+var steer_target := Vector2.ZERO
 
 
 func _init() -> void:
@@ -271,6 +282,12 @@ func _instant(side: int, p: Paddle) -> void:
 			hex_left[1 - side] = HEX_TIME
 		"intercept":
 			intercept_left[side] = INTERCEPT_TIME
+		"steer":
+			steer_side = side
+			steer_left = STEER_TIME
+			steer_target = puck_pos
+			magnet_hold = false
+			her_hold = 0.0
 		"repel":
 			repel_left[side] = REPEL_TIME
 			repel_pad[side] = p
@@ -425,6 +442,11 @@ func step(dt: float) -> void:
 		me0.heat = maxf(0.0, me0.heat - 4.0 * dt)
 	if vanish_left > 0.0:
 		vanish_left -= dt
+	if steer_left > 0.0:
+		steer_left -= dt
+		if steer_left <= 0.0:
+			steer_side = -1
+			events.append({"kind": "steer_off"})
 	if swerve_window > 0.0:
 		swerve_window -= dt
 	if her_magnet_left > 0.0:
@@ -498,6 +520,9 @@ func _move_paddles(real_h: float, ws: float = 1.0) -> void:
 			p.hit_cool = maxf(0.0, p.hit_cool - h)
 			continue
 		var tgt := p.target
+		if steer_left > 0.0 and p.team == steer_side and p == paddles[p.side]:
+			# Remote Control: your hand is on the puck, not the paddle.
+			tgt = p.pos
 		var accel_cap: float = p.max_accel
 		var top_speed: float = p.max_speed * p.speed_scale
 		if p.speed_scale < 1.0:
@@ -619,6 +644,15 @@ func _move_puck(h: float) -> bool:
 		var sp := puck_vel.length()
 		if sp > 1.0:
 			puck_vel = puck_vel / sp * minf(sp + SLING_ACCEL * h, puck_cap)
+	elif steer_left > 0.0 and paused <= 0.0:
+		# Remote Control: the puck flies toward where its user points.
+		var to := steer_target - puck_pos
+		if portals and absf(to.y) > H * 0.5:
+			to.y -= signf(to.y) * H
+		var want := Vector2.ZERO
+		if to.length() > 12.0:
+			want = to.normalized() * minf(STEER_SPEED, to.length() * 4.0)
+		puck_vel += (want - puck_vel) * minf(1.0, STEER_GRIP * h)
 	else:
 		puck_vel *= maxf(0.0, 1.0 - FRICTION * h)
 	_power_fields(h)
@@ -826,7 +860,15 @@ func _in_mouth(y: float, side: int = -1) -> bool:
 func _collide_walls() -> void:
 	var e := 1.0 if (powered >= 0 and power_kind == "ricochet") else WALL_E
 	var bounced := false
-	if puck_pos.y < PUCK_R:
+	if portals:
+		# Wormhole: out of the top, in at the bottom, same speed.
+		if puck_pos.y < 0.0:
+			puck_pos.y += H
+			events.append({"kind": "portal", "pos": puck_pos})
+		elif puck_pos.y > H:
+			puck_pos.y -= H
+			events.append({"kind": "portal", "pos": puck_pos})
+	elif puck_pos.y < PUCK_R:
 		puck_pos.y = PUCK_R
 		puck_vel.y = absf(puck_vel.y) * e
 		bounced = true
@@ -885,7 +927,11 @@ func _collide_paddle(p: Paddle) -> void:
 	var before := puck_vel
 	var rel := puck_vel - p.vel
 	var vn := rel.dot(n)
-	if vn < 0.0:
+	if vn < 0.0 and steer_left > 0.0:
+		# Remote Control: paddles barely push it.
+		puck_vel = puck_vel - (1.0 + STEER_PADDLE_E) * vn * n
+		puck_vel = puck_vel.limit_length(maxf(before.length(), 420.0))
+	elif vn < 0.0:
 		puck_vel = puck_vel - (1.0 + PADDLE_E) * vn * n
 		if p.power_mult != 1.0 and p.hit_cool <= 0.0:
 			puck_vel *= p.power_mult
@@ -915,7 +961,7 @@ func _collide_paddle(p: Paddle) -> void:
 ## (like a real table) instead of trapping it there.
 func _unpin(p: Paddle, min_d: float) -> void:
 	for pass_i in 2:
-		if puck_pos.y < PUCK_R or puck_pos.y > H - PUCK_R:
+		if not portals and (puck_pos.y < PUCK_R or puck_pos.y > H - PUCK_R):
 			var wy := PUCK_R if puck_pos.y < PUCK_R else H - PUCK_R
 			puck_pos.y = wy
 			var dy := wy - p.pos.y
@@ -1036,6 +1082,14 @@ func _goal(scorer: int) -> void:
 		"bank": last_hitter == scorer and bounces_since_hit > 0,
 		"own_goal": last_hitter != scorer and last_hitter >= 0,
 	}
+	if steer_left > 0.0:
+		# A steered goal counts as a power goal for whoever steered it.
+		if steer_side == scorer:
+			info["power"] = true
+			info["power_kind"] = "steer"
+		steer_left = 0.0
+		steer_side = -1
+		events.append({"kind": "steer_off"})
 	if not info["power"]:
 		p.heat = minf(HEAT_MAX, p.heat + (22.0 if info["bank"] else 12.0) * p.heat_mult)
 	events.append(info)

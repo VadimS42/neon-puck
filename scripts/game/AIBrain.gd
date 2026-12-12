@@ -35,6 +35,8 @@ var rng := RandomNumberGenerator.new()
 ## one lane (-1 top half, 1 bottom half, 0 whole table).
 var pad_override: PuckSim.Paddle = null
 var lane := 0
+## Wormhole match: the long walls wrap, so she reads and shoots through them.
+var portals := false
 
 var _history: Array = []
 var _aim_y := 0.0
@@ -99,7 +101,7 @@ func think(sim: PuckSim, dt: float) -> void:
 			var x_def := W - 80.0 - aggression * 60.0
 			if pp.x > x_def:
 				x_def = W - 60.0
-			var y_hit := _predict_y(pp, pv, x_def)
+			var y_hit := _predict_y(pp, pv, x_def, portals)
 			# Lean toward the middle of the goal when unsure.
 			target = Vector2(x_def, lerpf(y_hit, H * 0.5, 0.15))
 		elif in_my_half:
@@ -119,6 +121,8 @@ func think(sim: PuckSim, dt: float) -> void:
 	me.target = _mx(target)
 	if pad_override != null:
 		return
+	if sim.steer_side == side and sim.steer_left > 0.0:
+		sim.steer_target = _mx(_steer_point(sim, pp))
 	var aim := _aim_point()
 	if me.power_kind == "ricochet":
 		# Her signature always banks off the far wall: it has room to land.
@@ -126,10 +130,30 @@ func think(sim: PuckSim, dt: float) -> void:
 	me.power_aim = _mx(aim)
 
 
+## Remote Control: fly the puck at the goal, swinging round your paddle.
+func _steer_point(sim: PuckSim, _pp: Vector2) -> Vector2:
+	var real := _mx(sim.puck_pos)
+	var foe := _mx(sim.paddle(1 - side).pos)
+	var goal := Vector2(-40.0, _aim_y)
+	var to_goal := goal - real
+	var to_foe := foe - real
+	var along := to_foe.dot(to_goal.normalized())
+	var lateral := to_foe.cross(to_goal.normalized())
+	if along > 0.0 and along < to_goal.length() and absf(lateral) < 95.0:
+		# The paddle is in the way: curve round the side with more room.
+		var perp := Vector2(-to_goal.normalized().y, to_goal.normalized().x)
+		var sgn := -1.0 if lateral > 0.0 else 1.0
+		return foe + perp * sgn * 150.0
+	return goal
+
+
 func _aim_point() -> Vector2:
 	var H := PuckSim.H
 	var R := PuckSim.PUCK_R
 	var y := _aim_y
+	if portals and _bank != 0:
+		# Through the portal: out one long wall, in the other, at your goal.
+		return Vector2(-30.0, y - H if _bank == 1 else y + H)
 	if _bank == 1:
 		y = 2.0 * R - y
 	elif _bank == -1:
@@ -157,7 +181,7 @@ func _attack(pp: Vector2, pv: Vector2, me: Vector2, r: float) -> Vector2:
 	return behind
 
 
-static func _predict_y(p: Vector2, v: Vector2, x_line: float) -> float:
+static func _predict_y(p: Vector2, v: Vector2, x_line: float, wrap := false) -> float:
 	var H := PuckSim.H
 	var R := PuckSim.PUCK_R
 	if absf(v.x) < 1.0:
@@ -166,6 +190,8 @@ static func _predict_y(p: Vector2, v: Vector2, x_line: float) -> float:
 	if t < 0.0:
 		return p.y
 	var y := p.y + v.y * t
+	if wrap:
+		return fposmod(y, H)
 	var span := H - 2.0 * R
 	var m := fposmod(y - R, 2.0 * span)
 	if m > span:

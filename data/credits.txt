@@ -21,3 +21,4 @@ Edit this file (data/credits.txt) to fill in names. It is shown on the Credits s
 
 Power icons: Tabler Icons by Pawel Kuna (MIT), tabler.io
 Sound effects: Kenney (kenney.nl), CC0: Impact Sounds, Interface Sounds, Digital Audio, Sci-Fi Sounds
+Fonts: Monoton by Vernon Adams, and Rajdhani by Indian Type Foundry, both SIL Open Font License 1.1 (Google Fonts)

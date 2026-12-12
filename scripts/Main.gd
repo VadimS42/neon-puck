@@ -152,7 +152,7 @@ func start_cup_round() -> void:
 	prematch(id, GameState.side_match_index(id, ctx), ctx)
 
 
-## The Top Spot Championship: all nine, back to back. A lost round is
+## The Top Spot Championship: all ten, back to back. A lost round is
 ## replayed; rounds already won stay won.
 func start_finale() -> void:
 	var f := GameState.finale()
