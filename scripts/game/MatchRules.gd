@@ -152,6 +152,8 @@ func step(dt: float) -> void:
 	if over:
 		return
 	# Her brain runs on world time, so slow-time slows her thinking too.
+	if gs.test_power:
+		sim.paddle(0).heat = PuckSim.HEAT_MAX
 	brain.think(sim, dt * sim.world_scale())
 	if twin_brain != null:
 		twin_brain.think(sim, dt * sim.world_scale())

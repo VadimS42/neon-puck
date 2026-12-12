@@ -53,6 +53,7 @@ var _drag_idx := -1
 var _touch := DisplayServer.is_touchscreen_available()
 ## Mobile: a joystick in the bottom-left of the HUD steers the paddle.
 var joy: Joystick
+var power_pad: Button
 var _joy_idx := -1
 var _h: Dictionary
 
@@ -228,25 +229,39 @@ func _build_bottom() -> void:
 	hint_lbl = UI.wrap_label("", 16, UI.INK_SOFT)
 	v.add_child(hint_lbl)
 	if _touch or OS.has_feature("mobile"):
-		# Make room on the left for the joystick.
-		var pad := Control.new()
-		pad.custom_minimum_size = Vector2(230, 0)
-		row.add_child(pad)
-		row.move_child(pad, 0)
-		my_bar.custom_minimum_size.x = 330 + wide
-		hint_lbl.custom_minimum_size = Vector2(0, 0)
-		var m := MarginContainer.new()
-		m.add_theme_constant_override("margin_left", 246)
-		v.remove_child(hint_lbl)
-		m.add_child(hint_lbl)
-		v.add_child(m)
-		hint_lbl.add_theme_font_size_override("font_size", 14)
-		joy = Joystick.new()
-		# The touch zone: the bottom-left corner, a bit up into the table's
-		# margin. The stick's base jumps to wherever your thumb lands in it.
-		joy.position = Vector2(0, 520 + off_y)
-		joy.size = Vector2(270, 280)
-		add_child(joy)
+		_build_touch_controls()
+
+
+## Touch screens: a big floating joystick over the left side of the table
+## view and a big round power button over the right side, both at thumb
+## height, so neither thumb has to reach the bottom edge.
+func _build_touch_controls() -> void:
+	var zone_w := clampf(300.0 + wide * 0.45, 300.0, 520.0)
+	joy = Joystick.new()
+	joy.position = Vector2(0, TABLE_POS.y + 40.0)
+	joy.size = Vector2(zone_w, VIEW_SIZE.y + 150.0)
+	add_child(joy)
+	power_pad = UI.button("POWER", _try_arm, 24, UI.GOLD)
+	power_pad.focus_mode = Control.FOCUS_NONE
+	power_pad.custom_minimum_size = Vector2(190, 190)
+	power_pad.size = Vector2(190, 190)
+	var sb := StyleBoxFlat.new()
+	sb.bg_color = Color(UI.GOLD, 0.18)
+	sb.border_color = UI.GOLD
+	sb.set_border_width_all(4)
+	sb.set_corner_radius_all(95)
+	for st in ["normal", "hover", "pressed", "focus"]:
+		power_pad.add_theme_stylebox_override(st, sb)
+	var sbd := sb.duplicate() as StyleBoxFlat
+	sbd.bg_color = Color(UI.LINE, 0.12)
+	sbd.border_color = Color(UI.LINE, 0.6)
+	power_pad.add_theme_stylebox_override("disabled", sbd)
+	power_pad.icon = ArtAssets.power_icon(rules.sim.paddle(0).power_kind)
+	power_pad.icon_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	power_pad.vertical_icon_alignment = VERTICAL_ALIGNMENT_TOP
+	power_pad.add_theme_constant_override("icon_max_width", 56)
+	power_pad.position = Vector2(TABLE_POS.x + VIEW_SIZE.x - 190.0 - 24.0, TABLE_POS.y + VIEW_SIZE.y * 0.5 - 40.0)
+	add_child(power_pad)
 
 
 func _bar(col: Color) -> ProgressBar:
@@ -366,7 +381,7 @@ func _input(e: InputEvent) -> void:
 		return
 	if e is InputEventMouseMotion:
 		# Touch screens also send mouse moves: only the table steers.
-		if (_touch or joy != null) and not _on_table(e.position):
+		if _touch or joy != null:
 			return
 		use_keys = false
 		rules.sim.paddle(0).target = to_table(e.position)
@@ -376,7 +391,7 @@ func _input(e: InputEvent) -> void:
 		use_keys = false
 		var on_table: bool = _on_table(e.position)
 		if e.pressed:
-			if smash_btn.get_global_rect().has_point(e.position):
+			if smash_btn.get_global_rect().has_point(e.position) or (power_pad != null and power_pad.get_global_rect().has_point(e.position)):
 				_try_arm()
 			elif on_table and _drag_idx < 0:
 				_drag_idx = e.index
@@ -512,6 +527,9 @@ func _process(_d: float) -> void:
 		smash_btn.text = "SLOW %.1f" % sim.slow_left
 	else:
 		smash_btn.text = "ARMED!" if me.armed else _shot_name().to_upper()
+	if power_pad != null:
+		power_pad.disabled = smash_btn.disabled
+		power_pad.text = smash_btn.text
 	if countdown > 0.0:
 		hint_lbl.text = "Get ready... %d" % int(ceil(countdown - 0.2))
 	elif rules.sim.magnet_hold:
@@ -829,8 +847,8 @@ func _banner(text: String, color: Color, life: float = 1.6) -> void:
 ## response curve so small moves are precise and a full push is full speed.
 class Joystick:
 	extends Control
-	const BASE_R := 105.0
-	const KNOB_R := 44.0
+	const BASE_R := 140.0
+	const KNOB_R := 58.0
 	var value := Vector2.ZERO
 	var _knob := Vector2.ZERO
 	var _center := Vector2.ZERO
@@ -841,7 +859,7 @@ class Joystick:
 		_center = _home()
 
 	func _home() -> Vector2:
-		return Vector2(BASE_R + 24.0, size.y - BASE_R - 22.0)
+		return Vector2(BASE_R + 30.0, minf(size.y * 0.45, size.y - BASE_R - 10.0))
 
 	func press(global_pos: Vector2) -> void:
 		var lp := global_pos - global_position

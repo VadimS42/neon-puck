@@ -49,6 +49,13 @@ func _ready() -> void:
 		GameState.save()
 		joy_btn.text = _joy_text())
 	v.add_child(joy_btn)
+	var tp_btn := UI.button("", func(): pass, 20, UI.GOLD)
+	tp_btn.text = "Test: unlimited power %s" % ("ON" if GameState.test_power else "off")
+	tp_btn.pressed.connect(func():
+		GameState.test_power = not GameState.test_power
+		GameState.save()
+		tp_btn.text = "Test: unlimited power %s" % ("ON" if GameState.test_power else "off"))
+	v.add_child(tp_btn)
 	var sfw_btn := UI.button("All-ages mode: on" if GameState.sfw else "All-ages mode: off", func(): pass, 20, UI.CYAN)
 	sfw_btn.pressed.connect(func():
 		GameState.sfw = not GameState.sfw
