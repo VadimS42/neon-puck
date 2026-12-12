@@ -49,6 +49,8 @@ var camera_view := 1
 ## Set by the headless test so it never touches your save.
 var no_save := false
 var prologue_seen := false
+## The first-play tutorial panel has been shown.
+var tutorial_seen := false
 ## Your power shot: "smash", or a heroine's signature once you've won her
 ## over ("bullet", "ricochet", "hook").
 var player_shot := "sticky"
@@ -241,6 +243,7 @@ func save() -> void:
 		"fullscreen": fullscreen,
 		"camera_view": camera_view,
 		"prologue_seen": prologue_seen,
+		"tutorial_seen": tutorial_seen,
 		"player_shot": player_shot,
 		"sfw": sfw,
 		"tips": tips,
@@ -277,6 +280,7 @@ func load_save() -> void:
 	fullscreen = bool(d.get("fullscreen", false))
 	camera_view = int(d.get("camera_view", 1))
 	prologue_seen = bool(d.get("prologue_seen", false))
+	tutorial_seen = bool(d.get("tutorial_seen", false))
 	player_shot = String(d.get("player_shot", "sticky"))
 	sfw = bool(d.get("sfw", false))
 	if d.has("tips"):
@@ -300,6 +304,7 @@ func reset_progress() -> void:
 	scenes_seen = {}
 	stages_seen = {}
 	prologue_seen = false
+	tutorial_seen = false
 	player_shot = "sticky"
 	_new_economy()
 	save()

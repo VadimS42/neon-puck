@@ -31,93 +31,170 @@ func _ready() -> void:
 	var table := Table3D.new()
 	table.screen = _demo
 	table.orbit = true
+	table.orbit_offset = 0.0
 	# The screen is laid out at 1280x800 and centred; the table covers the
 	# whole window, wide phones included.
 	var vs := get_viewport_rect().size
-	# Portrait: Main shrinks this screen to the window's width.
-	vs /= minf(1.0, vs.x / 1280.0)
-	vs = Vector2(maxf(vs.x, 1280.0), maxf(vs.y, 800.0))
-	var off := (vs - Vector2(1280, 800)) * 0.5
+	var tall := vs.y > vs.x
+	vs = Vector2(maxf(vs.x, 1280.0), maxf(vs.y, 800.0)) if not tall else vs
+	var off := (vs - Vector2(1280, 800)) * 0.5 if not tall else Vector2.ZERO
 	table.position = -off
 	table.size = vs
 	add_child(table)
 	_demo.table = table
-	# Shade the left side so the menu reads over the table.
+	# Darken the top and bottom so the sign and the bar read over the table.
 	var g := Gradient.new()
-	g.set_color(0, Color(UI.BG, 0.96))
-	g.set_color(1, Color(UI.BG, 0.0))
-	g.add_point(0.45, Color(UI.BG, 0.82))
+	g.set_color(0, Color(UI.BG, 0.85))
+	g.set_color(1, Color(UI.BG, 0.9))
+	g.add_point(0.3, Color(UI.BG, 0.0))
+	g.add_point(0.62, Color(UI.BG, 0.0))
 	var gt := GradientTexture2D.new()
 	gt.gradient = g
 	gt.fill_from = Vector2(0, 0)
-	gt.fill_to = Vector2(1, 0)
+	gt.fill_to = Vector2(0, 1)
 	var shade := TextureRect.new()
 	shade.texture = gt
 	shade.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-	shade.position = Vector2(-off.x, -off.y)
-	shade.size = Vector2(820 + off.x, vs.y)
+	shade.position = -off
+	shade.size = vs
 	shade.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(shade)
 
-	var v := VBoxContainer.new()
-	v.position = Vector2(84, 64)
-	v.custom_minimum_size = Vector2(460, 0)
-	v.add_theme_constant_override("separation", 6)
-	add_child(v)
+	# Title: the neon sign, centred over the table.
+	var top := VBoxContainer.new()
+	top.position = Vector2(340, 26) if not tall else Vector2(vs.x * 0.5 - 300.0, 110)
+	top.size = Vector2(600, 0)
+	top.alignment = BoxContainer.ALIGNMENT_CENTER
+	top.add_theme_constant_override("separation", -34)
+	add_child(top)
 	var logo := ArtAssets.ui("logo")
 	if logo:
 		var lt := TextureRect.new()
 		lt.texture = logo
-		lt.custom_minimum_size = Vector2(460, 170)
+		lt.custom_minimum_size = Vector2(600, 220)
 		lt.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-		lt.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT
-		v.add_child(lt)
+		lt.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+		top.add_child(lt)
 	else:
-		# The neon sign: Monoton's tube letters, a coloured glow behind them.
-		var sign := VBoxContainer.new()
-		sign.add_theme_constant_override("separation", -34)
-		v.add_child(sign)
 		for pair in [["NEON", UI.PINK], ["PUCK", UI.CYAN]]:
-			var l := UI.heading(pair[0], 96, Color(pair[1]).lightened(0.35), "Monoton-Regular")
+			var l := UI.heading(pair[0], 104, Color(pair[1]).lightened(0.35), "Monoton-Regular")
+			l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 			l.add_theme_color_override("font_shadow_color", Color(pair[1], 0.85))
-			l.add_theme_constant_override("shadow_outline_size", 14)
+			l.add_theme_constant_override("shadow_outline_size", 16)
 			l.add_theme_constant_override("shadow_offset_x", 0)
 			l.add_theme_constant_override("shadow_offset_y", 0)
-			sign.add_child(l)
+			top.add_child(l)
 			_sign.append(l)
 	var tag := UI.heading("AFTER HOURS  ·  ONE TABLE  ·  NO LUCK", 20, UI.INK_SOFT, "Rajdhani-SemiBold")
-	v.add_child(tag)
-	var sp := Control.new()
-	sp.custom_minimum_size = Vector2(0, 26)
-	v.add_child(sp)
+	tag.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	tag.position = Vector2(340, 300) if not tall else Vector2(vs.x * 0.5 - 300.0, 400)
+	tag.size = Vector2(600, 24)
+	add_child(tag)
 
-	var play := UI.menu_item("PLAY", main.show_roster, 44, UI.PINK)
-	v.add_child(play)
+	# The bar: a dark slanted plate along the bottom with big icon tiles,
+	# PLAY raised in the middle.
+	var plate := _Plate.new()
+	plate.position = Vector2(150, 560)
+	plate.size = Vector2(980, 196)
+	add_child(plate)
+	var row := HBoxContainer.new()
+	row.position = Vector2(150, 528)
+	row.size = Vector2(980, 228)
+	row.alignment = BoxContainer.ALIGNMENT_CENTER
+	row.add_theme_constant_override("separation", 14)
+	add_child(row)
+	var row2: HBoxContainer = null
+	if tall:
+		# Portrait: PLAY on its own row, the rest in a row under it.
+		plate.position = Vector2(16, vs.y - 520.0)
+		plate.size = Vector2(vs.x - 32.0, 440)
+		row.position = Vector2(16, vs.y - 560.0)
+		row.size = Vector2(vs.x - 32.0, 240)
+		row2 = HBoxContainer.new()
+		row2.position = Vector2(16, vs.y - 300.0)
+		row2.size = Vector2(vs.x - 32.0, 190)
+		row2.alignment = BoxContainer.ALIGNMENT_CENTER
+		row2.add_theme_constant_override("separation", 12)
+		add_child(row2)
+	var items := [
+		["howto", "How to play", main.show_how_to_play, UI.GOLD, false],
+		["gallery", "Gallery", main.show_gallery, UI.CYAN, false],
+		["play", "Play", main.show_roster, UI.PINK, true],
+		["settings", "Settings", func(): main.show_settings(), UI.CYAN, false],
+		["credits", "Credits", main.show_credits, UI.GOLD, false],
+	]
+	if not OS.has_feature("web"):
+		items.append(["quit", "Quit", func(): get_tree().quit(), UI.PINK, false])
+	var play: Button
+	for it in items:
+		var b := _tile(String(it[0]), String(it[1]), it[2], it[3], bool(it[4]))
+		if row2 != null and not bool(it[4]):
+			b.custom_minimum_size.x = 172.0
+			row2.add_child(b)
+		else:
+			row.add_child(b)
+		if it[0] == "play":
+			play = b
+	play.call_deferred("grab_focus")
 	var next := _next_up()
 	if next != "":
-		var nl := UI.label(next, 17, UI.GOLD)
-		nl.add_theme_constant_override("line_spacing", 0)
-		var pad := MarginContainer.new()
-		pad.add_theme_constant_override("margin_left", 24)
-		pad.add_theme_constant_override("margin_bottom", 10)
-		pad.add_child(nl)
-		v.add_child(pad)
-	v.add_child(UI.menu_item("HOW TO PLAY", main.show_how_to_play, 30, UI.CYAN))
-	v.add_child(UI.menu_item("GALLERY", main.show_gallery, 30, UI.CYAN))
-	v.add_child(UI.menu_item("SETTINGS", func(): main.show_settings(), 30, UI.CYAN))
-	v.add_child(UI.menu_item("CREDITS", main.show_credits, 30, UI.CYAN))
-	if not OS.has_feature("web"):
-		v.add_child(UI.menu_item("QUIT", func(): get_tree().quit(), 30, UI.LINE))
-	play.call_deferred("grab_focus")
+		var nl := UI.heading(next.to_upper(), 18, UI.GOLD, "Rajdhani-Bold")
+		nl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		nl.position = Vector2(340, 762) if not tall else Vector2(vs.x * 0.5 - 300.0, vs.y - 100.0)
+		nl.size = Vector2(600, 24)
+		add_child(nl)
 
-	var now := UI.heading("NOW PLAYING  ·  %s vs. THE HOUSE" % UI.first_name(_demo.heroine_id).to_upper(), 16, Color(UI.hcolor(_demo.heroine_id), 0.9), "Rajdhani-Bold")
-	now.position = Vector2(900, 764)
-	now.size = Vector2(356, 24)
+	var now := UI.heading("NOW PLAYING  ·  %s vs. THE HOUSE" % UI.first_name(_demo.heroine_id).to_upper(), 15, Color(UI.hcolor(_demo.heroine_id), 0.9), "Rajdhani-Bold")
+	now.position = Vector2(900, 768) if not tall else Vector2(vs.x - 380.0, vs.y - 40.0)
+	now.size = Vector2(360, 24)
 	now.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
 	add_child(now)
-	var ver := UI.label("v%s  ·  placeholder art  ·  %s" % [ProjectSettings.get_setting("application/config/version"), String(GameState.diff().get("label", "Normal"))], 15, Color(UI.INK_SOFT, 0.8))
-	ver.position = Vector2(88, 762)
+	var ver := UI.label("v%s  ·  placeholder art  ·  %s" % [ProjectSettings.get_setting("application/config/version"), String(GameState.diff().get("label", "Normal"))], 14, Color(UI.INK_SOFT, 0.8))
+	ver.position = Vector2(20, 768) if not tall else Vector2(20, vs.y - 40.0)
 	add_child(ver)
+
+
+## One big tile of the bar: icon over a label, lifts and glows on hover.
+func _tile(icon: String, text: String, cb: Callable, accent: Color, big: bool) -> Button:
+	var b := Button.new()
+	var w := 196.0 if big else 150.0
+	b.custom_minimum_size = Vector2(w, 228.0 if big else 176.0)
+	b.size_flags_vertical = Control.SIZE_SHRINK_END
+	b.text = text.to_upper()
+	b.icon = ArtAssets.ui("menu/" + icon)
+	b.expand_icon = true
+	b.icon_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	b.vertical_icon_alignment = VERTICAL_ALIGNMENT_TOP
+	b.add_theme_constant_override("icon_max_width", 150 if big else 104)
+	if UI.font("Rajdhani-Bold"):
+		b.add_theme_font_override("font", UI.font("Rajdhani-Bold"))
+	b.add_theme_font_size_override("font_size", 30 if big else 22)
+	b.add_theme_color_override("font_color", UI.INK)
+	b.add_theme_color_override("font_hover_color", Color.WHITE)
+	b.add_theme_color_override("font_focus_color", Color.WHITE)
+	var idle := UI.box(Color(UI.BG_2, 0.95), 18, Color(accent, 0.55), 2)
+	idle.content_margin_top = 14
+	idle.content_margin_bottom = 12
+	var lit := UI.box(accent.darkened(0.6), 18, accent, 3)
+	lit.content_margin_top = 14
+	lit.content_margin_bottom = 12
+	lit.shadow_color = Color(accent, 0.55)
+	lit.shadow_size = 18
+	b.add_theme_stylebox_override("normal", idle)
+	b.add_theme_stylebox_override("hover", lit)
+	b.add_theme_stylebox_override("focus", lit)
+	b.add_theme_stylebox_override("pressed", lit)
+	b.add_theme_stylebox_override("hover_pressed", lit)
+	b.mouse_entered.connect(func(): b.grab_focus())
+	b.focus_entered.connect(func():
+		SFX.play("ui_hover")
+		b.pivot_offset = b.size * 0.5
+		create_tween().tween_property(b, "scale", Vector2(1.07, 1.07), 0.12))
+	b.focus_exited.connect(func(): create_tween().tween_property(b, "scale", Vector2.ONE, 0.12))
+	b.pressed.connect(func():
+		SFX.play("ui_confirm")
+		cb.call())
+	return b
 
 
 ## "Next up: Brooke, match 3 of 6" for the PLAY line.
@@ -191,6 +268,22 @@ class _Demo extends RefCounted:
 					table.burst(g, gc, 30.0, 240.0, 0.6)
 					table.spark(g, gc, 24, 1.4)
 		sim.events.clear()
+
+
+## The bar's backing: a dark plate with slanted ends and a neon stripe.
+class _Plate extends Control:
+	func _ready() -> void:
+		mouse_filter = Control.MOUSE_FILTER_IGNORE
+	func _draw() -> void:
+		var w := size.x
+		var h := size.y
+		var k := 46.0
+		var pts := PackedVector2Array([Vector2(k, 0), Vector2(w - k, 0), Vector2(w, h * 0.5), Vector2(w - k * 0.6, h), Vector2(k * 0.6, h), Vector2(0, h * 0.5)])
+		draw_colored_polygon(pts, Color(0.06, 0.04, 0.1, 0.88))
+		pts.append(pts[0])
+		draw_polyline(pts, Color(UI.LINE, 0.9), 2.0, true)
+		draw_line(Vector2(k * 0.6, h - 4), Vector2(w - k * 0.6, h - 4), UI.PINK, 6.0)
+		draw_line(Vector2(k * 0.6, h - 4), Vector2(w - k * 0.6, h - 4), Color(UI.PINK, 0.3), 16.0)
 
 
 class _DemoRules extends RefCounted:

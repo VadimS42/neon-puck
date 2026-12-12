@@ -39,6 +39,13 @@ Controls: the paddle follows the mouse or your finger (WASD / arrows / left
 stick also work). Click the table, press Space or A, or tap SMASH to arm a
 power smash when your Heat is full. Esc pauses.
 
+## What's new in v0.8.0
+
+- Loading screen: a bouncing neon puck over a glowing floor line, with a progress bar (web/loader_head.html, set as the web export's head include).
+- Main menu: big icon tiles in a slanted bar along the bottom over the live table, with PLAY raised in the middle. The placeholder icons are in art/ui/menu/ (tools/make_menu_icons.py), and the artist brief is docs/ART_BRIEF_MENU.md.
+- First-play tutorial: a paged panel (picture plus text, 4 pages) before your first match. You can open it again from How to play.
+- First story match against Mila only: a deliberately over-the-top open-world HUD. It has a compass strip, a minimap with question marks and fog, a quest tracker ("Defeat the Girl", "Use spacebar power 0/67", "Collect Neon Feathers"...), XP popups on every touch and a stream of pointless notifications.
+
 ## What's new in v0.7.1
 
 - Portrait phones: the table stands on end (your goal at the bottom) and fills the screen in both views. Her info becomes a strip across the top, the joystick and POWER button sit in the bottom corners, and turning the phone mid-match re-lays the screen out.

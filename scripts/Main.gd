@@ -77,6 +77,11 @@ func _place(screen: Control) -> void:
 		screen.scale = Vector2.ONE
 		return
 	var vs := get_viewport().get_visible_rect().size
+	if screen is MenuScreen and vs.y > vs.x:
+		# The title screen has its own portrait layout.
+		screen.set_anchors_preset(Control.PRESET_FULL_RECT)
+		screen.scale = Vector2.ONE
+		return
 	screen.set_anchors_preset(Control.PRESET_TOP_LEFT)
 	screen.size = Vector2(1280, 800)
 	# Portrait: the 1280-wide screens shrink to the window's width.
@@ -104,6 +109,9 @@ func _on_resized() -> void:
 	var was := get_window().content_scale_size
 	_fit_orientation()
 	if current and is_instance_valid(current):
+		if current is MenuScreen and was != get_window().content_scale_size:
+			show_menu()
+			return
 		if current is MatchScreen and was != get_window().content_scale_size:
 			# Turned the phone mid-match: rebuild the screen for the new shape.
 			(current as MatchScreen).relayout()

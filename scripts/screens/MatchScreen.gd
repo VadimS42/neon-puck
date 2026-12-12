@@ -18,6 +18,8 @@ var off_y := 0.0
 ## panel becomes a strip across the top.
 var tall := false
 var _rebuilding := false
+## The joke open-world HUD (first story match against Mila only).
+var owhud: OpenWorldHUD
 
 var main
 var heroine_id := ""
@@ -76,6 +78,17 @@ func _ready() -> void:
 	_h = GameState.heroine(heroine_id)
 	rules.setup(heroine_id, match_index, ctx)
 	_build_ui()
+	_maybe_tutorial()
+
+
+## First time on the table: the paged tutorial, before the countdown.
+func _maybe_tutorial() -> void:
+	if GameState.tutorial_seen or autoplay:
+		return
+	_rebuilding = true
+	var tut := TutorialPanel.new()
+	tut.closed.connect(func(): _rebuilding = false)
+	add_child(tut)
 
 
 ## The phone turned mid-match: throw the widgets away and build them again
@@ -83,7 +96,8 @@ func _ready() -> void:
 func relayout() -> void:
 	for c in get_children():
 		remove_child(c)
-		c.queue_free()
+		if c != owhud:
+			c.queue_free()
 	layer_rows = []
 	joy = null
 	power_pad = null
@@ -95,6 +109,7 @@ func relayout() -> void:
 	portrait.set_stage(rules.layers_lost)
 	_rebuilding = false
 	pause_layer.visible = paused
+	_maybe_tutorial()
 
 
 func _build_ui() -> void:
@@ -130,6 +145,12 @@ func _build_ui() -> void:
 	_build_side()
 	_build_bubble()
 	_build_bottom()
+	if heroine_id == "mila" and match_index == 0 and String(ctx.get("mode", "story")) == "story" and not autoplay:
+		if owhud == null:
+			owhud = OpenWorldHUD.new()
+			owhud.screen = self
+		owhud.area = Rect2(TABLE_POS, VIEW_SIZE)
+		add_child(owhud)
 	_build_pause()
 	view_btn.text = table.view_name()
 	if debug_stage > 0:
@@ -423,7 +444,8 @@ func _try_arm() -> void:
 	if now - _last_power_ms < 200:
 		return
 	_last_power_ms = now
-	rules.use_power()
+	if rules.use_power() and owhud:
+		owhud.power_used()
 
 
 # ---------------------------------------------------------------- input
@@ -438,6 +460,8 @@ func _on_table(pos: Vector2) -> bool:
 
 func _toggle_view() -> void:
 	table.toggle_view()
+	if owhud:
+		owhud.viewpoint()
 	view_btn.text = table.view_name()
 
 
@@ -672,6 +696,8 @@ func _process(_d: float) -> void:
 
 
 func _on_event(e: Dictionary) -> void:
+	if owhud:
+		owhud.on_event(e)
 	var her_name := UI.first_name(heroine_id)
 	var sig := String(_h.get("signature_name", ""))
 	_fx(e)

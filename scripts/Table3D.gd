@@ -54,6 +54,7 @@ var field_rings: Array = []
 var _flick := 0.0
 ## Main menu attract mode: the camera circles the table slowly.
 var orbit := false
+var orbit_offset := 0.0
 ## Portrait: the table stands on end, your goal at the bottom of the view.
 var portrait := false
 ## Wormhole: the glowing portal strips, and the copy of the puck that shows
@@ -126,6 +127,13 @@ func screen_to_sim(local: Vector2, fallback: Vector2) -> Vector2:
 	if k <= 0.0:
 		return fallback
 	return world_to_sim(o + n * k)
+
+
+## Where a table point shows on screen, in the parent's coordinates.
+func sim_to_screen(p: Vector2) -> Vector2:
+	if cam == null:
+		return position + size * 0.5
+	return position + cam.unproject_position(sim_to_world(p))
 
 
 ## Keys / stick in the player view: up moves away from you, down the table.
@@ -630,8 +638,7 @@ func _effects(sim: PuckSim, d: float) -> void:
 	if orbit:
 		var ang := t * 0.11 + 2.6
 		cam.fov = 44.0
-		# Keep the table right of the menu column, more so on wide screens.
-		cam.h_offset = -0.35 - 0.35 * clampf(size.x / maxf(size.y, 1.0) - 1.6, 0.0, 1.5)
+		cam.h_offset = orbit_offset
 		cam.global_transform = Transform3D(Basis(), Vector3(cos(ang) * 2.7, TOP_Y + 1.35 + 0.15 * sin(t * 0.2), sin(ang) * 2.2)).looking_at(Vector3(0, TOP_Y - 0.05, 0), Vector3.UP)
 	if _shake > 0.0:
 		_shake = maxf(0.0, _shake - d * 30.0)

@@ -43,9 +43,12 @@ func _ready() -> void:
 		d.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		h.add_child(d)
 		v.add_child(p)
+	var row := HBoxContainer.new()
+	row.add_theme_constant_override("separation", 14)
+	v.add_child(row)
 	var b := UI.button("Back", main.show_menu)
-	b.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
-	v.add_child(b)
+	row.add_child(b)
+	row.add_child(UI.button("Show the tutorial", func(): add_child(TutorialPanel.new()), 22, UI.GOLD))
 	b.call_deferred("grab_focus")
 
 
