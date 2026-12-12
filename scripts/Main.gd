@@ -20,6 +20,7 @@ func _ready() -> void:
 	host.set_anchors_preset(Control.PRESET_FULL_RECT)
 	add_child(host)
 	get_viewport().size_changed.connect(_on_resized)
+	_fit_orientation()
 	if GameState.fullscreen:
 		DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_FULLSCREEN)
 	var args := OS.get_cmdline_user_args()
@@ -73,15 +74,40 @@ func _show(screen: Control) -> void:
 func _place(screen: Control) -> void:
 	if screen is MatchScreen:
 		screen.set_anchors_preset(Control.PRESET_FULL_RECT)
+		screen.scale = Vector2.ONE
 		return
 	var vs := get_viewport().get_visible_rect().size
 	screen.set_anchors_preset(Control.PRESET_TOP_LEFT)
 	screen.size = Vector2(1280, 800)
-	screen.position = ((vs - Vector2(1280, 800)) * 0.5).floor()
+	# Portrait: the 1280-wide screens shrink to the window's width.
+	var k := minf(1.0, vs.x / 1280.0)
+	screen.scale = Vector2(k, k)
+	screen.position = ((vs - Vector2(1280, 800) * k) * 0.5).floor()
+
+
+## Tall (portrait) windows lay out on an 800x1280 canvas, so the match
+## screen can stand the table on end and text stays phone-sized; wide ones
+## keep the 1280x800 canvas.
+static func is_portrait_window(w: Window) -> bool:
+	var ws := w.size
+	return ws.y > ws.x * 1.05
+
+
+func _fit_orientation() -> void:
+	var w := get_window()
+	var want := Vector2i(800, 1280) if is_portrait_window(w) else Vector2i(1280, 800)
+	if w.content_scale_size != want:
+		w.content_scale_size = want
 
 
 func _on_resized() -> void:
+	var was := get_window().content_scale_size
+	_fit_orientation()
 	if current and is_instance_valid(current):
+		if current is MatchScreen and was != get_window().content_scale_size:
+			# Turned the phone mid-match: rebuild the screen for the new shape.
+			(current as MatchScreen).relayout()
+			return
 		_place(current)
 
 

@@ -34,6 +34,8 @@ func _ready() -> void:
 	# The screen is laid out at 1280x800 and centred; the table covers the
 	# whole window, wide phones included.
 	var vs := get_viewport_rect().size
+	# Portrait: Main shrinks this screen to the window's width.
+	vs /= minf(1.0, vs.x / 1280.0)
 	vs = Vector2(maxf(vs.x, 1280.0), maxf(vs.y, 800.0))
 	var off := (vs - Vector2(1280, 800)) * 0.5
 	table.position = -off

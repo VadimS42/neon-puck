@@ -14,6 +14,10 @@ var VIEW_SIZE := Vector2(864, 500)
 ## Extra width beyond 16:10, and the vertical offset on taller screens.
 var wide := 0.0
 var off_y := 0.0
+## Portrait phones: the table stands on end (your goal at the bottom), her
+## panel becomes a strip across the top.
+var tall := false
+var _rebuilding := false
 
 var main
 var heroine_id := ""
@@ -71,7 +75,31 @@ func _init(m, id: String, mi: int, context: Dictionary = {}) -> void:
 func _ready() -> void:
 	_h = GameState.heroine(heroine_id)
 	rules.setup(heroine_id, match_index, ctx)
+	_build_ui()
+
+
+## The phone turned mid-match: throw the widgets away and build them again
+## for the new shape. The match itself (rules, score, puck) carries on.
+func relayout() -> void:
+	for c in get_children():
+		remove_child(c)
+		c.queue_free()
+	layer_rows = []
+	joy = null
+	power_pad = null
+	_joy_idx = -1
+	_drag_idx = -1
+	_rebuilding = true
+	await get_tree().process_frame
+	_build_ui()
+	portrait.set_stage(rules.layers_lost)
+	_rebuilding = false
+	pause_layer.visible = paused
+
+
+func _build_ui() -> void:
 	var vs := get_viewport_rect().size
+	tall = vs.y > vs.x * 1.05
 	wide = maxf(0.0, vs.x - 1280.0)
 	off_y = maxf(0.0, (vs.y - 800.0) * 0.5)
 	TABLE_POS = Vector2(24, 92 + off_y)
@@ -80,6 +108,12 @@ func _ready() -> void:
 		# Touch: the power button lives on the table, so the Heat strip
 		# below can be slim and the table gets the height.
 		VIEW_SIZE.y = 590.0
+	if tall:
+		wide = vs.x - 1280.0
+		off_y = 0.0
+		TABLE_POS = Vector2(16, 300)
+		var bottom_h := 104.0 if (_touch or OS.has_feature("mobile")) else 190.0
+		VIEW_SIZE = Vector2(vs.x - 32.0, vs.y - TABLE_POS.y - bottom_h - 8.0)
 	add_child(UI.background())
 	_build_top()
 	table = Table3D.new()
@@ -114,8 +148,8 @@ func _apply_debug_stage() -> void:
 
 func _build_top() -> void:
 	var bar := HBoxContainer.new()
-	bar.position = Vector2(24, 14 + off_y)
-	bar.size = Vector2(864 + wide, 60)
+	bar.position = Vector2(24, 14 + off_y) if not tall else Vector2(16, 10)
+	bar.size = Vector2(864 + wide, 60) if not tall else Vector2(get_viewport_rect().size.x - 32.0, 60)
 	bar.add_theme_constant_override("separation", 20)
 	add_child(bar)
 	score_lbl = UI.label("", 40, UI.INK)
@@ -125,7 +159,8 @@ func _build_top() -> void:
 	bar.add_child(sp)
 	target_lbl = UI.label(_mode_text(), 20, UI.INK_SOFT)
 	target_lbl.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-	bar.add_child(target_lbl)
+	if not tall:
+		bar.add_child(target_lbl)
 	view_btn = UI.button("VIEW", _toggle_view, 18, UI.CYAN)
 	view_btn.focus_mode = Control.FOCUS_NONE
 	view_btn.tooltip_text = "Switch between top view and player view (V)"
@@ -143,29 +178,44 @@ func _build_side() -> void:
 	add_child(p)
 	var v := VBoxContainer.new()
 	v.add_theme_constant_override("separation", 6)
-	p.add_child(v)
-	v.add_child(UI.label(String(_h.get("name", "")), 26, col))
 	portrait = HeroinePortrait.new(heroine_id, 0, "stage")
 	portrait.custom_minimum_size = Vector2(322, 330)
-	v.add_child(portrait)
+	if tall:
+		# A strip across the top: her picture left, the rest beside it.
+		p.position = Vector2(16, 80)
+		p.size = Vector2(get_viewport_rect().size.x - 32.0, 210)
+		var h := HBoxContainer.new()
+		h.add_theme_constant_override("separation", 14)
+		p.add_child(h)
+		portrait.custom_minimum_size = Vector2(150, 184)
+		h.add_child(portrait)
+		v.add_theme_constant_override("separation", 2)
+		v.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		h.add_child(v)
+		v.add_child(UI.label(String(_h.get("name", "")), 24, col))
+	else:
+		p.add_child(v)
+		v.add_child(UI.label(String(_h.get("name", "")), 26, col))
+		v.add_child(portrait)
 	var crow := HBoxContainer.new()
 	crow.add_child(UI.label("Composure ", 17, UI.INK_SOFT))
 	composure_box = HBoxContainer.new()
 	composure_box.add_theme_constant_override("separation", 4)
 	crow.add_child(composure_box)
 	v.add_child(crow)
-	v.add_child(UI.label("Outfit (each layer off weakens her)", 15, UI.INK_SOFT))
+	if not tall:
+		v.add_child(UI.label("Outfit (each layer off weakens her)", 15, UI.INK_SOFT))
 	for L in _h.get("layers", []):
 		var row := HBoxContainer.new()
-		var n := UI.label(String(L.get("name", "")), 18, UI.INK)
-		n.custom_minimum_size = Vector2(140, 0)
+		var n := UI.label(String(L.get("name", "")), 18 if not tall else 16, UI.INK)
+		n.custom_minimum_size = Vector2(140, 0) if not tall else Vector2(170, 0)
 		row.add_child(n)
 		var e := UI.label(String(L.get("effect", "")), 15, UI.INK_SOFT)
 		row.add_child(e)
 		v.add_child(row)
 		layer_rows.append([n, e])
 	var sp := Control.new()
-	sp.custom_minimum_size = Vector2(0, 6)
+	sp.custom_minimum_size = Vector2(0, 6 if not tall else 2)
 	v.add_child(sp)
 	her_sig_lbl = UI.label("Signature: %s" % String(_h.get("signature_name", "")), 18, col)
 	v.add_child(her_sig_lbl)
@@ -173,13 +223,14 @@ func _build_side() -> void:
 	v.add_child(her_bar)
 	var tip := UI.wrap_label(String(_h.get("signature_tip", "")), 14, UI.INK_SOFT)
 	tip.custom_minimum_size = Vector2(320, 0)
-	v.add_child(tip)
+	if not tall:
+		v.add_child(tip)
 
 
 ## Her speech bubble over the portrait: taunts, reactions, strip lines.
 func _build_bubble() -> void:
 	bubble = UI.panel(Color(UI.BG, 0.92), 12, UI.hcolor(heroine_id))
-	bubble.position = Vector2(922 + wide, 64 + off_y)
+	bubble.position = Vector2(922 + wide, 64 + off_y) if not tall else Vector2(190, 230)
 	bubble.custom_minimum_size = Vector2(322, 0)
 	bubble.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	bubble.visible = false
@@ -211,6 +262,9 @@ func _build_bottom() -> void:
 	var p := UI.panel(UI.PANEL, 16, UI.CYAN)
 	p.position = Vector2(24, TABLE_POS.y + VIEW_SIZE.y + 8.0)
 	p.size = Vector2(864 + wide, 186 if not slim else 800.0 + off_y - p.position.y - 10.0)
+	if tall:
+		p.position.x = 16.0
+		p.size = Vector2(VIEW_SIZE.x, get_viewport_rect().size.y - p.position.y - 10.0)
 	add_child(p)
 	var v := VBoxContainer.new()
 	v.add_theme_constant_override("separation", 8)
@@ -224,10 +278,12 @@ func _build_bottom() -> void:
 	if not slim:
 		left.add_child(UI.label("Your Heat", 20, UI.CYAN))
 	my_bar = _bar(UI.CYAN)
-	my_bar.custom_minimum_size = Vector2(560, 26 if not slim else 20)
+	my_bar.custom_minimum_size = Vector2(560 if not tall else 380, 26 if not slim else 20)
 	left.add_child(my_bar)
 	smash_btn = UI.button("SMASH", _try_arm, 26 if not slim else 20, UI.GOLD)
 	smash_btn.custom_minimum_size = Vector2(220, 70) if not slim else Vector2(180, 48)
+	if tall:
+		smash_btn.custom_minimum_size.x = 200.0
 	smash_btn.focus_mode = Control.FOCUS_NONE
 	smash_btn.icon = ArtAssets.power_icon(rules.sim.paddle(0).power_kind)
 	smash_btn.add_theme_constant_override("icon_max_width", 30)
@@ -249,6 +305,10 @@ func _build_touch_controls() -> void:
 	joy = Joystick.new()
 	joy.position = Vector2(0, TABLE_POS.y + 40.0)
 	joy.size = Vector2(zone_w, VIEW_SIZE.y + 150.0)
+	if tall:
+		# Your half is the bottom of the table: the stick lives there.
+		joy.position = Vector2(0, TABLE_POS.y + VIEW_SIZE.y * 0.42)
+		joy.size = Vector2(get_viewport_rect().size.x * 0.62, VIEW_SIZE.y * 0.58 + 110.0)
 	add_child(joy)
 	power_pad = UI.button("POWER", _try_arm, 24, UI.GOLD)
 	power_pad.focus_mode = Control.FOCUS_NONE
@@ -270,6 +330,8 @@ func _build_touch_controls() -> void:
 	power_pad.vertical_icon_alignment = VERTICAL_ALIGNMENT_TOP
 	power_pad.add_theme_constant_override("icon_max_width", 56)
 	power_pad.position = Vector2(TABLE_POS.x + VIEW_SIZE.x - 190.0 - 24.0, TABLE_POS.y + VIEW_SIZE.y * 0.5 - 40.0)
+	if tall:
+		power_pad.position = Vector2(TABLE_POS.x + VIEW_SIZE.x - 190.0 - 16.0, TABLE_POS.y + VIEW_SIZE.y - 190.0 - 150.0)
 	add_child(power_pad)
 
 
@@ -380,6 +442,8 @@ func _toggle_view() -> void:
 
 
 func _input(e: InputEvent) -> void:
+	if _rebuilding:
+		return
 	if paused:
 		if e.is_action_pressed("ui_cancel"):
 			_toggle_pause()
@@ -471,6 +535,8 @@ func _key_vector() -> Vector2:
 # ---------------------------------------------------------------- loop
 
 func _physics_process(delta: float) -> void:
+	if _rebuilding:
+		return
 	if paused:
 		return
 	if countdown > 0.0:
@@ -521,6 +587,8 @@ func _physics_process(delta: float) -> void:
 
 
 func _process(_d: float) -> void:
+	if _rebuilding:
+		return
 	if bubble_t > 0.0:
 		bubble_t -= _d
 		if bubble_t <= 0.0:

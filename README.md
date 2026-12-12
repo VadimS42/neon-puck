@@ -39,6 +39,11 @@ Controls: the paddle follows the mouse or your finger (WASD / arrows / left
 stick also work). Click the table, press Space or A, or tap SMASH to arm a
 power smash when your Heat is full. Esc pauses.
 
+## What's new in v0.7.1
+
+- Portrait phones: the table stands on end (your goal at the bottom) and fills the screen in both views. Her info becomes a strip across the top, the joystick and POWER button sit in the bottom corners, and turning the phone mid-match re-lays the screen out.
+- The top view now fits the whole table at any screen shape.
+
 ## What's new in v0.7.0
 
 - New girl: Dr. Nova Lindqvist, a physicist, between Vesper and Celeste.

@@ -54,6 +54,8 @@ var field_rings: Array = []
 var _flick := 0.0
 ## Main menu attract mode: the camera circles the table slowly.
 var orbit := false
+## Portrait: the table stands on end, your goal at the bottom of the view.
+var portrait := false
 ## Wormhole: the glowing portal strips, and the copy of the puck that shows
 ## coming out of the far portal while it slides through.
 var portal_strips: Array = []
@@ -85,6 +87,7 @@ func _ready() -> void:
 	vp.transparent_bg = false
 	add_child(vp)
 	_her_col = UI.hcolor(screen.heroine_id)
+	portrait = size.y > size.x * 1.05 and not orbit
 	_build_world()
 	_build_room()
 	_build_table()
@@ -127,7 +130,7 @@ func screen_to_sim(local: Vector2, fallback: Vector2) -> Vector2:
 
 ## Keys / stick in the player view: up moves away from you, down the table.
 func key_dir(v: Vector2) -> Vector2:
-	if view == View.PLAYER:
+	if view == View.PLAYER or portrait:
 		return Vector2(-v.y, v.x)
 	return v
 
@@ -147,8 +150,19 @@ func view_name() -> String:
 
 func _view_xform() -> Array:
 	# [position, look target, up, fov]
+	var aspect := size.x / maxf(size.y, 1.0)
 	if view == View.TOP:
-		return [Vector3(0, TOP_Y + 1.86, 0.0), Vector3(0, TOP_Y, 0.0), Vector3(0, 0, -1), 42.0]
+		# High enough that the whole table (rails included) fits the view,
+		# whatever its shape. Portrait turns it so your goal is at the bottom.
+		var long_half := PuckSim.W * S * 0.5 + RAIL_W
+		var short_half := PuckSim.H * S * 0.5 + RAIL_W
+		var half_v := maxf(short_half, long_half / aspect) if not portrait else maxf(long_half, short_half / aspect)
+		var hgt := maxf(1.6, half_v / tan(deg_to_rad(21.0)))
+		var up := Vector3(0, 0, -1) if not portrait else Vector3(1, 0, 0)
+		return [Vector3(0, TOP_Y + hgt, 0.0), Vector3(0, TOP_Y, 0.0), up, 42.0]
+	if portrait:
+		# Standing behind your goal, looking down the long table.
+		return [Vector3(-1.9, TOP_Y + 1.62, 0.0), Vector3(0.3, TOP_Y - 0.12, 0.0), Vector3.UP, 64.0]
 	return [Vector3(-1.98, TOP_Y + 1.08, 0.0), Vector3(0.12, TOP_Y - 0.22, 0.0), Vector3.UP, 47.0]
 
 
