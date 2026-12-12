@@ -1,5 +1,5 @@
 {
- "_readme": "All heroines, their play styles, outfit layers and story. Edit freely: the game reads this file at start. Stats: speed = paddle top speed (px/s), size = paddle radius (px), reaction = seconds she sees the puck late (higher is easier), aim = how far her aim wanders (px), bank = 0..1 how often she banks shots, aggression = 0..1 how far forward she plays, heat = optional multiplier on how fast her power meter fills. Layer effects: speed/size multiply, reaction adds. attitude = what she thinks of you after N wins (0..6). Each match has a 'level': you need that level to play it (story wins earn most of it; pickup games and cups the rest). unlock_wins = story wins needed to meet her; unlock_done = heroines you must win over first. barks = lines she says during a match: 'hostile' for her first two matches, 'warm' after. passive = her always-on rule in your matches (knockback, twins, drunk, flicker, clingy, shadow). player_power = the version of her power you learn, if it differs from her signature. finale = the championship gauntlet after all seven are won over. Every character is an adult.",
+ "_readme": "All heroines, their play styles, outfit layers and story. Edit freely: the game reads this file at start. Stats: speed = paddle top speed (px/s), size = paddle radius (px), reaction = seconds she sees the puck late (higher is easier), aim = how far her aim wanders (px), bank = 0..1 how often she banks shots, aggression = 0..1 how far forward she plays, heat = optional multiplier on how fast her power meter fills. Layer effects: speed/size multiply, reaction adds. attitude = what she thinks of you after N wins (0..6). Each match has a 'level': you need that level to play it (story wins earn most of it; pickup games and cups the rest). Girls open strictly in the order list: each one once you have won all matches of the one before her (unlock = the text shown while locked). barks = lines she says during a match: 'hostile' for her first two matches, 'warm' after. passive = her always-on rule in your matches (knockback, twins, drunk, flicker, clingy, shadow). player_power = the version of her power you learn, if it differs from her signature. finale = the championship gauntlet after all seven are won over. Every character is an adult.",
  "player": {
   "speed": 2600,
   "size": 38
@@ -438,7 +438,7 @@
    "passive": "knockback",
    "passive_name": "Shoulder Check",
    "passive_tip": "Return one of her shots and your paddle gets jarred back for a moment. Hit, then reset early.",
-   "unlock": "Win 2 story matches",
+   "unlock": "Win over Mila first (all 6 of her matches)",
    "unlock_wins": 2,
    "stats": {
     "speed": 2200,
@@ -769,7 +769,7 @@
    "passive": "twins",
    "passive_name": "Two Paddles",
    "passive_tip": "Two small paddles, one in each lane. Shoot through the gap down the middle.",
-   "unlock": "Win 6 story matches",
+   "unlock": "Win over Brooke first (all 6 of her matches)",
    "unlock_wins": 6,
    "stats": {
     "speed": 2250,
@@ -1092,7 +1092,7 @@
    "passive": "drunk",
    "passive_name": "Tipsy",
    "passive_tip": "The room sways and your paddle drifts and answers late. Make smaller, earlier moves.",
-   "unlock": "Win 10 story matches",
+   "unlock": "Win over the twins first (all 6 of their matches)",
    "unlock_wins": 10,
    "stats": {
     "speed": 2350,
@@ -1416,7 +1416,7 @@
    "passive": "flicker",
    "passive_name": "Glitch",
    "passive_tip": "The screen flickers. Don't chase the puck frame by frame: read its line.",
-   "unlock": "Win 14 story matches",
+   "unlock": "Win over Roxie first (all 6 of her matches)",
    "unlock_wins": 14,
    "stats": {
     "speed": 2300,
@@ -1736,7 +1736,7 @@
    "passive": "clingy",
    "passive_name": "Clingy",
    "passive_tip": "On her half the puck drifts toward her paddle, like it wants to be near her. Shoot hard so it can't wander.",
-   "unlock": "Win 18 story matches",
+   "unlock": "Win over Ada first (all 6 of her matches)",
    "unlock_wins": 18,
    "stats": {
     "speed": 2400,
@@ -2051,7 +2051,7 @@
    "passive": "shadow",
    "passive_name": "Third Wheel",
    "passive_tip": "Lily insists on playing on your side, and her paddle keeps knocking the puck at your own goal. Shove past her: she's slower than you.",
-   "unlock": "Win over the other six (all their matches)",
+   "unlock": "Win over Lily first (all 6 of her matches)",
    "unlock_done": 6,
    "stats": {
     "speed": 2350,
@@ -2374,7 +2374,7 @@
    "passive": "drain",
    "passive_name": "Withering",
    "passive_tip": "Your Heat drains while the puck sits on her half. Keep it on her side short: shoot early.",
-   "unlock": "Win over the other seven (all their matches)",
+   "unlock": "Win over Hana first (all 6 of her matches)",
    "unlock_done": 7,
    "stats": {
     "speed": 2400,
@@ -2687,7 +2687,7 @@
    "signature_tip": "Only in her last match: for 2.5 seconds her paddle snaps behind the puck whenever it's on her side and fires it straight at your goal. Keep the puck on your side until it wears off, or shoot from far so it's on its way back fast.",
    "perk_text": "Win Celeste over to learn Flash Step: for 2.5 seconds your paddle snaps behind the puck on your half, lined up on her goal.",
    "power_from_match": 5,
-   "unlock": "Win over the other nine (all their matches)",
+   "unlock": "Win over Nova first (all 6 of her matches)",
    "unlock_done": 9,
    "stats": {
     "speed": 2700,
@@ -3002,7 +3002,7 @@
    "passive": "portals",
    "passive_name": "Wormhole",
    "passive_tip": "The top and bottom walls are portals: the puck goes out one and comes in the other at the same speed. Watch both edges, and shoot through them yourself.",
-   "unlock": "Win over the other eight (all their matches)",
+   "unlock": "Win over Vesper first (all 6 of her matches)",
    "unlock_done": 8,
    "stats": {
     "speed": 2300,

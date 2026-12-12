@@ -174,7 +174,7 @@ void fragment() {
 
 
 ## A whole synthwave horizon in one Control: stars, sun, mountains, palms.
-## Set horizon (0..1 of the height) and alpha; it animates itself.
+## Set horizon (0..1 of the height) and alpha. Drawn once, not per frame.
 class Scape extends Control:
 	var horizon := 0.62
 	var alpha := 1.0
@@ -185,10 +185,7 @@ class Scape extends Control:
 
 	func _ready() -> void:
 		mouse_filter = Control.MOUSE_FILTER_IGNORE
-
-	func _process(d: float) -> void:
-		t += d
-		queue_redraw()
+		resized.connect(queue_redraw)
 
 	func _draw() -> void:
 		var w := size.x
@@ -202,7 +199,7 @@ class Scape extends Control:
 		draw_rect(Rect2(0, hz - 1.5, w, 3), Color(UI.PINK, 0.8 * alpha))
 		if palms:
 			var ph := h * 0.5
-			var sw := sin(t * 0.7)
+			var sw := 0.0
 			Retro.draw_palm(self, Vector2(w * 0.07, hz + h * 0.08), ph, 0.35, alpha, UI.PINK, sw)
 			Retro.draw_palm(self, Vector2(w * 0.15, hz + h * 0.03), ph * 0.7, 0.55, alpha, UI.CYAN, sw)
 			Retro.draw_palm(self, Vector2(w * 0.93, hz + h * 0.08), ph * 0.9, -0.4, alpha, UI.PINK, -sw)

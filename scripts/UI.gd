@@ -201,9 +201,47 @@ static func background(color_a: Color = BG, color_b: Color = BG_2) -> Control:
 	return tr2
 
 
-## A faint synthwave floor grid and scanlines behind every screen, drawn in
-## code so it stays sharp at any size.
+## A faint synthwave scene behind every screen: stars, a striped sun, wire
+## mountains, palms, the floor grid and scanlines. All of it is drawn once
+## (and again only on resize); only the grid's cross lines move, in a small
+## child of their own, and they stay still on low graphics.
 class _GridFloor extends Control:
+	func _ready() -> void:
+		mouse_filter = Control.MOUSE_FILTER_IGNORE
+		resized.connect(queue_redraw)
+		if not GameState.low_graphics():
+			var sc := _GridScroll.new()
+			add_child(UI.fill(sc))
+	func _draw() -> void:
+		var w := size.x
+		var h := size.y
+		var hz := h * 0.62
+		var col := Color(UI.PINK, 0.10)
+		Retro.draw_stars(self, Rect2(0, 0, w, hz * 0.7), 0.0, 0.45)
+		var r := minf(w * 0.13, hz * 0.55)
+		Retro.draw_sun(self, Vector2(w * 0.5, hz - r * 0.3), r, 0.32, 0.0, hz)
+		Retro.draw_mountains(self, 0.0, w * 0.4, hz, r * 0.5, 0.45, UI.CYAN)
+		Retro.draw_mountains(self, w * 0.6, w * 0.4, hz, r * 0.45, 0.45, UI.PINK)
+		Retro.draw_palm(self, Vector2(w * 0.05, hz + h * 0.1), h * 0.55, 0.35, 0.6, UI.PINK)
+		Retro.draw_palm(self, Vector2(w * 0.95, hz + h * 0.1), h * 0.5, -0.4, 0.6, UI.CYAN)
+		draw_rect(Rect2(0, hz - 2, w, 2), Color(UI.PINK, 0.25))
+		var cx := w * 0.5
+		for i in range(-14, 15):
+			var x := cx + i * w * 0.09
+			draw_line(Vector2(cx + i * 18.0, hz), Vector2(x, h), col, 1.0)
+		if GameState.low_graphics():
+			for j in 12:
+				var f := float(j) / 12.0
+				var y := hz + (h - hz) * f * f
+				draw_line(Vector2(0, y), Vector2(w, y), Color(UI.CYAN, 0.04 + 0.08 * f), 1.0)
+		var y2 := 0.0
+		while y2 < h:
+			draw_line(Vector2(0, y2), Vector2(w, y2), Color(0, 0, 0, 0.12), 1.0)
+			y2 += 4.0
+
+
+## The grid's cross lines scrolling toward you: a dozen lines a frame.
+class _GridScroll extends Control:
 	var t := 0.0
 	func _ready() -> void:
 		mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -214,34 +252,11 @@ class _GridFloor extends Control:
 		var w := size.x
 		var h := size.y
 		var hz := h * 0.62
-		var col := Color(UI.PINK, 0.10)
-		# Synthwave horizon: stars, a striped sun, wire mountains, palms.
-		Retro.draw_stars(self, Rect2(0, 0, w, hz * 0.7), t, 0.45)
-		var r := minf(w * 0.13, hz * 0.55)
-		Retro.draw_sun(self, Vector2(w * 0.5, hz - r * 0.3), r, 0.32, t, hz)
-		Retro.draw_mountains(self, 0.0, w * 0.4, hz, r * 0.5, 0.45, UI.CYAN)
-		Retro.draw_mountains(self, w * 0.6, w * 0.4, hz, r * 0.45, 0.45, UI.PINK)
-		var sw := sin(t * 0.7)
-		Retro.draw_palm(self, Vector2(w * 0.05, hz + h * 0.1), h * 0.55, 0.35, 0.6, UI.PINK, sw)
-		Retro.draw_palm(self, Vector2(w * 0.95, hz + h * 0.1), h * 0.5, -0.4, 0.6, UI.CYAN, -sw)
-		# Horizon glow.
-		draw_rect(Rect2(0, hz - 2, w, 2), Color(UI.PINK, 0.25))
-		# Lines running to the vanishing point.
-		var cx := w * 0.5
-		for i in range(-14, 15):
-			var x := cx + i * w * 0.09
-			draw_line(Vector2(cx + i * 18.0, hz), Vector2(x, h), col, 1.0)
-		# Cross lines scrolling toward you.
 		var k := fmod(t * 0.25, 1.0)
 		for j in 12:
 			var f := (float(j) + k) / 12.0
 			var y := hz + (h - hz) * f * f
 			draw_line(Vector2(0, y), Vector2(w, y), Color(UI.CYAN, 0.04 + 0.08 * f), 1.0)
-		# Scanlines.
-		var y2 := 0.0
-		while y2 < h:
-			draw_line(Vector2(0, y2), Vector2(w, y2), Color(0, 0, 0, 0.12), 1.0)
-			y2 += 4.0
 
 
 ## A small icon next to text, or an empty spacer if the file is missing.

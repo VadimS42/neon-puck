@@ -14,6 +14,9 @@ var current: Control
 
 func _ready() -> void:
 	set_anchors_preset(Control.PRESET_FULL_RECT)
+	# Phones with 120-185 Hz screens would otherwise draw every frame twice
+	# or three times over for no visible gain.
+	Engine.max_fps = 60
 	# A full-window backdrop behind the centred screens on wide displays.
 	add_child(UI.background())
 	host = Control.new()

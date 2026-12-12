@@ -66,7 +66,19 @@ func _ready() -> void:
 		GameState.fullscreen = not GameState.fullscreen
 		GameState.save()
 		DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_FULLSCREEN if GameState.fullscreen else DisplayServer.WINDOW_MODE_WINDOWED), 20, UI.CYAN)
-	v.add_child(fs)
+	var grow := HBoxContainer.new()
+	grow.add_theme_constant_override("separation", 10)
+	v.add_child(grow)
+	grow.add_child(fs)
+	var gfx := UI.button("", func(): pass, 20, UI.GOLD)
+	gfx.text = "Graphics: %s" % ("Low (smoother on phones)" if GameState.low_graphics() else "High")
+	gfx.pressed.connect(func():
+		GameState.graphics = "high" if GameState.low_graphics() else "low"
+		GameState.save()
+		main.show_settings(back))
+	grow.add_child(gfx)
+	for b: Button in [fs, gfx]:
+		b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	var snd := UI.button("Sound: on" if SFX.enabled else "Sound: off", func(): pass, 20, UI.CYAN)
 	snd.pressed.connect(func():
 		SFX.enabled = not SFX.enabled

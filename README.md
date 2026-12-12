@@ -39,6 +39,11 @@ Controls: the paddle follows the mouse or your finger (WASD / arrows / left
 stick also work). Click the table, press Space or A, or tap SMASH to arm a
 power smash when your Heat is full. Esc pauses.
 
+## What's new in v0.8.2: smoother on phones, story order
+
+- **Phone performance.** The frame rate is capped at 60 (phones with 120-185 Hz screens were drawing two or three times as many frames). The synthwave backdrop is now drawn once instead of every frame. New **Graphics: High / Low** setting: Low renders the 3D at half resolution without glow and keeps the backdrop still. Phones start on Low.
+- **Girls in order.** Each girl opens only after you win over the one before her (all of her matches). Test mode still opens everyone, and a girl you'd already started on stays open.
+
 ## What's new in v0.8.1: synthwave
 
 - **Original synthwave soundtrack.** Two new tracks, composed and synthesized for the game in code (`tools/make_synthwave.py`), so they need no licence: "Afterglow Drive" (100 BPM, menus and story) and "Overdrive Hearts" (120 BPM, matches), with gated-reverb snares, galloping bass, detuned pads and arps. Settings has a **Soundtrack: Synthwave / Classic** switch to go back to the old tracks.

@@ -81,6 +81,11 @@ var _ptex: Texture2D
 
 func _ready() -> void:
 	stretch = true
+	# Low graphics: render the 3D at half resolution (a phone screen is
+	# 2-3 million pixels) and skip the glow passes.
+	if GameState.low_graphics():
+		stretch_shrink = 2
+		texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
 	vp = SubViewport.new()
 	vp.msaa_3d = Viewport.MSAA_DISABLED
@@ -236,7 +241,7 @@ func _build_world() -> void:
 	env.ambient_light_source = Environment.AMBIENT_SOURCE_COLOR
 	env.ambient_light_color = Color("#3A2A66")
 	env.ambient_light_energy = 0.6
-	env.glow_enabled = true
+	env.glow_enabled = not GameState.low_graphics()
 	env.glow_intensity = 0.6
 	env.glow_bloom = 0.0
 	env.glow_hdr_threshold = 1.0

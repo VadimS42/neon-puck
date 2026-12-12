@@ -44,6 +44,9 @@ var joy_speed := 0.45
 var test_power := false
 ## "synthwave" (the original retrowave score) or "classic" (the older tracks)
 var soundtrack := "synthwave"
+## "high" (full-resolution 3D, glow, animated backdrop) or "low" (half-res 3D,
+## no glow, still backdrop). Phones start on low.
+var graphics := ""
 var age_ok := false
 var fullscreen := false
 ## Match camera: 0 = top view, 1 = player view (Table3D.View).
@@ -74,6 +77,8 @@ func _ready() -> void:
 			prog = p2
 	_new_economy()
 	load_save()
+	if graphics == "":
+		graphics = "low" if is_phone() else "high"
 
 
 func heroine(id: String) -> Dictionary:
@@ -99,17 +104,14 @@ func story_done(id: String) -> bool:
 func is_unlocked(id: String) -> bool:
 	if unlock_all:
 		return true
-	var h := heroine(id)
-	if h.has("unlock_wins") and total_story_wins() < int(h["unlock_wins"]):
-		return false
-	if h.has("unlock_done"):
-		var done := 0
-		for other in order():
-			if other != id and story_done(other):
-				done += 1
-		if done < int(h["unlock_done"]):
-			return false
-	return true
+	# Strict story order: each girl opens once you've won over the one
+	# before her (all of her matches). A girl you've already started on
+	# stays open, so older saves keep what they had.
+	var ord := order()
+	var i := ord.find(id)
+	if i <= 0 or wins(id) > 0:
+		return true
+	return story_done(String(ord[i - 1]))
 
 
 ## What she thinks of you: index into data["attitude"] by matches won.
@@ -242,6 +244,7 @@ func save() -> void:
 		"joy_speed": joy_speed,
 		"test_power": test_power,
 		"soundtrack": soundtrack,
+		"graphics": graphics,
 		"age_ok": age_ok,
 		"fullscreen": fullscreen,
 		"camera_view": camera_view,
@@ -280,6 +283,7 @@ func load_save() -> void:
 	joy_speed = float(d.get("joy_speed", 0.45))
 	test_power = bool(d.get("test_power", false))
 	soundtrack = String(d.get("soundtrack", "synthwave"))
+	graphics = String(d.get("graphics", ""))
 	age_ok = bool(d.get("age_ok", false))
 	fullscreen = bool(d.get("fullscreen", false))
 	camera_view = int(d.get("camera_view", 1))
@@ -614,3 +618,12 @@ func unlocks_between(a: int, b: int) -> Array:
 		if int(g["level"]) > a and int(g["level"]) <= b:
 			out.append("Gear: " + String(g["name"]))
 	return out
+
+
+## A phone or tablet: a touch screen on a mobile OS (web or native).
+static func is_phone() -> bool:
+	return OS.has_feature("web_android") or OS.has_feature("web_ios") or OS.has_feature("mobile")
+
+
+func low_graphics() -> bool:
+	return graphics == "low"
