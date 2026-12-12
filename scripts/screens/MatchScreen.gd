@@ -460,9 +460,16 @@ func _physics_process(delta: float) -> void:
 	var kv := table.key_dir((_key_vector() + (joy.value if joy != null else Vector2.ZERO)).limit_length(1.0))
 	if kv != Vector2.ZERO:
 		use_keys = true
-	if use_keys:
-		var me: PuckSim.Paddle = rules.sim.paddle(0)
-		me.target = me.pos + kv * (300.0 if joy != null and joy.value != Vector2.ZERO else 220.0)
+	var me0: PuckSim.Paddle = rules.sim.paddle(0)
+	if joy != null and joy.value != Vector2.ZERO:
+		# Joystick: the push sets the speed (up to the Settings choice),
+		# with gentler acceleration so it's easy to steer.
+		me0.speed_scale = clampf(GameState.joy_speed * kv.length(), 0.08, 1.0)
+		me0.target = me0.pos + kv.normalized() * 200.0
+	else:
+		me0.speed_scale = 1.0
+		if use_keys:
+			me0.target = me0.pos + kv * 220.0
 	if autoplay:
 		if _bot == null:
 			_bot = AIBrain.new()
@@ -856,7 +863,7 @@ class Joystick:
 		if m < 0.08:
 			value = Vector2.ZERO
 		else:
-			value = v / m * pow((m - 0.08) / 0.92, 1.3)
+			value = v / m * pow((m - 0.08) / 0.92, 1.7)
 		queue_redraw()
 
 	func release() -> void:

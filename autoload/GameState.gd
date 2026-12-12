@@ -38,6 +38,8 @@ var scenes_seen: Dictionary = {}
 var stages_seen: Dictionary = {}
 var difficulty := "normal"
 var unlock_all := false
+## Touch joystick top speed, as a fraction of your paddle's full speed.
+var joy_speed := 0.45
 var age_ok := false
 var fullscreen := false
 ## Match camera: 0 = top view, 1 = player view (Table3D.View).
@@ -231,6 +233,7 @@ func save() -> void:
 		"stages_seen": stages_seen,
 		"difficulty": difficulty,
 		"unlock_all": unlock_all,
+		"joy_speed": joy_speed,
 		"age_ok": age_ok,
 		"fullscreen": fullscreen,
 		"camera_view": camera_view,
@@ -265,6 +268,7 @@ func load_save() -> void:
 	stages_seen = d.get("stages_seen", {})
 	difficulty = String(d.get("difficulty", "normal"))
 	unlock_all = bool(d.get("unlock_all", false))
+	joy_speed = float(d.get("joy_speed", 0.45))
 	age_ok = bool(d.get("age_ok", false))
 	fullscreen = bool(d.get("fullscreen", false))
 	camera_view = int(d.get("camera_view", 1))

@@ -1,4 +1,4 @@
-# Neon Puck (working title): prototype v0.6.3
+# Neon Puck (working title): prototype v0.6.4
 
 An 18+ arcade air hockey game in Godot 4.3, built the same way as Charm
 Combo: one `Main.tscn`, every screen built in code, data in JSON, art found
@@ -38,6 +38,10 @@ instead. Keep the same key file between builds or phones refuse the update.
 Controls: the paddle follows the mouse or your finger (WASD / arrows / left
 stick also work). Click the table, press Space or A, or tap SMASH to arm a
 power smash when your Heat is full. Esc pauses.
+
+## What's new in v0.6.4
+
+- Touch joystick is slower and smoother: how far you push sets the speed, it accelerates gently, and Settings has a Touch joystick speed choice (Slow, Normal, Fast, Very fast). Normal is under half of full paddle speed.
 
 ## What's new in v0.6.3
 

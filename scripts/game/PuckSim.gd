@@ -95,6 +95,8 @@ class Paddle:
 	var stun := 0.0
 	## Twins: which twin power fires next.
 	var twin_flip := false
+	## Touch joystick: caps speed and acceleration (1 = full).
+	var speed_scale := 1.0
 
 
 var puck_pos := Vector2(W * 0.5, H * 0.5)
@@ -497,7 +499,9 @@ func _move_paddles(real_h: float, ws: float = 1.0) -> void:
 			continue
 		var tgt := p.target
 		var accel_cap: float = p.max_accel
-		var top_speed: float = p.max_speed
+		var top_speed: float = p.max_speed * p.speed_scale
+		if p.speed_scale < 1.0:
+			accel_cap = minf(accel_cap, 9000.0)
 		if hex_left[p.team] > 0.0:
 			# Hex: heavy, slow paddle.
 			top_speed *= 0.45

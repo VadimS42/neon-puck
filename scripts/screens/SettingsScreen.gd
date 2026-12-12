@@ -38,6 +38,17 @@ func _ready() -> void:
 	v.add_child(UI.wrap_label("Story: she's slower and your Heat fills faster. Hard: she's quicker and reads the puck sooner.", 16, UI.INK_SOFT))
 	unlock_btn = UI.button("", _toggle_unlock, 20, UI.CYAN)
 	v.add_child(unlock_btn)
+	var joy_btn := UI.button(_joy_text(), func(): pass, 20, UI.CYAN)
+	joy_btn.pressed.connect(func():
+		var steps := [0.3, 0.45, 0.65, 0.9]
+		var i := 0
+		for k in steps.size():
+			if absf(steps[k] - GameState.joy_speed) < 0.01:
+				i = k
+		GameState.joy_speed = steps[(i + 1) % steps.size()]
+		GameState.save()
+		joy_btn.text = _joy_text())
+	v.add_child(joy_btn)
 	var sfw_btn := UI.button("All-ages mode: on" if GameState.sfw else "All-ages mode: off", func(): pass, 20, UI.CYAN)
 	sfw_btn.pressed.connect(func():
 		GameState.sfw = not GameState.sfw
@@ -84,6 +95,15 @@ func _refresh() -> void:
 	for k in diff_btns:
 		(diff_btns[k] as Button).button_pressed = k == GameState.difficulty
 	unlock_btn.text = "Test mode ON: any girl, any match, every power" if GameState.unlock_all else "Test mode: off (click to unlock every girl, match and power)"
+
+
+func _joy_text() -> String:
+	var names := {0.3: "Slow", 0.45: "Normal", 0.65: "Fast", 0.9: "Very fast"}
+	var n := "Normal"
+	for k in names:
+		if absf(float(k) - GameState.joy_speed) < 0.01:
+			n = names[k]
+	return "Touch joystick speed: %s (tap to change)" % n
 
 
 func _unhandled_input(e: InputEvent) -> void:
