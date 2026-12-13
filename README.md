@@ -39,6 +39,10 @@ Controls: the paddle follows the mouse or your finger (WASD / arrows / left
 stick also work). Click the table, press Space or A, or tap SMASH to arm a
 power smash when your Heat is full. Esc pauses.
 
+## What's new in v0.8.3: floating joystick
+
+- **On phones the joystick appears wherever you put your thumb**, centred under it, and disappears when you lift it. The POWER button, Pause and the view button still work as normal, and a second finger doesn't move the stick.
+
 ## What's new in v0.8.2: smoother on phones, story order
 
 - **Phone performance.** The frame rate is capped at 60 (phones with 120-185 Hz screens were drawing two or three times as many frames). The synthwave backdrop is now drawn once instead of every frame. New **Graphics: High / Low** setting: Low renders the 3D at half resolution without glow and keeps the backdrop still. Phones start on Low.

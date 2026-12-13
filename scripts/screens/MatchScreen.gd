@@ -57,7 +57,7 @@ var use_keys := false
 ## (on a phone every touch is also a click, which would arm the smash).
 var _drag_idx := -1
 var _touch := DisplayServer.is_touchscreen_available()
-## Mobile: a joystick in the bottom-left of the HUD steers the paddle.
+## Mobile: a floating joystick (appears under the thumb) steers the paddle.
 var joy: Joystick
 var power_pad: Button
 var _joy_idx := -1
@@ -318,18 +318,13 @@ func _build_bottom() -> void:
 		_build_touch_controls()
 
 
-## Touch screens: a big floating joystick over the left side of the table
-## view and a big round power button over the right side, both at thumb
-## height, so neither thumb has to reach the bottom edge.
+## Touch screens: a floating joystick that appears wherever your thumb
+## lands (anywhere but the buttons) and vanishes when you lift it, plus a
+## big round power button over the right side at thumb height.
 func _build_touch_controls() -> void:
-	var zone_w := clampf(300.0 + wide * 0.45, 300.0, 520.0)
 	joy = Joystick.new()
-	joy.position = Vector2(0, TABLE_POS.y + 40.0)
-	joy.size = Vector2(zone_w, VIEW_SIZE.y + 150.0)
-	if tall:
-		# Your half is the bottom of the table: the stick lives there.
-		joy.position = Vector2(0, TABLE_POS.y + VIEW_SIZE.y * 0.42)
-		joy.size = Vector2(get_viewport_rect().size.x * 0.62, VIEW_SIZE.y * 0.58 + 110.0)
+	joy.position = Vector2.ZERO
+	joy.size = get_viewport_rect().size
 	add_child(joy)
 	power_pad = UI.button("POWER", _try_arm, 24, UI.GOLD)
 	power_pad.focus_mode = Control.FOCUS_NONE
@@ -523,7 +518,9 @@ func _input(e: InputEvent) -> void:
 ## it lifts. Returns true when the event belonged to the joystick.
 func _joy_input(e: InputEvent) -> bool:
 	if e is InputEventScreenTouch:
-		if e.pressed and _joy_idx < 0 and joy.get_global_rect().has_point(e.position):
+		if e.pressed and _joy_blocked(e.position):
+			return false
+		if e.pressed and _joy_idx < 0:
 			_joy_idx = e.index
 			joy.press(e.position)
 			return true
@@ -531,12 +528,26 @@ func _joy_input(e: InputEvent) -> bool:
 			_joy_idx = -1
 			joy.release()
 			return true
-	elif e is InputEventScreenDrag and e.index == _joy_idx:
-		joy.set_finger(e.position)
+		# A second finger while steering: ignored (POWER has its own button).
 		return true
+	elif e is InputEventScreenDrag:
+		if e.index == _joy_idx:
+			joy.set_finger(e.position)
+		return e.index == _joy_idx or not _joy_blocked(e.position)
 	elif e is InputEventMouseButton or e is InputEventMouseMotion:
-		# The mouse copies of joystick touches.
-		return _joy_idx >= 0 or (e is InputEventMouseButton and joy.get_global_rect().has_point(e.position))
+		# The mouse copies of touches: let the buttons have theirs.
+		return not _joy_blocked(e.position)
+	return false
+
+
+## Points the joystick leaves alone: the POWER button and the top bar.
+func _joy_blocked(p: Vector2) -> bool:
+	if power_pad != null and power_pad.visible and power_pad.get_global_rect().grow(12.0).has_point(p):
+		return true
+	if view_btn != null and view_btn.get_parent() is Control and (view_btn.get_parent() as Control).get_global_rect().grow(8.0).has_point(p):
+		return true
+	if smash_btn != null and smash_btn.is_visible_in_tree() and smash_btn.get_global_rect().has_point(p):
+		return true
 	return false
 
 
@@ -989,15 +1000,11 @@ class Joystick:
 
 	func _ready() -> void:
 		mouse_filter = Control.MOUSE_FILTER_IGNORE
-		_center = _home()
-
-	func _home() -> Vector2:
-		return Vector2(BASE_R + 30.0, minf(size.y * 0.45, size.y - BASE_R - 10.0))
 
 	func press(global_pos: Vector2) -> void:
 		var lp := global_pos - global_position
-		# Keep the whole base on screen.
-		_center = Vector2(clampf(lp.x, BASE_R + 6.0, size.x - BASE_R * 0.6), clampf(lp.y, BASE_R * 0.6, size.y - BASE_R - 6.0))
+		# Centre on the thumb; only nudge in so the ring isn't cut in half.
+		_center = Vector2(clampf(lp.x, BASE_R * 0.6, size.x - BASE_R * 0.6), clampf(lp.y, BASE_R * 0.6, size.y - BASE_R * 0.6))
 		_active = true
 		set_finger(global_pos)
 
@@ -1021,12 +1028,13 @@ class Joystick:
 		value = Vector2.ZERO
 		_knob = Vector2.ZERO
 		_active = false
-		_center = _home()
 		queue_redraw()
 
 	func _draw() -> void:
+		if not _active:
+			return
 		var c := _center
-		var a := 1.0 if _active else 0.7
+		var a := 1.0
 		draw_circle(c, BASE_R, Color(0.05, 0.9, 1.0, 0.10 * a))
 		draw_arc(c, BASE_R - 2.0, 0.0, TAU, 72, Color(0.2, 0.9, 1.0, 0.8 * a), 4.0, true)
 		draw_arc(c, BASE_R * 0.5, 0.0, TAU, 48, Color(0.2, 0.9, 1.0, 0.25 * a), 2.0, true)
