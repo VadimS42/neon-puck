@@ -28,6 +28,8 @@ var view: int = View.PLAYER
 var vp: SubViewport
 var cam: Camera3D
 var env: Environment
+## The open-air title table needs a far camera to see the horizon.
+var cam_far_outdoor := false
 var paddles: Array = []  # [Node3D, Node3D]
 var halos: Array = []    # armed glow under each paddle
 var puck: MeshInstance3D
@@ -253,7 +255,7 @@ func _build_world() -> void:
 	vp.add_child(we)
 	cam = Camera3D.new()
 	cam.near = 0.05
-	cam.far = 60.0
+	cam.far = 160.0 if orbit else 60.0
 	vp.add_child(cam)
 	cam.current = true
 	var key := OmniLight3D.new()
@@ -272,6 +274,9 @@ func _build_world() -> void:
 
 
 func _build_room() -> void:
+	if orbit and ArtAssets.tex3d("sky_pano"):
+		_build_outdoor()
+		return
 	var floor_m := _mat(Color(1, 1, 1), 1.4, ArtAssets.tex3d("floor"))
 	floor_m.uv1_scale = Vector3(10, 10, 1)
 	floor_m.texture_filter = BaseMaterial3D.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS_ANISOTROPIC
@@ -316,6 +321,72 @@ func _build_room() -> void:
 	var tube_p := _mat(UI.PINK, 3.0, null, true)
 	_box(Vector3(10.0, 0.04, 0.04), Vector3(0, 3.2, -4.36), tube_p)
 	_box(Vector3(10.0, 0.04, 0.04), Vector3(0, 3.2, 4.36), tube_c)
+
+
+## The title screen's table stands out in the open: a synthwave sky all the
+## way round (sun, mountains, city; tools/make_sky_panorama.py), a neon grid
+## floor running to the horizon and a ring of palms. All static: one sky,
+## one shaded floor, a few sprites.
+func _build_outdoor() -> void:
+	var sky_mat := PanoramaSkyMaterial.new()
+	sky_mat.panorama = ArtAssets.tex3d("sky_pano")
+	var sky := Sky.new()
+	sky.sky_material = sky_mat
+	sky.radiance_size = Sky.RADIANCE_SIZE_32
+	env.background_mode = Environment.BG_SKY
+	env.sky = sky
+	env.ambient_light_source = Environment.AMBIENT_SOURCE_COLOR
+	# The neon grid floor, fading into the horizon haze.
+	var sh := Shader.new()
+	sh.code = """
+shader_type spatial;
+render_mode unshaded;
+uniform vec3 line_a : source_color = vec3(1.0, 0.31, 0.55);
+uniform vec3 line_b : source_color = vec3(0.25, 0.84, 1.0);
+uniform vec3 base : source_color = vec3(0.04, 0.02, 0.09);
+uniform vec3 haze : source_color = vec3(0.62, 0.17, 0.45);
+uniform float cell = 1.2;
+varying vec3 wpos;
+void vertex() {
+	wpos = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz;
+}
+void fragment() {
+	vec2 g = wpos.xz / cell;
+	vec2 f = abs(fract(g - 0.5) - 0.5) / fwidth(g);
+	float line = 1.0 - clamp(min(f.x, f.y), 0.0, 1.0);
+	float dist = length(wpos.xz);
+	vec3 lc = mix(line_a, line_b, clamp(dist / 40.0, 0.0, 1.0));
+	float fade = clamp((dist - 8.0) / 70.0, 0.0, 1.0);
+	vec3 c = mix(base, lc * 1.4, line * (1.0 - fade * 0.85));
+	ALBEDO = mix(c, haze, fade * fade);
+}
+"""
+	var fm := ShaderMaterial.new()
+	fm.shader = sh
+	var floor := MeshInstance3D.new()
+	var pm := PlaneMesh.new()
+	pm.size = Vector2(240, 240)
+	floor.mesh = pm
+	floor.material_override = fm
+	vp.add_child(floor)
+	cam_far_outdoor = true
+	# Palms round the table, far enough out to frame it.
+	var palm := ArtAssets.tex3d("palm")
+	if palm:
+		var spots := [Vector2(-8.5, -6.0), Vector2(-7.0, 8.0), Vector2(8.0, -8.0), Vector2(9.5, 6.0),
+			Vector2(1.0, -11.0), Vector2(-2.0, 10.5), Vector2(-12.0, 1.0), Vector2(12.5, -1.5),
+			Vector2(-16.0, -12.0), Vector2(15.0, 13.0)]
+		for i in spots.size():
+			var sp := Sprite3D.new()
+			sp.texture = palm
+			sp.billboard = BaseMaterial3D.BILLBOARD_FIXED_Y
+			sp.shaded = false
+			sp.alpha_cut = SpriteBase3D.ALPHA_CUT_DISCARD
+			sp.pixel_size = 0.0034 + 0.0007 * float(i % 3)
+			sp.offset = Vector2(0, 512)
+			sp.position = Vector3(spots[i].x, 0.0, spots[i].y)
+			sp.flip_h = i % 2 == 1
+			vp.add_child(sp)
 
 
 func _build_table() -> void:
@@ -658,9 +729,14 @@ func _effects(sim: PuckSim, d: float) -> void:
 	_tick_bursts(d)
 	if orbit:
 		var ang := t * 0.11 + 2.6
-		cam.fov = 44.0
 		cam.h_offset = orbit_offset
-		cam.global_transform = Transform3D(Basis(), Vector3(cos(ang) * 2.7, TOP_Y + 1.35 + 0.15 * sin(t * 0.2), sin(ang) * 2.2)).looking_at(Vector3(0, TOP_Y - 0.05, 0), Vector3.UP)
+		if cam_far_outdoor:
+			# Out in the open: lower and wider, tipped up to take in the sky.
+			cam.fov = 58.0
+			cam.global_transform = Transform3D(Basis(), Vector3(cos(ang) * 2.9, TOP_Y + 1.1 + 0.12 * sin(t * 0.2), sin(ang) * 2.4)).looking_at(Vector3(0, TOP_Y + 0.25, 0), Vector3.UP)
+		else:
+			cam.fov = 44.0
+			cam.global_transform = Transform3D(Basis(), Vector3(cos(ang) * 2.7, TOP_Y + 1.35 + 0.15 * sin(t * 0.2), sin(ang) * 2.2)).looking_at(Vector3(0, TOP_Y - 0.05, 0), Vector3.UP)
 	if _shake > 0.0:
 		_shake = maxf(0.0, _shake - d * 30.0)
 		position = _base_pos + Vector2(randf_range(-1, 1), randf_range(-1, 1)) * _shake

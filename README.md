@@ -39,6 +39,14 @@ Controls: the paddle follows the mouse or your finger (WASD / arrows / left
 stick also work). Click the table, press Space or A, or tap SMASH to arm a
 power smash when your Heat is full. Esc pauses.
 
+## What's new in v0.8.5
+
+- **Three matches per girl.** Each story keeps its first match, its turning point and its finale (scenes included); match levels and cup requirements were rescaled to fit, and her mood ("Hates you" ... "Yours") now spreads over three wins.
+- **Synthwave skybox.** The title-screen table now stands out in the open under a synthwave sky: striped sun, wire mountains, a neon city, palms and a grid floor running to the horizon (`tools/make_sky_panorama.py`, all static). The loading screen got the same treatment (`tools/make_loader.py`).
+- **Twins rework.** Lux (Pull) keeps goal and Nyx (Push) plays up the table, and each has her own power meter on the HUD.
+- **Puck after a goal** waits still on its spot (paddles stop against it instead of shoving it) and play resumes sooner (1.1 s).
+- **Mila is a little easier**: slower, reacts later, aims looser.
+
 ## What's new in v0.8.4
 
 - The title block on the main menu (sunset, NEON/PUCK sign, tagline) is hidden while its look is reworked. It's still in the code: set `SHOW_TITLE` in `scripts/screens/MenuScreen.gd` to bring it back.

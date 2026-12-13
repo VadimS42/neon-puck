@@ -38,6 +38,8 @@ var target_lbl: Label
 var composure_box: HBoxContainer
 var layer_rows: Array = []
 var her_bar: ProgressBar
+## The twins: Nyx's own meter under Lux's.
+var twin_bar: ProgressBar = null
 var her_sig_lbl: Label
 var my_bar: ProgressBar
 var smash_btn: Button
@@ -241,7 +243,30 @@ func _build_side() -> void:
 	her_sig_lbl = UI.label("Signature: %s" % String(_h.get("signature_name", "")), 18, col)
 	v.add_child(her_sig_lbl)
 	her_bar = _bar(col)
-	v.add_child(her_bar)
+	twin_bar = null
+	if rules.twin != null:
+		# Two meters: Lux fires Pull, Nyx fires Push.
+		var hb := HBoxContainer.new()
+		hb.add_theme_constant_override("separation", 8)
+		v.add_child(hb)
+		var l1 := UI.label("Lux · Pull", 14, UI.CYAN)
+		l1.custom_minimum_size = Vector2(84, 0)
+		hb.add_child(l1)
+		her_bar.custom_minimum_size.x = 228.0
+		her_bar.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		hb.add_child(her_bar)
+		var hb2 := HBoxContainer.new()
+		hb2.add_theme_constant_override("separation", 8)
+		v.add_child(hb2)
+		var l2 := UI.label("Nyx · Push", 14, UI.PINK)
+		l2.custom_minimum_size = Vector2(84, 0)
+		hb2.add_child(l2)
+		twin_bar = _bar(UI.PINK)
+		twin_bar.custom_minimum_size.x = 228.0
+		twin_bar.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		hb2.add_child(twin_bar)
+	else:
+		v.add_child(her_bar)
 	var tip := UI.wrap_label(String(_h.get("signature_tip", "")), 14, UI.INK_SOFT)
 	tip.custom_minimum_size = Vector2(320, 0)
 	if not tall:
@@ -262,7 +287,7 @@ func _build_bubble() -> void:
 
 
 func _bark(key: String) -> void:
-	var tier := "hostile" if match_index < 2 else "warm"
+	var tier := "hostile" if match_index < 1 else "warm"
 	var set_: Dictionary = _h.get("barks", {}).get(tier, {})
 	var line = set_.get(key, "")
 	if line is Array:
@@ -635,6 +660,8 @@ func _process(_d: float) -> void:
 	var her: PuckSim.Paddle = rules.sim.paddle(1)
 	my_bar.value = me.heat
 	her_bar.value = her.heat
+	if twin_bar != null and rules.twin != null:
+		twin_bar.value = rules.twin.heat
 	var sim := rules.sim
 	var need := MatchRules.STICKY_COST if me.power_kind == "sticky" else PuckSim.HEAT_MAX
 	smash_btn.disabled = me.heat < need and not me.armed and sim.magnet_left <= 0.0 and not sim.magnet_hold

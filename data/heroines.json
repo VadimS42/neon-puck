@@ -1,5 +1,5 @@
 {
- "_readme": "All heroines, their play styles, outfit layers and story. Edit freely: the game reads this file at start. Stats: speed = paddle top speed (px/s), size = paddle radius (px), reaction = seconds she sees the puck late (higher is easier), aim = how far her aim wanders (px), bank = 0..1 how often she banks shots, aggression = 0..1 how far forward she plays, heat = optional multiplier on how fast her power meter fills. Layer effects: speed/size multiply, reaction adds. attitude = what she thinks of you after N wins (0..6). Each match has a 'level': you need that level to play it (story wins earn most of it; pickup games and cups the rest). Girls open strictly in the order list: each one once you have won all matches of the one before her (unlock = the text shown while locked). barks = lines she says during a match: 'hostile' for her first two matches, 'warm' after. passive = her always-on rule in your matches (knockback, twins, drunk, flicker, clingy, shadow). player_power = the version of her power you learn, if it differs from her signature. finale = the championship gauntlet after all seven are won over. Every character is an adult.",
+ "_readme": "All heroines, their play styles, outfit layers and story. Edit freely: the game reads this file at start. Stats: speed = paddle top speed (px/s), size = paddle radius (px), reaction = seconds she sees the puck late (higher is easier), aim = how far her aim wanders (px), bank = 0..1 how often she banks shots, aggression = 0..1 how far forward she plays, heat = optional multiplier on how fast her power meter fills. Layer effects: speed/size multiply, reaction adds. attitude = what she thinks of you as you win: spread over her matches. Each match has a 'level': you need that level to play it (story wins earn most of it; pickup games and cups the rest). Girls open strictly in the order list: each one once you have won all matches of the one before her (unlock = the text shown while locked). barks = lines she says during a match: 'hostile' for her first match, 'warm' after. passive = her always-on rule in your matches (knockback, twins, drunk, flicker, clingy, shadow). player_power = the version of her power you learn, if it differs from her signature. finale = the championship gauntlet after all seven are won over. Every character is an adult.",
  "player": {
   "speed": 2600,
   "size": 38
@@ -106,12 +106,12 @@
    "signature_tip": "For 6 seconds her goal shrinks and yours gets huge. Stop attacking and park in front of your goal until the rails go back to normal.",
    "perk_text": "Win Mila over to learn her Burnout: her goal shrinks and yours widens for 6 seconds.",
    "stats": {
-    "speed": 2500,
+    "speed": 2250,
     "size": 37,
-    "reaction": 0.13,
-    "aim": 40,
+    "reaction": 0.16,
+    "aim": 55,
     "bank": 0.1,
-    "aggression": 0.75
+    "aggression": 0.65
    },
    "layers": [
     {
@@ -206,85 +206,7 @@
      }
     },
     {
-     "level": 2,
-     "target": 5,
-     "before": [
-      {
-       "who": "narrator",
-       "text": "Her motorcycle is parked right across the arcade's front door. On purpose."
-      },
-      {
-       "who": "mila",
-       "e": "teasing",
-       "text": "Oh, did my bike block you? Shame. Go round the back, new guy."
-      },
-      {
-       "who": "you",
-       "text": "I climbed over it."
-      },
-      {
-       "who": "mila",
-       "e": "angry",
-       "text": "You TOUCHED my bike? You're dead."
-      }
-     ],
-     "after": [
-      {
-       "who": "mila",
-       "e": "angry",
-       "text": "Stop grinning. I can see you grinning."
-      },
-      {
-       "who": "mila",
-       "e": "teasing",
-       "text": "Second place. Still second place. Enjoy the view from down there."
-      }
-     ],
-     "scene": {
-      "id": "mila_2",
-      "title": "Kickstand",
-      "brief": "Mila leans on her matte-black motorcycle outside the arcade in her tank top and riding jeans, arms folded, refusing to move it."
-     }
-    },
-    {
-     "level": 3,
-     "target": 6,
-     "before": [
-      {
-       "who": "mila",
-       "e": "angry",
-       "text": "My friends keep asking who you are. I keep telling them nobody."
-      },
-      {
-       "who": "you",
-       "text": "Nobody's beaten you twice."
-      },
-      {
-       "who": "mila",
-       "e": "teasing",
-       "text": "Nobody's going to beat me three times. I'll make you sorry you ever walked in here."
-      }
-     ],
-     "after": [
-      {
-       "who": "mila",
-       "e": "shy",
-       "text": "Okay. Okay. You're... not terrible."
-      },
-      {
-       "who": "mila",
-       "e": "angry",
-       "text": "That's not a compliment! Get out of my face. ...Not that far."
-      }
-     ],
-     "scene": {
-      "id": "mila_3",
-      "title": "Not Terrible",
-      "brief": "Mila in her tank top on the arcade's back steps, helmet on her knee, pretending she isn't waiting for you to come out."
-     }
-    },
-    {
-     "level": 4,
+     "level": 1,
      "target": 6,
      "before": [
       {
@@ -321,44 +243,7 @@
      }
     },
     {
-     "level": 6,
-     "target": 7,
-     "before": [
-      {
-       "who": "mila",
-       "e": "neutral",
-       "text": "The board. Your name's one slot under mine now."
-      },
-      {
-       "who": "you",
-       "text": "One more slot."
-      },
-      {
-       "who": "mila",
-       "e": "angry",
-       "text": "Over my dead body. Or over my... whatever. Just play."
-      }
-     ],
-     "after": [
-      {
-       "who": "mila",
-       "e": "shy",
-       "text": "I hate you. I hate you so much I can't think about anything else."
-      },
-      {
-       "who": "mila",
-       "e": "teasing",
-       "text": "Next match is for number one. Winner takes the board. And whatever else they want."
-      }
-     ],
-     "scene": {
-      "id": "mila_5",
-      "title": "One Slot",
-      "brief": "Mila in her riding jeans and sports bra, leather jacket around your shoulders, both of you breathless and furious, foreheads almost touching under the scoreboard."
-     }
-    },
-    {
-     "level": 7,
+     "level": 2,
      "target": 7,
      "before": [
       {
@@ -438,7 +323,7 @@
    "passive": "knockback",
    "passive_name": "Shoulder Check",
    "passive_tip": "Return one of her shots and your paddle gets jarred back for a moment. Hit, then reset early.",
-   "unlock": "Win over Mila first (all 6 of her matches)",
+   "unlock": "Win over Mila first (all 3 of her matches)",
    "unlock_wins": 2,
    "stats": {
     "speed": 2200,
@@ -542,85 +427,7 @@
      }
     },
     {
-     "level": 3,
-     "target": 5,
-     "before": [
-      {
-       "who": "narrator",
-       "text": "She's doing push-ups next to the table when you walk in. One-handed."
-      },
-      {
-       "who": "brooke",
-       "text": "Forty-eight. Forty-nine. Oh, you're here. Fifty.",
-       "e": "teasing"
-      },
-      {
-       "who": "you",
-       "text": "Show-off."
-      },
-      {
-       "who": "brooke",
-       "text": "It's called discipline. Look it up after I beat you.",
-       "e": "angry"
-      }
-     ],
-     "after": [
-      {
-       "who": "brooke",
-       "text": "You don't even stretch. How are you this fast?",
-       "e": "angry"
-      },
-      {
-       "who": "brooke",
-       "text": "Fine. Keep your secrets. I'll figure you out by watching. Closely.",
-       "e": "teasing"
-      }
-     ],
-     "scene": {
-      "id": "brooke_2",
-      "title": "Fifty",
-      "brief": "Brooke mid push-up beside the air hockey table, hoodie tied around her waist, looking up at you with pure competitive spite."
-     }
-    },
-    {
-     "level": 4,
-     "target": 6,
-     "before": [
-      {
-       "who": "brooke",
-       "text": "I watched your tapes. All of them.",
-       "e": "neutral"
-      },
-      {
-       "who": "you",
-       "text": "There are tapes?"
-      },
-      {
-       "who": "brooke",
-       "text": "There are now. I filmed you. Shut up. It's research.",
-       "e": "teasing"
-      }
-     ],
-     "after": [
-      {
-       "who": "brooke",
-       "text": "Okay. You're good. Annoyingly good.",
-       "e": "shy"
-      },
-      {
-       "who": "brooke",
-       "text": "Don't look at me like that. I'm not blushing, I'm overheated.",
-       "e": "angry"
-      }
-     ],
-     "scene": {
-      "id": "brooke_3",
-      "title": "Research",
-      "brief": "Brooke on a bench in the arcade, replaying your matches on her phone, scowling at the screen and not at all embarrassed you caught her."
-     }
-    },
-    {
-     "level": 6,
+     "level": 2,
      "target": 6,
      "before": [
       {
@@ -656,44 +463,7 @@
      }
     },
     {
-     "level": 7,
-     "target": 7,
-     "before": [
-      {
-       "who": "brooke",
-       "text": "Spot me.",
-       "e": "neutral"
-      },
-      {
-       "who": "you",
-       "text": "Here? Now?"
-      },
-      {
-       "who": "brooke",
-       "text": "Bench out back. Keep your hands where I can see them. Unless I say otherwise.",
-       "e": "teasing"
-      }
-     ],
-     "after": [
-      {
-       "who": "brooke",
-       "text": "I can't focus when you're around. It's wrecking my training.",
-       "e": "shy"
-      },
-      {
-       "who": "brooke",
-       "text": "Next match. You win, I stop pretending. You lose, you stop smiling at me like that.",
-       "e": "teasing"
-      }
-     ],
-     "scene": {
-      "id": "brooke_5",
-      "title": "Spot Me",
-      "brief": "Brooke on a weight bench behind the arcade in her sports top and shorts, you spotting the bar, both glaring, faces close, the tension thick."
-     }
-    },
-    {
-     "level": 8,
+     "level": 3,
      "target": 7,
      "before": [
       {
@@ -756,20 +526,20 @@
   "twins": {
    "name": "Lux & Nyx Moreau",
    "age": 24,
-   "tagline": "Twin sisters. Two paddles, one meter. They finish each other's insults.",
+   "tagline": "Twin sisters. Lux keeps goal, Nyx attacks. They finish each other's insults.",
    "grudge": "You knocked them out of the board's top three and laughed. It was a nervous laugh. They don't care.",
    "style": "Two paddles",
    "color": "#3DE8FF",
    "signature": "twins",
    "signature_name": "Pull & Push",
-   "signature_tip": "They share one meter and take turns. Lux's Pull drags the puck onto her paddle and fires it back, so guard your goal. Nyx's Push throws a field round her paddle that bats shots away, so shoot down the other lane.",
+   "signature_tip": "Each twin has her own meter. Lux sits on goal and her Pull drags the puck onto her paddle and fires it back, so guard your goal. Nyx plays up the table and her Push throws a field round her paddle that bats shots away, so shoot past her, not through her.",
    "player_power": "repel",
    "player_power_name": "Repel",
    "perk_text": "Win the twins over to learn Repel: for 3 seconds a field round your paddle bats the puck toward her side.",
    "passive": "twins",
    "passive_name": "Two Paddles",
-   "passive_tip": "Two small paddles, one in each lane. Shoot through the gap down the middle.",
-   "unlock": "Win over Brooke first (all 6 of her matches)",
+   "passive_tip": "Two small paddles: Lux keeps goal, Nyx plays up the table. Get it past Nyx, then beat Lux to a corner.",
+   "unlock": "Win over Brooke first (all 3 of her matches)",
    "unlock_wins": 6,
    "stats": {
     "speed": 2250,
@@ -835,7 +605,7 @@
    },
    "matches": [
     {
-     "level": 4,
+     "level": 3,
      "target": 5,
      "before": [
       {
@@ -877,81 +647,7 @@
      }
     },
     {
-     "level": 5,
-     "target": 5,
-     "before": [
-      {
-       "who": "narrator",
-       "text": "Someone taped two photos of your face to the dartboard. Both have darts in them."
-      },
-      {
-       "who": "twins",
-       "text": "LUX: Motivation.",
-       "e": "teasing"
-      },
-      {
-       "who": "twins",
-       "text": "NYX: Lux threw first. Mine went deeper.",
-       "e": "angry"
-      }
-     ],
-     "after": [
-      {
-       "who": "twins",
-       "text": "LUX: ...You're kind of good.",
-       "e": "shy"
-      },
-      {
-       "who": "twins",
-       "text": "NYX: Lux! We agreed. No compliments.",
-       "e": "angry"
-      }
-     ],
-     "scene": {
-      "id": "twins_2",
-      "title": "Darts",
-      "brief": "The twins at the dartboard in crop tops and skirts, one mid-throw, one pointing at you, both smirking."
-     }
-    },
-    {
-     "level": 6,
-     "target": 6,
-     "before": [
-      {
-       "who": "twins",
-       "text": "NYX: New theory. You can't beat two of us if we split the table.",
-       "e": "neutral"
-      },
-      {
-       "who": "you",
-       "text": "You did that last time."
-      },
-      {
-       "who": "twins",
-       "text": "LUX: We split it harder this time.",
-       "e": "teasing"
-      }
-     ],
-     "after": [
-      {
-       "who": "twins",
-       "text": "LUX: Okay, newer theory. You're just annoying.",
-       "e": "teasing"
-      },
-      {
-       "who": "twins",
-       "text": "NYX: Annoyingly cute. ...I didn't say that. Lux said that.",
-       "e": "shy"
-      }
-     ],
-     "scene": {
-      "id": "twins_3",
-      "title": "Split",
-      "brief": "Lux and Nyx arguing nose to nose in front of the claw machine about which of them said it, while you try very hard not to laugh."
-     }
-    },
-    {
-     "level": 8,
+     "level": 3,
      "target": 6,
      "before": [
       {
@@ -993,40 +689,7 @@
      }
     },
     {
-     "level": 9,
-     "target": 7,
-     "before": [
-      {
-       "who": "twins",
-       "text": "LUX: Your name's all over the board now.",
-       "e": "neutral"
-      },
-      {
-       "who": "twins",
-       "text": "NYX: We want it under ours.",
-       "e": "teasing"
-      }
-     ],
-     "after": [
-      {
-       "who": "twins",
-       "text": "LUX: We talked. For once we agree on something.",
-       "e": "shy"
-      },
-      {
-       "who": "twins",
-       "text": "NYX: Next match. If you win, we each want to ask you something. Separately.",
-       "e": "teasing"
-      }
-     ],
-     "scene": {
-      "id": "twins_5",
-      "title": "Agree",
-      "brief": "Lux and Nyx on the arcade's rooftop at night in matching crop tops, sharing one jacket between them, waiting for you."
-     }
-    },
-    {
-     "level": 10,
+     "level": 4,
      "target": 7,
      "before": [
       {
@@ -1092,7 +755,7 @@
    "passive": "drunk",
    "passive_name": "Tipsy",
    "passive_tip": "The room sways and your paddle drifts and answers late. Make smaller, earlier moves.",
-   "unlock": "Win over the twins first (all 6 of their matches)",
+   "unlock": "Win over the twins first (all 3 of their matches)",
    "unlock_wins": 10,
    "stats": {
     "speed": 2350,
@@ -1158,7 +821,7 @@
    },
    "matches": [
     {
-     "level": 6,
+     "level": 4,
      "target": 5,
      "before": [
       {
@@ -1195,85 +858,7 @@
      }
     },
     {
-     "level": 7,
-     "target": 5,
-     "before": [
-      {
-       "who": "narrator",
-       "text": "She's dancing on top of the pinball machine. The manager has given up."
-      },
-      {
-       "who": "roxie",
-       "text": "Rematch! Double or nothing!",
-       "e": "teasing"
-      },
-      {
-       "who": "you",
-       "text": "Get down first."
-      },
-      {
-       "who": "roxie",
-       "text": "Make me. ...Okay, help me down. Then I destroy you.",
-       "e": "angry"
-      }
-     ],
-     "after": [
-      {
-       "who": "roxie",
-       "text": "Stop being good at things. It's rude.",
-       "e": "angry"
-      },
-      {
-       "who": "roxie",
-       "text": "Next time I'm playing you sober. Then you're really in trouble.",
-       "e": "teasing"
-      }
-     ],
-     "scene": {
-      "id": "roxie_2",
-      "title": "Pinball",
-      "brief": "Roxie on top of a pinball machine in her party top and mini skirt, mid-dance, sticking her tongue out at you."
-     }
-    },
-    {
-     "level": 8,
-     "target": 6,
-     "before": [
-      {
-       "who": "roxie",
-       "text": "Soda water. See? Sober as a judge.",
-       "e": "neutral"
-      },
-      {
-       "who": "you",
-       "text": "You're actually sober?"
-      },
-      {
-       "who": "roxie",
-       "text": "For you? I'd stay sober a week just to watch you lose.",
-       "e": "teasing"
-      }
-     ],
-     "after": [
-      {
-       "who": "roxie",
-       "text": "Okay, I lost sober. That's worse. That's way worse.",
-       "e": "shy"
-      },
-      {
-       "who": "roxie",
-       "text": "You're kind of fun when you win. Don't tell anyone I said that.",
-       "e": "teasing"
-      }
-     ],
-     "scene": {
-      "id": "roxie_3",
-      "title": "Soda Water",
-      "brief": "Roxie in a booth with a glass of soda water and a straw, sequin jacket off, scowling at you over the rim and clearly enjoying herself."
-     }
-    },
-    {
-     "level": 10,
+     "level": 4,
      "target": 6,
      "before": [
       {
@@ -1310,39 +895,7 @@
      }
     },
     {
-     "level": 11,
-     "target": 7,
-     "before": [
-      {
-       "who": "roxie",
-       "text": "Two weeks sober. Clear head. Clear eyes.",
-       "e": "neutral"
-      },
-      {
-       "who": "you",
-       "text": "And?"
-      },
-      {
-       "who": "roxie",
-       "text": "And it turns out I still can't stand you. I just also can't stop thinking about you.",
-       "e": "teasing"
-      }
-     ],
-     "after": [
-      {
-       "who": "roxie",
-       "text": "If I win, you buy breakfast. If you win... I want something else. I'll ask next time. When we're both clear-headed.",
-       "e": "shy"
-      }
-     ],
-     "scene": {
-      "id": "roxie_5",
-      "title": "Clear",
-      "brief": "Roxie on the arcade's back steps at dawn in her party top and skirt, sober, fiddling with a bottle cap, actually looking at you."
-     }
-    },
-    {
-     "level": 12,
+     "level": 5,
      "target": 7,
      "before": [
       {
@@ -1416,7 +969,7 @@
    "passive": "flicker",
    "passive_name": "Glitch",
    "passive_tip": "The screen flickers. Don't chase the puck frame by frame: read its line.",
-   "unlock": "Win over Roxie first (all 6 of her matches)",
+   "unlock": "Win over Roxie first (all 3 of her matches)",
    "unlock_wins": 14,
    "stats": {
     "speed": 2300,
@@ -1482,7 +1035,7 @@
    },
    "matches": [
     {
-     "level": 8,
+     "level": 5,
      "target": 5,
      "before": [
       {
@@ -1519,85 +1072,7 @@
      }
     },
     {
-     "level": 9,
-     "target": 5,
-     "before": [
-      {
-       "who": "narrator",
-       "text": "The arcade lights spell out your name, then IS A NOOB, then reboot."
-      },
-      {
-       "who": "ada",
-       "text": "It's a feature.",
-       "e": "teasing"
-      },
-      {
-       "who": "you",
-       "text": "Fix my name."
-      },
-      {
-       "who": "ada",
-       "text": "Beat me and I'll think about it.",
-       "e": "angry"
-      }
-     ],
-     "after": [
-      {
-       "who": "ada",
-       "text": "Fine. Your name's fixed. I added a little skull next to it.",
-       "e": "angry"
-      },
-      {
-       "who": "ada",
-       "text": "...It's a cute skull. Don't read into it.",
-       "e": "shy"
-      }
-     ],
-     "scene": {
-      "id": "ada_2",
-      "title": "Feature",
-      "brief": "Ada leaning on the scoreboard cabinet in her band tee, panel open, cables everywhere, smirking."
-     }
-    },
-    {
-     "level": 10,
-     "target": 6,
-     "before": [
-      {
-       "who": "ada",
-       "text": "I ran ten thousand simulations of this match.",
-       "e": "neutral"
-      },
-      {
-       "who": "you",
-       "text": "And?"
-      },
-      {
-       "who": "ada",
-       "text": "You lose in nine thousand nine hundred of them. Let's see if you're the hundred.",
-       "e": "teasing"
-      }
-     ],
-     "after": [
-      {
-       "who": "ada",
-       "text": "You're an outlier. I hate outliers.",
-       "e": "shy"
-      },
-      {
-       "who": "ada",
-       "text": "I'm going to study you. Closely. For science.",
-       "e": "teasing"
-      }
-     ],
-     "scene": {
-      "id": "ada_3",
-      "title": "Outlier",
-      "brief": "Ada in a booth surrounded by printouts of your matches, highlighter in her mouth, hoodie off."
-     }
-    },
-    {
-     "level": 11,
+     "level": 5,
      "target": 6,
      "before": [
       {
@@ -1634,44 +1109,7 @@
      }
     },
     {
-     "level": 12,
-     "target": 7,
-     "before": [
-      {
-       "who": "ada",
-       "text": "I wrote you a program.",
-       "e": "neutral"
-      },
-      {
-       "who": "you",
-       "text": "What does it do?"
-      },
-      {
-       "who": "ada",
-       "text": "It tells me when you walk in. That's all. It's not creepy. Okay, it's a little creepy. I'll delete it.",
-       "e": "shy"
-      }
-     ],
-     "after": [
-      {
-       "who": "ada",
-       "text": "Deleted. Mostly.",
-       "e": "teasing"
-      },
-      {
-       "who": "ada",
-       "text": "Next match. If you win, I have a question. In person. No code.",
-       "e": "shy"
-      }
-     ],
-     "scene": {
-      "id": "ada_5",
-      "title": "Ping",
-      "brief": "Ada on the rooftop with her laptop closed for once, plaid skirt and band tee, neon reflecting in her glasses, waiting."
-     }
-    },
-    {
-     "level": 13,
+     "level": 6,
      "target": 7,
      "before": [
       {
@@ -1736,7 +1174,7 @@
    "passive": "clingy",
    "passive_name": "Clingy",
    "passive_tip": "On her half the puck drifts toward her paddle, like it wants to be near her. Shoot hard so it can't wander.",
-   "unlock": "Win over Ada first (all 6 of her matches)",
+   "unlock": "Win over Ada first (all 3 of her matches)",
    "unlock_wins": 18,
    "stats": {
     "speed": 2400,
@@ -1802,7 +1240,7 @@
    },
    "matches": [
     {
-     "level": 10,
+     "level": 6,
      "target": 5,
      "before": [
       {
@@ -1839,85 +1277,7 @@
      }
     },
     {
-     "level": 11,
-     "target": 5,
-     "before": [
-      {
-       "who": "narrator",
-       "text": "Your locker has a note in it. And a photo of you. And a pink ribbon."
-      },
-      {
-       "who": "lily",
-       "text": "Did you like my present?",
-       "e": "happy"
-      },
-      {
-       "who": "you",
-       "text": "Lily, that's a lot."
-      },
-      {
-       "who": "lily",
-       "text": "Too much? ...Fine. I'll take it back. If you beat me.",
-       "e": "angry"
-      }
-     ],
-     "after": [
-      {
-       "who": "lily",
-       "text": "Okay. I'll stop leaving things in your locker.",
-       "e": "shy"
-      },
-      {
-       "who": "lily",
-       "text": "I'll leave them on the table where you can see them.",
-       "e": "teasing"
-      }
-     ],
-     "scene": {
-      "id": "lily_2",
-      "title": "Present",
-      "brief": "Lily by the lockers in her ribbon blouse and pleated skirt, a heart-shaped note behind her back, pouting."
-     }
-    },
-    {
-     "level": 12,
-     "target": 6,
-     "before": [
-      {
-       "who": "lily",
-       "text": "I saw you talking to Ada.",
-       "e": "angry"
-      },
-      {
-       "who": "you",
-       "text": "We were playing a match."
-      },
-      {
-       "who": "lily",
-       "text": "I know. I watched. Every second. Now you play me.",
-       "e": "teasing"
-      }
-     ],
-     "after": [
-      {
-       "who": "lily",
-       "text": "I'm sorry about the locker. And the watching. Brooke said it's a lot.",
-       "e": "shy"
-      },
-      {
-       "who": "lily",
-       "text": "I'm trying to be less... a lot. Will you still play me if I'm normal?",
-       "e": "neutral"
-      }
-     ],
-     "scene": {
-      "id": "lily_3",
-      "title": "Normal",
-      "brief": "Lily on the arcade steps, cardigan round her shoulders, small and serious for once, holding out candy as a peace offering."
-     }
-    },
-    {
-     "level": 13,
+     "level": 6,
      "target": 6,
      "before": [
       {
@@ -1954,39 +1314,7 @@
      }
     },
     {
-     "level": 14,
-     "target": 7,
-     "before": [
-      {
-       "who": "lily",
-       "text": "I'm asking instead of taking now. Brooke taught me. It's harder.",
-       "e": "neutral"
-      },
-      {
-       "who": "you",
-       "text": "What are you asking?"
-      },
-      {
-       "who": "lily",
-       "text": "If you'll keep playing me. Even when it's not a match.",
-       "e": "shy"
-      }
-     ],
-     "after": [
-      {
-       "who": "lily",
-       "text": "Next match. If you win, I want to ask you something real. And if you say no, I'll accept it. I promise. I practised.",
-       "e": "teasing"
-      }
-     ],
-     "scene": {
-      "id": "lily_5",
-      "title": "Asking",
-      "brief": "Lily on the rooftop at night in her ribbon blouse, holding her own hands to stop herself reaching for you, waiting for an answer."
-     }
-    },
-    {
-     "level": 14,
+     "level": 7,
      "target": 7,
      "before": [
       {
@@ -2051,7 +1379,7 @@
    "passive": "shadow",
    "passive_name": "Third Wheel",
    "passive_tip": "Lily insists on playing on your side, and her paddle keeps knocking the puck at your own goal. Shove past her: she's slower than you.",
-   "unlock": "Win over Lily first (all 6 of her matches)",
+   "unlock": "Win over Lily first (all 3 of her matches)",
    "unlock_done": 6,
    "stats": {
     "speed": 2350,
@@ -2118,7 +1446,7 @@
    },
    "matches": [
     {
-     "level": 12,
+     "level": 7,
      "target": 5,
      "before": [
       {
@@ -2164,77 +1492,7 @@
      }
     },
     {
-     "level": 13,
-     "target": 5,
-     "before": [
-      {
-       "who": "hana",
-       "text": "Mila was supposed to be mine to beat. Two years I practised. Then you walked in.",
-       "e": "angry"
-      },
-      {
-       "who": "you",
-       "text": "You could've challenged her."
-      },
-      {
-       "who": "hana",
-       "text": "...I was going to. Eventually. Don't look at me.",
-       "e": "shy"
-      }
-     ],
-     "after": [
-      {
-       "who": "hana",
-       "text": "Stop being nice to me after you win. It's worse.",
-       "e": "angry"
-      },
-      {
-       "who": "lily",
-       "text": "I scored on you twice! You're welcome!",
-       "e": "teasing"
-      }
-     ],
-     "scene": {
-      "id": "hana_2",
-      "title": "Eventually",
-      "brief": "Hana in her knit sweater in the corner booth, mumbling insults into her sleeve, refusing to make eye contact."
-     }
-    },
-    {
-     "level": 13,
-     "target": 6,
-     "before": [
-      {
-       "who": "lily",
-       "text": "I'll be good this time. I promise.",
-       "e": "neutral"
-      },
-      {
-       "who": "hana",
-       "text": "...She's lying. Her paddle's already aimed at your goal.",
-       "e": "teasing"
-      }
-     ],
-     "after": [
-      {
-       "who": "hana",
-       "text": "You're... fun to play. Even with her.",
-       "e": "shy"
-      },
-      {
-       "who": "hana",
-       "text": "Th-that's not a compliment! It's an observation!",
-       "e": "angry"
-      }
-     ],
-     "scene": {
-      "id": "hana_3",
-      "title": "Observation",
-      "brief": "Hana on the arcade's back steps in her long skirt and sweater, hood down for once, cheeks red, glaring at her shoes."
-     }
-    },
-    {
-     "level": 14,
+     "level": 7,
      "target": 6,
      "before": [
       {
@@ -2271,40 +1529,7 @@
      }
     },
     {
-     "level": 15,
-     "target": 7,
-     "before": [
-      {
-       "who": "hana",
-       "text": "Lily says she'll stop knocking it at your goal if you win today.",
-       "e": "neutral"
-      },
-      {
-       "who": "lily",
-       "text": "I said I'd THINK about it.",
-       "e": "teasing"
-      }
-     ],
-     "after": [
-      {
-       "who": "hana",
-       "text": "I'm going to say something loud for once. ...I like it when you beat me.",
-       "e": "shy"
-      },
-      {
-       "who": "hana",
-       "text": "That's all! I'm done talking for a week!",
-       "e": "angry"
-      }
-     ],
-     "scene": {
-      "id": "hana_5",
-      "title": "Loud",
-      "brief": "Hana on the rooftop in her long coat, hood down, fists balled, having just shouted something embarrassing into the night."
-     }
-    },
-    {
-     "level": 15,
+     "level": 8,
      "target": 7,
      "before": [
       {
@@ -2374,7 +1599,7 @@
    "passive": "drain",
    "passive_name": "Withering",
    "passive_tip": "Your Heat drains while the puck sits on her half. Keep it on her side short: shoot early.",
-   "unlock": "Win over Hana first (all 6 of her matches)",
+   "unlock": "Win over Hana first (all 3 of her matches)",
    "unlock_done": 7,
    "stats": {
     "speed": 2400,
@@ -2440,7 +1665,7 @@
    },
    "matches": [
     {
-     "level": 14,
+     "level": 8,
      "target": 5,
      "before": [
       {
@@ -2477,85 +1702,7 @@
      }
     },
     {
-     "level": 15,
-     "target": 5,
-     "before": [
-      {
-       "who": "narrator",
-       "text": "There's a tiny paddle-shaped doll on your seat. It has your haircut."
-      },
-      {
-       "who": "vesper",
-       "text": "Do you like him? I made him myself.",
-       "e": "teasing"
-      },
-      {
-       "who": "you",
-       "text": "Is that... me?"
-      },
-      {
-       "who": "vesper",
-       "text": "He loses a lot. Like you're about to.",
-       "e": "angry"
-      }
-     ],
-     "after": [
-      {
-       "who": "vesper",
-       "text": "He was supposed to lose. You were supposed to lose.",
-       "e": "angry"
-      },
-      {
-       "who": "vesper",
-       "text": "...Keep him. He looks lonely without you.",
-       "e": "shy"
-      }
-     ],
-     "scene": {
-      "id": "vesper_2",
-      "title": "Doll",
-      "brief": "Vesper on the arcade steps in her lace corset top, holding a little handmade doll out to you, pretending not to care."
-     }
-    },
-    {
-     "level": 16,
-     "target": 6,
-     "before": [
-      {
-       "who": "vesper",
-       "text": "I read your tarot.",
-       "e": "neutral"
-      },
-      {
-       "who": "you",
-       "text": "And?"
-      },
-      {
-       "who": "vesper",
-       "text": "The Fool. Over and over. The cards agree with me.",
-       "e": "teasing"
-      }
-     ],
-     "after": [
-      {
-       "who": "vesper",
-       "text": "...The last card was The Lovers. The deck's broken. I'm burning it.",
-       "e": "shy"
-      },
-      {
-       "who": "vesper",
-       "text": "Don't laugh!",
-       "e": "angry"
-      }
-     ],
-     "scene": {
-      "id": "vesper_3",
-      "title": "The Lovers",
-      "brief": "Vesper in a booth with tarot cards spread out, one card held up to you, scowling, cheeks very slightly pink."
-     }
-    },
-    {
-     "level": 16,
+     "level": 8,
      "target": 6,
      "before": [
       {
@@ -2592,39 +1739,7 @@
      }
     },
     {
-     "level": 17,
-     "target": 7,
-     "before": [
-      {
-       "who": "vesper",
-       "text": "I took the curse off you.",
-       "e": "neutral"
-      },
-      {
-       "who": "you",
-       "text": "Why?"
-      },
-      {
-       "who": "vesper",
-       "text": "Because I didn't like it working. I wanted you to keep winning. That's horrible. Don't tell anyone.",
-       "e": "shy"
-      }
-     ],
-     "after": [
-      {
-       "who": "vesper",
-       "text": "Next match. If you win, I'll ask you something. If you say yes, you're stuck with me. Choose carefully.",
-       "e": "teasing"
-      }
-     ],
-     "scene": {
-      "id": "vesper_5",
-      "title": "Uncursed",
-      "brief": "Vesper on the rooftop in her corset top and tulle skirt, a black candle between you, neon purple behind her."
-     }
-    },
-    {
-     "level": 17,
+     "level": 9,
      "target": 7,
      "before": [
       {
@@ -2686,8 +1801,8 @@
    "signature_name": "Flash Step",
    "signature_tip": "Only in her last match: for 2.5 seconds her paddle snaps behind the puck whenever it's on her side and fires it straight at your goal. Keep the puck on your side until it wears off, or shoot from far so it's on its way back fast.",
    "perk_text": "Win Celeste over to learn Flash Step: for 2.5 seconds your paddle snaps behind the puck on your half, lined up on her goal.",
-   "power_from_match": 5,
-   "unlock": "Win over Nova first (all 6 of her matches)",
+   "power_from_match": 2,
+   "unlock": "Win over Nova first (all 3 of her matches)",
    "unlock_done": 9,
    "stats": {
     "speed": 2700,
@@ -2753,7 +1868,7 @@
    },
    "matches": [
     {
-     "level": 16,
+     "level": 10,
      "target": 5,
      "before": [
       {
@@ -2790,85 +1905,7 @@
      }
     },
     {
-     "level": 17,
-     "target": 5,
-     "before": [
-      {
-       "who": "narrator",
-       "text": "She's practising alone. Three hundred shots in a row, all hitting the same spot."
-      },
-      {
-       "who": "celeste",
-       "text": "Fundamentals. You should try them.",
-       "e": "neutral"
-      },
-      {
-       "who": "you",
-       "text": "I'd rather play you."
-      },
-      {
-       "who": "celeste",
-       "text": "Good answer. Wrong result, though.",
-       "e": "teasing"
-      }
-     ],
-     "after": [
-      {
-       "who": "celeste",
-       "text": "Your form is terrible. And it works. I hate it.",
-       "e": "angry"
-      },
-      {
-       "who": "celeste",
-       "text": "Come early tomorrow. I'll fix your wrist. So it's a fair fight.",
-       "e": "neutral"
-      }
-     ],
-     "scene": {
-      "id": "celeste_2",
-      "title": "Three Hundred",
-      "brief": "Celeste alone at the table after hours in her champion's polo, a perfect line of chalk marks behind her, ignoring you on purpose."
-     }
-    },
-    {
-     "level": 18,
-     "target": 6,
-     "before": [
-      {
-       "who": "celeste",
-       "text": "Wrist up. Elbow in. Again.",
-       "e": "neutral"
-      },
-      {
-       "who": "you",
-       "text": "You're coaching me?"
-      },
-      {
-       "who": "celeste",
-       "text": "I'm correcting an eyesore.",
-       "e": "angry"
-      }
-     ],
-     "after": [
-      {
-       "who": "celeste",
-       "text": "...That was my shot. You took my shot and beat me with it.",
-       "e": "shy"
-      },
-      {
-       "who": "celeste",
-       "text": "I've never been prouder or angrier.",
-       "e": "teasing"
-      }
-     ],
-     "scene": {
-      "id": "celeste_3",
-      "title": "Form",
-      "brief": "Celeste standing behind you at the table, adjusting your elbow, her tennis skirt and polo, very focused, very close."
-     }
-    },
-    {
-     "level": 18,
+     "level": 10,
      "target": 6,
      "before": [
       {
@@ -2905,39 +1942,7 @@
      }
     },
     {
-     "level": 19,
-     "target": 7,
-     "before": [
-      {
-       "who": "celeste",
-       "text": "Next match, I stop holding back. I have one power. I never use it. For you, I will.",
-       "e": "neutral"
-      },
-      {
-       "who": "you",
-       "text": "I thought you hated powers."
-      },
-      {
-       "who": "celeste",
-       "text": "I hate losing more. Turns out.",
-       "e": "teasing"
-      }
-     ],
-     "after": [
-      {
-       "who": "celeste",
-       "text": "If you beat me at my best, I'll ask you something. Properly. Like a champion.",
-       "e": "shy"
-      }
-     ],
-     "scene": {
-      "id": "celeste_5",
-      "title": "Best",
-      "brief": "Celeste on the rooftop in her polo and skirt, trophy in one hand, looking at it like it's suddenly not the most important thing."
-     }
-    },
-    {
-     "level": 19,
+     "level": 11,
      "target": 7,
      "before": [
       {
@@ -3002,7 +2007,7 @@
    "passive": "portals",
    "passive_name": "Wormhole",
    "passive_tip": "The top and bottom walls are portals: the puck goes out one and comes in the other at the same speed. Watch both edges, and shoot through them yourself.",
-   "unlock": "Win over Vesper first (all 6 of her matches)",
+   "unlock": "Win over Vesper first (all 3 of her matches)",
    "unlock_done": 8,
    "stats": {
     "speed": 2300,
@@ -3069,7 +2074,7 @@
    },
    "matches": [
     {
-     "level": 15,
+     "level": 9,
      "target": 5,
      "before": [
       {
@@ -3106,85 +2111,7 @@
      }
     },
     {
-     "level": 16,
-     "target": 5,
-     "before": [
-      {
-       "who": "narrator",
-       "text": "There's a waiver on your seat. Fourteen pages. Your name is already printed on it."
-      },
-      {
-       "who": "nova",
-       "text": "Sign it. Standard procedure.",
-       "e": "neutral"
-      },
-      {
-       "who": "you",
-       "text": "Page nine says 'mild spatial displacement'."
-      },
-      {
-       "who": "nova",
-       "text": "Mild. Probably.",
-       "e": "teasing"
-      }
-     ],
-     "after": [
-      {
-       "who": "nova",
-       "text": "My model said you'd lose by four. My model is never wrong.",
-       "e": "angry"
-      },
-      {
-       "who": "nova",
-       "text": "...Keep the goggles. They suit you. Scientifically.",
-       "e": "shy"
-      }
-     ],
-     "scene": {
-      "id": "nova_2",
-      "title": "Waiver",
-      "brief": "Nova on the arcade steps in her turtleneck, holding out a fat stapled waiver and a pen, pretending she isn't smiling."
-     }
-    },
-    {
-     "level": 17,
-     "target": 6,
-     "before": [
-      {
-       "who": "nova",
-       "e": "neutral",
-       "text": "I modelled every shot you've ever taken. They all curve left."
-      },
-      {
-       "who": "you",
-       "text": "And?"
-      },
-      {
-       "who": "nova",
-       "e": "teasing",
-       "text": "And tonight I'm standing on the left."
-      }
-     ],
-     "after": [
-      {
-       "who": "nova",
-       "e": "surprised",
-       "text": "You curved right. You have never once curved right."
-      },
-      {
-       "who": "nova",
-       "e": "shy",
-       "text": "You changed your game just to beat me? ...That's not in the model. I want to know what else isn't."
-      }
-     ],
-     "scene": {
-      "id": "nova_3",
-      "title": "Curve Right",
-      "brief": "Nova in a booth with a laptop full of shot charts turned toward you, one red arrow curving the wrong way, cheeks very slightly pink."
-     }
-    },
-    {
-     "level": 17,
+     "level": 9,
      "target": 6,
      "before": [
       {
@@ -3221,39 +2148,7 @@
      }
     },
     {
-     "level": 18,
-     "target": 7,
-     "before": [
-      {
-       "who": "nova",
-       "text": "I stopped recording our matches.",
-       "e": "neutral"
-      },
-      {
-       "who": "you",
-       "text": "Why?"
-      },
-      {
-       "who": "nova",
-       "text": "Because I kept rewatching them, and not for the data. That's a confounding variable. Don't tell anyone.",
-       "e": "shy"
-      }
-     ],
-     "after": [
-      {
-       "who": "nova",
-       "text": "Final trial next time. If you win, I ask you something. If you say yes, there's no undoing it. Think it over properly.",
-       "e": "teasing"
-      }
-     ],
-     "scene": {
-      "id": "nova_5",
-      "title": "Confounding Variable",
-      "brief": "Nova on the rooftop in her turtleneck and pleated skirt, notebook closed for once, the city's neon reflected in her glasses."
-     }
-    },
-    {
-     "level": 18,
+     "level": 10,
      "target": 7,
      "before": [
       {

@@ -1,5 +1,5 @@
 ## RosterScreen.gd: pick who to challenge. Each heroine starts out hating
-## you; six matches win her over, and each win plays her next story beat
+## you; three matches win her over, and each win plays her next story beat
 ## and unlocks a scene. No levels, no grind: winning is the only gate.
 ## Finishing a heroine's story teaches you her signature shot, which you
 ## can pick as your power shot along the bottom.

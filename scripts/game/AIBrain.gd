@@ -35,6 +35,9 @@ var rng := RandomNumberGenerator.new()
 ## one lane (-1 top half, 1 bottom half, 0 whole table).
 var pad_override: PuckSim.Paddle = null
 var lane := 0
+## The twins' roles: "defend" keeps to the goal mouth, "attack" plays up
+## the table and takes every shot it can reach; "" plays both.
+var role := ""
 ## Wormhole match: the long walls wrap, so she reads and shoots through them.
 var portals := false
 
@@ -107,11 +110,32 @@ func think(sim: PuckSim, dt: float) -> void:
 		elif in_my_half:
 			target = _attack(pp, pv, my_pos, r)
 			# Signature shot: arm it when she is about to strike.
-			if meter.heat >= PuckSim.HEAT_MAX and not meter.armed:
+			if meter.heat >= PuckSim.HEAT_MAX and not meter.armed and pad_override == null:
 				sim.arm(side)
 		else:
 			var guard_x := W - 110.0 - aggression * 120.0
 			target = Vector2(guard_x, lerpf(home.y, pp.y, 0.45))
+	if sim.paused > 0.0:
+		pass
+	elif role == "defend":
+		# Lux: never far off the goal line; she steps out only to clear a
+		# puck sitting deep in her end.
+		var deep := pp.x > W - 230.0 and pv.x < 300.0
+		if not deep:
+			target.x = maxf(target.x, W - 95.0)
+			target.y = lerpf(H * 0.5, _predict_y(pp, pv, W - 95.0, portals) if pv.x > 60.0 else pp.y, 0.75)
+		if meter.heat >= PuckSim.HEAT_MAX and not meter.armed and pv.x > 250.0 and pp.x > W * 0.5:
+			sim.arm(side)
+	elif role == "attack":
+		# Nyx: up the table, hunting the puck; she leaves the goal to Lux.
+		target.x = minf(target.x, W - 210.0)
+		if pp.x > W * 0.5 - R and pp.x < W - 160.0:
+			target = _attack(pp, pv, my_pos, r)
+			target.x = minf(target.x, W - 200.0)
+		elif not (pp.x > W * 0.5 - R):
+			target = Vector2(W * 0.5 + r + 40.0 + aggression * 60.0, lerpf(H * 0.5, pp.y, 0.7))
+		if me.own_meter and me.heat >= PuckSim.HEAT_MAX and pp.x > W * 0.5 - 60.0 and (pp - my_pos).length() < 220.0:
+			sim.arm_twin(me)
 	if lane != 0:
 		var r2 := r + 4.0
 		if lane < 0:

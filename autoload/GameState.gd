@@ -119,7 +119,11 @@ func attitude(id: String) -> String:
 	var a: Array = data.get("attitude", [])
 	if a.is_empty():
 		return ""
-	return String(a[clampi(wins(id), 0, a.size() - 1)])
+	# Spread her moods over however many matches she has: 0 wins is the
+	# first mood, all of them the last.
+	var n := maxi(1, match_count(id))
+	var i := roundi(float(mini(wins(id), n)) * float(a.size() - 1) / float(n))
+	return String(a[clampi(i, 0, a.size() - 1)])
 
 
 ## Power shots you can pick: your own smash plus every signature you've

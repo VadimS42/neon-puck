@@ -27,7 +27,7 @@ const PADDLE_E := 0.84
 const HEAT_MAX := 100.0
 const SUBSTEPS := 4
 ## Pause after a goal before the puck is live again.
-const GOAL_PAUSE := 1.4
+const GOAL_PAUSE := 1.1
 ## Slingshot signature: launch speed and how fast it picks up (px/s^2).
 const SLING_START := 420.0
 const SLING_ACCEL := 1900.0
@@ -95,6 +95,9 @@ class Paddle:
 	## the shy girl's match, where the yandere's paddle on YOUR half plays
 	## for her.
 	var team := 0
+	## The twins: this paddle fills and spends her own meter (heat) instead
+	## of her team's.
+	var own_meter := false
 	## Seconds the paddle is knocked out of control (Power Strike, Shoulder
 	## Check): it slides with `vel` and ignores its target.
 	var stun := 0.0
@@ -219,10 +222,8 @@ func reset_positions(serve_side: int) -> void:
 	for e: Paddle in extras:
 		e.vel = Vector2.ZERO
 		if e.side == 1:
-			# The twins start one in each lane.
-			b.pos.y = H * 0.3
-			b.target = b.pos
-			e.pos = Vector2(W - 90, H * 0.7)
+			# The twins: Lux on the goal, Nyx up the table.
+			e.pos = Vector2(W - 260, H * 0.5)
 		else:
 			e.pos = Vector2(W * 0.33, H * 0.5)
 		e.target = e.pos
@@ -261,6 +262,17 @@ func arm(side: int) -> bool:
 	return true
 
 
+## Nyx (the second twin) fires her Push from her own meter.
+func arm_twin(pad: Paddle) -> bool:
+	if pad.heat < HEAT_MAX:
+		return false
+	pad.heat = 0.0
+	repel_left[pad.side] = REPEL_TIME
+	repel_pad[pad.side] = pad
+	events.append({"kind": "armed", "side": pad.side, "power": "twin_push", "instant": true})
+	return true
+
+
 ## Powers that happen the moment they're used.
 func _instant(side: int, p: Paddle) -> void:
 	var kind := p.power_kind
@@ -292,16 +304,11 @@ func _instant(side: int, p: Paddle) -> void:
 			repel_left[side] = REPEL_TIME
 			repel_pad[side] = p
 		"twins":
-			# The twins share one meter and take turns: Pull, then Push.
-			p.twin_flip = not p.twin_flip
-			if p.twin_flip:
-				kind = "twin_pull"
-				her_magnet_left = 2.5
-				her_magnet_pad = p
-			else:
-				kind = "twin_push"
-				repel_left[side] = REPEL_TIME
-				repel_pad[side] = extras[0] if not extras.is_empty() else p
+			# Lux's meter (the main paddle): Pull. Nyx has her own meter
+			# and her own Push, fired by arm_twin().
+			kind = "twin_pull"
+			her_magnet_left = 2.5
+			her_magnet_pad = p
 	events.append({"kind": "armed", "side": side, "power": kind, "instant": true})
 
 
@@ -344,7 +351,7 @@ func step_frozen(dt: float) -> void:
 		_separate()
 
 
-func _separate() -> void:
+func _separate(hold_puck: bool = false) -> void:
 	for p: Paddle in all_paddles():
 		var d := puck_pos - p.pos
 		var dist := d.length()
@@ -352,6 +359,10 @@ func _separate() -> void:
 		if dist >= min_d:
 			continue
 		var n := d / dist if dist > 0.001 else Vector2(1 if p.side == 0 else -1, 0)
+		if hold_puck:
+			p.pos = puck_pos - n * min_d
+			p.vel = p.vel - n * maxf(0.0, p.vel.dot(n))
+			continue
 		puck_pos = p.pos + n * min_d
 		puck_pos.x = clampf(puck_pos.x, PUCK_R, W - PUCK_R)
 		puck_pos.y = clampf(puck_pos.y, PUCK_R, H - PUCK_R)
@@ -477,7 +488,10 @@ func step(dt: float) -> void:
 		if not extras.is_empty():
 			_bump_paddles()
 		if paused > 0.0:
-			_separate()
+			# The puck waits on its spot after a goal: paddles stop against
+			# it instead of shoving it around, so it is exactly where it
+			# appeared (and still) when play resumes.
+			_separate(true)
 			continue
 		if _move_puck(h * ws):
 			break
@@ -984,7 +998,7 @@ func _unpin(p: Paddle, min_d: float) -> void:
 
 
 func _on_hit(hitter: Paddle, before: Vector2) -> void:
-	# A hit counts for the paddle's team (the twins share one meter).
+	# A hit counts for the paddle's team (the second twin keeps her own meter).
 	var p: Paddle = paddles[hitter.team]
 	# Stopping the other side's power shot.
 	if powered >= 0 and powered != p.side:
@@ -1008,10 +1022,11 @@ func _on_hit(hitter: Paddle, before: Vector2) -> void:
 	if toward_own:
 		gain += 5.0
 		events.append({"kind": "save", "side": p.side})
-	var was_full := p.heat >= HEAT_MAX
-	p.heat = minf(HEAT_MAX, p.heat + gain * p.heat_mult)
+	var m: Paddle = hitter if hitter.own_meter else p
+	var was_full := m.heat >= HEAT_MAX
+	m.heat = minf(HEAT_MAX, m.heat + gain * p.heat_mult)
 	events.append({"kind": "hit", "side": p.side, "speed": speed})
-	if not was_full and p.heat >= HEAT_MAX:
+	if not was_full and m.heat >= HEAT_MAX:
 		events.append({"kind": "heat_full", "side": p.side})
 
 

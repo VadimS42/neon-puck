@@ -92,8 +92,12 @@ func _setup_passive() -> void:
 			twin_brain.side = 1
 			twin_brain.setup(hash(heroine_id) + 31)
 			twin_brain.pad_override = twin
-			twin_brain.lane = 1
-			brain.lane = -1
+			twin.own_meter = true
+			twin.heat_mult = sim.paddle(1).heat_mult
+			# Lux (Pull) hangs back on goal; Nyx (Push) presses forward.
+			brain.role = "defend"
+			twin_brain.role = "attack"
+			twin_brain.aggression = minf(1.0, brain.aggression + 0.3)
 		"shadow":
 			shadow = sim.add_extra(0, 1, 28.0)
 			shadow.power_mult = 0.6

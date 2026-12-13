@@ -237,7 +237,7 @@ func _tile(icon: String, text: String, cb: Callable, accent: Color, big: bool) -
 	return b
 
 
-## "Next up: Brooke, match 3 of 6" for the PLAY line.
+## "Next up: Brooke, match 2 of 3" for the PLAY line.
 func _next_up() -> String:
 	for id in GameState.order():
 		var sid := String(id)
