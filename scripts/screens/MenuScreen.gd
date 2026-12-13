@@ -8,6 +8,10 @@
 class_name MenuScreen
 extends Control
 
+## The title block (sunset, NEON/PUCK sign, tagline) is off for now: the
+## look is being reworked. Set true to bring it back as it was.
+const SHOW_TITLE := false
+
 var main
 var _demo: _Demo
 var _sign: Array = []
@@ -67,6 +71,7 @@ func _ready() -> void:
 	scape.horizon = 0.97
 	scape.alpha = 0.9
 	scape.sun_r = 150.0 if not tall else 160.0
+	scape.visible = SHOW_TITLE
 	add_child(scape)
 
 	# Title: the neon sign, centred over the table.
@@ -75,6 +80,7 @@ func _ready() -> void:
 	top.size = Vector2(600, 0)
 	top.alignment = BoxContainer.ALIGNMENT_CENTER
 	top.add_theme_constant_override("separation", -34)
+	top.visible = SHOW_TITLE
 	add_child(top)
 	var logo := ArtAssets.ui("logo")
 	if logo:
@@ -122,6 +128,7 @@ func _ready() -> void:
 	tag.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	tag.position = Vector2(340, 300) if not tall else Vector2(vs.x * 0.5 - 300.0, 400)
 	tag.size = Vector2(600, 24)
+	tag.visible = SHOW_TITLE
 	add_child(tag)
 
 	# The bar: a dark slanted plate along the bottom with big icon tiles,
