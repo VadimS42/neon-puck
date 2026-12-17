@@ -21,29 +21,15 @@ var _players: Array[AudioStreamPlayer] = []
 var _active := 0
 
 
-var _bass := 0.0
 ## Wall-clock second the current file started (for beat()).
 var _t0 := 0.0
-var _bass_avg := 0.0
-var _spec: AudioEffectSpectrumAnalyzerInstance
 
 
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
-	# A bus of its own, with a small spectrum analyser for the classic tracks.
-	AudioServer.add_bus()
-	var bi := AudioServer.bus_count - 1
-	AudioServer.set_bus_name(bi, "Music")
-	AudioServer.set_bus_send(bi, "Master")
-	var an := AudioEffectSpectrumAnalyzer.new()
-	an.fft_size = AudioEffectSpectrumAnalyzer.FFT_SIZE_512
-	an.buffer_length = 0.1
-	AudioServer.add_bus_effect(bi, an)
-	_spec = AudioServer.get_bus_effect_instance(bi, 0) as AudioEffectSpectrumAnalyzerInstance
 	for i in 2:
 		var p := AudioStreamPlayer.new()
 		p.volume_db = -80.0
-		p.bus = "Music"
 		add_child(p)
 		_players.append(p)
 
@@ -71,17 +57,13 @@ func beat() -> float:
 		var ph := fposmod(pos * float(BPM[_playing]) / 60.0, 1.0)
 		var big := 1.0 if fposmod(floorf(pos * float(BPM[_playing]) / 60.0), 2.0) == 0.0 else 0.8
 		return big * exp(-ph * 5.0)
-	if _spec == null:
-		return 0.0
-	var m := _spec.get_magnitude_for_frequency_range(30.0, 150.0).length()
-	_bass_avg = lerpf(_bass_avg, m, 0.02)
-	_bass = maxf(m / maxf(_bass_avg * 1.6, 0.0001) - 0.6, _bass * 0.88)
-	return clampf(_bass, 0.0, 1.0)
+	# Tracks without a known tempo: a steady glow, no pulse.
+	return 0.0
 
 
 const SYNTH := {"lounge": "menu_synth", "match": "match_synth"}
-## Tempo of each music file, for beat(). Files not listed fall back to the
-## bass level from a spectrum analyser on the Music bus.
+## Tempo of each music file, for beat(). (No analyser bus: a bus added at
+## run time silenced the music in phone browsers in v0.8.6.)
 const BPM := {"menu_synth": 100.0, "match_synth": 120.0}
 
 var _playing := ""

@@ -39,6 +39,11 @@ Controls: the paddle follows the mouse or your finger (WASD / arrows / left
 stick also work). Click the table, press Space or A, or tap SMASH to arm a
 power smash when your Heat is full. Esc pauses.
 
+## What's new in v0.8.7
+
+- **Music works on phones again.** v0.8.6 added an audio bus with an analyser at run time, and phone browsers went silent. The bus is gone. The beat pulse still follows the synthwave tracks by their tempo, and the classic tracks just glow steadily.
+- **Mila's first real art:** her dialogue sprite (`art/heroines/mila/vn_neutral.png`), cut out from the artist's file. It shows for every one of her expressions until more arrive.
+
 ## What's new in v0.8.6
 
 - **The table pulses with the music.** The rails, goal ends and the neon strip under the table flash on every beat. The synthwave tracks use their exact tempo (100 and 120 BPM). The classic tracks follow the bass level from a small analyser on the new Music bus. It only changes a few material colours each frame, so it costs nothing extra on phones.
