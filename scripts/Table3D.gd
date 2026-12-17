@@ -30,6 +30,8 @@ var cam: Camera3D
 var env: Environment
 ## The open-air title table needs a far camera to see the horizon.
 var cam_far_outdoor := false
+## Neon materials that pulse with the music: [material, base colour].
+var _beat_mats: Array = []
 var paddles: Array = []  # [Node3D, Node3D]
 var halos: Array = []    # armed glow under each paddle
 var puck: MeshInstance3D
@@ -403,11 +405,14 @@ func _build_table() -> void:
 		for sz in [-1, 1]:
 			_box(Vector3(0.09, TOP_Y - 0.16, 0.09), Vector3(sx * (tw * 0.5 - 0.1), (TOP_Y - 0.16) * 0.5, sz * (td * 0.5 - 0.1)), leg_m)
 	# Neon base strip under the table.
-	_box(Vector3(tw - 0.1, 0.02, td - 0.1), Vector3(0, 0.06, 0), _mat(Color("#7A4DFF"), 2.5, null, true))
+	var strip_m := _mat(Color("#7A4DFF"), 2.5, null, true)
+	_box(Vector3(tw - 0.1, 0.02, td - 0.1), Vector3(0, 0.06, 0), strip_m)
+	_beat_mats.append([strip_m, strip_m.albedo_color])
 	# Rails: long sides, and the ends split around the goal mouth.
 	var rail_tex := ArtAssets.tex3d("rail")
 	var mid := UI.CYAN.lerp(_her_col, 0.5)
 	var long_m := _mat(mid, 1.6, rail_tex)
+	_beat_mats.append([long_m, long_m.albedo_color])
 	var wormhole: bool = screen.rules.sim.portals
 	for sz in [-1, 1]:
 		if wormhole:
@@ -426,6 +431,7 @@ func _build_table() -> void:
 	for sx in [-1, 1]:
 		var col := UI.CYAN if sx < 0 else _her_col
 		var end_m := _mat(col, 1.6, rail_tex)
+		_beat_mats.append([end_m, end_m.albedo_color])
 		var side := 0 if sx < 0 else 1
 		for sz in [-1, 1]:
 			ends[side].append(_box(Vector3(RAIL_W, RAIL_H, seg), Vector3(sx * (tw + RAIL_W) * 0.5, TOP_Y + RAIL_H * 0.5, sz * (gw + seg) * 0.5), end_m))
@@ -577,6 +583,12 @@ func _build_pieces() -> void:
 
 func _process(d: float) -> void:
 	t += d
+	# The rails and the strip under the table pulse on the beat.
+	var beat := Music.beat()
+	for bm in _beat_mats:
+		var c: Color = bm[1]
+		var k := 0.75 + 0.95 * beat
+		(bm[0] as StandardMaterial3D).albedo_color = Color(c.r * k, c.g * k, c.b * k, c.a)
 	var sim: PuckSim = screen.rules.sim
 	for side in 2:
 		var p: PuckSim.Paddle = sim.paddle(side)

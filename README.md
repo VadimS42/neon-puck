@@ -39,6 +39,10 @@ Controls: the paddle follows the mouse or your finger (WASD / arrows / left
 stick also work). Click the table, press Space or A, or tap SMASH to arm a
 power smash when your Heat is full. Esc pauses.
 
+## What's new in v0.8.6
+
+- **The table pulses with the music.** The rails, goal ends and the neon strip under the table flash on every beat. The synthwave tracks use their exact tempo (100 and 120 BPM). The classic tracks follow the bass level from a small analyser on the new Music bus. It only changes a few material colours each frame, so it costs nothing extra on phones.
+
 ## What's new in v0.8.5
 
 - **Three matches per girl.** Each story keeps its first match, its turning point and its finale (scenes included); match levels and cup requirements were rescaled to fit, and her mood ("Hates you" ... "Yours") now spreads over three wins.
