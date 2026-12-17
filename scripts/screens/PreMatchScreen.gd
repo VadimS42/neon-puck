@@ -25,7 +25,7 @@ func _ready() -> void:
 	add_child(UI.background())
 	var h := GameState.heroine(heroine_id)
 	var col := UI.hcolor(heroine_id)
-	var por := HeroinePortrait.new(heroine_id, 0, "stage")
+	var por := HeroinePortrait.new(heroine_id, 0, "vn")
 	por.position = Vector2(40, 90)
 	por.size = Vector2(380, 560)
 	add_child(por)

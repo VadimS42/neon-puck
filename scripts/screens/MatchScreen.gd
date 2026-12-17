@@ -998,10 +998,30 @@ func _refresh_side() -> void:
 		n.text = ("✗ " + base) if off else base
 
 
+## The short shouts (GOAL!, YOU WIN!, GO!) come out as big slanted 80s
+## chrome; everything else is a plain coloured line.
+const CHROME_BANNERS := ["GO!", "GOAL!", "SMASH GOAL!", "BANK SHOT GOAL!", "YOU WIN!"]
+
+
 func _banner(text: String, color: Color, life: float = 1.6) -> void:
 	var l := UI.label(text, 34, color, HORIZONTAL_ALIGNMENT_CENTER)
 	l.add_theme_color_override("font_outline_color", Color(0, 0, 0, 0.85))
 	l.add_theme_constant_override("outline_size", 8)
+	if text in CHROME_BANNERS:
+		l = UI.heading(text, 72, UI.INK, "Rajdhani-Bold")
+		l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		l.add_theme_color_override("font_outline_color", color.lightened(0.1))
+		l.add_theme_constant_override("outline_size", 6)
+		l.add_theme_color_override("font_shadow_color", Color(color, 0.8))
+		l.add_theme_constant_override("shadow_outline_size", 18)
+		l.add_theme_constant_override("shadow_offset_x", 0)
+		l.add_theme_constant_override("shadow_offset_y", 0)
+		var m := Retro.chrome_material(0.2, true)
+		m.set_shader_parameter("height", 86.0)
+		l.material = m
+		l.resized.connect(func(): l.pivot_offset = l.size * 0.5)
+		l.scale = Vector2(1.4, 1.4)
+		l.create_tween().tween_property(l, "scale", Vector2.ONE, 0.18).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
 	banners.add_child(l)
 	while banners.get_child_count() > 3:
 		banners.get_child(0).free()

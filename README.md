@@ -39,6 +39,11 @@ Controls: the paddle follows the mouse or your finger (WASD / arrows / left
 stick also work). Click the table, press Space or A, or tap SMASH to arm a
 power smash when your Heat is full. Esc pauses.
 
+## What's new in v0.8.8
+
+- **Mila's art on her roster card** (`art/heroines/mila/card.png`) over a small sunset in her colour, and on the loadout screen.
+- **Chrome shouts:** GO!, GOAL!, SMASH GOAL!, BANK SHOT GOAL! and YOU WIN! pop in as big slanted 80s chrome.
+
 ## What's new in v0.8.7
 
 - **Music works on phones again.** v0.8.6 added an audio bus with an analyser at run time, and phone browsers went silent. The bus is gone. The beat pulse still follows the synthwave tracks by their tempo, and the classic tracks just glow steadily.

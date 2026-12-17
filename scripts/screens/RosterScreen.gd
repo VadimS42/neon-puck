@@ -91,7 +91,7 @@ func _card(row: HBoxContainer, id: String) -> Button:
 	var v := VBoxContainer.new()
 	v.add_theme_constant_override("separation", 6)
 	p.add_child(v)
-	var por := HeroinePortrait.new(id, 0, "stage")
+	var por := HeroinePortrait.new(id, 0, "card")
 	por.custom_minimum_size = Vector2(258, 200)
 	if not unlocked:
 		por.modulate = Color(0.35, 0.35, 0.4)

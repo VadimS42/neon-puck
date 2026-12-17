@@ -9,7 +9,8 @@ extends Control
 var heroine_id := ""
 var stage := 0
 var expression := "neutral"
-## "stage" for the match portrait, "vn" for dialogue sprites.
+## "stage" for the match portrait, "vn" for dialogue sprites, "card" for
+## roster cards (card.png, filling the frame).
 var mode := "stage"
 var flash := 0.0
 var _tex_rect: TextureRect
@@ -46,7 +47,14 @@ func set_expression(e: String) -> void:
 func refresh() -> void:
 	if _tex_rect == null:
 		return
-	var tex: Texture2D = ArtAssets.vn(heroine_id, expression) if mode == "vn" else ArtAssets.stage(heroine_id, stage)
+	var tex: Texture2D
+	if mode == "vn":
+		tex = ArtAssets.vn(heroine_id, expression)
+	elif mode == "card":
+		tex = ArtAssets.card(heroine_id)
+		_tex_rect.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
+	else:
+		tex = ArtAssets.stage(heroine_id, stage)
 	_tex_rect.texture = tex
 	queue_redraw()
 
@@ -61,6 +69,18 @@ func _draw() -> void:
 	var w := size.x
 	var h := size.y
 	if _tex_rect and _tex_rect.texture:
+		if mode == "card":
+			# Behind real card art: a little sunset in her colour.
+			draw_rect(Rect2(Vector2.ZERO, size), Retro.NIGHT)
+			var hz := h * 0.78
+			Retro.draw_sun(self, Vector2(w * 0.5, hz - h * 0.12), h * 0.42, 0.85, 0.0, hz)
+			draw_rect(Rect2(0, hz, w, h - hz), Color("#12082A"))
+			for i in range(-6, 7):
+				draw_line(Vector2(w * 0.5 + i * 14.0, hz), Vector2(w * 0.5 + i * w * 0.16, h), Color(UI.hcolor(heroine_id), 0.5), 1.0)
+			for j in 4:
+				var f := float(j + 1) / 4.0
+				draw_line(Vector2(0, hz + (h - hz) * f * f), Vector2(w, hz + (h - hz) * f * f), Color(UI.hcolor(heroine_id), 0.4), 1.0)
+			draw_rect(Rect2(0, hz - 1, w, 2), Color(UI.hcolor(heroine_id), 0.9))
 		if flash > 0.0:
 			draw_rect(Rect2(Vector2.ZERO, size), Color(1, 1, 1, flash * 0.5))
 		return
