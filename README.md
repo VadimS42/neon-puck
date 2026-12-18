@@ -39,6 +39,11 @@ Controls: the paddle follows the mouse or your finger (WASD / arrows / left
 stick also work). Click the table, press Space or A, or tap SMASH to arm a
 power smash when your Heat is full. Esc pauses.
 
+## What's new in v0.9.0
+
+- **Mila's art everywhere:** her match portrait, the result screen and scene views now use her art instead of the grey placeholder figure (any girl without match art falls back to her card or dialogue art).
+- **Calmer match screen:** her outfit is one short row of names (hover for what each layer does), the signature explanation moved to a tooltip and to the hint bar when she arms it, idle tips fade after the first 8 seconds, and phones show only the round POWER button. Her portrait is bigger. The open-world joke in Mila's first match is unchanged.
+
 ## What's new in v0.8.9
 
 - **Loads about a third faster.** The phone now downloads about 20 MB instead of 32 MB. The five music tracks are re-encoded at a lighter quality (12 MB down to 5 MB). Mila's art and two tutorial pictures use lossy compression. The game data went from 16.4 MB to 7.8 MB. The rest is the Godot engine itself (about 10 MB), which every Godot web game carries.

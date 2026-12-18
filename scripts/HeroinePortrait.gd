@@ -69,7 +69,7 @@ func _draw() -> void:
 	var w := size.x
 	var h := size.y
 	if _tex_rect and _tex_rect.texture:
-		if mode == "card":
+		if mode != "vn":
 			# Behind real card art: a little sunset in her colour.
 			draw_rect(Rect2(Vector2.ZERO, size), Retro.NIGHT)
 			var hz := h * 0.78

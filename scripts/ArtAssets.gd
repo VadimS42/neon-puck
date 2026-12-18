@@ -49,7 +49,11 @@ static func stage(id: String, n: int) -> Texture2D:
 		var t := _try("res://art/heroines/%s/stage_%d.png" % [id, i])
 		if t:
 			return t
-	return null
+	# No match art yet: show her card or dialogue art rather than a placeholder.
+	var c := _try("res://art/heroines/%s/card.png" % id)
+	if c:
+		return c
+	return _try("res://art/heroines/%s/vn_neutral.png" % id)
 
 
 ## Dialogue sprite. res://art/heroines/<id>/vn_<expression>.png, then

@@ -44,6 +44,7 @@ var her_sig_lbl: Label
 var my_bar: ProgressBar
 var smash_btn: Button
 var hint_lbl: Label
+var _calm_t := 0.0  # seconds of play, for the idle tips
 var banners: VBoxContainer
 var pause_layer: Control
 var bubble: PanelContainer
@@ -202,7 +203,7 @@ func _build_side() -> void:
 	var v := VBoxContainer.new()
 	v.add_theme_constant_override("separation", 6)
 	portrait = HeroinePortrait.new(heroine_id, 0, "stage")
-	portrait.custom_minimum_size = Vector2(322, 330)
+	portrait.custom_minimum_size = Vector2(322, 440)
 	if tall:
 		# A strip across the top: her picture left, the rest beside it.
 		p.position = Vector2(16, 80)
@@ -226,16 +227,18 @@ func _build_side() -> void:
 	composure_box.add_theme_constant_override("separation", 4)
 	crow.add_child(composure_box)
 	v.add_child(crow)
-	if not tall:
-		v.add_child(UI.label("Outfit (each layer off weakens her)", 15, UI.INK_SOFT))
+	# Her outfit as one compact row of names; what each layer does is in
+	# the tooltip, and shows up in the row once that layer is off.
+	var lrow := HFlowContainer.new()
+	lrow.add_theme_constant_override("h_separation", 14)
+	v.add_child(lrow)
 	for L in _h.get("layers", []):
-		var row := HBoxContainer.new()
-		var n := UI.label(String(L.get("name", "")), 18 if not tall else 16, UI.INK)
-		n.custom_minimum_size = Vector2(140, 0) if not tall else Vector2(170, 0)
-		row.add_child(n)
-		var e := UI.label(String(L.get("effect", "")), 15, UI.INK_SOFT)
-		row.add_child(e)
-		v.add_child(row)
+		var n := UI.label(String(L.get("name", "")), 16, UI.INK)
+		n.tooltip_text = String(L.get("effect", ""))
+		n.mouse_filter = Control.MOUSE_FILTER_PASS
+		lrow.add_child(n)
+		var e := UI.label("", 14, UI.GOOD)
+		e.visible = false
 		layer_rows.append([n, e])
 	var sp := Control.new()
 	sp.custom_minimum_size = Vector2(0, 6 if not tall else 2)
@@ -267,10 +270,8 @@ func _build_side() -> void:
 		hb2.add_child(twin_bar)
 	else:
 		v.add_child(her_bar)
-	var tip := UI.wrap_label(String(_h.get("signature_tip", "")), 14, UI.INK_SOFT)
-	tip.custom_minimum_size = Vector2(320, 0)
-	if not tall:
-		v.add_child(tip)
+	her_sig_lbl.tooltip_text = String(_h.get("signature_tip", ""))
+	her_sig_lbl.mouse_filter = Control.MOUSE_FILTER_PASS
 
 
 ## Her speech bubble over the portrait: taunts, reactions, strip lines.
@@ -322,7 +323,7 @@ func _build_bottom() -> void:
 	left.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	row.add_child(left)
 	if not slim:
-		left.add_child(UI.label("Your Heat", 20, UI.CYAN))
+		left.add_child(UI.label("Your Heat", 18, UI.CYAN))
 	my_bar = _bar(UI.CYAN)
 	my_bar.custom_minimum_size = Vector2(560 if not tall else 380, 26 if not slim else 20)
 	left.add_child(my_bar)
@@ -341,6 +342,9 @@ func _build_bottom() -> void:
 		v.add_child(hint_lbl)
 	if _touch or OS.has_feature("mobile"):
 		_build_touch_controls()
+		# The round POWER pad does the same job: one button is enough.
+		smash_btn.modulate.a = 0.0
+		smash_btn.mouse_filter = Control.MOUSE_FILTER_IGNORE
 
 
 ## Touch screens: a floating joystick that appears wherever your thumb
@@ -680,6 +684,7 @@ func _process(_d: float) -> void:
 	if power_pad != null:
 		power_pad.disabled = smash_btn.disabled
 		power_pad.text = smash_btn.text
+	_calm_t += get_process_delta_time()
 	if countdown > 0.0:
 		hint_lbl.text = "Get ready... %d" % int(ceil(countdown - 0.2))
 	elif rules.sim.magnet_hold:
@@ -722,10 +727,13 @@ func _process(_d: float) -> void:
 		hint_lbl.text = "Heat full! Click the table, press Space / A, or tap SMASH to arm a power smash."
 	elif her.armed:
 		hint_lbl.text = "%s armed her %s. %s" % [UI.first_name(heroine_id), String(_h.get("signature_name", "")), String(_h.get("signature_tip", ""))]
-	elif String(_h.get("passive_name", "")) != "":
+	elif _calm_t < 8.0 and String(_h.get("passive_name", "")) != "":
+		# Idle tips show for the first few seconds only, then the bar stays quiet.
 		hint_lbl.text = "%s: %s" % [String(_h.get("passive_name", "")).to_upper(), String(_h.get("passive_tip", ""))]
-	else:
+	elif _calm_t < 8.0:
 		hint_lbl.text = "Hits, saves and goals build Heat. Bank shots off the wall build it fastest."
+	else:
+		hint_lbl.text = ""
 	# Hide the system cursor over the table: your paddle is the cursor.
 	var over := Rect2(TABLE_POS, VIEW_SIZE).has_point(get_local_mouse_position())
 	var want := Input.MOUSE_MODE_HIDDEN if over and not paused and ending < 0.0 else Input.MOUSE_MODE_VISIBLE
