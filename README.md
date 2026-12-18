@@ -39,6 +39,10 @@ Controls: the paddle follows the mouse or your finger (WASD / arrows / left
 stick also work). Click the table, press Space or A, or tap SMASH to arm a
 power smash when your Heat is full. Esc pauses.
 
+## What's new in v0.8.9
+
+- **Loads about a third faster.** The phone now downloads about 20 MB instead of 32 MB. The five music tracks are re-encoded at a lighter quality (12 MB down to 5 MB). Mila's art and two tutorial pictures use lossy compression. The game data went from 16.4 MB to 7.8 MB. The rest is the Godot engine itself (about 10 MB), which every Godot web game carries.
+
 ## What's new in v0.8.8
 
 - **Mila's art on her roster card** (`art/heroines/mila/card.png`) over a small sunset in her colour, and on the loadout screen.
