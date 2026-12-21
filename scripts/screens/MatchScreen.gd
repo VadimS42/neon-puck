@@ -52,6 +52,12 @@ var bubble_lbl: Label
 var bubble_t := 0.0
 var _bark_i := 0
 
+## Seconds the table is frozen on a hard hit.
+var _hitstop := 0.0
+## Where the puck crossed the goal line (the sim respots it at once).
+var _last_puck_y := PuckSim.H * 0.5
+var _edge: ColorRect
+
 var countdown := 3.2
 var paused := false
 var ending := -1.0
@@ -139,8 +145,18 @@ func _build_ui() -> void:
 	table.position = TABLE_POS
 	table.size = VIEW_SIZE
 	add_child(table)
+	_edge = ColorRect.new()
+	_edge.position = TABLE_POS
+	_edge.size = VIEW_SIZE
+	_edge.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var em := ShaderMaterial.new()
+	em.shader = TableFX.shader(EDGE_CODE)
+	_edge.material = em
+	_edge.visible = false
+	add_child(_edge)
 	banners = VBoxContainer.new()
-	banners.position = TABLE_POS + Vector2(0, 30)
+	# Portrait: below the neon sign, over the empty floor behind the table.
+	banners.position = TABLE_POS + Vector2(0, 30 if not tall else VIEW_SIZE.y * 0.17)
 	banners.size = Vector2(VIEW_SIZE.x, 200)
 	banners.alignment = BoxContainer.ALIGNMENT_BEGIN
 	banners.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -606,7 +622,7 @@ func _physics_process(delta: float) -> void:
 	if countdown > 0.0:
 		countdown -= delta
 		if countdown <= 0.0:
-			_banner("GO!", UI.GOLD)
+			_banner("GO!", UI.GOLD, 0.6)
 		# Your paddle follows you during the countdown, and pushes the puck
 		# aside rather than sliding through it.
 		rules.sim.step_frozen(delta)
@@ -616,6 +632,10 @@ func _physics_process(delta: float) -> void:
 		use_keys = true
 	var me0: PuckSim.Paddle = rules.sim.paddle(0)
 	if joy != null and joy.value != Vector2.ZERO:
+		if not rules.touch_ease and GameState.joy_speed < 0.7:
+			# The joystick is slower than a mouse: she matches your pace.
+			rules.touch_ease = true
+			rules.apply_her(rules.layers_lost)
 		# Joystick: the push sets the speed (up to the Settings choice),
 		# with gentler acceleration so it's easy to steer.
 		me0.speed_scale = clampf(GameState.joy_speed * kv.length(), 0.08, 1.0)
@@ -639,6 +659,11 @@ func _physics_process(delta: float) -> void:
 			_bot.side = 0
 			_bot.setup(5)
 		_bot.think(rules.sim, delta)
+	if _hitstop > 0.0:
+		# A few still frames on the hardest hits, so they land.
+		_hitstop -= delta
+		return
+	_last_puck_y = rules.sim.puck_pos.y
 	rules.step(delta)
 	for e in rules.events:
 		_on_event(e)
@@ -662,8 +687,16 @@ func _process(_d: float) -> void:
 	score_lbl.text = "YOU  %d : %d  %s" % [a, b, UI.first_name(heroine_id).to_upper()]
 	var me: PuckSim.Paddle = rules.sim.paddle(0)
 	var her: PuckSim.Paddle = rules.sim.paddle(1)
-	my_bar.value = me.heat
-	her_bar.value = her.heat
+	var glide := minf(1.0, _d * 12.0)
+	my_bar.value = lerpf(my_bar.value, me.heat, glide)
+	her_bar.value = lerpf(her_bar.value, her.heat, glide)
+	# A full meter breathes, so you notice it without reading it.
+	var pulse := 1.0 + 0.35 * (0.5 + 0.5 * sin(Time.get_ticks_msec() * 0.009))
+	my_bar.modulate = Color(pulse, pulse, pulse) if me.heat >= PuckSim.HEAT_MAX else Color.WHITE
+	her_bar.modulate = Color(pulse, pulse, pulse) if her.heat >= PuckSim.HEAT_MAX or her.armed else Color.WHITE
+	if power_pad != null:
+		power_pad.pivot_offset = power_pad.size * 0.5
+		power_pad.scale = Vector2.ONE * (1.0 + 0.03 * (pulse - 1.0) / 0.35 if not power_pad.disabled else 1.0)
 	if twin_bar != null and rules.twin != null:
 		twin_bar.value = rules.twin.heat
 	var sim := rules.sim
@@ -833,13 +866,44 @@ func _on_event(e: Dictionary) -> void:
 			SFX.play("strip")
 			_refresh_side()
 		"match_over":
-			ending = 2.0
+			ending = 2.4
+			table.finish(0 if e.won else 1)
+			for old in banners.get_children():
+				old.queue_free()
 			if e.won:
 				_banner("YOU WIN!", UI.GOLD, 2.5)
 				SFX.play("win")
 			else:
 				_banner("%s wins this one" % her_name, UI.BAD, 2.5)
 				SFX.play("lose")
+
+
+const EDGE_CODE := """
+shader_type canvas_item;
+uniform vec4 col : source_color = vec4(1.0);
+uniform float k = 0.0;
+void fragment() {
+	vec2 q = abs(UV - 0.5) * 2.0;
+	float e = pow(max(q.x, q.y), 5.0) * 0.8 + pow(q.x * q.y, 2.0) * 0.4;
+	COLOR = vec4(col.rgb, e * k);
+}
+"""
+
+
+## The edges of the view light up in the scorer's colour.
+func _flash_edges(col: Color, amount: float) -> void:
+	var m := _edge.material as ShaderMaterial
+	m.set_shader_parameter("col", col)
+	_edge.visible = true
+	var tw := _edge.create_tween()
+	tw.tween_method(func(v: float): m.set_shader_parameter("k", v), amount, 0.0, 0.7).set_ease(Tween.EASE_OUT).set_trans(Tween.TRANS_QUAD)
+	tw.tween_callback(func(): _edge.visible = false)
+
+
+func _pop_score() -> void:
+	score_lbl.pivot_offset = Vector2(0, score_lbl.size.y * 0.5)
+	score_lbl.scale = Vector2(1.22, 1.22)
+	score_lbl.create_tween().tween_property(score_lbl, "scale", Vector2.ONE, 0.35).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
 
 
 ## Table effects for game events: rings, sparks and a little shake.
@@ -866,7 +930,14 @@ func _fx(e: Dictionary) -> void:
 			table.spark(pp, pad_col, int(clampf(sp / 60.0, 10.0, 34.0)), power, away)
 			table.spark(pp, Color.WHITE, 6, power * 0.7, away)
 			table.burst(pp, pad_col, 16.0, 45.0 + sp * 0.03, 0.22)
+			if away == pp - hp.pos:
+				table.paddle_hit(int(e.side), sp)
+			if sp > 650.0:
+				table.ripple(pp, pad_col, clampf(sp / 1500.0, 0.3, 1.0))
+			if sp > 1350.0:
+				_hitstop = 0.035
 		"wall":
+			table.wall_hit(pp, float(e.speed))
 			if float(e.speed) > 700.0:
 				table.spark(pp, Color(0.6, 0.9, 1.0), 6, 0.6)
 		"power_shot":
@@ -874,7 +945,11 @@ func _fx(e: Dictionary) -> void:
 			table.burst(pp, Color.WHITE, 10.0, 90.0, 0.3)
 			table.spark(pp, side_col, 34, 1.8, sim.puck_vel)
 			table.spark(pp, side_col, 20, 1.2)
+			table.ripple(pp, side_col, 1.5)
+			table.paddle_hit(int(e.side), 1700.0)
 			table.shake(5.0)
+			table.punch(3.0)
+			_hitstop = 0.07
 		"goal":
 			var g := Vector2(PuckSim.W if int(e.scorer) == 0 else 0.0, PuckSim.H * 0.5)
 			var gc := UI.CYAN if int(e.scorer) == 0 else her_col
@@ -884,6 +959,10 @@ func _fx(e: Dictionary) -> void:
 			table.spark(g, Color.WHITE, 16, 1.4)
 			table.spark(g, gc, 24, 1.6)
 			table.shake(9.0 if e.get("power", false) else 6.0)
+			table.goal(int(e.scorer), _last_puck_y, e.get("power", false))
+			_flash_edges(gc, 0.55 if e.get("power", false) else 0.38)
+			_pop_score()
+			portrait.react("sulk" if int(e.scorer) == 0 else "cheer")
 		"heat_full":
 			if int(e.side) == 0:
 				SFX.play("ready")

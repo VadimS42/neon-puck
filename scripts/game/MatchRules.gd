@@ -36,6 +36,12 @@ var ctx: Dictionary = {}
 ## Cup rounds make her sharper: + this fraction of speed, faster reactions.
 var boost := 0.0
 var _comeback_ready := false
+## You are on the touch joystick, which moves at under half of mouse speed:
+## she plays at a matching pace. Set it, then call apply_her().
+var touch_ease := false
+const TOUCH_SPEED := 0.82
+const TOUCH_REACTION := 0.035
+const TOUCH_READ := 1.25
 ## Her passive (heroines.json "passive"): knockback, twins, drunk, flicker,
 ## clingy, shadow, drain, portals, or "".
 var passive := ""
@@ -144,6 +150,12 @@ func apply_her(layers: int) -> void:
 		her.max_speed *= 1.0 + boost
 		her.max_accel *= 1.0 + boost
 		brain.reaction = maxf(0.04, brain.reaction - boost * 0.15)
+	if touch_ease and not gs.difficulty == "hard":
+		var her1: PuckSim.Paddle = sim.paddle(1)
+		her1.max_speed *= TOUCH_SPEED
+		her1.max_accel *= TOUCH_SPEED
+		brain.reaction += TOUCH_REACTION
+		brain.read_err *= TOUCH_READ
 	if twin != null:
 		# Two small paddles instead of one big one.
 		var her2: PuckSim.Paddle = sim.paddle(1)
@@ -151,7 +163,7 @@ func apply_her(layers: int) -> void:
 		twin.radius = her2.radius
 		twin.max_speed = her2.max_speed
 		twin.max_accel = her2.max_accel
-		for k in ["reaction", "anticipation", "aim_spread", "bank_pref", "aggression"]:
+		for k in ["reaction", "anticipation", "aim_spread", "bank_pref", "aggression", "read_err", "craft", "windup", "strike", "fake", "ease_off"]:
 			twin_brain.set(k, brain.get(k))
 
 

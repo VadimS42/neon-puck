@@ -10,10 +10,17 @@
 ##     shots and sharp banks really do beat her.
 ##   - Her paddle has a top speed and a size, both shown on screen, and each
 ##     outfit layer she loses lowers one of them.
+##   - She misreads shots like a person: each shot you hit gets one honest
+##     error (`read_err`), bigger for fast shots and banks, that shrinks as
+##     the puck gets close. She lunges late instead of tracking perfectly.
+##   - She winds up before a big hit (`windup`), so you can see it coming,
+##     and moves at an easy pace while the puck is on your half.
+##   - She relaxes when she is well ahead (`mood`), so a bad start isn't the
+##     end of a match. Off on Hard.
 ##   - Her signature shot is announced ("Mila readies BULLET") the moment she
 ##     arms it, and it is always the same shot, so you can learn to block it.
-## The only randomness is which spot of your goal she aims at, from a seeded
-## generator; your own shots are never rolled.
+## Her randomness (aim, misreads, fakes) comes from a seeded generator; your
+## own shots are never rolled.
 class_name AIBrain
 extends RefCounted
 
@@ -30,6 +37,18 @@ var bank_pref := 0.25
 var aggression := 0.4
 ## Seconds between her picking a new aim.
 var replan_every := 0.9
+## Pixels she misjudges a 900 px/s straight shot by, from across the table.
+var read_err := 40.0
+## 0..1: how much she aims at the side of the goal you are not covering.
+var craft := 0.3
+## Seconds she pulls back before striking a puck she has time on.
+var windup := 0.16
+## 0..1: how hard she swings (1 = her full paddle speed).
+var strike := 0.9
+## 0..1 chance she switches sides at the end of a wind-up.
+var fake := 0.0
+## How much she eases off when ahead (0 on Hard).
+var ease_off := 1.0
 var rng := RandomNumberGenerator.new()
 ## The twins: the second twin's brain drives an extra paddle and keeps to
 ## one lane (-1 top half, 1 bottom half, 0 whole table).
@@ -45,11 +64,20 @@ var _history: Array = []
 var _aim_y := 0.0
 var _bank := 0
 var _replan := 0.0
+var _shot := -1
+var _err := 0.0
+var _wind := -1.0      # seconds of wind-up left; -1 = not winding up
+var _striking := 0.0   # seconds left in the current swing
+var _mood := 0.0       # 0 focused .. 1 showing off
+## 0..1 while she winds up, for the table to animate.
+var wind_amount := 0.0
 
 
 func setup(seed_value: int) -> void:
 	rng.seed = seed_value
 	_history.clear()
+	_shot = -1
+	_wind = -1.0
 
 
 func _mx(v: Vector2) -> Vector2:
@@ -66,14 +94,21 @@ func think(sim: PuckSim, dt: float) -> void:
 	# The same goes for Out of Sight, and your Ghost Pucks can fool her.
 	if not sim.hidden_from(side) or _history.is_empty():
 		var view: Array = sim.ai_view(side)
-		_history.append([sim.time, view[0], view[1]])
-	while _history.size() > 2 and _history[1][0] <= sim.time - reaction:
+		_history.append([sim.time, view[0], view[1], sim.shot_no, sim.bounces_since_hit])
+	var lead := sim.paddle(side).score - sim.paddle(1 - side).score
+	_mood = clampf((lead - 1) * 0.34, 0.0, 1.0) * ease_off
+	var lag := reaction + 0.035 * _mood
+	while _history.size() > 2 and _history[1][0] <= sim.time - lag:
 		_history.pop_front()
 	var seen: Array = _history[0]
-	var pp: Vector2 = seen[1] + seen[2] * reaction * anticipation
+	var pp: Vector2 = seen[1] + seen[2] * lag * anticipation
 	var pv: Vector2 = seen[2]
 	pp = _mx(pp)
 	pv = _mv(pv)
+	if int(seen[3]) != _shot:
+		# A new shot: one honest misread, fixed until the next touch.
+		_shot = int(seen[3])
+		_err = clampf(rng.randfn(0.0, 1.0), -2.2, 2.2) * read_err * (1.0 + 0.6 * _mood)
 	var me: PuckSim.Paddle = pad_override if pad_override != null else sim.paddle(side)
 	var meter: PuckSim.Paddle = sim.paddle(side)
 	var my_pos := _mx(me.pos)
@@ -83,54 +118,65 @@ func think(sim: PuckSim, dt: float) -> void:
 	var R := PuckSim.PUCK_R
 
 	_replan -= dt
-	if _replan <= 0.0:
+	if _replan <= 0.0 and _wind < 0.0 and _striking <= 0.0:
 		_replan = replan_every
-		_aim_y = H * 0.5 + rng.randf_range(-aim_spread, aim_spread)
-		var gw := sim.goal_w(1 - side)
-		_aim_y = clampf(_aim_y, H * 0.5 - gw * 0.4, H * 0.5 + gw * 0.4)
-		_bank = 0
-		if rng.randf() < bank_pref:
-			_bank = 1 if rng.randf() < 0.5 else -1
+		_plan_shot(sim, pp)
+	_striking = maxf(0.0, _striking - dt)
+	wind_amount = move_toward(wind_amount, 0.0, dt * 8.0)
 
 	var home := Vector2(W - 85, H * 0.5 + lane * H * 0.22)
 	var target := home
+	# Easy pace unless there is something to do.
+	var pace := 0.55
 	if sim.paused > 0.0:
 		target = home
+		_wind = -1.0
 	else:
 		var in_my_half := pp.x > W * 0.5 - R
 		var incoming := pv.x > 140.0
 		var dangerous := incoming and pv.x > 520.0
 		if dangerous or (incoming and not in_my_half):
 			var x_def := W - 80.0 - aggression * 60.0
-			if pp.x > x_def:
-				x_def = W - 60.0
-			var y_hit := _predict_y(pp, pv, x_def, portals)
+			if pp.x > my_pos.x - r:
+				# Level with her or past her: only reach sideways. Lunging
+				# back after it would push it into her own net.
+				x_def = my_pos.x
+			pace = 1.0
+			_wind = -1.0
+			var y_hit := clampf(_read_y(pp, pv, x_def), R, H - R)
 			# Lean toward the middle of the goal when unsure.
 			target = Vector2(x_def, lerpf(y_hit, H * 0.5, 0.15))
 		elif in_my_half:
-			target = _attack(pp, pv, my_pos, r)
+			pace = maxf(strike, 0.7)
+			target = _attack(pp, pv, my_pos, r, dt)
 			# Signature shot: arm it when she is about to strike.
 			if meter.heat >= PuckSim.HEAT_MAX and not meter.armed and pad_override == null:
 				sim.arm(side)
 		else:
+			# The puck is yours: stand on the line from it to her goal, and
+			# never quite still.
+			_wind = -1.0
 			var guard_x := W - 110.0 - aggression * 120.0
-			target = Vector2(guard_x, lerpf(home.y, pp.y, 0.45))
+			var cover := clampf((W - guard_x) / maxf(W - pp.x, 1.0) * 1.35, 0.25, 0.8)
+			target = Vector2(guard_x + 10.0 * sin(sim.time * 2.3), lerpf(home.y, pp.y, cover) + 12.0 * sin(sim.time * 3.1))
 	if sim.paused > 0.0:
 		pass
 	elif role == "defend":
+		pace = 1.0
 		# Lux: never far off the goal line; she steps out only to clear a
 		# puck sitting deep in her end.
 		var deep := pp.x > W - 230.0 and pv.x < 300.0
 		if not deep:
 			target.x = maxf(target.x, W - 95.0)
-			target.y = lerpf(H * 0.5, _predict_y(pp, pv, W - 95.0, portals) if pv.x > 60.0 else pp.y, 0.75)
+			target.y = lerpf(H * 0.5, _read_y(pp, pv, W - 95.0) if pv.x > 60.0 else pp.y, 0.75)
 		if meter.heat >= PuckSim.HEAT_MAX and not meter.armed and pv.x > 250.0 and pp.x > W * 0.5:
 			sim.arm(side)
 	elif role == "attack":
 		# Nyx: up the table, hunting the puck; she leaves the goal to Lux.
 		target.x = minf(target.x, W - 210.0)
 		if pp.x > W * 0.5 - R and pp.x < W - 160.0:
-			target = _attack(pp, pv, my_pos, r)
+			pace = 1.0
+			target = _attack(pp, pv, my_pos, r, dt)
 			target.x = minf(target.x, W - 200.0)
 		elif not (pp.x > W * 0.5 - R):
 			target = Vector2(W * 0.5 + r + 40.0 + aggression * 60.0, lerpf(H * 0.5, pp.y, 0.7))
@@ -143,6 +189,7 @@ func think(sim: PuckSim, dt: float) -> void:
 		else:
 			target.y = clampf(target.y, H * 0.5 - r * 0.2, H - r2)
 	me.target = _mx(target)
+	me.speed_scale = pace if _striking <= 0.0 else strike
 	if pad_override != null:
 		return
 	if sim.steer_side == side and sim.steer_left > 0.0:
@@ -185,20 +232,91 @@ func _aim_point() -> Vector2:
 	return Vector2(-30.0, y)
 
 
-func _attack(pp: Vector2, pv: Vector2, me: Vector2, r: float) -> Vector2:
+## Picks where the next shot goes: loose around the middle of your goal, or,
+## the craftier she is, at the side you are leaving open. A bank when the
+## straight line is blocked, or when she feels like it.
+func _plan_shot(sim: PuckSim, pp: Vector2) -> void:
+	var H := PuckSim.H
+	var gw := sim.goal_w(1 - side)
+	var foe := _mx(sim.paddle(1 - side).pos)
+	var y := H * 0.5 + rng.randf_range(-aim_spread, aim_spread)
+	if rng.randf() < craft:
+		var open := -1.0 if foe.y > H * 0.5 else 1.0
+		y = H * 0.5 + open * gw * 0.32 + rng.randf_range(-aim_spread, aim_spread) * 0.35
+	_aim_y = clampf(y, H * 0.5 - gw * 0.4, H * 0.5 + gw * 0.4)
+	_bank = 0
+	var to_goal := (Vector2(-30.0, _aim_y) - pp).normalized()
+	var blocked := absf((foe - pp).cross(to_goal)) < 60.0
+	if rng.randf() < bank_pref * (1.0 + craft if blocked else 0.6):
+		_bank = 1 if rng.randf() < 0.5 else -1
+
+
+## Where she thinks the shot will cross `x_line`: the true path plus her
+## misread, which is worse for fast shots and banks and fades as it nears.
+func _read_y(p: Vector2, v: Vector2, x_line: float) -> float:
+	var y := _predict_y(p, v, x_line, portals)
+	if v.x < 1.0:
+		return y
+	var t := (x_line - p.x) / v.x
+	var banked := 1.0
+	if not portals and t > 0.0:
+		var raw := p.y + v.y * t
+		if raw < PuckSim.PUCK_R or raw > PuckSim.H - PuckSim.PUCK_R:
+			banked = 1.8
+	var far := clampf((x_line - p.x) / (PuckSim.W * 0.5), 0.3, 1.0)
+	return y + _err * clampf(v.length() / 900.0, 0.4, 1.7) * banked * far
+
+
+func _attack(pp: Vector2, pv: Vector2, me: Vector2, r: float, dt: float) -> Vector2:
 	var R := PuckSim.PUCK_R
+	var H := PuckSim.H
 	var lead := pp + pv * 0.08
-	var dir := (_aim_point() - lead).normalized()
 	var contact := r + R
+	var dir := (_aim_point() - lead).normalized()
 	var to_me := me - lead
 	var along := to_me.dot(dir)
 	var lateral := to_me.cross(dir)
-	if along < -contact * 0.4 and absf(lateral) < r * 0.8:
-		# Lined up behind the puck: drive through it.
-		return lead + dir * 70.0
-	var behind := lead - dir * (contact + 14.0)
+	if _striking > 0.0:
+		if along < contact * 0.2:
+			return lead + dir * 90.0
+		_striking = 0.0
+	if me.x < lead.x + contact * 0.25:
+		# The puck is between her and her own goal. Swing wide round it:
+		# running straight back would knock it into her own net.
+		_wind = -1.0
+		var room := 1.0 if me.y > lead.y else -1.0
+		if pv.x < -120.0 and pp.x > me.x:
+			# It is bouncing back out past her: step out of its path.
+			var out_y := _predict_y(pp, pv, me.x, portals)
+			var away := 1.0 if me.y > out_y else -1.0
+			if out_y + away * (contact + r) > H or out_y + away * (contact + r) < 0.0:
+				away = -away
+			return Vector2(me.x - 20.0, out_y + away * (contact + 34.0))
+		if lead.y + room * (contact + r) > H or lead.y + room * (contact + r) < 0.0:
+			room = -room
+		var gap := absf(me.y - lead.y)
+		if gap < contact + 6.0 and me.x < lead.x - contact * 0.4:
+			return Vector2(me.x, lead.y + room * (contact + 26.0))
+		return Vector2(lead.x + contact + 20.0, lead.y + room * (contact + 16.0))
+	if along < -contact * 0.4 and absf(lateral) < r * 0.75:
+		# Lined up behind it. With time on the puck she pulls back first.
+		if _wind < 0.0 and windup > 0.0 and pv.length() < 260.0 and to_me.length() < contact + 60.0:
+			_wind = windup * rng.randf_range(0.7, 1.4)
+		if _wind > 0.0:
+			_wind -= dt
+			wind_amount = minf(1.0, wind_amount + dt * 14.0)
+			if _wind > 0.0:
+				return lead - dir * (contact + 46.0)
+			if rng.randf() < fake:
+				_aim_y = H - _aim_y
+				_bank = 0
+				dir = (_aim_point() - lead).normalized()
+		_wind = -1.0
+		_striking = 0.28
+		return lead + dir * 90.0
+	var behind := lead - dir * (contact + 16.0)
 	if along > -contact * 0.2:
-		# In front of the puck: go around it, not through it.
+		# Beside the puck: go around it, not through it.
 		var perp := Vector2(-dir.y, dir.x)
 		var sgn := 1.0 if lateral < 0.0 else -1.0
 		return behind + perp * sgn * (contact + 10.0)

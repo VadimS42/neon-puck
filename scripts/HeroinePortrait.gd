@@ -14,6 +14,10 @@ var expression := "neutral"
 var mode := "stage"
 var flash := 0.0
 var _tex_rect: TextureRect
+## The match portrait breathes and reacts to goals.
+var _t := 0.0
+var _react := ""
+var _react_t := 0.0
 
 
 func _init(id: String = "", st: int = 0, m: String = "stage") -> void:
@@ -59,7 +63,34 @@ func refresh() -> void:
 	queue_redraw()
 
 
+## "cheer" (she scored) or "sulk" (you did).
+func react(kind: String) -> void:
+	_react = kind
+	_react_t = 0.7
+
+
+## Moves the whole picture: a slow breath, a bounce when she scores, a
+## recoil when you do.
+func _animate(delta: float) -> void:
+	_t += delta
+	_react_t = maxf(0.0, _react_t - delta)
+	var k := _react_t / 0.7
+	var off := Vector2.ZERO
+	var sc := Vector2(1.0, 1.0 + 0.006 * sin(_t * 2.1))
+	if k > 0.0 and _react == "cheer":
+		off.y = -absf(sin((1.0 - k) * PI * 2.0)) * size.y * 0.035 * k
+		sc *= 1.0 + 0.03 * k
+	elif k > 0.0:
+		off.x = sin(_t * 48.0) * size.x * 0.018 * k
+		sc *= 1.0 - 0.02 * k
+	_tex_rect.pivot_offset = Vector2(size.x * 0.5, size.y)
+	_tex_rect.scale = sc
+	_tex_rect.position = off
+
+
 func _process(delta: float) -> void:
+	if mode == "stage" and _tex_rect != null and _tex_rect.texture != null:
+		_animate(delta)
 	if flash > 0.0:
 		flash = maxf(0.0, flash - delta)
 		queue_redraw()

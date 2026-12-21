@@ -1,23 +1,24 @@
 ## Headless playthrough estimate. A bot plays the whole game on Normal and
 ## this prints how long it took, in match time plus reading time.
-##   godot --headless --path . -s tools/playthrough_test.gd [-- bot=weak side=1]
+##   godot --headless --path . -s tools/playthrough_test.gd [-- bot=phone|mouse|expert side=1]
 ## side=0 plays story matches only and ignores level gates (the story's own
 ## length). side=1 respects level gates and fills them with cups and pickup
 ## games, buying gear as it goes (the real playthrough).
 ## Reading time: READ_LINE seconds per dialogue line, READ_SCENE per scene.
 extends SceneTree
 
+const HumanBot := preload("res://tools/HumanBot.gd")
+
 const READ_LINE := 4.5
 const READ_SCENE := 25.0
 const SETUP := 20.0  # menus, loadout, result screen per match
 
 var gs
-var bot_level := "weak"
+var bot_level := "mouse"
 var t_match := 0.0
 var t_read := 0.0
 var n_matches := 0
 var n_losses := 0
-var log_lines: Array = []
 
 
 func _init() -> void:
@@ -26,7 +27,7 @@ func _init() -> void:
 		var kv := a.split("=")
 		if kv.size() == 2:
 			args[kv[0]] = kv[1]
-	bot_level = String(args.get("bot", "weak"))
+	bot_level = String(args.get("bot", "mouse"))
 	var side := String(args.get("side", "1")) == "1"
 	await process_frame
 	gs = root.get_node("GameState")
@@ -36,7 +37,7 @@ func _init() -> void:
 	gs.prologue_seen = true
 	t_read += gs.data.get("prologue", []).size() * READ_LINE
 	var guard := 0
-	while guard < 400:
+	while guard < 400 and n_matches < 400:
 		guard += 1
 		var next := _next_story(not side)
 		if next.is_empty():
@@ -50,8 +51,6 @@ func _init() -> void:
 			continue
 		_story(next[0], next[1])
 	print("Bot %s, %s, side content %s" % [bot_level, gs.difficulty, "on" if side else "off"])
-	for l in log_lines:
-		print(l)
 	print("Matches %d (%d lost). Match time %.0f min, reading %.0f min, menus %.0f min. TOTAL %.0f min. Level %d, tips %d." % [n_matches, n_losses, t_match / 60.0, t_read / 60.0, n_matches * SETUP / 60.0, (t_match + t_read + n_matches * SETUP) / 60.0, gs.level, gs.tips])
 	quit()
 
@@ -81,12 +80,12 @@ func _next_story(ignore_levels: bool) -> Array:
 func _story(id: String, mi: int) -> void:
 	var m: Dictionary = gs.heroine(id)["matches"][mi]
 	t_read += m.get("before", []).size() * READ_LINE
-	while true:
+	while n_matches < 400:
 		var r := _play(id, mi, {"mode": "story"})
 		if r.player_won:
 			gs.record_win(id, mi)
 			t_read += m.get("after", []).size() * READ_LINE + READ_SCENE
-			log_lines.append("  t=%3.0f min  Lv %2d  won %s match %d" % [_now() / 60.0, gs.level, id, mi + 1])
+			_log("  t=%3.0f min  Lv %2d  won %s match %d" % [_now() / 60.0, gs.level, id, mi + 1])
 			return
 
 
@@ -98,10 +97,10 @@ func _finale() -> void:
 		var id := String(rd["id"])
 		t_read += rd.get("before", []).size() * READ_LINE
 		var ctx := {"mode": "finale", "round": r, "target": int(f.get("target", 7)), "boost": float(f["boost"][r])}
-		while not _play(id, gs.side_match_index(id, ctx), ctx).player_won:
+		while not _play(id, gs.side_match_index(id, ctx), ctx).player_won and n_matches < 400:
 			pass
 	t_read += f.get("after", []).size() * READ_LINE + READ_SCENE
-	log_lines.append("  t=%3.0f min  Lv %2d  won the championship" % [_now() / 60.0, gs.level])
+	_log("  t=%3.0f min  Lv %2d  won the championship" % [_now() / 60.0, gs.level])
 
 
 func _side_step() -> void:
@@ -123,7 +122,7 @@ func _side_step() -> void:
 			if ok:
 				gs.trophies[cid] = true
 				t_read += READ_SCENE
-				log_lines.append("  t=%3.0f min  Lv %2d  won %s" % [_now() / 60.0, gs.level, c["name"]])
+				_log("  t=%3.0f min  Lv %2d  won %s" % [_now() / 60.0, gs.level, c["name"]])
 			return
 	# Pickup against whoever you've beaten most (the easiest XP).
 	var pick := ""
@@ -154,6 +153,11 @@ func _shop() -> void:
 			bought = true
 
 
+## Printed as it goes, so a run you stop early still tells you something.
+func _log(line: String) -> void:
+	print("%s  (%d played, %d lost)" % [line, n_matches, n_losses])
+
+
 func _now() -> float:
 	return t_match + t_read + n_matches * SETUP
 
@@ -163,21 +167,14 @@ func _play(id: String, mi: int, ctx: Dictionary) -> MatchRules:
 	rules.setup(id, mi, ctx)
 	rules.brain.setup(n_matches * 31 + 7)
 	var sim := rules.sim
-	var me := AIBrain.new()
-	me.side = 0
-	me.setup(1000 + n_matches)
-	match bot_level:
-		"weak":
-			me.reaction = 0.22; me.aim_spread = 70; me.bank_pref = 0.2
-		"strong":
-			me.reaction = 0.1; me.aim_spread = 40; me.bank_pref = 0.35
-		_:
-			me.reaction = 0.15; me.aim_spread = 55; me.bank_pref = 0.3
-	# The bot can't follow a mouse, so it moves with a capped acceleration.
-	sim.paddle(0).max_accel = 14000.0
+	var me := HumanBot.new()
+	me.setup(bot_level, 1000 + n_matches)
+	if bot_level == "phone":
+		rules.touch_ease = true
+		rules.apply_her(0)
 	var dt := 1.0 / 120.0
 	while sim.time < 900.0 and not rules.over:
-		me.think(sim, dt)
+		me.think(rules, dt)
 		rules.step(dt)
 		rules.events.clear()
 	n_matches += 1

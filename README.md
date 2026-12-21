@@ -1,4 +1,4 @@
-# Neon Puck (working title): prototype v0.6.5
+# Neon Puck (working title): prototype v0.10.0
 
 An 18+ arcade air hockey game in Godot 4.3, built the same way as Charm
 Combo: one `Main.tscn`, every screen built in code, data in JSON, art found
@@ -38,6 +38,16 @@ instead. Keep the same key file between builds or phones refuse the update.
 Controls: the paddle follows the mouse or your finger (WASD / arrows / left
 stick also work). Click the table, press Space or A, or tap SMASH to arm a
 power smash when your Heat is full. Esc pauses.
+
+## What's new in v0.10.0: smarter girls, livelier table
+
+- **New AI** (`scripts/game/AIBrain.gd`). Each shot you hit gets one honest misread from her, bigger for fast shots and banks, instead of a perfect prediction. She goes round the puck rather than through it, winds up before a big hit (watch her paddle rear back), aims at the side you leave open and sometimes fakes. New per-girl stats in `data/heroines.json`: `read`, `strike`, `craft`, `windup`, `fake`.
+- **A real difficulty curve.** Before, Mila beat an average player as badly as Celeste did. Now the story climbs from Mila to Celeste. On the touch joystick she matches your slower paddle, she eases off a little when she is far ahead, and after two or more losses in a row to the same match she loosens up. None of that applies on Hard.
+- **Fairer goals.** A shot that goes in off her paddle is your goal (it used to say "own goal"), and a power shot she only half stops still counts as a power goal. The same goes for her.
+- **New look** (`scripts/TableFX.gd`): moulded paddles and puck, light from the puck, paddles and rails on the table, ripples from hits, rails that run from your colour to hers and flash where the puck hits, one smooth trail. All of it is drawn in the table's own shaders, so it shows on Low graphics too.
+- **New animation:** paddles lean, pop and flash; the puck spins, stretches, tips into the goal and drops back in; the camera follows the puck and punches in on power shots; the hardest hits freeze for an instant; the winning goal gets confetti and a camera push while the house sign goes dark; her portrait breathes and reacts to goals.
+- **Fixed:** the Silver and Gold cups asked for story matches that no longer exist since the cut to three per girl.
+- **Test tools:** `tools/balance_test.gd` plays a human-like bot (`tools/HumanBot.gd`: phone, mouse or expert) against every girl; `tools/playthrough_test.gd` plays the whole game with it. `tools/pack_web.py` packs the web export for the playable page.
 
 ## What's new in v0.9.0
 

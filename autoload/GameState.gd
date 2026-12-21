@@ -40,6 +40,8 @@ var difficulty := "normal"
 var unlock_all := false
 ## Touch joystick top speed, as a fraction of your paddle's full speed.
 var joy_speed := 0.45
+## Losses in a row per match ("mila:0"), this session only (see apply_opponent).
+var losses := {}
 ## Test toggle: your power meter never runs out.
 var test_power := false
 ## "synthwave" (the original retrowave score) or "classic" (the older tracks)
@@ -190,10 +192,8 @@ func apply_opponent(id: String, match_index: int, layers_lost: int, brain: AIBra
 	var s: Dictionary = h.get("stats", {})
 	var d := diff()
 	# Later matches in her story are a little sharper.
-	var arc: Array = [0.88, 0.93, 0.97, 1.01, 1.05, 1.08]
+	var arc: Array = [0.88, 0.97, 1.05]
 	var arc_mult: float = arc[clampi(match_index, 0, arc.size() - 1)]
-	# The table plays a little slower than v0.2; her paddle slows to match.
-	arc_mult *= 0.95
 	var speed: float = float(s.get("speed", 2200)) * float(d.get("speed", 1.0)) * arc_mult
 	var size: float = float(s.get("size", 40))
 	var reaction: float = float(s.get("reaction", 0.14)) + float(d.get("reaction", 0.0))
@@ -207,6 +207,13 @@ func apply_opponent(id: String, match_index: int, layers_lost: int, brain: AIBra
 				size *= float(L.get("value", 1.0))
 			"reaction":
 				reaction += float(L.get("value", 0.0))
+	# Lost to her a few times in a row: she takes it a little easier each
+	# time, up to a limit (never on Hard). Winning resets it.
+	var ease := 0.0
+	if difficulty != "hard":
+		ease = clampf((int(losses.get("%s:%d" % [id, match_index], 0)) - 1) / 5.0, 0.0, 1.0)
+	speed *= 1.0 - 0.14 * ease
+	reaction += 0.03 * ease
 	pad.max_speed = speed
 	pad.max_accel = float(s.get("accel", 6500)) * float(d.get("speed", 1.0)) * (speed / maxf(1.0, float(s.get("speed", 2200)) * float(d.get("speed", 1.0))))
 	pad.radius = size
@@ -215,6 +222,12 @@ func apply_opponent(id: String, match_index: int, layers_lost: int, brain: AIBra
 	brain.aim_spread = float(s.get("aim", 50)) * float(d.get("aim", 1.0))
 	brain.bank_pref = float(s.get("bank", 0.25))
 	brain.aggression = float(s.get("aggression", 0.5))
+	brain.read_err = float(s.get("read", 40)) * float(d.get("read", 1.0)) * (1.2 - 0.1 * match_index) * (1.0 + 0.5 * ease)
+	brain.craft = float(s.get("craft", 0.3))
+	brain.windup = float(s.get("windup", 0.16))
+	brain.strike = float(s.get("strike", 0.9))
+	brain.fake = float(s.get("fake", 0.0))
+	brain.ease_off = float(d.get("ease_off", 1.0))
 
 
 func apply_player(pad: PuckSim.Paddle) -> void:
@@ -312,6 +325,7 @@ func load_save() -> void:
 
 
 func reset_progress() -> void:
+	losses = {}
 	progress = {}
 	scenes_seen = {}
 	stages_seen = {}
@@ -512,7 +526,7 @@ func start_cup(cid: String) -> bool:
 ## pickup games, a fixed stage per cup.
 func side_match_index(id: String, ctx: Dictionary) -> int:
 	if String(ctx.get("mode", "")) == "cup":
-		return [1, 3, 5][clampi(["bronze", "silver", "gold"].find(String(ctx.get("cup", ""))), 0, 2)]
+		return mini(clampi(["bronze", "silver", "gold"].find(String(ctx.get("cup", ""))), 0, 2), match_count(id) - 1)
 	if String(ctx.get("mode", "")) == "finale":
 		return match_count(id) - 1
 	return clampi(wins(id), 0, match_count(id) - 1)
@@ -521,6 +535,8 @@ func side_match_index(id: String, ctx: Dictionary) -> int:
 ## Hands out XP and tips for a finished match and returns what happened,
 ## for the result screen: {xp, tips, lines, level_from, level_to, unlocks}.
 func award(ctx: Dictionary, rules: MatchRules) -> Dictionary:
+	var lk := "%s:%d" % [rules.heroine_id, rules.match_index]
+	losses[lk] = 0 if rules.player_won else int(losses.get(lk, 0)) + 1
 	var rw: Dictionary = prog.get("rewards", {})
 	var won := rules.player_won
 	var mode := String(ctx.get("mode", "story"))

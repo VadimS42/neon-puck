@@ -321,6 +321,10 @@ func _debug_open(o: Dictionary) -> void:
 		GameState.no_save = true
 		GameState.unlock_all = true
 		GameState.level = int(o.get("lv", "12"))
+	if o.has("gfx"):
+		GameState.graphics = String(o["gfx"])
+	if o.has("view"):
+		GameState.camera_view = int(o["view"])
 	match String(o["screen"]):
 		"menu": show_menu()
 		"age": _show(AgeGateScreen.new(self))
@@ -335,7 +339,23 @@ func _debug_open(o: Dictionary) -> void:
 			var ms := MatchScreen.new(self, id, int(o.get("m", "0")))
 			ms.debug_stage = int(o.get("stage", "0"))
 			ms.autoplay = o.get("autoplay", "0") == "1"
+			if o.has("finish"):
+				GameState.no_save = true
+				GameState.tutorial_seen = true
 			_show(ms)
+			if o.has("score"):
+				ms.rules.sim.paddle(0).score = int(o["score"])
+				ms.rules.sim.paddle(1).score = int(o["score"])
+			if o.has("finish"):
+				# The puck starts on its way into her goal (or yours: finish=0).
+				var mine: bool = o["finish"] == "1"
+				ms.countdown = 0.5
+				ms.rules.sim.puck_pos = Vector2(790.0 if mine else 170.0, 335.0)
+				ms.rules.sim.puck_vel = Vector2(1500.0 if mine else -1500.0, 0.0)
+				ms.rules.sim.last_hitter = 0 if mine else 1
+				var keeper: PuckSim.Paddle = ms.rules.sim.paddle(1 if mine else 0)
+				keeper.pos.y = 120.0
+				keeper.stun = 1.5
 		"scene": _show(SceneViewer.new(self, id, GameState.heroine(id)["matches"][0]["scene"], show_roster))
 		"result":
 			GameState.no_save = true

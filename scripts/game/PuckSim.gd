@@ -142,6 +142,12 @@ var burnout_left := 0.0
 var burnout_side := -1
 ## The largest puck speed reached this rally (for the "fast goal" bonus).
 var rally_hits := 0
+## Counts every touch that changes the puck's path (her brain re-reads the
+## shot when it moves on).
+var shot_no := 0
+## A shot that clipped the defender on its way in still belongs to whoever
+## shot it: {side, kind, time} of the last such touch.
+var tip: Dictionary = {}
 ## Extra paddles: the second twin (side 1), or the yandere's paddle on your
 ## half in the shy girl's matches (side 0 bounds, team 1).
 var extras: Array = []
@@ -240,6 +246,8 @@ func place_puck(serve_side: int) -> void:
 	last_hitter = -1
 	bounces_since_hit = 0
 	rally_hits = 0
+	shot_no += 1
+	tip = {}
 	magnet_hold = false
 	stutter_state = 0
 	her_hold = 0.0
@@ -321,6 +329,7 @@ func swerve(side: int) -> void:
 	puck_vel = (goal - puck_pos).normalized() * minf(sp, puck_cap)
 	powered = side
 	power_kind = "swerve"
+	shot_no += 1
 	events.append({"kind": "swerve", "side": side})
 
 
@@ -412,6 +421,7 @@ func release_magnet() -> void:
 	if not magnet_hold:
 		return
 	magnet_hold = false
+	shot_no += 1
 	var p: Paddle = paddles[0]
 	var aim := (Vector2(W + 20.0, H * 0.5) - puck_pos).normalized()
 	var fling := p.vel + aim * _hold_fling
@@ -706,6 +716,7 @@ func _ride_her_hold(h: float) -> void:
 	powered = hp.team
 	power_kind = "recall"
 	last_hitter = hp.team
+	shot_no += 1
 	bounces_since_hit = 0
 	events.append({"kind": "power_shot", "side": hp.team, "power": "recall"})
 
@@ -1000,6 +1011,13 @@ func _unpin(p: Paddle, min_d: float) -> void:
 func _on_hit(hitter: Paddle, before: Vector2) -> void:
 	# A hit counts for the paddle's team (the second twin keeps her own meter).
 	var p: Paddle = paddles[hitter.team]
+	shot_no += 1
+	# Heading at the goal, or rebounding round it off the end wall.
+	var incoming := before.length() > 250.0 and (puck_pos.x < W * 0.25 if p.side == 0 else puck_pos.x > W * 0.75)
+	if last_hitter == 1 - p.side and incoming:
+		tip = {"side": 1 - p.side, "kind": power_kind if powered == 1 - p.side else "", "time": time}
+	elif last_hitter != p.side or not incoming:
+		tip = {}
 	# Stopping the other side's power shot.
 	if powered >= 0 and powered != p.side:
 		events.append({"kind": "power_saved", "side": p.side, "power": power_kind})
@@ -1097,6 +1115,14 @@ func _goal(scorer: int) -> void:
 		"bank": last_hitter == scorer and bounces_since_hit > 0,
 		"own_goal": last_hitter != scorer and last_hitter >= 0,
 	}
+	if last_hitter != scorer and int(tip.get("side", -1)) == scorer and time - float(tip.time) < 0.9:
+		# In off the defender: a goal for the shooter, not an own goal, and
+		# a power shot that was only half stopped still counts as one.
+		info["own_goal"] = false
+		info["tipped"] = true
+		if String(tip.kind) != "":
+			info["power"] = true
+			info["power_kind"] = tip.kind
 	if steer_left > 0.0:
 		# A steered goal counts as a power goal for whoever steered it.
 		if steer_side == scorer:
