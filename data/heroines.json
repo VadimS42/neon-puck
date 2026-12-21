@@ -1,5 +1,5 @@
 {
- "_readme": "All heroines, their play styles, outfit layers and story. Edit freely: the game reads this file at start. Stats: speed = paddle top speed (px/s), size = paddle radius (px), reaction = seconds she sees the puck late (higher is easier), aim = how far her aim wanders (px), bank = 0..1 how often she banks shots, aggression = 0..1 how far forward she plays, heat = optional multiplier on how fast her power meter fills. Layer effects: speed/size multiply, reaction adds. attitude = what she thinks of you as you win: spread over her matches. Each match has a 'level': you need that level to play it (story wins earn most of it; pickup games and cups the rest). Girls open strictly in the order list: each one once you have won all matches of the one before her (unlock = the text shown while locked). barks = lines she says during a match: 'hostile' for her first match, 'warm' after. passive = her always-on rule in your matches (knockback, twins, drunk, flicker, clingy, shadow). player_power = the version of her power you learn, if it differs from her signature. finale = the championship gauntlet after all seven are won over. Every character is an adult.",
+ "_readme": "All heroines, their play styles, outfit layers and story. Edit freely: the game reads this file at start. Stats: speed = paddle top speed (px/s), size = paddle radius (px), reaction = seconds she sees the puck late (higher is easier), aim = how far her aim wanders (px), bank = 0..1 how often she banks shots, aggression = 0..1 how far forward she plays, heat = optional multiplier on how fast her power meter fills, read = how far (px) she misjudges your shots (higher is easier), strike = 0..1 how hard she swings, craft = 0..1 how often she aims at the side you leave open, windup = seconds she pulls back before a big hit, fake = 0..1 how often she switches sides at the last moment. Layer effects: speed/size multiply, reaction adds. attitude = what she thinks of you as you win: spread over her matches. Each match has a 'level': you need that level to play it (story wins earn most of it; pickup games and cups the rest). Girls open strictly in the order list: each one once you have won all matches of the one before her (unlock = the text shown while locked). barks = lines she says during a match: 'hostile' for her first match, 'warm' after. passive = her always-on rule in your matches (knockback, twins, drunk, flicker, clingy, shadow). player_power = the version of her power you learn, if it differs from her signature. finale = the championship gauntlet after all seven are won over. Every character is an adult.",
  "player": {
   "speed": 2600,
   "size": 38
@@ -106,12 +106,17 @@
    "signature_tip": "For 6 seconds her goal shrinks and yours gets huge. Stop attacking and park in front of your goal until the rails go back to normal.",
    "perk_text": "Win Mila over to learn her Burnout: her goal shrinks and yours widens for 6 seconds.",
    "stats": {
-    "speed": 2250,
+    "speed": 1620,
     "size": 37,
-    "reaction": 0.16,
-    "aim": 55,
+    "reaction": 0.215,
+    "aim": 80,
     "bank": 0.1,
-    "aggression": 0.65
+    "aggression": 0.65,
+    "read": 86,
+    "strike": 0.6,
+    "craft": 0.1,
+    "windup": 0.28,
+    "fake": 0
    },
    "layers": [
     {
@@ -326,13 +331,18 @@
    "unlock": "Win over Mila first (all 3 of her matches)",
    "unlock_wins": 2,
    "stats": {
-    "speed": 2200,
+    "speed": 1800,
     "size": 39,
-    "reaction": 0.135,
-    "aim": 45,
+    "reaction": 0.195,
+    "aim": 65,
     "bank": 0.15,
     "aggression": 0.7,
-    "heat": 0.55
+    "heat": 0.55,
+    "read": 68,
+    "strike": 1.0,
+    "craft": 0.1,
+    "windup": 0.34,
+    "fake": 0
    },
    "layers": [
     {
@@ -542,12 +552,17 @@
    "unlock": "Win over Brooke first (all 3 of her matches)",
    "unlock_wins": 6,
    "stats": {
-    "speed": 2250,
+    "speed": 1950,
     "size": 40,
-    "reaction": 0.14,
-    "aim": 50,
+    "reaction": 0.185,
+    "aim": 60,
     "bank": 0.35,
-    "aggression": 0.55
+    "aggression": 0.55,
+    "read": 58,
+    "strike": 0.65,
+    "craft": 0.15,
+    "windup": 0.2,
+    "fake": 0
    },
    "layers": [
     {
@@ -758,12 +773,17 @@
    "unlock": "Win over the twins first (all 3 of their matches)",
    "unlock_wins": 10,
    "stats": {
-    "speed": 2350,
+    "speed": 1880,
     "size": 40,
-    "reaction": 0.13,
-    "aim": 60,
+    "reaction": 0.19,
+    "aim": 74,
     "bank": 0.45,
-    "aggression": 0.6
+    "aggression": 0.6,
+    "read": 66,
+    "strike": 0.72,
+    "craft": 0.15,
+    "windup": 0.2,
+    "fake": 0.15
    },
    "layers": [
     {
@@ -972,12 +992,17 @@
    "unlock": "Win over Roxie first (all 3 of her matches)",
    "unlock_wins": 14,
    "stats": {
-    "speed": 2300,
+    "speed": 2000,
     "size": 39,
-    "reaction": 0.12,
-    "aim": 45,
+    "reaction": 0.175,
+    "aim": 55,
     "bank": 0.4,
-    "aggression": 0.55
+    "aggression": 0.55,
+    "read": 55,
+    "strike": 0.75,
+    "craft": 0.35,
+    "windup": 0.22,
+    "fake": 0.4
    },
    "layers": [
     {
@@ -1177,12 +1202,17 @@
    "unlock": "Win over Ada first (all 3 of her matches)",
    "unlock_wins": 18,
    "stats": {
-    "speed": 2400,
+    "speed": 2100,
     "size": 40,
-    "reaction": 0.12,
-    "aim": 40,
+    "reaction": 0.165,
+    "aim": 50,
     "bank": 0.3,
-    "aggression": 0.7
+    "aggression": 0.7,
+    "read": 50,
+    "strike": 0.8,
+    "craft": 0.4,
+    "windup": 0.14,
+    "fake": 0.05
    },
    "layers": [
     {
@@ -1382,13 +1412,18 @@
    "unlock": "Win over Lily first (all 3 of her matches)",
    "unlock_done": 6,
    "stats": {
-    "speed": 2350,
+    "speed": 1850,
     "size": 41,
-    "reaction": 0.12,
-    "aim": 40,
+    "reaction": 0.182,
+    "aim": 56,
     "bank": 0.3,
     "aggression": 0.45,
-    "heat": 0.8
+    "heat": 0.7,
+    "read": 72,
+    "strike": 0.64,
+    "craft": 0.3,
+    "windup": 0.18,
+    "fake": 0.05
    },
    "layers": [
     {
@@ -1602,12 +1637,17 @@
    "unlock": "Win over Hana first (all 3 of her matches)",
    "unlock_done": 7,
    "stats": {
-    "speed": 2400,
+    "speed": 2050,
     "size": 40,
-    "reaction": 0.115,
-    "aim": 40,
+    "reaction": 0.165,
+    "aim": 50,
     "bank": 0.35,
-    "aggression": 0.6
+    "aggression": 0.6,
+    "read": 55,
+    "strike": 0.76,
+    "craft": 0.5,
+    "windup": 0.16,
+    "fake": 0.2
    },
    "layers": [
     {
@@ -1805,12 +1845,18 @@
    "unlock": "Win over Nova first (all 3 of her matches)",
    "unlock_done": 9,
    "stats": {
-    "speed": 2700,
+    "speed": 2350,
     "size": 40,
-    "reaction": 0.1,
-    "aim": 30,
+    "reaction": 0.132,
+    "aim": 38,
     "bank": 0.35,
-    "aggression": 0.65
+    "aggression": 0.65,
+    "read": 42,
+    "strike": 0.9,
+    "craft": 0.75,
+    "windup": 0.12,
+    "fake": 0.25,
+    "heat": 0.7
    },
    "layers": [
     {
@@ -2010,13 +2056,18 @@
    "unlock": "Win over Vesper first (all 3 of her matches)",
    "unlock_done": 8,
    "stats": {
-    "speed": 2300,
+    "speed": 1830,
     "size": 39,
-    "reaction": 0.13,
-    "aim": 45,
+    "reaction": 0.19,
+    "aim": 56,
     "bank": 0.4,
     "aggression": 0.55,
-    "heat": 0.75
+    "heat": 0.5,
+    "read": 70,
+    "strike": 0.66,
+    "craft": 0.45,
+    "windup": 0.16,
+    "fake": 0.1
    },
    "layers": [
     {
