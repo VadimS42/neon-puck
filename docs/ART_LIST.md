@@ -1,4 +1,4 @@
-# Neon Puck: art list
+# Overdrive Angels: art list
 
 Every piece of art the game looks for, with its exact path, size and a brief
 for the artist. Drop a PNG at the path and the game uses it on next launch;
@@ -193,7 +193,7 @@ Scenes (her mood goes from hostile to in love across them):
 | `art/table/paddle_player.png` | 256x256 | Your paddle, cyan. |
 | `art/bg/lounge.png` | 1920x1080 | The after-hours arcade lounge. Used behind most screens (dimmed). |
 | `art/bg/menu.png` | 1920x1080 | Title screen. Keep the left 40% calm: the menu buttons sit there. |
-| `art/ui/logo.png` | 1200x450 | "Neon Puck" logo (working title), transparent. |
+| `art/ui/logo.png` | 1200x450 | "Overdrive Angels" logo, transparent. |
 
 ## Shop icons (optional, later)
 

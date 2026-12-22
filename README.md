@@ -1,4 +1,4 @@
-# Neon Puck (working title): prototype v0.10.0
+# Overdrive Angels: prototype v0.10.1
 
 An 18+ arcade air hockey game in Godot 4.3, built the same way as Charm
 Combo: one `Main.tscn`, every screen built in code, data in JSON, art found
@@ -25,7 +25,7 @@ The back button works like Esc.
 
 ```
 godot --headless --path . --export-release "Android" build/android/unsigned.apk
-python3 tools/sign_apk.py build/android/unsigned.apk build/android/NeonPuck.apk
+python3 tools/sign_apk.py build/android/unsigned.apk build/android/OverdriveAngels.apk
 ```
 
 `tools/sign_apk.py` signs with APK Signature Scheme v2 (Android 7 and up)
@@ -38,6 +38,11 @@ instead. Keep the same key file between builds or phones refuse the update.
 Controls: the paddle follows the mouse or your finger (WASD / arrows / left
 stick also work). Click the table, press Space or A, or tap SMASH to arm a
 power smash when your Heat is full. Esc pauses.
+
+## What's new in v0.10.1: new name
+
+- **The game is now called Overdrive Angels** (it was Neon Puck). The window and tab title, app name, age check, credits, menu sign and docs all use it. The menu sign is still switched off (`SHOW_TITLE` in `scripts/screens/MenuScreen.gd`).
+- **Old saves keep working.** Two internal names stay as they were on purpose: the save folder (`config/custom_user_dir_name="NeonPuck"` in `project.godot`) and the Android package (`com.neonpuck.prototype`). Changing either would make players start over.
 
 ## What's new in v0.10.0: smarter girls, livelier table
 
@@ -325,7 +330,7 @@ screen, from `data/credits.txt`):
 | Path | What | Licence |
 | --- | --- | --- |
 | `art/ui/icons/` white icons (trophy, shoppingBasket, gear, question, information, star, home, exit, right, return, fastForward) | Game Icons by Kenney | CC0 (`LICENSE_kenney.txt`) |
-| `art/ui/icons/` coin, heart_full, heart_empty and the power-up icons | Drawn for Neon Puck by `tools/make_icons.py` (flat neon, no licence to track) | Ours |
+| `art/ui/icons/` coin, heart_full, heart_empty and the power-up icons | Drawn for Overdrive Angels by `tools/make_icons.py` (flat neon, no licence to track) | Ours |
 | `audio/music/lounge.ogg`, `scene.ogg` | Sascha Ende, "Sexy Scene Instrumentals Vol. 4" and "Sexy Scene Vol. 3" | CC BY 4.0, credit required |
 | `audio/music/match.ogg` | Alex McCulloch, "Binary Underwater Village" | CC0 |
 

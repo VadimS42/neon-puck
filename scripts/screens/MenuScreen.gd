@@ -8,7 +8,7 @@
 class_name MenuScreen
 extends Control
 
-## The title block (sunset, NEON/PUCK sign, tagline) is off for now: the
+## The title block (sunset, OVERDRIVE/ANGELS sign, tagline) is off for now: the
 ## look is being reworked. Set true to bring it back as it was.
 const SHOW_TITLE := false
 
@@ -91,9 +91,9 @@ func _ready() -> void:
 		lt.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 		top.add_child(lt)
 	else:
-		# NEON: a pink tube in Monoton. PUCK: slanted 80s chrome over a
+		# OVERDRIVE: a pink tube in Monoton. ANGELS: slanted 80s chrome over a
 		# pink neon rim.
-		var l := UI.heading("NEON", 104, UI.PINK.lightened(0.35), "Monoton-Regular")
+		var l := UI.heading("OVERDRIVE", 76, UI.PINK.lightened(0.35), "Monoton-Regular")
 		l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 		l.add_theme_color_override("font_shadow_color", Color(UI.PINK, 0.85))
 		l.add_theme_constant_override("shadow_outline_size", 16)
@@ -106,7 +106,7 @@ func _ready() -> void:
 		chrome.custom_minimum_size = Vector2(600, 128)
 		top.add_child(chrome)
 		for front in [false, true]:
-			var c := UI.heading("PUCK", 128, UI.INK, "Rajdhani-Bold")
+			var c := UI.heading("ANGELS", 128, UI.INK, "Rajdhani-Bold")
 			c.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 			c.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 			c.position = Vector2(-22, 0)

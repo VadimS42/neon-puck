@@ -1,4 +1,4 @@
-# Free assets used in Neon Puck
+# Free assets used in Overdrive Angels
 
 Every asset below allows commercial use. Keep the licence files next to the
 assets, and keep the credits in `data/credits.txt` (shown on the Credits screen).

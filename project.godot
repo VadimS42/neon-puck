@@ -6,13 +6,14 @@ config_version=5
 
 config/quit_on_go_back=false
 
-config/name="Neon Puck"
+config/name="Overdrive Angels"
 config/description="An 18+ arcade air hockey game. Beat the regulars of an after-hours lounge one-on-one: every power smash that scores takes a layer, and every layer she loses makes her weaker."
-config/version="0.10.0"
+config/version="0.10.1"
 run/main_scene="res://scenes/Main.tscn"
 config/icon="res://icon.png"
 config/features=PackedStringArray("4.3", "GL Compatibility")
 config/use_custom_user_dir=true
+; Old name kept on purpose: renaming this folder would lose existing saves.
 config/custom_user_dir_name="NeonPuck"
 boot_splash/bg_color=Color(0.06, 0.04, 0.1, 1)
 boot_splash/show_image=false

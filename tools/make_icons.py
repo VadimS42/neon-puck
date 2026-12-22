@@ -1,4 +1,4 @@
-"""Draws Neon Puck's flat neon UI icons (tips coin, hearts, power-ups) into
+"""Draws Overdrive Angels' flat neon UI icons (tips coin, hearts, power-ups) into
 art/ui/icons/. Original shapes drawn here, so no licence to track.
    python3 tools/make_icons.py
 Replace any PNG with commissioned art of the same name whenever you like."""
