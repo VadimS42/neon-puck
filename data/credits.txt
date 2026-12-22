@@ -1,17 +1,17 @@
-NEON PUCK (working title)
+OVERDRIVE ANGELS
 
 Game design, writing, programming: (your name / studio)
 Character and scene art: (artists, once commissioned)
 
 MUSIC
-Synthwave soundtrack (default): "Afterglow Drive" (menus) and "Overdrive Hearts" (matches), composed and synthesized for Neon Puck (tools/make_synthwave.py)
+Synthwave soundtrack (default): "Afterglow Drive" (menus) and "Overdrive Hearts" (matches), composed and synthesized for Overdrive Angels (tools/make_synthwave.py)
 Classic lounge theme: "Sexy Scene Instrumentals Vol. 4" by Sascha Ende (ende.app), licensed under CC BY 4.0
 Scene theme: "Sexy Scene Vol. 3 [With Ultra Sexy Voice]" by Sascha Ende (ende.app), licensed under CC BY 4.0
 Classic match theme: "Binary Underwater Village" by Alex McCulloch (Pro Sensory), CC0
 CC BY 4.0: https://creativecommons.org/licenses/by/4.0/
 
 ICONS
-Tips, hearts and power-up icons: drawn for Neon Puck (tools/make_icons.py)
+Tips, hearts and power-up icons: drawn for Overdrive Angels (tools/make_icons.py)
 Menu icons: Game Icons by Kenney (www.kenney.nl), CC0
 
 ENGINE
@@ -24,4 +24,4 @@ Power icons: Tabler Icons by Pawel Kuna (MIT), tabler.io
 Sound effects: Kenney (kenney.nl), CC0: Impact Sounds, Interface Sounds, Digital Audio, Sci-Fi Sounds
 Fonts: Monoton by Vernon Adams, and Rajdhani by Indian Type Foundry, both SIL Open Font License 1.1 (Google Fonts)
 
-Synthwave scenery (sunset, palms, mountains, chrome logo, back-wall mural): drawn in code for Neon Puck (scripts/Retro.gd, tools/make_sunset_mural.py)
+Synthwave scenery (sunset, palms, mountains, chrome logo, back-wall mural): drawn in code for Overdrive Angels (scripts/Retro.gd, tools/make_sunset_mural.py)

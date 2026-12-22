@@ -1,4 +1,4 @@
-"""Compose and render Neon Puck's original synthwave tracks.
+"""Compose and render Overdrive Angels' original synthwave tracks.
 
 Everything here is written for the game: the chords, bass lines, arps and
 melodies below, and the synth voices that play them (numpy + scipy, no

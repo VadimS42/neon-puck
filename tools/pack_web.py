@@ -22,7 +22,7 @@ if(!m)return f(u,o);
 return f(s.replace('index.'+m[1],'index.'+m[1]+'.gz.txt'),o).then(r=>{if(!r.ok)return r;return r.text().then(t=>unpack(t).arrayBuffer()).then(buf=>new Response(buf,{status:200,headers:{'Content-Type':m[1]==='wasm'?'application/wasm':'application/octet-stream','Content-Length':String(buf.byteLength)}}));});};})();
 		</script>
 		"""
-SEARCH = ('<meta name="claude:search" content="Neon Puck, an adults-only (18+) arcade air hockey game '
+SEARCH = ('<meta name="claude:search" content="Overdrive Angels, an adults-only (18+) arcade air hockey game '
           'with a synthwave neon look. Play one-on-one matches with mouse, keyboard or touch, use power '
           'shots, and climb a story ladder of rivals.">')
 

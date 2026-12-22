@@ -19,7 +19,7 @@ extra = len(cups) + (1 if fin else 0)
 
 o = []
 w = o.append
-w("# Neon Puck: art list\n")
+w("# Overdrive Angels: art list\n")
 w("Every piece of art the game looks for, with its exact path, size and a brief")
 w("for the artist. Drop a PNG at the path and the game uses it on next launch;")
 w("nothing else needs to change (see `scripts/ArtAssets.gd`). Anything missing")
@@ -81,7 +81,7 @@ w("| `art/table/puck.png` | 128x128 | Light grey or white: the game tints it gol
 w("| `art/table/paddle_player.png` | 256x256 | Your paddle, cyan. |")
 w("| `art/bg/lounge.png` | 1920x1080 | The after-hours arcade lounge. Used behind most screens (dimmed). |")
 w("| `art/bg/menu.png` | 1920x1080 | Title screen. Keep the left 40% calm: the menu buttons sit there. |")
-w("| `art/ui/logo.png` | 1200x450 | \"Neon Puck\" logo (working title), transparent. |\n")
+w("| `art/ui/logo.png` | 1200x450 | \"Overdrive Angels\" logo, transparent. |\n")
 w("## Shop icons (optional, later)\n")
 w("The Pro Shop and loadout screens use text only for now. If you want icons,")
 w("these are the items (256x256 each, transparent): gear %s; power-ups %s. Tell" % (

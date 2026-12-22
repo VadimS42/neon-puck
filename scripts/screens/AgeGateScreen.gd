@@ -21,7 +21,7 @@ func _ready() -> void:
 	v.add_theme_constant_override("separation", 18)
 	p.add_child(v)
 	v.add_child(UI.label("Adults only", 40, UI.PINK, HORIZONTAL_ALIGNMENT_CENTER))
-	v.add_child(UI.wrap_label("Neon Puck contains nudity and sexual content between adult characters (all 21+). Please confirm you are 18 or older and that this content is legal where you live.", 20, UI.INK))
+	v.add_child(UI.wrap_label("Overdrive Angels contains nudity and sexual content between adult characters (all 21+). Please confirm you are 18 or older and that this content is legal where you live.", 20, UI.INK))
 	var row := HBoxContainer.new()
 	row.alignment = BoxContainer.ALIGNMENT_CENTER
 	row.add_theme_constant_override("separation", 20)

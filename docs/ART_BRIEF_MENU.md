@@ -1,8 +1,8 @@
-# Neon Puck: art brief for menu icons and tutorial pictures
+# Overdrive Angels: art brief for menu icons and tutorial pictures
 
 ## The look
 
-Neon Puck is an after-hours air hockey game in a neon arcade called the Afterglow. Everything glows against near-black purple.
+Overdrive Angels is an after-hours air hockey game in a neon arcade called the Afterglow. Everything glows against near-black purple.
 
 - **Palette:**
   - Background #0E0A18 and #1A1230

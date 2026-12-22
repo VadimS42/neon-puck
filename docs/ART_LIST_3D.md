@@ -1,4 +1,4 @@
-# Neon Puck: 3D table art list
+# Overdrive Angels: 3D table art list
 
 The match is now a 3D scene: a lounge floor, back and side walls with a neon
 sign, the air hockey table, two paddles and the puck. Players can switch any
