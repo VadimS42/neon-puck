@@ -12,7 +12,13 @@ var portrait: HeroinePortrait
 var name_lbl: Label
 var text_lbl: Label
 var _finished := false
+var _spoken := false
 var skip_btn: Button
+var box: PanelContainer
+
+## The dialogue box: its bottom edge stays put and long lines grow it upwards.
+const BOX_BOTTOM := 760.0
+const BOX_H := 200.0
 
 
 func _init(m, id: String, ls: Array, on_done: Callable) -> void:
@@ -29,9 +35,10 @@ func _ready() -> void:
 	portrait.position = Vector2(390, 30)
 	portrait.size = Vector2(500, 560)
 	add_child(portrait)
-	var box := UI.panel(Color(UI.PANEL, 0.95), 18, UI.hcolor(heroine_id) if heroine_id != "" else UI.PINK)
-	box.position = Vector2(80, 560)
-	box.size = Vector2(1120, 200)
+	box = UI.panel(Color(UI.PANEL, 0.95), 18, UI.hcolor(heroine_id) if heroine_id != "" else UI.PINK)
+	box.position = Vector2(80, BOX_BOTTOM - BOX_H)
+	box.size = Vector2(1120, BOX_H)
+	box.resized.connect(func(): box.position.y = BOX_BOTTOM - box.size.y)
 	box.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(box)
 	var v := VBoxContainer.new()
@@ -66,16 +73,21 @@ func _next() -> void:
 	elif who == "you":
 		name_lbl.text = "You"
 		name_lbl.add_theme_color_override("font_color", UI.CYAN)
+		# Whoever spoke last is still there, dimmed, also right after narration.
+		portrait.visible = _spoken
 		portrait.modulate = Color(0.6, 0.6, 0.65)
 	else:
 		name_lbl.text = UI.first_name(who)
 		name_lbl.add_theme_color_override("font_color", UI.hcolor(who))
+		_spoken = true
 		portrait.visible = true
 		portrait.modulate = Color.WHITE
 		if portrait.heroine_id != who:
 			portrait.heroine_id = who
 		portrait.set_expression(String(L.get("e", "neutral")))
 	text_lbl.text = UI.clean(String(L.get("text", "")))
+	# Containers never shrink by themselves: go back to the normal height.
+	box.set_deferred("size", Vector2(1120, BOX_H))
 
 
 func _finish() -> void:
