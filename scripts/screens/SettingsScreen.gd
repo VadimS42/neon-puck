@@ -2,6 +2,9 @@
 class_name SettingsScreen
 extends Control
 
+## Slide steering: paddle travel per finger travel.
+const SLIDE_SPEEDS := {1.0: "Slow", 1.5: "Normal", 2.0: "Fast", 2.75: "Very fast"}
+
 var main
 var back: Callable
 var diff_btns := {}
@@ -38,8 +41,23 @@ func _ready() -> void:
 	v.add_child(UI.wrap_label("Story: she's slower and your Heat fills faster. Hard: she's quicker and reads the puck sooner.", 16, UI.INK_SOFT))
 	unlock_btn = UI.button("", _toggle_unlock, 20, UI.CYAN)
 	v.add_child(unlock_btn)
+	var trow := HBoxContainer.new()
+	trow.add_theme_constant_override("separation", 10)
+	v.add_child(trow)
 	var joy_btn := UI.button(_joy_text(), func(): pass, 20, UI.CYAN)
+	var tc_btn := UI.button(GameState.touch_control_text(), func(): pass, 20, UI.GOLD)
+	tc_btn.pressed.connect(func():
+		GameState.toggle_touch_control()
+		tc_btn.text = GameState.touch_control_text()
+		joy_btn.text = _joy_text())
+	trow.add_child(tc_btn)
 	joy_btn.pressed.connect(func():
+		if GameState.touch_control == "slide":
+			var s := SLIDE_SPEEDS.keys()
+			GameState.slide_speed = s[(_slide_index() + 1) % s.size()]
+			GameState.save()
+			joy_btn.text = _joy_text()
+			return
 		var steps := [0.3, 0.45, 0.65, 0.9]
 		var i := 0
 		for k in steps.size():
@@ -48,7 +66,9 @@ func _ready() -> void:
 		GameState.joy_speed = steps[(i + 1) % steps.size()]
 		GameState.save()
 		joy_btn.text = _joy_text())
-	v.add_child(joy_btn)
+	trow.add_child(joy_btn)
+	for b: Button in [tc_btn, joy_btn]:
+		b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	var tp_btn := UI.button("", func(): pass, 20, UI.GOLD)
 	tp_btn.text = "Test: unlimited power %s" % ("ON" if GameState.test_power else "off")
 	tp_btn.pressed.connect(func():
@@ -129,13 +149,23 @@ func _refresh() -> void:
 	unlock_btn.text = "Test mode ON: any girl, any match, every power" if GameState.unlock_all else "Test mode: off (click to unlock every girl, match and power)"
 
 
+func _slide_index() -> int:
+	var s := SLIDE_SPEEDS.keys()
+	for i in s.size():
+		if absf(float(s[i]) - GameState.slide_speed) < 0.01:
+			return i
+	return 1
+
+
 func _joy_text() -> String:
+	if GameState.touch_control == "slide":
+		return "Slide speed: %s" % SLIDE_SPEEDS.values()[_slide_index()]
 	var names := {0.3: "Slow", 0.45: "Normal", 0.65: "Fast", 0.9: "Very fast"}
 	var n := "Normal"
 	for k in names:
 		if absf(float(k) - GameState.joy_speed) < 0.01:
 			n = names[k]
-	return "Touch joystick speed: %s (tap to change)" % n
+	return "Joystick speed: %s" % n
 
 
 func _unhandled_input(e: InputEvent) -> void:
