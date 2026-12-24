@@ -1,4 +1,4 @@
-# Overdrive Angels: prototype v0.10.2
+# Overdrive Angels: prototype v0.11.0
 
 An 18+ arcade air hockey game in Godot 4.3, built the same way as Charm
 Combo: one `Main.tscn`, every screen built in code, data in JSON, art found
@@ -38,6 +38,14 @@ instead. Keep the same key file between builds or phones refuse the update.
 Controls: the paddle follows the mouse (WASD / arrows / left
 stick also work). Click the table, press Space or A, or tap SMASH to arm a
 power smash when your Heat is full. Esc pauses.
+
+## What's new in v0.11.0: the girls' art
+
+- **Drawn art for everyone except Ada** on the roster, loadout, dialogue, match and result screens. Mila's picture is a new cut-out without the yellow outline. Ada keeps her placeholder.
+- **Two faces each** (Mila has one): a calm or cross one and a smile. Expressions that aren't drawn yet use the closest one (`EXPRESSION_STANDINS` in `scripts/ArtAssets.gd`). In a match she smiles for a moment when she scores.
+- **Same outfit at every strip stage**, as with Mila so far, until `stage_0..3.png` exist.
+- **One picture per expression.** Cards and match portraits are framed from the dialogue art, so `card.png` is optional.
+- **`tools/cut_girls.py`** cuts out the artist's files. `CAST` at the top says which drawing is which girl.
 
 ## What's new in v0.10.2: slide to steer
 
