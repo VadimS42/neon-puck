@@ -170,6 +170,30 @@ func screen_to_sim(local: Vector2, fallback: Vector2) -> Vector2:
 	return world_to_sim(o + n * k)
 
 
+## Slides a table point by a finger movement in pixels, so that it moves the
+## same way on screen in every view. `limits` keeps it on its half, so when
+## the finger turns back the point turns back at once.
+func slide_sim(from: Vector2, pixels: Vector2, limits: Rect2) -> Vector2:
+	if cam == null:
+		return from
+	var p := from.clamp(limits.position, limits.end)
+	# Perspective changes the scale along the table: go in short steps.
+	var steps := clampi(ceili(pixels.length() / 16.0), 1, 32)
+	for i in steps:
+		var at := _rest_to_screen(p)
+		p = screen_to_sim(at + pixels / steps, p).clamp(limits.position, limits.end)
+	return p
+
+
+## The reverse of screen_to_sim: a table point in this control's pixels, from
+## the resting camera.
+func _rest_to_screen(p: Vector2) -> Vector2:
+	var v := _cam_base.affine_inverse() * sim_to_world(p)
+	var hh := tan(deg_to_rad(_fov_base) * 0.5)
+	var ndc := Vector2(v.x / (hh * size.x / maxf(size.y, 1.0)), v.y / hh) / -v.z
+	return Vector2((ndc.x + 1.0) * size.x, (1.0 - ndc.y) * size.y) * 0.5
+
+
 ## Where a table point shows on screen, in the parent's coordinates.
 func sim_to_screen(p: Vector2) -> Vector2:
 	if cam == null:

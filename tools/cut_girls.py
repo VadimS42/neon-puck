@@ -34,6 +34,7 @@ TWIN_STEP = 390
 # Background-colour areas closed in by the figure (between arm and body, under
 # a hair loop) that must also go: (x, y) points in the source picture.
 HOLES = {
+    "orangedress": [(738, 493), (498, 1284), (1238, 1129)],
     "ginger": [(476, 766), (1065, 782), (1065, 895), (431, 936), (492, 940), (470, 1029), (484, 1558),
                (1147, 1637), (797, 2136)],
     "redhead": [(1097, 923), (570, 963), (488, 1183), (1150, 1698)],
