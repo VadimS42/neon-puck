@@ -18,6 +18,7 @@ var _tex_rect: TextureRect
 var _t := 0.0
 var _react := ""
 var _react_t := 0.0
+var _face_t := 0.0
 
 
 func _init(id: String = "", st: int = 0, m: String = "stage") -> void:
@@ -35,6 +36,7 @@ func _ready() -> void:
 	_tex_rect.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 	_tex_rect.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(_tex_rect)
+	resized.connect(refresh)
 	refresh()
 
 
@@ -54,19 +56,38 @@ func refresh() -> void:
 	var tex: Texture2D
 	if mode == "vn":
 		tex = ArtAssets.vn(heroine_id, expression)
-	elif mode == "card":
-		tex = ArtAssets.card(heroine_id)
-		_tex_rect.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
 	else:
-		tex = ArtAssets.stage(heroine_id, stage)
+		tex = ArtAssets.card(heroine_id) if mode == "card" else ArtAssets.stage(heroine_id, stage)
+		if tex == null:
+			# No card or match art of her yet: use her dialogue art, framed.
+			tex = _framed(ArtAssets.vn(heroine_id, expression))
+		elif mode == "card":
+			_tex_rect.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
 	_tex_rect.texture = tex
 	queue_redraw()
+
+
+## The top of a full-height picture, cut to this frame's shape, so she fills
+## the frame head first.
+func _framed(tex: Texture2D) -> Texture2D:
+	if tex == null or size.x < 1.0 or size.y < 1.0:
+		return tex
+	var a := AtlasTexture.new()
+	a.atlas = tex
+	var full := tex.get_size()
+	# Wide pictures (the twins) lose a little at both sides instead.
+	var w := minf(full.x, full.y * size.x / size.y)
+	a.region = Rect2((full.x - w) * 0.5, 0, w, w * size.y / size.x)
+	return a
 
 
 ## "cheer" (she scored) or "sulk" (you did).
 func react(kind: String) -> void:
 	_react = kind
 	_react_t = 0.7
+	# Her face follows where the art has a second expression.
+	_face_t = 2.5
+	set_expression("teasing" if kind == "cheer" else "surprised")
 
 
 ## Moves the whole picture: a slow breath, a bounce when she scores, a
@@ -91,6 +112,10 @@ func _animate(delta: float) -> void:
 func _process(delta: float) -> void:
 	if mode == "stage" and _tex_rect != null and _tex_rect.texture != null:
 		_animate(delta)
+		if _face_t > 0.0:
+			_face_t -= delta
+			if _face_t <= 0.0:
+				set_expression("neutral")
 	if flash > 0.0:
 		flash = maxf(0.0, flash - delta)
 		queue_redraw()

@@ -8,6 +8,11 @@ class_name ArtAssets
 extends RefCounted
 
 const EXPRESSIONS := ["neutral", "happy", "shy", "surprised", "teasing", "sad", "angry"]
+## Which drawn expression stands in for one that isn't drawn yet, before neutral.
+const EXPRESSION_STANDINS := {
+	"happy": ["teasing", "shy"], "teasing": ["happy"], "shy": ["happy"],
+	"surprised": ["shy"], "sad": ["shy"], "angry": [],
+}
 
 
 static func _try(path: String) -> Texture2D:
@@ -49,29 +54,22 @@ static func stage(id: String, n: int) -> Texture2D:
 		var t := _try("res://art/heroines/%s/stage_%d.png" % [id, i])
 		if t:
 			return t
-	# No match art yet: show her card or dialogue art rather than a placeholder.
-	var c := _try("res://art/heroines/%s/card.png" % id)
-	if c:
-		return c
-	return _try("res://art/heroines/%s/vn_neutral.png" % id)
+	return null
 
 
-## Dialogue sprite. res://art/heroines/<id>/vn_<expression>.png, then
-## vn_neutral.png, then her stage_0 portrait.
+## Dialogue sprite. res://art/heroines/<id>/vn_<expression>.png, then the
+## closest expression she has, then vn_neutral.png, then her stage_0 portrait.
 static func vn(id: String, expression: String) -> Texture2D:
-	var t := _try("res://art/heroines/%s/vn_%s.png" % [id, expression])
-	if t:
-		return t
-	t = _try("res://art/heroines/%s/vn_neutral.png" % id)
-	if t:
-		return t
+	for e in [expression] + EXPRESSION_STANDINS.get(expression, []) + ["neutral"]:
+		var t := _try("res://art/heroines/%s/vn_%s.png" % [id, e])
+		if t:
+			return t
 	return stage(id, 0)
 
 
-## Roster card / gallery thumbnail. res://art/heroines/<id>/card.png
+## Roster card / gallery thumbnail. res://art/heroines/<id>/card.png, or null.
 static func card(id: String) -> Texture2D:
-	var t := _try("res://art/heroines/%s/card.png" % id)
-	return t if t else stage(id, 0)
+	return _try("res://art/heroines/%s/card.png" % id)
 
 
 ## Reward scene CG. res://art/scenes/<scene_id>.png
