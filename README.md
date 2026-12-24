@@ -1,4 +1,4 @@
-# Overdrive Angels: prototype v0.11.0
+# Overdrive Angels: prototype v0.12.0
 
 An 18+ arcade air hockey game in Godot 4.3, built the same way as Charm
 Combo: one `Main.tscn`, every screen built in code, data in JSON, art found
@@ -38,7 +38,7 @@ Controls: the paddle follows the mouse (WASD / arrows / left
 stick also work). Click the table, press Space or A, or tap SMASH to arm a
 power smash when your Heat is full. Esc pauses.
 
-## What's new in v0.11.0: new story
+## What's new in v0.12.0: new story
 
 - **The whole story is rewritten as dark, edgy comedy**, with 1,070+ lines of dialogue (it was 237) and 320 in-match taunts. It opens with Celeste shoulder-bumping you, and the board now runs in story order: Mila is number ten, Celeste is number one.
 - **Running stories** that carry across matches: Mila's pitbull Kevin and Vesper's cat Closure, Brooke's powder, the twins' podcast, Roxie's month sober, Ada's Nitro, Lily's therapist, Hana's notebook, Nova's test subject Martin, and Celeste's shoulder.
@@ -46,6 +46,14 @@ power smash when your Heat is full. Esc pauses.
 - Existing saves see the new opening once. Matches you already won don't replay their dialogue; reset progress in Settings to read everything from the start.
 - All-ages mode stars out the swearing. The jokes themselves are still adult.
 - All dialogue is in `data/heroines.json`. Scene ids and art paths are unchanged; their titles and briefs follow the new story.
+
+## What's new in v0.11.0: the girls' art
+
+- **Drawn art for everyone except Ada** on the roster, loadout, dialogue, match and result screens. Mila's picture is a new cut-out without the yellow outline. Ada keeps her placeholder.
+- **Two faces each** (Mila has one): a calm or cross one and a smile. Expressions that aren't drawn yet use the closest one (`EXPRESSION_STANDINS` in `scripts/ArtAssets.gd`). In a match she smiles for a moment when she scores.
+- **Same outfit at every strip stage**, as with Mila so far, until `stage_0..3.png` exist.
+- **One picture per expression.** Cards and match portraits are framed from the dialogue art, so `card.png` is optional.
+- **`tools/cut_girls.py`** cuts out the artist's files. `CAST` at the top says which drawing is which girl.
 
 ## What's new in v0.10.2: slide to steer
 

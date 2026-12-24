@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bbm1b87816yyb"
-path="res://.godot/imported/card.png-32e2affaa4cc6304c0092df3f2b60f5e.ctex"
+uid="uid://c66xtmwu13ysv"
+path="res://.godot/imported/vn_neutral.png-d15510870cfa77844b0d73f008b037ab.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://art/heroines/mila/card.png"
-dest_files=["res://.godot/imported/card.png-32e2affaa4cc6304c0092df3f2b60f5e.ctex"]
+source_file="res://art/heroines/lily/vn_neutral.png"
+dest_files=["res://.godot/imported/vn_neutral.png-d15510870cfa77844b0d73f008b037ab.ctex"]
 
 [params]
 
