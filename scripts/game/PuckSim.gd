@@ -518,6 +518,11 @@ func step(dt: float) -> void:
 		slow_time = 0.0
 
 
+## Where this paddle's centre can go.
+func reach(p: Paddle) -> Rect2:
+	return _bounds(p)
+
+
 func _bounds(p: Paddle) -> Rect2:
 	var r := p.radius
 	if p.side == 0:

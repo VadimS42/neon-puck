@@ -70,6 +70,8 @@ var _touch := DisplayServer.is_touchscreen_available()
 var joy: Joystick
 var power_pad: Button
 var _joy_idx := -1
+## Slide steering: where the steering finger was last.
+var _slide_last := Vector2.ZERO
 var _h: Dictionary
 
 
@@ -365,7 +367,8 @@ func _build_bottom() -> void:
 
 ## Touch screens: a floating joystick that appears wherever your thumb
 ## lands (anywhere but the buttons) and vanishes when you lift it, plus a
-## big round power button over the right side at thumb height.
+## big round power button over the right side at thumb height. With slide
+## steering the joystick stays hidden and the finger moves the paddle itself.
 func _build_touch_controls() -> void:
 	joy = Joystick.new()
 	joy.position = Vector2.ZERO
@@ -444,7 +447,9 @@ func _restart() -> void:
 func _build_pause() -> void:
 	pause_layer = ColorRect.new()
 	(pause_layer as ColorRect).color = Color(0, 0, 0, 0.6)
-	UI.fill(pause_layer)
+	# This screen has no size of its own: cover the window, or the menu ends up
+	# in the top-left corner.
+	pause_layer.size = get_viewport_rect().size
 	pause_layer.visible = false
 	add_child(pause_layer)
 	var c := CenterContainer.new()
@@ -459,6 +464,16 @@ func _build_pause() -> void:
 	v.add_child(UI.label("Paused", 34, UI.PINK, HORIZONTAL_ALIGNMENT_CENTER))
 	v.add_child(UI.button("Resume", _toggle_pause))
 	v.add_child(UI.button("Restart match", _restart, 22, UI.CYAN))
+	if _touch or OS.has_feature("mobile"):
+		var tc := UI.button(GameState.touch_control_text(), func(): pass, 22, UI.GOLD)
+		tc.pressed.connect(func():
+			GameState.toggle_touch_control()
+			tc.text = GameState.touch_control_text()
+			if rules.touch_ease:
+				# She only slows down for the joystick, which sets this again.
+				rules.touch_ease = false
+				rules.apply_her(rules.layers_lost))
+		v.add_child(tc)
 	v.add_child(UI.button("Forfeit to roster", func(): main.forfeit(ctx), 22, UI.LINE))
 
 
@@ -467,6 +482,10 @@ func _toggle_pause() -> void:
 		return
 	paused = not paused
 	pause_layer.visible = paused
+	# Let go: a finger lifted while paused is never reported.
+	_joy_idx = -1
+	if joy != null:
+		joy.release()
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 	if paused:
 		(pause_layer.get_child(0).get_child(0).get_child(0).get_child(1) as Button).grab_focus()
@@ -559,15 +578,18 @@ func _input(e: InputEvent) -> void:
 
 
 
-## Joystick touches: a finger that lands on the joystick stays its own until
-## it lifts. Returns true when the event belonged to the joystick.
+## Steering touches (joystick or slide): the finger that starts steering keeps
+## it until it lifts. Returns true when the event belonged to steering.
 func _joy_input(e: InputEvent) -> bool:
 	if e is InputEventScreenTouch:
 		if e.pressed and _joy_blocked(e.position):
 			return false
 		if e.pressed and _joy_idx < 0:
 			_joy_idx = e.index
-			joy.press(e.position)
+			if GameState.touch_control == "slide":
+				_slide_start(e.position)
+			else:
+				joy.press(e.position)
 			return true
 		if not e.pressed and e.index == _joy_idx:
 			_joy_idx = -1
@@ -577,12 +599,37 @@ func _joy_input(e: InputEvent) -> bool:
 		return true
 	elif e is InputEventScreenDrag:
 		if e.index == _joy_idx:
-			joy.set_finger(e.position)
+			if GameState.touch_control == "slide":
+				_slide_to(e.position)
+			else:
+				joy.set_finger(e.position)
 		return e.index == _joy_idx or not _joy_blocked(e.position)
 	elif e is InputEventMouseButton or e is InputEventMouseMotion:
 		# The mouse copies of touches: let the buttons have theirs.
 		return not _joy_blocked(e.position)
 	return false
+
+
+## Slide steering: touching down moves nothing, the paddle waits for the finger
+## to move, so you can lift it and start again anywhere.
+func _slide_start(pos: Vector2) -> void:
+	use_keys = false
+	_slide_last = pos
+	var me: PuckSim.Paddle = rules.sim.paddle(0)
+	me.target = me.pos
+
+
+func _slide_to(pos: Vector2) -> void:
+	var move := (pos - _slide_last) * GameState.slide_speed
+	_slide_last = pos
+	use_keys = false
+	var sim := rules.sim
+	if sim.steer_side == 0 and sim.steer_left > 0.0:
+		# Remote Control: the finger moves the point the puck flies to.
+		sim.steer_target = table.slide_sim(sim.steer_target, move, Rect2(0, 0, PuckSim.W + 30.0, PuckSim.H))
+		return
+	var me: PuckSim.Paddle = sim.paddle(0)
+	me.target = table.slide_sim(me.target, move, sim.reach(me))
 
 
 ## Points the joystick leaves alone: the POWER button and the top bar.
@@ -649,6 +696,8 @@ func _physics_process(delta: float) -> void:
 		var sim := rules.sim
 		if kv != Vector2.ZERO:
 			sim.steer_target = sim.puck_pos + kv.normalized() * 320.0 * maxf(kv.length(), 0.4)
+		elif joy != null and GameState.touch_control == "slide" and not use_keys:
+			me0.target = me0.pos  # _slide_to moves the puck's point instead
 		elif not use_keys and not _touch:
 			sim.steer_target = me0.target
 		else:

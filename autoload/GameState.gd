@@ -40,6 +40,11 @@ var difficulty := "normal"
 var unlock_all := false
 ## Touch joystick top speed, as a fraction of your paddle's full speed.
 var joy_speed := 0.45
+## Touch steering: "joystick" (floating stick under the thumb) or "slide"
+## (the paddle copies your finger's movement, wherever the finger is).
+var touch_control := "joystick"
+## Slide steering: paddle travel on screen per unit of finger travel.
+var slide_speed := 1.5
 ## Losses in a row per match ("mila:0"), this session only (see apply_opponent).
 var losses := {}
 ## Test toggle: your power meter never runs out.
@@ -261,6 +266,8 @@ func save() -> void:
 		"difficulty": difficulty,
 		"unlock_all": unlock_all,
 		"joy_speed": joy_speed,
+		"touch_control": touch_control,
+		"slide_speed": slide_speed,
 		"test_power": test_power,
 		"soundtrack": soundtrack,
 		"graphics": graphics,
@@ -301,6 +308,8 @@ func load_save() -> void:
 	difficulty = String(d.get("difficulty", "normal"))
 	unlock_all = bool(d.get("unlock_all", false))
 	joy_speed = float(d.get("joy_speed", 0.45))
+	touch_control = "slide" if String(d.get("touch_control", "")) == "slide" else "joystick"
+	slide_speed = float(d.get("slide_speed", 1.5))
 	test_power = bool(d.get("test_power", false))
 	soundtrack = String(d.get("soundtrack", "synthwave"))
 	graphics = String(d.get("graphics", ""))
@@ -646,6 +655,15 @@ func unlocks_between(a: int, b: int) -> Array:
 ## A phone or tablet: a touch screen on a mobile OS (web or native).
 static func is_phone() -> bool:
 	return OS.has_feature("web_android") or OS.has_feature("web_ios") or OS.has_feature("mobile")
+
+
+func toggle_touch_control() -> void:
+	touch_control = "joystick" if touch_control == "slide" else "slide"
+	save()
+
+
+func touch_control_text() -> String:
+	return "Touch control: %s" % ("Slide finger" if touch_control == "slide" else "Joystick")
 
 
 func low_graphics() -> bool:

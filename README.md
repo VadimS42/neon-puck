@@ -18,8 +18,8 @@ Open this folder in Godot 4.3 and press F5. Window is 1280x800 and scales.
 ## Android APK
 
 `export_presets.cfg` has an Android preset (landscape, arm64 + armv7,
-package `com.neonpuck.prototype`). On a phone the paddle follows your
-finger; tap SMASH, or put a second finger on the table, to arm the smash.
+package `com.neonpuck.prototype`). On a phone you steer with a
+floating joystick or by sliding a finger; tap POWER to use your power.
 The back button works like Esc.
 
 ```
@@ -34,7 +34,7 @@ an SDK path in Editor Settings; any folder with `platform-tools/adb` and
 unsigned. With the real SDK installed you can set `package/signed=true`
 instead. Keep the same key file between builds or phones refuse the update.
 
-Controls: the paddle follows the mouse or your finger (WASD / arrows / left
+Controls: the paddle follows the mouse (WASD / arrows / left
 stick also work). Click the table, press Space or A, or tap SMASH to arm a
 power smash when your Heat is full. Esc pauses.
 
@@ -46,6 +46,13 @@ power smash when your Heat is full. Esc pauses.
 - Existing saves see the new opening once. Matches you already won don't replay their dialogue; reset progress in Settings to read everything from the start.
 - All-ages mode stars out the swearing. The jokes themselves are still adult.
 - All dialogue is in `data/heroines.json`. Scene ids and art paths are unchanged; their titles and briefs follow the new story.
+
+## What's new in v0.10.2: slide to steer
+
+- **Two touch controls.** Settings and the pause menu have **Touch control: Joystick / Slide finger**. Joystick is the floating stick from before, and stays the default. With Slide finger, the paddle copies your finger's movement from anywhere on the screen, so your thumb never has to cover it; lift and put it down somewhere else and the paddle doesn't jump.
+- **Slide speed** (Slow to Very fast) sits next to it in Settings. The paddle moves at full mouse speed with this control, so the girls don't slow down for you the way they do for the joystick.
+- **Fixed:** lifting your thumb while the game was paused made the first touch after it do nothing.
+- **Fixed:** the pause menu sat in the top-left corner; it is centred over a dimmed table again.
 
 ## What's new in v0.10.1: new name
 
@@ -299,6 +306,7 @@ power smash when your Heat is full. Esc pauses.
 | `docs/ART_LIST_3D.md` | Textures and models for the 3D table, with sizes and the look |
 | `docs/ART_LIST.md` | Everything to commission, with paths, sizes and briefs (regenerate with `python3 tools/gen_art_list.py`) |
 | `tools/sim_test.gd` | Headless balance check (bot vs every heroine at every difficulty) |
+| `tools/touch_test.gd` | Headless check of the joystick and slide touch controls |
 | `tools/playthrough_test.gd` | Headless playthrough: a bot plays the whole game and it prints the time |
 
 ## Balance check
