@@ -6,11 +6,10 @@ by path with placeholders until it exists.
 
 **The hook:** strip air hockey, told as a dark, deadpan comedy. Celeste, the
 three-time national champion, walks into you at the Afterglow, spills your
-beer and makes fun of you. There are ten names on the bar's board, and
-you're number eleven, on a napkin. Out of pure spite you beat your way up it
-one rival at a time, three matches each, win them over, and then face all ten
-back to back in the Top Spot Championship. Everyone is an adult and everyone
-signed the league waiver.
+beer and insults your shirt. There are ten names on the bar's board, so out
+of pure spite you beat your way up it one rival at a time, three matches
+each, win them over, and then face all ten back to back in the Top Spot
+Championship. Everyone is an adult and everyone signed the waiver.
 
 ## Run it
 
@@ -40,12 +39,13 @@ power smash when your Heat is full. Esc pauses.
 
 ## What's new in v0.12.0: new story
 
-- **The whole story is rewritten as dark, edgy comedy**, with 1,070+ lines of dialogue (it was 237) and 320 in-match taunts. It opens with Celeste shoulder-bumping you, and the board now runs in story order: Mila is number ten, Celeste is number one.
-- **Running stories** that carry across matches: Mila's pitbull Kevin and Vesper's cat Closure, Brooke's powder, the twins' podcast, Roxie's month sober, Ada's Nitro, Lily's therapist, Hana's notebook, Nova's test subject Martin, and Celeste's shoulder.
+- **The whole story is new**: a dark, deadpan comedy told in short lines, with about 1,340 lines of dialogue (it was 237) and 320 new in-match taunts. No narrator: people just talk.
+- **The plot:** Celeste shoulder-checks you, spills your beer and insults your shirt, so you pay sixty dollars to beat your way up a ten-name board. Mila is tenth, Celeste is first. Each girl's story runs across her three matches, and side characters (Gary, Brandon the pitbull, Craig, Kyle in the wall) carry over between them.
+- **Choices.** The opening and every girl's second match have a choice with its own lines. It changes the conversation, not the outcome. In `data/heroines.json` a choice is a line with `"who": "choice"` and `options`; side characters are `"who": "extra"` with a `name`.
 - **Nova plays in the championship.** She was missing from the rounds even though it was billed as all ten.
 - Existing saves see the new opening once. Matches you already won don't replay their dialogue; reset progress in Settings to read everything from the start.
-- All-ages mode stars out the swearing. The jokes themselves are still adult.
-- All dialogue is in `data/heroines.json`. Scene ids and art paths are unchanged; their titles and briefs follow the new story.
+- Every character is an adult and every romance scene is asked for and agreed to. All-ages mode stars out the swearing, but the jokes themselves stay adult.
+- Scene ids and art paths are unchanged; their titles and briefs follow the new story.
 
 ## What's new in v0.11.0: the girls' art
 

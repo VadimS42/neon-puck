@@ -1,5 +1,6 @@
 ## VNScreen.gd: dialogue before and after each match.
-## Click / Enter / Space advances; Skip jumps to the end.
+## Click / Enter / Space advances; Skip jumps to the end. A line can also be
+## a choice: pick an option, hear its lines, and the scene carries on.
 class_name VNScreen
 extends Control
 
@@ -12,7 +13,10 @@ var portrait: HeroinePortrait
 var name_lbl: Label
 var text_lbl: Label
 var _finished := false
-var _spoken := false
+var _spoken := true
+## The option buttons while you are choosing, or null.
+var _choices: VBoxContainer
+var hint: Label
 var skip_btn: Button
 var box: PanelContainer
 
@@ -52,7 +56,7 @@ func _ready() -> void:
 	skip_btn = UI.button("Skip", _finish, 18, UI.LINE)
 	skip_btn.position = Vector2(1150, 20)
 	add_child(skip_btn)
-	var hint := UI.label("Click or press Space to continue", 15, UI.INK_SOFT)
+	hint = UI.label("Click or press Space to continue", 15, UI.INK_SOFT)
 	hint.position = Vector2(960, 770)
 	add_child(hint)
 	_next()
@@ -65,6 +69,9 @@ func _next() -> void:
 		return
 	var L: Dictionary = lines[idx]
 	var who := String(L.get("who", heroine_id))
+	if who == "choice":
+		_ask(L.get("options", []))
+		return
 	text_lbl.add_theme_color_override("font_color", UI.INK)
 	if who == "narrator":
 		name_lbl.text = ""
@@ -74,6 +81,14 @@ func _next() -> void:
 		name_lbl.text = "You"
 		name_lbl.add_theme_color_override("font_color", UI.CYAN)
 		# Whoever spoke last is still there, dimmed, also right after narration.
+		portrait.visible = _spoken
+		portrait.modulate = Color(0.6, 0.6, 0.65)
+	elif who == "extra":
+		# Side characters have a name but no art. "alone" clears the screen.
+		if L.get("alone", false):
+			_spoken = false
+		name_lbl.text = String(L.get("name", ""))
+		name_lbl.add_theme_color_override("font_color", UI.GOLD)
 		portrait.visible = _spoken
 		portrait.modulate = Color(0.6, 0.6, 0.65)
 	else:
@@ -90,6 +105,31 @@ func _next() -> void:
 	box.set_deferred("size", Vector2(1120, BOX_H))
 
 
+## Shows the options over the portrait; the last line stays readable below.
+func _ask(options: Array) -> void:
+	_choices = VBoxContainer.new()
+	_choices.add_theme_constant_override("separation", 14)
+	add_child(_choices)
+	hint.hide()
+	for o: Dictionary in options:
+		var b := UI.button(UI.clean(String(o.get("text", ""))), _choose.bind(o), 24, UI.PINK)
+		b.custom_minimum_size = Vector2(760, 64)
+		_choices.add_child(b)
+	var h := options.size() * 78.0 - 14.0
+	_choices.position = Vector2(260, box.position.y - h - 24.0)
+	_choices.size = Vector2(760, h)
+	(_choices.get_child(0) as Button).call_deferred("grab_focus")
+
+
+func _choose(option: Dictionary) -> void:
+	_choices.queue_free()
+	_choices = null
+	hint.show()
+	# A new array: the story data itself must stay as it is.
+	lines = lines.slice(0, idx + 1) + (option.get("lines", []) as Array) + lines.slice(idx + 1)
+	_next()
+
+
 func _finish() -> void:
 	if _finished:
 		return
@@ -101,7 +141,7 @@ func _finish() -> void:
 ## portrait and the screen host would otherwise eat every click, which is
 ## why clicking did nothing in the browser build.
 func _input(e: InputEvent) -> void:
-	if _finished:
+	if _finished or _choices != null:
 		return
 	var click := false
 	if e is InputEventMouseButton and e.pressed and e.button_index == MOUSE_BUTTON_LEFT:
