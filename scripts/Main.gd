@@ -72,6 +72,15 @@ func _show(screen: Control) -> void:
 	_place(screen)
 
 
+## A conversation, then `done`. With story dialogue off in Settings it goes
+## straight on.
+func _talk(id: String, lines: Array, done: Callable) -> void:
+	if GameState.skip_dialogue:
+		done.call()
+	else:
+		_show(VNScreen.new(self, id, lines, done))
+
+
 ## Wide or tall screens: the match screen uses the whole window (a wider
 ## table); every other screen is laid out for 1280x800 and sits centred.
 func _place(screen: Control) -> void:
@@ -128,10 +137,10 @@ func show_menu() -> void:
 
 func show_roster() -> void:
 	if not GameState.prologue_seen:
-		_show(VNScreen.new(self, "celeste", GameState.data.get("prologue", []), func():
+		_talk("celeste", GameState.data.get("prologue", []), func():
 			GameState.prologue_seen = true
 			GameState.save()
-			show_roster()))
+			show_roster())
 		return
 	_show(RosterScreen.new(self))
 
@@ -159,7 +168,7 @@ func start_story_match(id: String, mi: int) -> void:
 		prematch(id, mi, {"mode": "replay"})
 		return
 	var m: Dictionary = GameState.heroine(id)["matches"][mi]
-	_show(VNScreen.new(self, id, m.get("before", []), func(): prematch(id, mi, {"mode": "story"})))
+	_talk(id, m.get("before", []), func(): prematch(id, mi, {"mode": "story"}))
 
 
 ## Loadout screen: pick power-ups, then play.
@@ -195,7 +204,7 @@ func start_finale() -> void:
 	var f := GameState.finale()
 	if GameState.finale_round <= 0 or GameState.finale_done:
 		GameState.finale_round = 0
-		_show(VNScreen.new(self, String(f["rounds"][0]["id"]), f.get("before", []), func(): finale_round()))
+		_talk(String(f["rounds"][0]["id"]), f.get("before", []), func(): finale_round())
 	else:
 		finale_round()
 
@@ -207,7 +216,7 @@ func finale_round() -> void:
 	var id := String(rd["id"])
 	var boosts: Array = f.get("boost", [0.0])
 	var ctx := {"mode": "finale", "round": r, "target": int(f.get("target", 7)), "boost": float(boosts[mini(r, boosts.size() - 1)])}
-	_show(VNScreen.new(self, id, rd.get("before", []), func(): prematch(id, GameState.side_match_index(id, ctx), ctx)))
+	_talk(id, rd.get("before", []), func(): prematch(id, GameState.side_match_index(id, ctx), ctx))
 
 
 func play_match(id: String, mi: int, ctx: Dictionary = {}) -> void:
@@ -248,9 +257,9 @@ func match_finished(id: String, mi: int, won: bool, rules: MatchRules, ctx: Dict
 				var m: Dictionary = GameState.heroine(id)["matches"][mi]
 				var scene: Dictionary = m.get("scene", {})
 				btns.append(["Continue", func():
-					_show(VNScreen.new(self, id, m.get("after", []), func():
+					_talk(id, m.get("after", []), func():
 						GameState.see_scene(String(scene.get("id", "")))
-						_show(SceneViewer.new(self, id, scene, show_roster))))])
+						_show(SceneViewer.new(self, id, scene, show_roster)))])
 			else:
 				btns.append(["Rematch", func(): prematch(id, mi, again)])
 				if GameState.difficulty != "story":
@@ -279,9 +288,9 @@ func match_finished(id: String, mi: int, won: bool, rules: MatchRules, ctx: Dict
 				GameState.finale_round = 0
 				var fs: Dictionary = f.get("scene", {})
 				btns.append(["Continue", func():
-					_show(VNScreen.new(self, "celeste", f.get("after", []), func():
+					_talk("celeste", f.get("after", []), func():
 						GameState.see_scene(String(fs.get("id", "")))
-						_show(SceneViewer.new(self, "mila", fs, show_roster))))])
+						_show(SceneViewer.new(self, "mila", fs, show_roster)))])
 			else:
 				GameState.finale_round = int(ctx.get("round", 0)) + 1
 				btns.append(["Next round", finale_round])

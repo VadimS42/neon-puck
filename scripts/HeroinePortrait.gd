@@ -14,6 +14,26 @@ var expression := "neutral"
 var mode := "stage"
 var flash := 0.0
 var _tex_rect: TextureRect
+## Roster cards of girls you haven't unlocked: only her outline shows.
+var silhouette := false
+
+const SILHOUETTE := Color("#05020C")
+## Fills the picture with one dark colour and lights its edge in hers.
+const SILHOUETTE_CODE := """
+shader_type canvas_item;
+uniform vec4 fill : source_color;
+uniform vec4 rim : source_color;
+void fragment() {
+	float a = texture(TEXTURE, UV).a;
+	vec2 px = vec2(dFdx(UV.x), dFdy(UV.y)) * 2.5;
+	float inner = a;
+	for (int i = 0; i < 8; i++) {
+		float ang = float(i) * 0.7853982;
+		inner = min(inner, texture(TEXTURE, UV + vec2(cos(ang), sin(ang)) * px).a);
+	}
+	COLOR = vec4(mix(rim.rgb, fill.rgb, inner), a);
+}
+"""
 ## The match portrait breathes and reacts to goals.
 var _t := 0.0
 var _react := ""
@@ -35,6 +55,14 @@ func _ready() -> void:
 	_tex_rect.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	_tex_rect.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 	_tex_rect.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	if silhouette:
+		var sh := Shader.new()
+		sh.code = SILHOUETTE_CODE
+		var sm := ShaderMaterial.new()
+		sm.shader = sh
+		sm.set_shader_parameter("fill", SILHOUETTE)
+		sm.set_shader_parameter("rim", UI.hcolor(heroine_id))
+		_tex_rect.material = sm
 	add_child(_tex_rect)
 	resized.connect(refresh)
 	refresh()
@@ -143,12 +171,12 @@ func _draw() -> void:
 	var col := UI.hcolor(heroine_id)
 	draw_rect(Rect2(Vector2.ZERO, size), col.darkened(0.82))
 	# Soft spotlight.
-	draw_circle(Vector2(w * 0.5, h * 0.42), minf(w, h) * 0.46, Color(col, 0.10))
-	var skin := Color("#F2C7A8")
+	draw_circle(Vector2(w * 0.5, h * 0.42), minf(w, h) * 0.46, Color(col, 0.45 if silhouette else 0.10))
+	var skin := SILHOUETTE if silhouette else Color("#F2C7A8")
 	var cx := w * 0.5
 	var head_r := minf(w * 0.12, h * 0.085)
 	var head := Vector2(cx, h * 0.17)
-	var hair := col.darkened(0.35)
+	var hair := SILHOUETTE if silhouette else col.darkened(0.35)
 	# Hair behind the head.
 	draw_circle(head + Vector2(0, head_r * 0.25), head_r * 1.35, hair)
 	draw_rect(Rect2(cx - head_r * 1.35, head.y, head_r * 2.7, head_r * 2.2), hair)
@@ -163,6 +191,8 @@ func _draw() -> void:
 	draw_rect(Rect2(cx - w * 0.16, h * 0.64, w * 0.14, h * 0.36), skin)
 	draw_rect(Rect2(cx + w * 0.02, h * 0.64, w * 0.14, h * 0.36), skin)
 	draw_circle(head, head_r, skin)
+	if silhouette:
+		return
 	# Base underwear (always on in placeholders).
 	var under := Color("#2A2233")
 	if GameState.sfw:

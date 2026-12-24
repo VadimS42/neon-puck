@@ -53,13 +53,25 @@ func _ready() -> void:
 	text_lbl = UI.wrap_label("", 24)
 	text_lbl.custom_minimum_size = Vector2(1080, 0)
 	v.add_child(text_lbl)
-	skip_btn = UI.button("Skip", _finish, 18, UI.LINE)
-	skip_btn.position = Vector2(1150, 20)
+	skip_btn = UI.button("Skip scene", _finish, 26, UI.CYAN)
 	add_child(skip_btn)
+	_fit_skip()
+	get_viewport().size_changed.connect(_fit_skip)
 	hint = UI.label("Click or press Space to continue", 15, UI.INK_SOFT)
 	hint.position = Vector2(960, 770)
 	add_child(hint)
 	_next()
+
+
+## Finger-sized in the top right corner. Upright phones shrink this screen to
+## their width, so the button is drawn bigger there.
+func _fit_skip() -> void:
+	var tall: bool = main.is_portrait_window(get_window())
+	var s := Vector2(330, 130) if tall else Vector2(200, 76)
+	skip_btn.add_theme_font_size_override("font_size", 50 if tall else 29)
+	skip_btn.custom_minimum_size = s
+	skip_btn.size = s
+	skip_btn.position = Vector2(1256 - s.x, 20)
 
 
 func _next() -> void:
@@ -149,7 +161,7 @@ func _input(e: InputEvent) -> void:
 	elif e is InputEventScreenTouch and e.pressed and not ProjectSettings.get_setting("input_devices/pointing/emulate_mouse_from_touch", true):
 		click = true
 	if click:
-		if skip_btn and skip_btn.get_global_rect().has_point(get_global_mouse_position()):
+		if skip_btn and skip_btn.get_global_rect().has_point(e.position):
 			return
 		_next()
 		get_viewport().set_input_as_handled()
