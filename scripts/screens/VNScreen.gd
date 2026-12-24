@@ -1,4 +1,4 @@
-## VNScreen.gd: short dialogue before and after each match.
+## VNScreen.gd: dialogue before and after each match.
 ## Click / Enter / Space advances; Skip jumps to the end.
 class_name VNScreen
 extends Control
@@ -75,7 +75,7 @@ func _next() -> void:
 		if portrait.heroine_id != who:
 			portrait.heroine_id = who
 		portrait.set_expression(String(L.get("e", "neutral")))
-	text_lbl.text = String(L.get("text", ""))
+	text_lbl.text = UI.clean(String(L.get("text", "")))
 
 
 func _finish() -> void:

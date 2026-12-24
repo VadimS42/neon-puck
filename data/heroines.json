@@ -29,56 +29,151 @@
  },
  "attitude": [
   "Hates you",
-  "Rival",
-  "Grudging respect",
-  "Friendly",
-  "Crushing on you",
-  "Falling for you",
+  "Mocks you",
+  "Tolerates you",
+  "Likes you, denies it",
+  "Into you, angrily",
+  "Into you, loudly",
   "Yours"
  ],
  "prologue": [
   {
    "who": "narrator",
-   "text": "The Afterglow. A neon arcade that stays open past three. One air hockey table in the back, and a high-score board above it."
+   "text": "The Afterglow. A bar with an arcade in it, or an arcade with a drinking problem. Twenty-one and over. The bouncer checked your ID, looked at your face, and said \"sorry.\""
   },
   {
    "who": "narrator",
-   "text": "Every slot on the board says the same three letters. MLA. MLA. MLA."
+   "text": "It's a Tuesday. You came for the two-dollar beer. You have had one good thing happen this month and it was finding out about the two-dollar beer."
   },
   {
-   "who": "mila",
-   "e": "teasing",
-   "text": "Lost, new guy? Claw machine's by the door. That table's mine."
+   "who": "narrator",
+   "text": "You're holding it when a shoulder hits you like a parked car that changed its mind."
+  },
+  {
+   "who": "celeste",
+   "e": "neutral",
+   "text": "Oh. There was a person there."
   },
   {
    "who": "you",
-   "text": "Says who?"
+   "text": "You just spilled my entire beer on me."
   },
   {
-   "who": "mila",
+   "who": "celeste",
+   "e": "neutral",
+   "text": "I did. It's the most interesting thing about your shirt now. You're welcome."
+  },
+  {
+   "who": "you",
+   "text": "Most people say sorry."
+  },
+  {
+   "who": "celeste",
+   "e": "teasing",
+   "text": "Most people have to. I'm a three-time national champion."
+  },
+  {
+   "who": "you",
+   "text": "Of what?"
+  },
+  {
+   "who": "celeste",
+   "e": "neutral",
+   "text": "Air hockey."
+  },
+  {
+   "who": "you",
+   "text": "..."
+  },
+  {
+   "who": "celeste",
    "e": "angry",
-   "text": "Says the board. Two years at number one. Nobody's even close. Run along before you embarrass yourself."
-  },
-  {
-   "who": "narrator",
-   "text": "A crowd starts to gather. Someone whispers that the last guy who challenged her left without his jacket."
+   "text": "Why did your face do that?"
   },
   {
    "who": "you",
-   "text": "I'm taking that top spot. And I'm putting my name over yours."
+   "text": "I was waiting for the rest of the sentence."
   },
   {
-   "who": "mila",
+   "who": "celeste",
+   "e": "angry",
+   "text": "There are nationals. There's a trophy. There's a committee."
+  },
+  {
+   "who": "you",
+   "text": "Is the committee in the room with us right now?"
+  },
+  {
+   "who": "celeste",
    "e": "teasing",
-   "text": "Oh, I like it when they think they've got a chance. League rules, then: first to five, every power shot that scores costs the loser a layer. Everybody here signed them. You in?"
+   "text": "That's funny. You're funny. That must be such a comfort when you're eating dinner over the sink."
   },
   {
    "who": "you",
-   "text": "I'm in."
+   "text": "...I have a table."
+  },
+  {
+   "who": "celeste",
+   "e": "teasing",
+   "text": "You have a box with a towel on it."
+  },
+  {
+   "who": "you",
+   "text": "Who told you about the towel?"
+  },
+  {
+   "who": "celeste",
+   "e": "neutral",
+   "text": "Nobody. You have a very legible face. See that board? Ten names. Mine's at the top. That's what it looks like when somebody finishes something."
+  },
+  {
+   "who": "celeste",
+   "e": "teasing",
+   "text": "Enjoy the floor. It's the same height as your ceiling."
   },
   {
    "who": "narrator",
-   "text": "Knock her off the top of the board, one match at a time. Your paddle isn't much yet: Sticky catches the puck and lets you aim. Win, level up, and better powers open up."
+   "text": "She leaves. She does not look back. You know this because you stand there watching for a full minute, like a dog outside a supermarket."
+  },
+  {
+   "who": "you",
+   "text": "Bartender. How do I get on that board?"
+  },
+  {
+   "who": "narrator",
+   "text": "The bartender explains. Ten names. You start at the bottom and beat them one at a time. Three matches each, because the owner sells more drinks that way."
+  },
+  {
+   "who": "you",
+   "text": "And if I beat everyone?"
+  },
+  {
+   "who": "narrator",
+   "text": "\"Then you're the best air hockey player in a bar,\" says the bartender. \"I'd keep it off the dating profile.\""
+  },
+  {
+   "who": "you",
+   "text": "She made fun of my towel."
+  },
+  {
+   "who": "narrator",
+   "text": "You could go home. You could talk to someone. A healthy person would let this go by the time they reached the parking lot."
+  },
+  {
+   "who": "you",
+   "text": "I'm going to ruin her life with a small plastic disc."
+  },
+  {
+   "who": "narrator",
+   "text": "You sign the league waiver. Everybody on that board is a grown adult who signed the same one. Rule one: a power shot that scores costs the loser a layer of clothing. Rule two is about the nachos."
+  },
+  {
+   "who": "narrator",
+   "text": "Your name goes up on the board. There are ten slots, so it goes on a napkin, taped underneath. Number eleven."
+  },
+  {
+   "who": "narrator",
+   "text": "Your paddle isn't much yet. Sticky catches the puck and lets you aim. Win, level up, and better powers open up. So will some of these women, emotionally, against their will."
   }
  ],
  "order": [
@@ -97,8 +192,8 @@
   "mila": {
    "name": "Mila Reyes",
    "age": 25,
-   "tagline": "Biker. Number one on the board for two years, and she'll tell you about it.",
-   "grudge": "You walked into her arcade and said you'd take her spot.",
+   "tagline": "Biker. Number ten on the board. Owns a pitbull called Kevin, and there's a petition about it.",
+   "grudge": "You're on a napkin, and you want her slot.",
    "style": "Speed",
    "color": "#FF4F8B",
    "signature": "burnout",
@@ -141,35 +236,47 @@
    "barks": {
     "hostile": {
      "her_goal": [
-      "Number one. Say it.",
-      "Go home, new guy.",
-      "Is that it? Pathetic."
+      "Ten slots, Eleven. Count them.",
+      "Kevin plays better than you.",
+      "That one's for the bear.",
+      "Go home. Pet something.",
+      "I wasn't even looking!",
+      "You play like you pay taxes."
      ],
      "your_goal": [
-      "Fluke.",
-      "Don't you dare smile.",
-      "That doesn't count."
+      "Crooked table!",
+      "My boot slipped.",
+      "That one doesn't count. I was talking.",
+      "Okay, WHO left the door open?",
+      "I'm calling the dog.",
+      "Lucky. Like a guy who survives lightning and then talks about it."
      ],
-     "strip1": "It's a jacket. Stop staring, creep.",
-     "strip2": "You're dead. You hear me? Dead.",
-     "strip3": "...Enjoy it. It's the last thing you'll ever win.",
+     "strip1": "It's a jacket. I've got nine. Calm down.",
+     "strip2": "You're enjoying this. That's going in the petition.",
+     "strip3": "...Fine. Take a picture. Kevin will find it.",
      "signature": "Eat my exhaust."
     },
     "warm": {
      "her_goal": [
-      "Still mine.",
-      "Try harder. I like it when you try.",
-      "Too slow, number two."
+      "Still got it. Never had it, but still.",
+      "Too slow, napkin.",
+      "Aw. Want the bear back?",
+      "That's what forty minutes in a claw machine does for you.",
+      "I'd say sorry, but I'm not.",
+      "Kevin felt that one."
      ],
      "your_goal": [
       "Ugh. Do that again.",
-      "Lucky. ...Okay, not lucky.",
-      "You're getting on my nerves. In a good way. Shut up."
+      "I hate that I liked that.",
+      "Okay, that was hot. Shut up.",
+      "Debra would call that progress.",
+      "You're getting good. It's disgusting.",
+      "I'm telling the dog you were mean to me."
      ],
-     "strip1": "Take it, then. You earned it. Barely.",
+     "strip1": "Take it. It smells like Kevin anyway.",
      "strip2": "I hate how you're looking at me. Don't stop.",
-     "strip3": "Fine. You win this one. Don't get smug about it.",
-     "signature": "Burnout. Try and stop it."
+     "strip3": "Fine. You win this one. Don't be weird.",
+     "signature": "Burnout. This is how I handle relationships."
     }
    },
    "matches": [
@@ -178,36 +285,183 @@
      "target": 5,
      "before": [
       {
+       "who": "narrator",
+       "text": "Number ten on the board has her boots on the table and is throwing peanuts at a man on a first date."
+      },
+      {
        "who": "mila",
        "e": "teasing",
-       "text": "Two years. Four hundred and twelve challengers. You know how many beat me?"
+       "text": "Hey. HEY. Blue shirt. She's texting her friend to call her with a fake emergency. I can see the screen."
+      },
+      {
+       "who": "narrator",
+       "text": "The date's phone rings."
+      },
+      {
+       "who": "mila",
+       "e": "happy",
+       "text": "Oh my god, is it your grandma again? How many times can one woman fall?"
+      },
+      {
+       "who": "brooke",
+       "e": "angry",
+       "text": "Mila. Shut the fuck up."
+      },
+      {
+       "who": "mila",
+       "e": "teasing",
+       "text": "I'm providing a service, Brooke!"
+      },
+      {
+       "who": "brooke",
+       "e": "angry",
+       "text": "You're providing peanuts. To the back of his head. Shut the fuck up."
+      },
+      {
+       "who": "mila",
+       "e": "neutral",
+       "text": "Wow. Okay. Ignore her. Everybody here's still mad at me about my pitbull."
       },
       {
        "who": "you",
-       "text": "Let me guess."
+       "text": "What did your pitbull do?"
+      },
+      {
+       "who": "mila",
+       "e": "neutral",
+       "text": "\"Havoc.\" That's the word on the petition. Which is so dramatic. He hasn't even mauled any children yet. Just cats."
+      },
+      {
+       "who": "you",
+       "text": "Yet?"
       },
       {
        "who": "mila",
        "e": "angry",
-       "text": "Zero. Try not to cry on my table."
+       "text": "See, you people always grab onto the \"yet.\""
+      },
+      {
+       "who": "you",
+       "text": "How many cats?"
+      },
+      {
+       "who": "mila",
+       "e": "neutral",
+       "text": "Are we counting the one that came back?"
+      },
+      {
+       "who": "you",
+       "text": "What's his name?"
+      },
+      {
+       "who": "mila",
+       "e": "happy",
+       "text": "Kevin."
+      },
+      {
+       "who": "you",
+       "text": "You named a pitbull Kevin."
+      },
+      {
+       "who": "mila",
+       "e": "neutral",
+       "text": "He looked like he owed somebody money. Anyway, who the hell are you?"
+      },
+      {
+       "who": "you",
+       "text": "I'm number eleven."
+      },
+      {
+       "who": "mila",
+       "e": "teasing",
+       "text": "There's ten slots."
+      },
+      {
+       "who": "you",
+       "text": "I'm on the napkin."
+      },
+      {
+       "who": "mila",
+       "e": "happy",
+       "text": "Oh my god, you're the NAPKIN. I thought that was a spill. Okay, Eleven, get over here. I haven't beaten anybody in weeks and it's starting to affect my personality."
       }
      ],
      "after": [
       {
        "who": "mila",
        "e": "surprised",
-       "text": "...No. No, no. That was a glitch. The table's sticky. YOU'RE sticky."
+       "text": "No. No no no. The table's crooked."
+      },
+      {
+       "who": "you",
+       "text": "The table's fine."
       },
       {
        "who": "mila",
        "e": "angry",
-       "text": "One win. The board still says MLA. Come back tomorrow so I can fix this."
+       "text": "Then the floor's crooked. This whole building's crooked. The guy who built it went to prison."
+      },
+      {
+       "who": "you",
+       "text": "For what?"
+      },
+      {
+       "who": "mila",
+       "e": "neutral",
+       "text": "Different thing. But it shows a pattern."
+      },
+      {
+       "who": "you",
+       "text": "You have your jacket on the scoreboard."
+      },
+      {
+       "who": "mila",
+       "e": "angry",
+       "text": "I'm aware of where my jacket is. I put it there so I wouldn't have to look at the number."
+      },
+      {
+       "who": "you",
+       "text": "It's a two-digit score, Mila. You can see it through the sleeve."
+      },
+      {
+       "who": "mila",
+       "e": "angry",
+       "text": "You know what, Kevin's in the truck. I could just go get Kevin."
+      },
+      {
+       "who": "you",
+       "text": "Are you threatening me with your dog?"
+      },
+      {
+       "who": "mila",
+       "e": "neutral",
+       "text": "I'm saying he's in the truck. It's a fact about the truck."
+      },
+      {
+       "who": "brooke",
+       "e": "angry",
+       "text": "The dog is HERE?"
+      },
+      {
+       "who": "mila",
+       "e": "teasing",
+       "text": "The window's cracked, Brooke, he's FINE."
+      },
+      {
+       "who": "brooke",
+       "e": "angry",
+       "text": "I'm not worried about HIM."
+      },
+      {
+       "who": "mila",
+       "e": "angry",
+       "text": "Come back tomorrow, Eleven. That was one match. I've had yeast infections that lasted longer than your career is going to."
       }
      ],
      "scene": {
       "id": "mila_1",
-      "title": "Glitch",
-      "brief": "Mila sits on the edge of the table in her tank top, leather jacket thrown over the scoreboard, glaring at you like she wants to set you on fire."
+      "title": "The Table's Crooked",
+      "brief": "Mila sits on the edge of the table in her tank top, leather jacket thrown over the scoreboard so she can't see the number, glaring at you. Through the window behind her, a pitbull watches from a truck."
      }
     },
     {
@@ -215,36 +469,170 @@
      "target": 6,
      "before": [
       {
+       "who": "narrator",
+       "text": "Mila is at the claw machine, elbow deep in the prize slot. She does not appear to have paid."
+      },
+      {
        "who": "mila",
-       "e": "teasing",
-       "text": "I've been watching your matches. Purely to find your weaknesses."
+       "e": "neutral",
+       "text": "Don't say anything. I can touch the bear."
       },
       {
        "who": "you",
-       "text": "Find any?"
+       "text": "I wasn't going to say anything."
       },
       {
        "who": "mila",
        "e": "angry",
-       "text": "You've got a stupid face when you concentrate. It's distracting. That's a weakness."
+       "text": "You were breathing judgmentally."
+      },
+      {
+       "who": "you",
+       "text": "How's Kevin?"
+      },
+      {
+       "who": "mila",
+       "e": "neutral",
+       "text": "He's in therapy."
+      },
+      {
+       "who": "you",
+       "text": "Dogs have therapy?"
+      },
+      {
+       "who": "mila",
+       "e": "neutral",
+       "text": "It's a woman named Debra with a bag of ham. Four hundred dollars. After the first session she asked me if I'd considered \"a farm.\""
+      },
+      {
+       "who": "you",
+       "text": "Isn't that what they tell people when..."
+      },
+      {
+       "who": "mila",
+       "e": "angry",
+       "text": "Yeah, Debra, I had a hamster, I know what a farm is."
+      },
+      {
+       "who": "you",
+       "text": "So what did you say?"
+      },
+      {
+       "who": "mila",
+       "e": "teasing",
+       "text": "I said Kevin's not going to a farm. There's animals there. It'd be like sending him to a buffet."
+      },
+      {
+       "who": "you",
+       "text": "Have you thought about a muzzle?"
+      },
+      {
+       "who": "mila",
+       "e": "neutral",
+       "text": "He has one. He wears it like a necklace. He thinks it's an award."
+      },
+      {
+       "who": "you",
+       "text": "You know, you're weirdly devoted to that dog."
+      },
+      {
+       "who": "mila",
+       "e": "neutral",
+       "text": "He's the only guy I've lived with who's glad when I come home. My last boyfriend used to pause his game and sigh."
+      },
+      {
+       "who": "you",
+       "text": "That's actually kind of sad."
+      },
+      {
+       "who": "mila",
+       "e": "angry",
+       "text": "Don't you dare. Don't you do the soft voice at me while my arm's in a machine."
+      },
+      {
+       "who": "you",
+       "text": "Are you stuck?"
+      },
+      {
+       "who": "mila",
+       "e": "angry",
+       "text": "...I've been stuck for forty minutes. Get the dish soap. Then I'm going to destroy you."
       }
      ],
      "after": [
       {
        "who": "mila",
+       "e": "angry",
+       "text": "I had soap on my hand. That's a medical disadvantage."
+      },
+      {
+       "who": "you",
+       "text": "I got you the bear."
+      },
+      {
+       "who": "mila",
+       "e": "surprised",
+       "text": "What?"
+      },
+      {
+       "who": "you",
+       "text": "While you were washing up. It took me two dollars."
+      },
+      {
+       "who": "mila",
+       "e": "surprised",
+       "text": "I was in there for FORTY MINUTES."
+      },
+      {
+       "who": "you",
+       "text": "You could've just paid."
+      },
+      {
+       "who": "mila",
+       "e": "angry",
+       "text": "It's the principle! I don't negotiate with a claw!"
+      },
+      {
+       "who": "narrator",
+       "text": "She takes the bear anyway. She holds it by the neck, the way you'd hold a fish."
+      },
+      {
+       "who": "mila",
        "e": "shy",
-       "text": "I can't stand you. You know that?"
+       "text": "...Kevin's going to kill this in like nine seconds."
+      },
+      {
+       "who": "you",
+       "text": "I figured."
+      },
+      {
+       "who": "mila",
+       "e": "shy",
+       "text": "That's really sweet."
+      },
+      {
+       "who": "you",
+       "text": "Is it?"
+      },
+      {
+       "who": "mila",
+       "e": "angry",
+       "text": "Shut up. I can't stand you. I lie awake thinking about how much I can't stand you. I've got a whole routine."
+      },
+      {
+       "who": "you",
+       "text": "How long's the routine?"
       },
       {
        "who": "mila",
        "e": "teasing",
-       "text": "I think about beating you constantly. Constantly. It's ruining my sleep."
+       "text": "None of your business. Longer when you wear that shirt."
       }
      ],
      "scene": {
       "id": "mila_4",
-      "title": "Can't Stand You",
-      "brief": "After closing, Mila pins you against the claw machine with one finger to your chest, nose to nose, mid-argument, neither of you backing down."
+      "title": "The Bear",
+      "brief": "Mila by the claw machine after closing, soap to the elbow, holding a cheap plush bear by the neck like a fish and trying very hard not to look touched."
      }
     },
     {
@@ -253,17 +641,67 @@
      "before": [
       {
        "who": "mila",
-       "e": "angry",
-       "text": "For the top spot. And if you win..."
+       "e": "neutral",
+       "text": "Okay. Last one. If you win this you take slot ten and I'm the napkin."
       },
       {
        "who": "you",
-       "text": "If I win?"
+       "text": "Are you nervous?"
+      },
+      {
+       "who": "mila",
+       "e": "angry",
+       "text": "I ride a motorcycle with no health insurance. I don't get nervous. I get a payment plan."
+      },
+      {
+       "who": "you",
+       "text": "You've been peeling that label for ten minutes."
+      },
+      {
+       "who": "mila",
+       "e": "neutral",
+       "text": "I'm thinking. I got the letter from the city about Kevin."
+      },
+      {
+       "who": "you",
+       "text": "Bad?"
+      },
+      {
+       "who": "mila",
+       "e": "neutral",
+       "text": "They want him to do community service."
+      },
+      {
+       "who": "you",
+       "text": "They want the DOG to do community service?"
+      },
+      {
+       "who": "mila",
+       "e": "happy",
+       "text": "Hospital visits. Apparently he's great with the dying. He just lies there. Nobody tells him about the cats."
+      },
+      {
+       "who": "you",
+       "text": "So he's reformed."
       },
       {
        "who": "mila",
        "e": "teasing",
-       "text": "If you win, you find out whether I hate you as much as I say I do. Only if you want to. I'm asking."
+       "text": "He's networking."
+      },
+      {
+       "who": "mila",
+       "e": "neutral",
+       "text": "Look. I'm bad at this, so I'm saying it once, and then we're playing. If you win, I want you to come upstairs with me. You. On purpose."
+      },
+      {
+       "who": "you",
+       "text": "Is that a bet?"
+      },
+      {
+       "who": "mila",
+       "e": "angry",
+       "text": "No, I'm not a raffle, dumbass. You can win and go home. I can lose and change my mind. I'm asking if you want to."
       },
       {
        "who": "you",
@@ -271,24 +709,42 @@
       },
       {
        "who": "mila",
+       "e": "shy",
+       "text": "Okay. Cool. Great. Gross."
+      },
+      {
+       "who": "mila",
        "e": "angry",
-       "text": "Good. Now I'm going to destroy you."
+       "text": "Now I'm going to try to hurt you."
       }
      ],
      "after": [
       {
        "who": "narrator",
-       "text": "The board flickers. For the first time in two years, the top slot doesn't say MLA."
+       "text": "The bartender peels your napkin off the wall and writes MILA on a new one. He spells it with two L's. She lets it happen."
       },
       {
        "who": "mila",
        "e": "angry",
-       "text": "You did it. You actually did it. I could kill you."
+       "text": "Two years on that board. Two years. You know what I put up with to keep that slot? I learned FRACTIONS."
+      },
+      {
+       "who": "you",
+       "text": "Where were the fractions?"
       },
       {
        "who": "mila",
-       "e": "teasing",
-       "text": "Still want to? Say it."
+       "e": "angry",
+       "text": "The bracket, man! There was a bracket!"
+      },
+      {
+       "who": "you",
+       "text": "You still want me to come upstairs?"
+      },
+      {
+       "who": "mila",
+       "e": "neutral",
+       "text": "Do you still want to?"
       },
       {
        "who": "you",
@@ -297,18 +753,45 @@
       {
        "who": "mila",
        "e": "shy",
-       "text": "...Yes. Me too. This doesn't mean I like you. Upstairs. Now."
+       "text": "Then yes. Obviously yes. I shaved both legs, it's a whole event."
+      },
+      {
+       "who": "you",
+       "text": "Is Kevin up there?"
       },
       {
        "who": "mila",
        "e": "teasing",
-       "text": "And take my Burnout. If you ever lose that spot to someone else, I'm taking it back. And you."
+       "text": "Kevin's at the hospital until ten. He's got a guy who's really close."
+      },
+      {
+       "who": "you",
+       "text": "That's the worst sentence anyone's ever used to get me into bed."
+      },
+      {
+       "who": "mila",
+       "e": "happy",
+       "text": "And you're still walking."
+      },
+      {
+       "who": "narrator",
+       "text": "You're still walking."
+      },
+      {
+       "who": "mila",
+       "e": "teasing",
+       "text": "Here. Take Burnout too. Shrinks my goal, blows yours wide open. It's exactly how I handle relationships."
+      },
+      {
+       "who": "mila",
+       "e": "neutral",
+       "text": "Brooke's next. Don't let her talk to you about powder."
       }
      ],
      "scene": {
       "id": "mila_6",
-      "title": "Number One",
-      "brief": "Mila's adult scene in the arcade's back room, all rivalry and heat: she asks, you both say yes, and the fight turns into something else. Consensual throughout. Adult scene: write to your content plan."
+      "title": "Slot Ten",
+      "brief": "Mila's adult scene in the room above the bar: she asked, you both said yes, and the insults don't stop. Kevin is at the hospital until ten. Consensual throughout. Adult scene: write to your content plan."
      }
     }
    ],
@@ -317,8 +800,8 @@
   "brooke": {
    "name": "Brooke Steele",
    "age": 27,
-   "tagline": "Gym coach and ex-rugby captain. Thinks air hockey is cardio and you're the warm-up.",
-   "grudge": "She trained six months to take Mila's spot. You took it first.",
+   "tagline": "Gym coach, ex-rugby captain and eleven thousand dollars deep in a powder.",
+   "grudge": "You called it a pyramid scheme. It's a triangle of opportunity.",
    "style": "Power",
    "color": "#FF9F43",
    "signature": "powerstrike",
@@ -367,35 +850,47 @@
    "barks": {
     "hostile": {
      "her_goal": [
-      "Too slow. Do some cardio.",
-      "That's what six months of training looks like.",
-      "Sit down, number one."
+      "That's the vitamins!",
+      "Taste my downline!",
+      "Do a squat about it.",
+      "Your gut did that to you.",
+      "Tyler, are you WATCHING?",
+      "I've been hit harder by yogurt."
      ],
      "your_goal": [
-      "My grip slipped.",
-      "Lucky bounce. Lucky.",
-      "Don't celebrate. It's embarrassing."
+      "My blend's settling.",
+      "My grip slipped. There's powder on it.",
+      "My left eye was off duty.",
+      "That's a toxin leaving.",
+      "I let you have that. It's a free sample.",
+      "Don't celebrate. You'll pull something."
      ],
-     "strip1": "It's a hoodie. I was overheating anyway. Eyes up.",
-     "strip2": "You think that rattles me? I've played rugby in the snow.",
-     "strip3": "...Fine. Look all you want. You still won't win.",
-     "signature": "Brace yourself."
+     "strip1": "I was overheating anyway. It's the grout.",
+     "strip2": "I've played rugby in the snow in less than this.",
+     "strip3": "...Fine. Look. This is what debt looks like.",
+     "signature": "Brace yourself. Legally I have to say that."
     },
     "warm": {
      "her_goal": [
-      "Feel that? That's love. Kidding. It's force.",
+      "Closed!",
+      "I ate a POTATO today!",
+      "That's food. That's what food does.",
+      "Progressive overload, baby!",
       "Still stronger than you.",
-      "Again. You're getting soft."
+      "Feel that? No commission!"
      ],
      "your_goal": [
-      "Okay, that was clean.",
-      "Ugh. Nice shot. Don't make that face.",
-      "You're making me work. I like it."
+      "Clean. I'm so mad.",
+      "Nice shot. Don't make the face.",
+      "I'm going to cry or tackle you.",
+      "That was good form. Ugh.",
+      "You're making me work. I love work.",
+      "Okay! Okay. Again!"
      ],
-     "strip1": "Take it. You earned that rep.",
-     "strip2": "Stop looking at me like I'm the trophy.",
-     "strip3": "You win this set. I'm still lifting more than you.",
-     "signature": "Power Strike. Get out of the way."
+     "strip1": "Take it. No refunds.",
+     "strip2": "Stop looking at me like I'm the trophy. Okay, keep going.",
+     "strip3": "You win this set. I can still lift you.",
+     "signature": "Power Strike! Tell your next of kin!"
     }
    },
    "matches": [
@@ -405,35 +900,162 @@
      "before": [
       {
        "who": "brooke",
-       "text": "So you're the one who knocked Mila off. I trained six months for that spot.",
-       "e": "angry"
+       "e": "happy",
+       "text": "Eleven! Or ten now. Good for you. Quick question, are you happy with your gut?"
       },
       {
        "who": "you",
-       "text": "Should've trained faster."
+       "text": "My what?"
       },
       {
        "who": "brooke",
-       "text": "Cute. I'm going to run you into the ground. Warm up. You'll need it.",
-       "e": "teasing"
+       "e": "happy",
+       "text": "Your gut health. Your biome. Because I'm looking at your skin and I'm hearing a cry for help."
+      },
+      {
+       "who": "you",
+       "text": "Mila told me not to let you talk about powder."
+      },
+      {
+       "who": "brooke",
+       "e": "angry",
+       "text": "It is not \"powder.\" It's a lifestyle matrix. It comes as a powder."
+      },
+      {
+       "who": "you",
+       "text": "Is this a pyramid scheme?"
+      },
+      {
+       "who": "brooke",
+       "e": "neutral",
+       "text": "A pyramid scheme is illegal. This is a triangle of opportunity."
+      },
+      {
+       "who": "you",
+       "text": "How much have you made?"
+      },
+      {
+       "who": "brooke",
+       "e": "neutral",
+       "text": "It's not about what I've made."
+      },
+      {
+       "who": "you",
+       "text": "So you've lost money."
+      },
+      {
+       "who": "brooke",
+       "e": "angry",
+       "text": "I've INVESTED eleven thousand dollars. There's a difference, and Tyler from the webinar explained it really well."
+      },
+      {
+       "who": "you",
+       "text": "Where's the powder now?"
+      },
+      {
+       "who": "brooke",
+       "e": "neutral",
+       "text": "My garage. And my bathtub. And my car, so I bike."
+      },
+      {
+       "who": "you",
+       "text": "You bike because your car's full of powder."
+      },
+      {
+       "who": "brooke",
+       "e": "happy",
+       "text": "See, it's already improved my cardio!"
+      },
+      {
+       "who": "you",
+       "text": "I thought you were a gym coach."
+      },
+      {
+       "who": "brooke",
+       "e": "neutral",
+       "text": "I am. I was captain of my rugby club too. I once bit a woman and she thanked me. I'm very good at everything except the one thing."
+      },
+      {
+       "who": "you",
+       "text": "The powder."
+      },
+      {
+       "who": "brooke",
+       "e": "angry",
+       "text": "Get on the table. I'm going to hit you so hard you'll taste my downline."
       }
      ],
      "after": [
       {
        "who": "brooke",
-       "text": "...That's a fluke. My grip was off.",
-       "e": "surprised"
+       "e": "surprised",
+       "text": "That doesn't make sense. I did my shake. I did two shakes."
+      },
+      {
+       "who": "you",
+       "text": "What's in the shake?"
       },
       {
        "who": "brooke",
-       "text": "Same time tomorrow. I'm doing double sessions until I flatten you.",
-       "e": "angry"
+       "e": "neutral",
+       "text": "It's proprietary."
+      },
+      {
+       "who": "you",
+       "text": "So you don't know."
+      },
+      {
+       "who": "brooke",
+       "e": "neutral",
+       "text": "The label says \"blend.\" It says it four times."
+      },
+      {
+       "who": "you",
+       "text": "Are you okay? You're shaking."
+      },
+      {
+       "who": "brooke",
+       "e": "angry",
+       "text": "That's the vitamins finding each other!"
+      },
+      {
+       "who": "you",
+       "text": "Brooke, your left eye's doing something."
+      },
+      {
+       "who": "brooke",
+       "e": "neutral",
+       "text": "It does that at two in the afternoon and at night. Tyler says it's toxins waving goodbye."
+      },
+      {
+       "who": "mila",
+       "e": "teasing",
+       "text": "Last month she sneezed and we all saw it."
+      },
+      {
+       "who": "brooke",
+       "e": "angry",
+       "text": "Shut the fuck up, Mila."
+      },
+      {
+       "who": "brooke",
+       "e": "angry",
+       "text": "Tomorrow. Same time. I'm doing a double session, and I'm going to work on my grip, my footwork and my closing technique."
+      },
+      {
+       "who": "you",
+       "text": "Closing like hockey, or closing like sales?"
+      },
+      {
+       "who": "brooke",
+       "e": "teasing",
+       "text": "You'll find out when you're holding a tub of vanilla."
       }
      ],
      "scene": {
       "id": "brooke_1",
-      "title": "Double Session",
-      "brief": "Brooke in her compression top and gym shorts, towel over her shoulders, chugging water and glaring at you over the bottle."
+      "title": "Proprietary Blend",
+      "brief": "Brooke in her compression top and gym shorts, towel over her shoulders, chugging a grey shake and glaring at you over the bottle. One eyelid is twitching."
      }
     },
     {
@@ -441,35 +1063,174 @@
      "target": 6,
      "before": [
       {
+       "who": "narrator",
+       "text": "Brooke is on the phone in the corner. She's using the voice people use on a horse that's about to kick."
+      },
+      {
        "who": "brooke",
-       "text": "Bet: loser carries the winner's gym bag for a week.",
-       "e": "teasing"
+       "e": "neutral",
+       "text": "No, Tyler. No. I just think \"mindset\" isn't the reason. I think it might be that it tastes like a wet coin."
+      },
+      {
+       "who": "narrator",
+       "text": "She hangs up. She looks at the phone for a while."
+      },
+      {
+       "who": "brooke",
+       "e": "neutral",
+       "text": "He said I'm not a closer."
       },
       {
        "who": "you",
-       "text": "You'd carry mine?"
+       "text": "I'm sorry."
       },
       {
        "who": "brooke",
-       "text": "I won't have to.",
-       "e": "angry"
+       "e": "angry",
+       "text": "I tackled a two-hundred-pound woman into a hot dog cart. I'm the most closing person alive."
+      },
+      {
+       "who": "you",
+       "text": "Have you sold any?"
+      },
+      {
+       "who": "brooke",
+       "e": "neutral",
+       "text": "One tub. To my grandmother."
+      },
+      {
+       "who": "you",
+       "text": "Did she like it?"
+      },
+      {
+       "who": "brooke",
+       "e": "neutral",
+       "text": "She thought it was plaster. Her hallway looks amazing."
+      },
+      {
+       "who": "you",
+       "text": "Honestly, that might be the pivot."
+      },
+      {
+       "who": "brooke",
+       "e": "surprised",
+       "text": "...Say that again."
+      },
+      {
+       "who": "you",
+       "text": "It dries hard?"
+      },
+      {
+       "who": "brooke",
+       "e": "surprised",
+       "text": "It dries SO hard. I lost a blender. I lost two blenders and a spoon my mom gave me."
+      },
+      {
+       "who": "you",
+       "text": "You're drinking grout, Brooke."
+      },
+      {
+       "who": "brooke",
+       "e": "neutral",
+       "text": "I've been drinking grout since March."
+      },
+      {
+       "who": "you",
+       "text": "How do you feel?"
+      },
+      {
+       "who": "brooke",
+       "e": "neutral",
+       "text": "Structurally? Fantastic."
+      },
+      {
+       "who": "brooke",
+       "e": "teasing",
+       "text": "Okay, a bet. Loser carries the winner's bag home. I want you to know I've never lost a bag bet."
+      },
+      {
+       "who": "you",
+       "text": "Has anyone else ever taken one?"
+      },
+      {
+       "who": "brooke",
+       "e": "angry",
+       "text": "That's not relevant to the streak."
       }
      ],
      "after": [
       {
        "who": "narrator",
-       "text": "She carries your bag. Very slowly. Complaining the whole way."
+       "text": "She carries your bag. She lifts it over her head at every red light so people will see that it's a choice."
+      },
+      {
+       "who": "you",
+       "text": "It's got one hoodie in it. Why does it sound like that?"
       },
       {
        "who": "brooke",
-       "text": "It's heavy because I put weights in it. It's a punishment for you, not a favour.",
-       "e": "shy"
+       "e": "neutral",
+       "text": "I put four tubs in there."
+      },
+      {
+       "who": "you",
+       "text": "You're making me sneak your powder into my own house?"
+      },
+      {
+       "who": "brooke",
+       "e": "angry",
+       "text": "I'm making it harder! For me! It's called progressive overload!"
+      },
+      {
+       "who": "you",
+       "text": "So you lost a bet, and your punishment is smuggling me your inventory."
+      },
+      {
+       "who": "brooke",
+       "e": "teasing",
+       "text": "Who's not a closer now, Tyler."
+      },
+      {
+       "who": "you",
+       "text": "...That's actually pretty good."
+      },
+      {
+       "who": "brooke",
+       "e": "shy",
+       "text": "Yeah?"
+      },
+      {
+       "who": "you",
+       "text": "Yeah."
+      },
+      {
+       "who": "brooke",
+       "e": "shy",
+       "text": "Nobody's said \"pretty good\" to me since rugby. At the gym they mostly just cry and say thank you."
+      },
+      {
+       "who": "you",
+       "text": "Do you want to come in? I've got a box with a towel on it."
+      },
+      {
+       "who": "brooke",
+       "e": "neutral",
+       "text": "Is it load bearing?"
+      },
+      {
+       "who": "you",
+       "text": "No."
+      },
+      {
+       "who": "brooke",
+       "e": "happy",
+       "text": "I can fix that. I've got four tubs."
       }
      ],
      "scene": {
       "id": "brooke_4",
-      "title": "Carry",
-      "brief": "Brooke with your gym bag slung over her shoulder outside the arcade at night, pretending to be furious, clearly having fun."
+      "title": "Progressive Overload",
+      "brief": "Brooke at a red light at night, holding your gym bag over her head with one arm so everyone can see it's a choice. White powder leaks from the zip."
      }
     },
     {
@@ -478,57 +1239,158 @@
      "before": [
       {
        "who": "brooke",
-       "text": "Last match. I'm not holding anything back.",
-       "e": "angry"
+       "e": "happy",
+       "text": "I quit!"
       },
       {
        "who": "you",
-       "text": "You never do."
+       "text": "The powder?"
       },
       {
        "who": "brooke",
-       "text": "If you win, I want you. Only if you want it too. Say it now.",
-       "e": "teasing"
+       "e": "happy",
+       "text": "The powder! I called Tyler and told him he's a small man with a ring light. Then he asked if I'd recommend anyone else who might want to quit, because there's a bonus."
       },
       {
        "who": "you",
-       "text": "I want it."
+       "text": "What about the garage?"
       },
       {
        "who": "brooke",
-       "text": "Good. Now get flattened.",
-       "e": "angry"
+       "e": "happy",
+       "text": "Sold it. All of it. A guy's building a retaining wall."
+      },
+      {
+       "who": "you",
+       "text": "So you closed."
+      },
+      {
+       "who": "brooke",
+       "e": "happy",
+       "text": "I CLOSED!"
+      },
+      {
+       "who": "mila",
+       "e": "neutral",
+       "text": "I got my knee on it yesterday. That wall's never coming down."
+      },
+      {
+       "who": "you",
+       "text": "I'm proud of you."
+      },
+      {
+       "who": "brooke",
+       "e": "shy",
+       "text": "Don't. I've got no protocol for that. I'll either cry or put you in a headlock."
+      },
+      {
+       "who": "you",
+       "text": "Which one's more likely?"
+      },
+      {
+       "who": "brooke",
+       "e": "neutral",
+       "text": "I do them together."
+      },
+      {
+       "who": "brooke",
+       "e": "neutral",
+       "text": "So listen. I like you. I don't have a pitch. If you win, I want to take you to the locker room and shut the door. If I win, honestly, same offer, but I'll be louder about it. Do you want that?"
+      },
+      {
+       "who": "you",
+       "text": "Yeah. I want that."
+      },
+      {
+       "who": "brooke",
+       "e": "teasing",
+       "text": "No pressure close, no follow-up email."
+      },
+      {
+       "who": "you",
+       "text": "I said yes, Brooke."
+      },
+      {
+       "who": "brooke",
+       "e": "happy",
+       "text": "I'm just enjoying it! Nobody's ever said yes this early in the script!"
+      },
+      {
+       "who": "brooke",
+       "e": "angry",
+       "text": "Now get on the table. I'm still going to put you through it."
       }
      ],
      "after": [
       {
        "who": "narrator",
-       "text": "Her last shot clips the post and goes wide. She stares at the board for a long time."
+       "text": "Her last shot clips the post, leaves the table, crosses the bar and ends a stranger's evening."
       },
       {
        "who": "brooke",
-       "text": "You're the most irritating person I've ever met.",
-       "e": "angry"
-      },
-      {
-       "who": "brooke",
-       "text": "Still yes?",
-       "e": "teasing"
+       "e": "neutral",
+       "text": "He's fine. He's sitting up."
       },
       {
        "who": "you",
-       "text": "Still yes."
+       "text": "He's asking what year it is."
       },
       {
        "who": "brooke",
-       "text": "Yes. ...Locker room. And take my Power Strike. You'll need it against the others.",
-       "e": "shy"
+       "e": "happy",
+       "text": "That's a great question! That's curiosity!"
+      },
+      {
+       "who": "brooke",
+       "e": "neutral",
+       "text": "You beat me. I trained six months for that board, on grout."
+      },
+      {
+       "who": "you",
+       "text": "Think what you could do on food."
+      },
+      {
+       "who": "brooke",
+       "e": "surprised",
+       "text": "Oh my god. I'm going to be a monster."
+      },
+      {
+       "who": "you",
+       "text": "Still want to show me the locker room?"
+      },
+      {
+       "who": "brooke",
+       "e": "shy",
+       "text": "Do you still want to see it?"
+      },
+      {
+       "who": "you",
+       "text": "Yes."
+      },
+      {
+       "who": "brooke",
+       "e": "happy",
+       "text": "Then yes! Closed! Two in one week!"
+      },
+      {
+       "who": "brooke",
+       "e": "teasing",
+       "text": "Take Power Strike with you. It'll knock their paddle into next Thursday. The twins hate it, and they hate you, so it's efficient."
+      },
+      {
+       "who": "you",
+       "text": "Why do they hate me?"
+      },
+      {
+       "who": "brooke",
+       "e": "neutral",
+       "text": "You'll see. They have a podcast."
       }
      ],
      "scene": {
       "id": "brooke_6",
-      "title": "Final Rep",
-      "brief": "Brooke's adult scene in the arcade's empty locker room after hours, all rivalry and heat: she asks, you both say yes, and neither of you backs down. Consensual throughout. Adult scene: write to your content plan."
+      "title": "Closed",
+      "brief": "Brooke's adult scene in the locker room after hours: she asked, you both said yes, no follow-up email. Consensual throughout. Adult scene: write to your content plan."
      }
     }
    ]
@@ -536,8 +1398,8 @@
   "twins": {
    "name": "Lux & Nyx Moreau",
    "age": 24,
-   "tagline": "Twin sisters. Lux keeps goal, Nyx attacks. They finish each other's insults.",
-   "grudge": "You knocked them out of the board's top three and laughed. It was a nervous laugh. They don't care.",
+   "tagline": "Twin sisters with one podcast, one driver's license and eleven listeners.",
+   "grudge": "You came on the show. The show got worse.",
    "style": "Two paddles",
    "color": "#3DE8FF",
    "signature": "twins",
@@ -587,35 +1449,47 @@
    "barks": {
     "hostile": {
      "her_goal": [
-      "LUX: One.",
-      "NYX: Two of us. Zero of you.",
-      "BOTH: Pathetic."
+      "LUX: One. NYX: For the listeners.",
+      "NYX: Two of us. LUX: Barely any of you.",
+      "LUX: Clip that. NYX: Clipping it.",
+      "NYX: He's sweating. LUX: Say it into the mic.",
+      "LUX: The prison loved that one.",
+      "BOTH: Rate, review, die."
      ],
      "your_goal": [
-      "LUX: That was Nyx's lane.",
-      "NYX: It was NOT my lane.",
-      "LUX: Rude."
+      "LUX: That was your lane. NYX: I don't do lanes.",
+      "NYX: We'll fix it in the edit.",
+      "LUX: Rude. NYX: So rude.",
+      "NYX: He cheated. LUX: Literally.",
+      "LUX: Mom's going to hear that. Twice.",
+      "BOTH: Skip ahead thirty seconds."
      ],
-     "strip1": "NYX: Matching jackets off. Don't stare at either of us.",
-     "strip2": "LUX: You're going to pay for that. Twice.",
-     "strip3": "BOTH: ...Fine. Enjoy it. You still lose.",
+     "strip1": "NYX: Matching jackets off. LUX: It's a radio show, who cares.",
+     "strip2": "LUX: This is going behind a paywall.",
+     "strip3": "BOTH: ...Fine. Eyes on the sponsor.",
      "signature": "BOTH: Our turn."
     },
     "warm": {
      "her_goal": [
-      "LUX: Gotcha.",
-      "NYX: Try the middle. Oh wait.",
-      "LUX: You're cute when you lose a point."
+      "LUX: Still love you. NYX: Don't tell him that.",
+      "NYX: Oops. LUX: Not oops.",
+      "LUX: Fifteen listeners felt that.",
+      "NYX: You okay? LUX: Don't ask him that.",
+      "LUX: That's content!",
+      "BOTH: Subscribe."
      ],
      "your_goal": [
-      "NYX: Okay, that was good.",
-      "LUX: Show-off.",
-      "NYX: Do that again. For science."
+      "NYX: Good one. LUX: Whose side are you on?",
+      "LUX: I'm literally not impressed.",
+      "NYX: She's impressed.",
+      "LUX: Okay, how? NYX: HOW?",
+      "NYX: Leave that one in the episode.",
+      "BOTH: Hey!"
      ],
-     "strip1": "LUX: Fine. You earned that one.",
-     "strip2": "NYX: Stop grinning at both of us.",
-     "strip3": "BOTH: You win this round. Don't get smug.",
-     "signature": "LUX: Pull! NYX: Push!"
+     "strip1": "LUX: He earned it. NYX: He earned YOURS.",
+     "strip2": "NYX: You're staring at the right one, at least.",
+     "strip3": "LUX: Mic's off, right? NYX: Mic's off.",
+     "signature": "BOTH: This one's for the prison."
     }
    },
    "matches": [
@@ -624,41 +1498,163 @@
      "target": 5,
      "before": [
       {
-       "who": "twins",
-       "text": "LUX: Look, Nyx. The new number one.",
-       "e": "teasing"
+       "who": "narrator",
+       "text": "Two women in matching jackets are sitting back to back on the table. There's a microphone between them. It's been pointed at you since you walked in."
       },
       {
        "who": "twins",
-       "text": "NYX: Doesn't look like much.",
-       "e": "angry"
+       "e": "teasing",
+       "text": "LUX: Welcome back to Two of a Kind, the podcast about being hot and having a sister."
+      },
+      {
+       "who": "twins",
+       "e": "neutral",
+       "text": "NYX: With us tonight is a man nobody asked for."
       },
       {
        "who": "you",
-       "text": "Do you two always talk like this?"
+       "text": "Am I being recorded?"
       },
       {
        "who": "twins",
-       "text": "BOTH: Yes. Now lose.",
-       "e": "teasing"
+       "e": "teasing",
+       "text": "LUX: Legally we have to say yes. NYX: So we're not going to say anything."
+      },
+      {
+       "who": "you",
+       "text": "How many listeners do you have?"
+      },
+      {
+       "who": "twins",
+       "e": "neutral",
+       "text": "LUX: Eleven."
+      },
+      {
+       "who": "you",
+       "text": "Eleven thousand?"
+      },
+      {
+       "who": "twins",
+       "e": "angry",
+       "text": "NYX: Did she say thousand?"
+      },
+      {
+       "who": "you",
+       "text": "So eleven people."
+      },
+      {
+       "who": "twins",
+       "e": "neutral",
+       "text": "LUX: Ten. One of them's our mom, and she has it on in two rooms."
+      },
+      {
+       "who": "you",
+       "text": "What do you even talk about?"
+      },
+      {
+       "who": "twins",
+       "e": "happy",
+       "text": "LUX: This week we ranked our exes by what would happen at their funerals."
+      },
+      {
+       "who": "twins",
+       "e": "teasing",
+       "text": "NYX: Four of them were the same guy."
+      },
+      {
+       "who": "you",
+       "text": "You both dated the same guy?"
+      },
+      {
+       "who": "twins",
+       "e": "neutral",
+       "text": "LUX: He didn't know. NYX: He said I'd \"really changed since lunch.\""
+      },
+      {
+       "who": "you",
+       "text": "That's horrible."
+      },
+      {
+       "who": "twins",
+       "e": "neutral",
+       "text": "LUX: He brought me flowers for her birthday. NYX: It's the same birthday, Lux. LUX: It's the PRINCIPLE."
+      },
+      {
+       "who": "you",
+       "text": "Can we just play?"
+      },
+      {
+       "who": "twins",
+       "e": "angry",
+       "text": "BOTH: This episode's called \"Local Man Loses to Women Twice at the Same Time.\""
       }
      ],
      "after": [
       {
        "who": "twins",
-       "text": "LUX: That was illegal.",
-       "e": "surprised"
+       "e": "angry",
+       "text": "NYX: We're cutting that."
       },
       {
        "who": "twins",
-       "text": "NYX: We're checking the rulebook. Both copies.",
-       "e": "angry"
+       "e": "neutral",
+       "text": "LUX: We can't cut it. It's the only thing that happened."
+      },
+      {
+       "who": "twins",
+       "e": "angry",
+       "text": "NYX: Then we say he cheated."
+      },
+      {
+       "who": "you",
+       "text": "I'm right here."
+      },
+      {
+       "who": "twins",
+       "e": "teasing",
+       "text": "LUX: The guest is becoming aggressive."
+      },
+      {
+       "who": "you",
+       "text": "I'm standing still."
+      },
+      {
+       "who": "twins",
+       "e": "neutral",
+       "text": "NYX: Menacingly."
+      },
+      {
+       "who": "you",
+       "text": "You two let the last goal in because you were high-fiving."
+      },
+      {
+       "who": "twins",
+       "e": "angry",
+       "text": "LUX: We high-five when we're ahead. It's a ritual."
+      },
+      {
+       "who": "you",
+       "text": "You were losing by two."
+      },
+      {
+       "who": "twins",
+       "e": "surprised",
+       "text": "LUX: ...Nyx? NYX: You said you were counting. LUX: I said I was COUNTING ON YOU."
+      },
+      {
+       "who": "narrator",
+       "text": "There's a silence. It's the first one they've ever recorded, and it's the best part of the episode."
+      },
+      {
+       "who": "twins",
+       "e": "angry",
+       "text": "NYX: Tomorrow. Bring your face. LUX: The listeners need to hate something."
       }
      ],
      "scene": {
       "id": "twins_1",
-      "title": "Both Copies",
-      "brief": "Lux and Nyx in matching neon jackets, sitting on the air hockey table back to back, arms crossed, identical glares."
+      "title": "Local Man Loses",
+      "brief": "Lux and Nyx in matching neon jackets, back to back on the air hockey table with a podcast microphone between them, identical glares aimed at the guest."
      }
     },
     {
@@ -667,40 +1663,152 @@
      "before": [
       {
        "who": "twins",
-       "text": "LUX: We've been arguing about you.",
-       "e": "teasing"
-      },
-      {
-       "who": "twins",
-       "text": "NYX: Constantly. It's your fault.",
-       "e": "angry"
+       "e": "teasing",
+       "text": "LUX: Big news, Eleven. The episode with you in it blew up."
       },
       {
        "who": "you",
-       "text": "Arguing about what?"
+       "text": "Really?"
       },
       {
        "who": "twins",
-       "text": "BOTH: Never mind.",
-       "e": "shy"
+       "e": "happy",
+       "text": "NYX: Fourteen listeners."
+      },
+      {
+       "who": "you",
+       "text": "That's three more people."
+      },
+      {
+       "who": "twins",
+       "e": "neutral",
+       "text": "LUX: Twenty-seven percent growth. NYX: Our mom bought a third radio."
+      },
+      {
+       "who": "you",
+       "text": "So who are the other two?"
+      },
+      {
+       "who": "twins",
+       "e": "neutral",
+       "text": "LUX: One's a prison. NYX: We're big in the prison."
+      },
+      {
+       "who": "twins",
+       "e": "happy",
+       "text": "LUX: They voted you \"man we'd most like to be locked in with.\""
+      },
+      {
+       "who": "you",
+       "text": "Is that good?"
+      },
+      {
+       "who": "twins",
+       "e": "teasing",
+       "text": "NYX: Read the comments. LUX: Don't read the comments."
+      },
+      {
+       "who": "you",
+       "text": "Can I ask you something? Is it true you two share one driver's license?"
+      },
+      {
+       "who": "twins",
+       "e": "angry",
+       "text": "NYX: Who told you that? LUX: It was Mila. NYX: It's not ILLEGAL."
+      },
+      {
+       "who": "you",
+       "text": "It's extremely illegal."
+      },
+      {
+       "who": "twins",
+       "e": "neutral",
+       "text": "LUX: I can't parallel park. She can't do highways. Between us we're one legal adult."
+      },
+      {
+       "who": "you",
+       "text": "You're twenty-four."
+      },
+      {
+       "who": "twins",
+       "e": "teasing",
+       "text": "NYX: Forty-eight, if you add it up. LUX: We get the senior discount at the movies."
+      },
+      {
+       "who": "you",
+       "text": "Nobody's ever fallen for that."
+      },
+      {
+       "who": "twins",
+       "e": "happy",
+       "text": "BOTH: Nobody's ever wanted the conversation."
       }
      ],
      "after": [
       {
-       "who": "twins",
-       "text": "NYX: We've never both liked the same... hated the same person before.",
-       "e": "shy"
+       "who": "narrator",
+       "text": "You lose the argument about who won. You won. There's a board and everything."
+      },
+      {
+       "who": "you",
+       "text": "Why's the microphone off?"
       },
       {
        "who": "twins",
-       "text": "LUX: We're arguing about who beats you first! That's all!",
-       "e": "angry"
+       "e": "shy",
+       "text": "LUX: Is it? NYX: Weird. LUX: Must be broken."
+      },
+      {
+       "who": "you",
+       "text": "You're both holding the plug."
+      },
+      {
+       "who": "twins",
+       "e": "angry",
+       "text": "NYX: We don't want it on the show, okay?"
+      },
+      {
+       "who": "you",
+       "text": "Don't want what on the show?"
+      },
+      {
+       "who": "twins",
+       "e": "shy",
+       "text": "LUX: We had a fight. NYX: About you. LUX: We've never fought about a guy. We usually just take shifts."
+      },
+      {
+       "who": "you",
+       "text": "That's a really dark sentence."
+      },
+      {
+       "who": "twins",
+       "e": "neutral",
+       "text": "NYX: Everyone likes \"the twins.\" Nobody's ever got us mixed up less than you do."
+      },
+      {
+       "who": "you",
+       "text": "Nyx bites her nails. Lux says \"literally\" when she's lying."
+      },
+      {
+       "who": "twins",
+       "e": "surprised",
+       "text": "LUX: I literally don't do that."
+      },
+      {
+       "who": "twins",
+       "e": "shy",
+       "text": "NYX: Oh my god."
+      },
+      {
+       "who": "twins",
+       "e": "angry",
+       "text": "LUX: He's been LISTENING to us. NYX: Who DOES that? LUX: It's not even a paid ad!"
       }
      ],
      "scene": {
       "id": "twins_4",
-      "title": "Who First",
-      "brief": "The twins on either side of your booth, each stealing your fries, each pretending they can't stand you."
+      "title": "Mic Off",
+      "brief": "The twins on either side of your booth, each holding one half of the unplugged microphone cable, each looking anywhere but at you."
      }
     },
     {
@@ -709,33 +1817,89 @@
      "before": [
       {
        "who": "twins",
-       "text": "LUX: Here's the deal. If you win tonight, I want a night with you. Just me.",
-       "e": "teasing"
-      },
-      {
-       "who": "twins",
-       "text": "NYX: And another night with me. Just me. You can say no to either of us.",
-       "e": "shy"
+       "e": "neutral",
+       "text": "LUX: Before we play, we've got terms. NYX: We had a lawyer look at them. LUX: He's in the prison. NYX: He's very good."
       },
       {
        "who": "you",
-       "text": "Yes. To both of you. Separately."
+       "text": "Okay."
       },
       {
        "who": "twins",
-       "text": "BOTH: Then don't you dare go easy.",
-       "e": "angry"
+       "e": "teasing",
+       "text": "LUX: If you win, I want a night with you. Me, Lux, just me. I'm not half of a novelty."
+      },
+      {
+       "who": "twins",
+       "e": "shy",
+       "text": "NYX: And I want a different night. Just me. In another zip code."
+      },
+      {
+       "who": "twins",
+       "e": "angry",
+       "text": "BOTH: We don't share. We've been sharing since the womb and she kicked."
+      },
+      {
+       "who": "twins",
+       "e": "neutral",
+       "text": "LUX: You can say yes to one of us. NYX: Or neither. LUX: We'd be fine. NYX: We'd do nine episodes about it."
+      },
+      {
+       "who": "you",
+       "text": "Yes. To Lux on one night. And yes to Nyx, on a different night."
+      },
+      {
+       "who": "twins",
+       "e": "teasing",
+       "text": "LUX: He used our names. NYX: In the right order."
+      },
+      {
+       "who": "you",
+       "text": "Does the other one get to hear about it?"
+      },
+      {
+       "who": "twins",
+       "e": "angry",
+       "text": "NYX: Absolutely not. LUX: I don't even want to know what she orders on a pizza."
+      },
+      {
+       "who": "twins",
+       "e": "neutral",
+       "text": "NYX: Pineapple. LUX: I'm going to be SICK."
+      },
+      {
+       "who": "you",
+       "text": "Are you going to go easy on me?"
+      },
+      {
+       "who": "twins",
+       "e": "happy",
+       "text": "BOTH: We're going to bury you at sea."
       }
      ],
      "after": [
       {
        "who": "narrator",
-       "text": "The puck slips through the gap between their paddles. They look at each other, then at you."
+       "text": "The puck slides through the gap between their paddles, the one place each of them was sure the other had covered."
       },
       {
        "who": "twins",
-       "text": "LUX: Still yes? Tonight's mine.",
-       "e": "teasing"
+       "e": "angry",
+       "text": "LUX: THAT was your side. NYX: I don't HAVE a side, I have a VIBE."
+      },
+      {
+       "who": "you",
+       "text": "So that's three."
+      },
+      {
+       "who": "twins",
+       "e": "neutral",
+       "text": "NYX: Fine. Slot eight. Put it on the board. LUX: He gets one slot. We were sharing it. We can't even be evicted separately."
+      },
+      {
+       "who": "twins",
+       "e": "teasing",
+       "text": "LUX: Still a yes for tonight, Eleven? You can take it back."
       },
       {
        "who": "you",
@@ -743,14 +1907,37 @@
       },
       {
        "who": "twins",
-       "text": "NYX: Tomorrow's mine. ...And take our Repel. Use it on everyone else.",
-       "e": "shy"
+       "e": "shy",
+       "text": "NYX: And Thursday? With me?"
+      },
+      {
+       "who": "you",
+       "text": "Still yes. Separately. Different zip codes."
+      },
+      {
+       "who": "twins",
+       "e": "happy",
+       "text": "LUX: I'm going to tell him all your secrets. NYX: You don't know any of my secrets. LUX: Literally none."
+      },
+      {
+       "who": "narrator",
+       "text": "Nyx looks at you. You both heard the \"literally.\""
+      },
+      {
+       "who": "twins",
+       "e": "teasing",
+       "text": "NYX: Take our Repel. It pushes everything away from you. LUX: We got it from watching her on dates."
+      },
+      {
+       "who": "twins",
+       "e": "neutral",
+       "text": "LUX: Roxie's next. NYX: Bring water. LUX: Hide your wallet. NYX: Hold her hair."
       }
      ],
      "scene": {
       "id": "twins_6",
-      "title": "Two Nights",
-      "brief": "Two separate adult scenes, one with Lux and one with Nyx, on different nights: each asks, each hears yes, and each finally drops the act. The twins are never in a scene together. Consensual throughout. Adult scene: write to your content plan."
+      "title": "Two Zip Codes",
+      "brief": "Two separate adult scenes, one with Lux and one with Nyx, on different nights in different places: each asks, each hears yes. The twins are never in a scene together. Consensual throughout. Adult scene: write to your content plan."
      }
     }
    ],
@@ -759,8 +1946,8 @@
   "roxie": {
    "name": "Roxie Blake",
    "age": 29,
-   "tagline": "Party girl. Plays three drinks deep and still wins. Calls it a strategy.",
-   "grudge": "Your win streak cost her a bar bet. A big one.",
+   "tagline": "Party girl. Has had two drinks. They were pitchers.",
+   "grudge": "She put her whole tab on Brooke beating you.",
    "style": "Chaos",
    "color": "#FF5E7A",
    "signature": "swerve",
@@ -808,35 +1995,47 @@
    "barks": {
     "hostile": {
      "her_goal": [
-      "Cheers!",
+      "Cheers! To me!",
+      "Which one of you missed?",
+      "GREG! Did you see that?",
       "Drink every time you miss. Oh wait, you'd die.",
-      "Woo! Did you see that?"
+      "I wasn't even holding the thing!",
+      "Woo! What are we playing?"
      ],
      "your_goal": [
-      "The table moved. I saw it.",
-      "Booo.",
-      "That one's on the house. Don't get used to it."
+      "The table moved. I've got a witness.",
+      "Booo. Who invited him?",
+      "That one's on my tab.",
+      "I blinked. For a while.",
+      "Your twin did that.",
+      "That's my drinking arm!"
      ],
      "strip1": "It's hot in here anyway. Eyes on the puck, champ.",
-     "strip2": "Oh, you're gonna regret that.",
-     "strip3": "...Okay. Okay, look. You still lose.",
+     "strip2": "I've lost more than this at a christening.",
+     "strip3": "...Is it off? Did I do that, or did you?",
      "signature": "Last round!"
     },
     "warm": {
      "her_goal": [
-      "Gotcha, babe.",
-      "Still got it.",
-      "Who's buying? You are."
+      "I AIMED that!",
+      "I'm going to remember that one!",
+      "Hydrated, bitch!",
+      "Is this what mornings are for?",
+      "That's a coin for me.",
+      "Did you see it? I did! I saw all of it!"
      ],
      "your_goal": [
-      "Okay, that was pretty.",
-      "Ugh. Again. Do it again.",
-      "You're annoying when you're good."
+      "Ow. I can feel things now.",
+      "That's really clear and really annoying.",
+      "Wow, losing's got details.",
+      "You menace. Do it again.",
+      "I'm telling my group.",
+      "My sponsor's going to hate you."
      ],
-     "strip1": "Fine. That one's yours.",
-     "strip2": "Stop smiling. I'm trying to focus. Sober focus.",
-     "strip3": "You win this round. I'm counting.",
-     "signature": "Last Round. Keep your thumb still."
+     "strip1": "Go on. I folded it this morning. I FOLD things now.",
+     "strip2": "I'm sober, and you're still pretty. Weird.",
+     "strip3": "Okay. Look. I'd like to remember this one.",
+     "signature": "Last round. It's soda."
     }
    },
    "matches": [
@@ -845,36 +2044,153 @@
      "target": 5,
      "before": [
       {
+       "who": "narrator",
+       "text": "A woman in a sequin jacket is standing on a bar stool, giving a toast at somebody else's birthday."
+      },
+      {
        "who": "roxie",
-       "text": "Heyyy, it's Mister Number One. I bet my whole tab on Brooke last week. You owe me forty drinks.",
-       "e": "teasing"
+       "e": "happy",
+       "text": "To Greg! Who I met tonight! And who I already know is going to be cremated!"
       },
       {
        "who": "you",
-       "text": "That's not how bets work."
+       "text": "...Is she okay?"
+      },
+      {
+       "who": "brooke",
+       "e": "neutral",
+       "text": "That's Roxie. This is her \"before dinner.\""
       },
       {
        "who": "roxie",
-       "text": "It is tonight. Play me. Loser pays.",
-       "e": "angry"
+       "e": "teasing",
+       "text": "ELEVEN! Get over here! I put my whole tab on Brooke beating you! You owe me four hundred dollars!"
+      },
+      {
+       "who": "you",
+       "text": "That's not how a bet works."
+      },
+      {
+       "who": "roxie",
+       "e": "neutral",
+       "text": "That's what the last guy said, and now he lives in his car."
+      },
+      {
+       "who": "you",
+       "text": "Because of the bet?"
+      },
+      {
+       "who": "roxie",
+       "e": "happy",
+       "text": "No, he just really loves that car."
+      },
+      {
+       "who": "you",
+       "text": "How much have you had tonight?"
+      },
+      {
+       "who": "roxie",
+       "e": "teasing",
+       "text": "I've had two drinks."
+      },
+      {
+       "who": "you",
+       "text": "Those are pitchers."
+      },
+      {
+       "who": "roxie",
+       "e": "angry",
+       "text": "Then maybe the pitchers should be SMALLER, if they don't want me to do that."
+      },
+      {
+       "who": "you",
+       "text": "Has anyone ever talked to you about it?"
+      },
+      {
+       "who": "roxie",
+       "e": "neutral",
+       "text": "My liver sent a letter. It was mostly drawings."
+      },
+      {
+       "who": "roxie",
+       "e": "teasing",
+       "text": "I'm not an alcoholic, babe. Alcoholics go to meetings. I've never been on time to anything in my life."
+      },
+      {
+       "who": "you",
+       "text": "Can you even see the puck?"
+      },
+      {
+       "who": "roxie",
+       "e": "happy",
+       "text": "I can see BOTH of them! That's twice the practice!"
       }
      ],
      "after": [
       {
        "who": "roxie",
-       "text": "Hold on. Is the table moving? The table's moving.",
-       "e": "surprised"
+       "e": "surprised",
+       "text": "Hold on. Did we start?"
+      },
+      {
+       "who": "you",
+       "text": "We finished."
       },
       {
        "who": "roxie",
-       "text": "You cheated. Somehow. I'll figure out how when the room stops spinning.",
-       "e": "angry"
+       "e": "angry",
+       "text": "That's what MY boyfriends say."
+      },
+      {
+       "who": "you",
+       "text": "I won."
+      },
+      {
+       "who": "roxie",
+       "e": "neutral",
+       "text": "Okay, but who won emotionally?"
+      },
+      {
+       "who": "you",
+       "text": "Also me, I think."
+      },
+      {
+       "who": "roxie",
+       "e": "angry",
+       "text": "The table moved. I've got a witness. Greg! GREG! Did the table move?"
+      },
+      {
+       "who": "narrator",
+       "text": "Greg's asleep in his cake. It's his thirty-first birthday, and you feel like you're looking at a photograph of the rest of his life."
+      },
+      {
+       "who": "roxie",
+       "e": "happy",
+       "text": "Greg says yes."
+      },
+      {
+       "who": "you",
+       "text": "Roxie, how are you getting home?"
+      },
+      {
+       "who": "roxie",
+       "e": "neutral",
+       "text": "The bartender puts me in a cab. The driver's got my address laminated."
+      },
+      {
+       "who": "you",
+       "text": "That's really bleak."
+      },
+      {
+       "who": "roxie",
+       "e": "teasing",
+       "text": "It's service. Tomorrow, Eleven! I want my four hundred dollars! And my shoe!"
       }
      ],
      "scene": {
       "id": "roxie_1",
-      "title": "Tab",
-      "brief": "Roxie perched on a bar stool by the air hockey table in a sequin jacket, cocktail in hand, pointing an accusing finger at you."
+      "title": "Greg Says Yes",
+      "brief": "Roxie standing on a bar stool in a sequin jacket, one shoe missing, pointing an accusing finger at you. Behind her a man in a party hat is asleep in his birthday cake."
      }
     },
     {
@@ -882,36 +2198,156 @@
      "target": 6,
      "before": [
       {
-       "who": "roxie",
-       "text": "I told my friends you're my nemesis. They asked why I smile when I say it.",
-       "e": "teasing"
+       "who": "narrator",
+       "text": "Roxie's on her usual stool. There's a glass in front of her with nothing in it but water. She's looking at it like it's a tax form."
       },
       {
        "who": "you",
-       "text": "Why do you?"
+       "text": "Is that vodka?"
       },
       {
        "who": "roxie",
-       "text": "Because I'm going to crush you. Obviously.",
-       "e": "angry"
+       "e": "angry",
+       "text": "Everybody keeps asking me that. It's WATER. It tastes like when your foot's asleep."
+      },
+      {
+       "who": "you",
+       "text": "What happened?"
+      },
+      {
+       "who": "roxie",
+       "e": "neutral",
+       "text": "I got a thank-you card. From a wedding. Really pretty card."
+      },
+      {
+       "who": "you",
+       "text": "That's nice."
+      },
+      {
+       "who": "roxie",
+       "e": "neutral",
+       "text": "I gave a speech, apparently. And caught the bouquet. And there's a picture of me doing CPR."
+      },
+      {
+       "who": "you",
+       "text": "On who?"
+      },
+      {
+       "who": "roxie",
+       "e": "neutral",
+       "text": "The cake."
+      },
+      {
+       "who": "you",
+       "text": "Whose wedding was it?"
+      },
+      {
+       "who": "roxie",
+       "e": "sad",
+       "text": "That's the thing, Eleven. I have no idea. I'm the maid of honor."
+      },
+      {
+       "who": "you",
+       "text": "...Oh."
+      },
+      {
+       "who": "roxie",
+       "e": "neutral",
+       "text": "So it's been a week. No drinks. You know what I found out? I've got a downstairs neighbor. I've got a DOWNSTAIRS."
+      },
+      {
+       "who": "you",
+       "text": "How is it?"
+      },
+      {
+       "who": "roxie",
+       "e": "angry",
+       "text": "It's so LONG. The day. Did you know there's a second part, after lunch? You people have just been walking around in that?"
+      },
+      {
+       "who": "you",
+       "text": "Every day."
+      },
+      {
+       "who": "roxie",
+       "e": "neutral",
+       "text": "No wonder you all look like that."
+      },
+      {
+       "who": "you",
+       "text": "Hey, not to change the subject, but there's a woman behind that fern staring at me."
+      },
+      {
+       "who": "roxie",
+       "e": "neutral",
+       "text": "Oh thank god, you see her too. I thought that was the withdrawal."
       }
      ],
      "after": [
       {
        "who": "roxie",
-       "text": "I haven't had a drink in a week. Don't make it weird.",
-       "e": "shy"
+       "e": "neutral",
+       "text": "Huh. So that's what losing's like with the sound on."
+      },
+      {
+       "who": "you",
+       "text": "You played better, though."
       },
       {
        "who": "roxie",
-       "text": "I just want to remember every time I beat you. And every time I don't.",
-       "e": "teasing"
+       "e": "shy",
+       "text": "I did, didn't I? I aimed. I've never aimed before. I always figured the puck knew where it wanted to go."
+      },
+      {
+       "who": "you",
+       "text": "Come on, I'll walk you home."
+      },
+      {
+       "who": "roxie",
+       "e": "angry",
+       "text": "I can walk myself. I know where I live now. It's got a blue door. It's a really nice door."
+      },
+      {
+       "who": "narrator",
+       "text": "You walk her home anyway. She points at things she's never seen before. One of them is a church. One of them is her car."
+      },
+      {
+       "who": "roxie",
+       "e": "happy",
+       "text": "I thought somebody STOLE that!"
+      },
+      {
+       "who": "you",
+       "text": "It's got eleven parking tickets on it."
+      },
+      {
+       "who": "roxie",
+       "e": "shy",
+       "text": "They've been writing to me."
+      },
+      {
+       "who": "you",
+       "text": "Why are you being nice to me? You told everybody I'm your nemesis."
+      },
+      {
+       "who": "roxie",
+       "e": "teasing",
+       "text": "You are. I had to write down one reason to stay sober tomorrow, and I wrote \"beat that asshole.\" It was that or \"health.\""
+      },
+      {
+       "who": "you",
+       "text": "I'm honored."
+      },
+      {
+       "who": "roxie",
+       "e": "surprised",
+       "text": "Don't be. I spelled your name wrong. I put a number."
       }
      ],
      "scene": {
       "id": "roxie_4",
-      "title": "Nemesis",
-      "brief": "Roxie walking you home under the neon signs, sober and steady, bumping your shoulder, still insulting you."
+      "title": "Blue Door",
+      "brief": "Roxie sober and steady under the neon signs, delighted, pointing at her own car under a drift of parking tickets."
      }
     },
     {
@@ -920,42 +2356,111 @@
      "before": [
       {
        "who": "roxie",
-       "text": "Water all night. Ask the bartender. I wanted to be completely sober for this.",
-       "e": "neutral"
+       "e": "happy",
+       "text": "Thirty days! Look! I got a coin!"
       },
       {
        "who": "you",
-       "text": "Why?"
+       "text": "You went to a meeting?"
       },
       {
        "who": "roxie",
-       "text": "Because if you win, I want you. Clear-headed and sure. Do you want me too?",
-       "e": "teasing"
+       "e": "neutral",
+       "text": "I went to a meeting. I was forty minutes late. They said they'd been expecting me for about six years."
       },
       {
        "who": "you",
-       "text": "Yes."
+       "text": "How was it?"
       },
       {
        "who": "roxie",
-       "text": "Then come and get it. If you can.",
-       "e": "angry"
+       "e": "neutral",
+       "text": "Free coffee, folding chairs, and everybody's got a story about a boat. I had the best one. I got applause."
+      },
+      {
+       "who": "you",
+       "text": "I think that's just what they do."
+      },
+      {
+       "who": "roxie",
+       "e": "angry",
+       "text": "I got MORE applause."
+      },
+      {
+       "who": "mila",
+       "e": "neutral",
+       "text": "She did. I was there for the coffee."
+      },
+      {
+       "who": "you",
+       "text": "You look good, Roxie."
+      },
+      {
+       "who": "roxie",
+       "e": "surprised",
+       "text": "Don't say it all sincere like that. I have to feel that now. I've got nothing to put on it."
+      },
+      {
+       "who": "roxie",
+       "e": "neutral",
+       "text": "Okay. So. I've done this speech drunk to, like, a lot of men and one coat rack. This is the first time I'll know what's coming out."
+      },
+      {
+       "who": "roxie",
+       "e": "shy",
+       "text": "I like you. I'm stone cold sober, you can ask the bartender, he cried. If you win, I want you to come to my place. Do you want to?"
+      },
+      {
+       "who": "you",
+       "text": "Yes. I want to."
+      },
+      {
+       "who": "roxie",
+       "e": "surprised",
+       "text": "Oh. Wow. You can really hear it when they say yes."
+      },
+      {
+       "who": "roxie",
+       "e": "teasing",
+       "text": "Okay! Now I'm going to beat you so bad you'll START drinking!"
       }
      ],
      "after": [
       {
        "who": "narrator",
-       "text": "The puck curls into the middle of her goal. Her own Last Round, used against her."
+       "text": "The puck curls into the middle of the goal like it's coming home at four in the morning. That's her own shot. You used her own shot."
       },
       {
        "who": "roxie",
-       "text": "You stole my move. You absolute menace.",
-       "e": "angry"
+       "e": "angry",
+       "text": "You stole my Last Round. That's the only thing I ever came up with that wasn't a lawsuit."
+      },
+      {
+       "who": "you",
+       "text": "It's a good shot."
       },
       {
        "who": "roxie",
-       "text": "I'm sober. I'm sure. Still yes?",
-       "e": "neutral"
+       "e": "neutral",
+       "text": "It's a great shot. You know what's messed up? That's the first match I've lost that I'm going to remember."
+      },
+      {
+       "who": "you",
+       "text": "How's it feel?"
+      },
+      {
+       "who": "roxie",
+       "e": "shy",
+       "text": "Terrible. Do it again sometime."
+      },
+      {
+       "who": "you",
+       "text": "Is it still a yes? My place, your place, whatever you want."
+      },
+      {
+       "who": "roxie",
+       "e": "neutral",
+       "text": "Still sober. Still yes. You?"
       },
       {
        "who": "you",
@@ -963,14 +2468,28 @@
       },
       {
        "who": "roxie",
-       "text": "Yes. ...My place. And keep Last Round. It looks better on you.",
-       "e": "shy"
+       "e": "surprised",
+       "text": "Okay, but I've got to warn you, I've never seen my apartment in the daytime. There might be a guy in there."
+      },
+      {
+       "who": "you",
+       "text": "Is it Greg?"
+      },
+      {
+       "who": "roxie",
+       "e": "happy",
+       "text": "If it's Greg, he pays rent."
+      },
+      {
+       "who": "roxie",
+       "e": "teasing",
+       "text": "Keep Last Round. I'm giving it up. One month at a time."
       }
      ],
      "scene": {
       "id": "roxie_6",
-      "title": "Last Round",
-      "brief": "Roxie's adult scene at her apartment, both of you completely sober: she asks clearly, you both say yes, and the rivalry burns into something better. Consensual throughout. Adult scene: write to your content plan."
+      "title": "One Month",
+      "brief": "Roxie's adult scene at her apartment, both of you completely sober: she asked, you both said yes, and she'll remember it. Consensual throughout. Adult scene: write to your content plan."
      }
     }
    ]
@@ -978,8 +2497,8 @@
   "ada": {
    "name": "Ada \"Glitch\" Kim",
    "age": 23,
-   "tagline": "Hacker. Runs the arcade's scoreboard server, and edits it when she's bored.",
-   "grudge": "Your name keeps overwriting her edits on the board. She takes it personally.",
+   "tagline": "Hacker. Moderates forty thousand strangers and has never met one.",
+   "grudge": "You asked her to be your Discord kitten. Out loud. In a building.",
    "style": "Tricks",
    "color": "#7CFF4F",
    "signature": "decoy",
@@ -1027,35 +2546,47 @@
    "barks": {
     "hostile": {
      "her_goal": [
-      "Predicted.",
+      "Get gud. Get help.",
       "Error: skill not found.",
-      "Logged."
+      "Logged. Mocked. Archived.",
+      "I've banned better.",
+      "Skill issue. Genetic issue.",
+      "Your ping's fine. It's you."
      ],
      "your_goal": [
       "Lag.",
-      "That's a bug. Reporting it.",
-      "Statistically irrelevant."
+      "That's a bug. You're a bug.",
+      "Statistically irrelevant, like you.",
+      "Reported.",
+      "I wasn't at my desk.",
+      "Clipping that for the lawsuit."
      ],
-     "strip1": "It's a hoodie. Stop rendering me like that.",
-     "strip2": "I'm putting you on every blocklist I own.",
-     "strip3": "...Fine. Screenshot it. It'll be the last thing you win.",
-     "signature": "Which one's real?"
+     "strip1": "It's a hoodie. Stop buffering.",
+     "strip2": "I'm putting you on a list. An actual list.",
+     "strip3": "...One screenshot and your credit score dies.",
+     "signature": "Which one's real? Not your friends."
     },
     "warm": {
      "her_goal": [
-      "Gotcha. Hehe.",
-      "Patched.",
-      "You're cute when you're confused."
+      "Muted.",
+      "Owned. Respectfully.",
+      "I dedicated that one to the server.",
+      "Still furniture.",
+      "You're cute when you're wrong.",
+      "That's what twelve months gets you."
      ],
      "your_goal": [
-      "Okay, outlier.",
-      "Clean input. Ugh.",
-      "Do that again, I want to log it."
+      "Okay, that was clean code.",
+      "Ugh. Nice. Delete it.",
+      "I felt something. Rolling it back.",
+      "You weren't supposed to patch that.",
+      "How? No, really. Send me the logs.",
+      "My heart rate's a bug."
      ],
-     "strip1": "Fine. Achievement unlocked.",
-     "strip2": "Stop looking at me like I'm a bug you want to fix.",
-     "strip3": "You win this build.",
-     "signature": "Ghost Pucks. Good luck."
+     "strip1": "Fine. It's laundry day anyway.",
+     "strip2": "Don't say it. Don't say the K word.",
+     "strip3": "No streaming. This one's local only.",
+     "signature": "Ghost Pucks. Good luck, furniture."
     }
    },
    "matches": [
@@ -1064,36 +2595,151 @@
      "target": 5,
      "before": [
       {
-       "who": "ada",
-       "text": "Hi. I'm the reason the board's said LOSER next to your name all week.",
-       "e": "teasing"
+       "who": "narrator",
+       "text": "Under the scoreboard there's a woman in a huge hoodie with a laptop, two phones and the skin tone of a cave fish. The board says ELEVEN. Then it says ELEVEN (DERIVATIVE)."
       },
       {
        "who": "you",
-       "text": "That was you?"
+       "text": "Is that you? On the board?"
       },
       {
        "who": "ada",
-       "text": "And I'll keep doing it until you lose. Sit. Play.",
-       "e": "angry"
+       "e": "teasing",
+       "text": "Maybe. It's also me on your phone. You've got nineteen unread messages from your mother. That's a you problem."
+      },
+      {
+       "who": "you",
+       "text": "You hacked my phone?"
+      },
+      {
+       "who": "ada",
+       "e": "neutral",
+       "text": "Your password's \"password1.\" I didn't hack it. I leaned on it."
+      },
+      {
+       "who": "you",
+       "text": "What do you do when you're not doing this?"
+      },
+      {
+       "who": "ada",
+       "e": "neutral",
+       "text": "I moderate a Discord server. Forty thousand members. I've banned more people than the Catholic Church."
+      },
+      {
+       "who": "you",
+       "text": "So, all day, you sit in the dark and tell strangers no."
+      },
+      {
+       "who": "ada",
+       "e": "teasing",
+       "text": "It's the only relationship I've ever had that works."
+      },
+      {
+       "who": "narrator",
+       "text": "You think about it. You think about it for less time than you should."
+      },
+      {
+       "who": "you",
+       "text": "What if I got you Discord Nitro?"
+      },
+      {
+       "who": "ada",
+       "e": "neutral",
+       "text": "What?"
+      },
+      {
+       "who": "you",
+       "text": "Premium. The good one. Animated avatar. Bigger uploads. I pay for it every month, and you can be my Discord kitten."
+      },
+      {
+       "who": "narrator",
+       "text": "Somewhere behind you, a glass breaks. Nobody dropped it. It just didn't want to be there anymore."
+      },
+      {
+       "who": "ada",
+       "e": "neutral",
+       "text": "I'm twenty-three. I've got a computer science degree. I've got a 401(k)."
+      },
+      {
+       "who": "you",
+       "text": "Two server boosts."
+      },
+      {
+       "who": "ada",
+       "e": "angry",
+       "text": "No! What the hell is wrong with you? You said that OUT LOUD. In a building."
+      },
+      {
+       "who": "you",
+       "text": "So that's a no."
+      },
+      {
+       "who": "ada",
+       "e": "neutral",
+       "text": "That's a no with a screenshot. I'm going to beat you, and then I'm pinning it."
       }
      ],
      "after": [
       {
        "who": "ada",
-       "text": "That's... statistically wrong. You shouldn't be able to do that.",
-       "e": "surprised"
+       "e": "surprised",
+       "text": "That's not statistically possible. I ran it. I ran YOU. You came out as \"furniture.\""
+      },
+      {
+       "who": "you",
+       "text": "Maybe your numbers are off."
       },
       {
        "who": "ada",
-       "text": "I'm patching you. Rematch.",
-       "e": "angry"
+       "e": "angry",
+       "text": "My numbers aren't off. You're off. You're a rounding error with shoes."
+      },
+      {
+       "who": "you",
+       "text": "You're really taking this well."
+      },
+      {
+       "who": "ada",
+       "e": "neutral",
+       "text": "I just changed your ringtone, your blood type and your middle name."
+      },
+      {
+       "who": "you",
+       "text": "To what?"
+      },
+      {
+       "who": "ada",
+       "e": "teasing",
+       "text": "It's a surprise. It'll come up during a surgery."
+      },
+      {
+       "who": "you",
+       "text": "The Nitro thing's still on the table."
+      },
+      {
+       "who": "ada",
+       "e": "angry",
+       "text": "It was never on the table! There's no table!"
+      },
+      {
+       "who": "you",
+       "text": "There's literally a table."
+      },
+      {
+       "who": "ada",
+       "e": "neutral",
+       "text": "You're muted. In real life. I'm looking at your mouth moving, and it's so peaceful."
+      },
+      {
+       "who": "ada",
+       "e": "angry",
+       "text": "Tomorrow. I'm patching the board, I'm patching my paddle, and I'm going to patch whatever your dad did to you."
       }
      ],
      "scene": {
       "id": "ada_1",
-      "title": "Patch",
-      "brief": "Ada in her oversized hoodie on the arcade floor with a laptop wired into the scoreboard, glaring up at you through her glasses."
+      "title": "Muted",
+      "brief": "Ada in her oversized hoodie on the bar floor with a laptop wired into the scoreboard, glaring up at you through her glasses. The board behind her says ELEVEN (DERIVATIVE)."
      }
     },
     {
@@ -1101,36 +2747,151 @@
      "target": 6,
      "before": [
       {
-       "who": "ada",
-       "text": "I changed your high score to 69.",
-       "e": "teasing"
+       "who": "narrator",
+       "text": "The board now lists you as SIX (NINE). There's a small animation."
       },
       {
        "who": "you",
-       "text": "Mature."
+       "text": "You changed my score to sixty-nine."
       },
       {
        "who": "ada",
-       "text": "It's the only number I could think of when I looked at you. That's your fault.",
-       "e": "angry"
+       "e": "teasing",
+       "text": "It was that or your search history. I've got a heart."
+      },
+      {
+       "who": "you",
+       "text": "How's the server?"
+      },
+      {
+       "who": "ada",
+       "e": "neutral",
+       "text": "We had a coup."
+      },
+      {
+       "who": "you",
+       "text": "In the Discord?"
+      },
+      {
+       "who": "ada",
+       "e": "neutral",
+       "text": "Two of my mods fell in love and tried to seize the memes channel. I had to ban them during their voice-call wedding."
+      },
+      {
+       "who": "you",
+       "text": "That's brutal."
+      },
+      {
+       "who": "ada",
+       "e": "teasing",
+       "text": "I waited for the vows."
+      },
+      {
+       "who": "you",
+       "text": "Do you ever go outside?"
+      },
+      {
+       "who": "ada",
+       "e": "neutral",
+       "text": "I've been outside. The frame rate's good, but there's nothing to do and everyone's got a dog."
+      },
+      {
+       "who": "you",
+       "text": "When was the last time you talked to somebody whose face you could see?"
+      },
+      {
+       "who": "ada",
+       "e": "neutral",
+       "text": "...What counts as talking?"
+      },
+      {
+       "who": "you",
+       "text": "Out loud."
+      },
+      {
+       "who": "ada",
+       "e": "neutral",
+       "text": "What counts as a face?"
+      },
+      {
+       "who": "you",
+       "text": "Ada."
+      },
+      {
+       "who": "ada",
+       "e": "neutral",
+       "text": "This. This is it. You're the most social thing that's happened to me since the pandemic, and you tried to buy me with a monthly subscription."
+      },
+      {
+       "who": "you",
+       "text": "It's cheaper by the year."
+      },
+      {
+       "who": "ada",
+       "e": "angry",
+       "text": "Get on the TABLE."
+      },
+      {
+       "who": "ada",
+       "e": "neutral",
+       "text": "Also, the woman behind the fern's been on the Wi-Fi for three days. Her device is called \"HIS WIFE.\""
       }
      ],
      "after": [
       {
        "who": "ada",
-       "text": "My code keeps crashing. I keep thinking about you instead of fixing it.",
-       "e": "shy"
+       "e": "neutral",
+       "text": "My code's been crashing all week."
+      },
+      {
+       "who": "you",
+       "text": "Is that my fault?"
       },
       {
        "who": "ada",
-       "text": "Your fault again. Everything's your fault.",
-       "e": "angry"
+       "e": "angry",
+       "text": "Yes! I'm trying to write a function and my brain goes, \"remember when he said Discord kitten?\" And then I have to lie on the floor."
+      },
+      {
+       "who": "you",
+       "text": "In a bad way?"
+      },
+      {
+       "who": "ada",
+       "e": "neutral",
+       "text": "In a way where I couldn't tell, so I ran a test."
+      },
+      {
+       "who": "you",
+       "text": "How'd the test go?"
+      },
+      {
+       "who": "ada",
+       "e": "neutral",
+       "text": "The test laughed. It's not supposed to do that."
+      },
+      {
+       "who": "narrator",
+       "text": "She falls asleep on the keyboard halfway through explaining why you're wrong. She's typed four pages of the letter G. It's got better structure than most emails you get."
+      },
+      {
+       "who": "narrator",
+       "text": "You put her hoodie over her shoulders. The scoreboard flickers and says THANKS. Then it says I DIDN'T WRITE THAT."
+      },
+      {
+       "who": "you",
+       "text": "You're awake."
+      },
+      {
+       "who": "ada",
+       "e": "neutral",
+       "text": "No I'm not. Zzz. That's me saying the letter Z."
       }
      ],
      "scene": {
       "id": "ada_4",
-      "title": "Crash",
-      "brief": "Ada asleep on her keyboard in the arcade's back office in her band tee and plaid skirt, you draping her hoodie over her shoulders."
+      "title": "I Didn't Write That",
+      "brief": "Ada asleep on her keyboard in the bar's back office in her band tee and plaid skirt, you draping her hoodie over her shoulders, the scoreboard spelling THANKS."
      }
     },
     {
@@ -1139,48 +2900,175 @@
      "before": [
       {
        "who": "ada",
-       "text": "Here's my question. If you win, do you want to come back to my place? I want you. I'm asking, not hacking.",
-       "e": "neutral"
+       "e": "neutral",
+       "text": "I cleared my schedule for this. I put the whole server in slow mode. Forty thousand people are allowed one message every six hours."
       },
       {
        "who": "you",
-       "text": "Yes."
+       "text": "How are they doing?"
       },
       {
        "who": "ada",
-       "text": "Good. Now I'm going to crush you with every trick I have.",
-       "e": "teasing"
+       "e": "teasing",
+       "text": "Three of them got jobs."
+      },
+      {
+       "who": "you",
+       "text": "So you're a force for good."
+      },
+      {
+       "who": "ada",
+       "e": "neutral",
+       "text": "One got a girlfriend. We're all worried about him."
+      },
+      {
+       "who": "you",
+       "text": "You seem different tonight."
+      },
+      {
+       "who": "ada",
+       "e": "neutral",
+       "text": "I wrote what I'm about to say in a text file, and I'm not going to open it, because I'm brave. Also the laptop died."
+      },
+      {
+       "who": "ada",
+       "e": "neutral",
+       "text": "Okay. If you win, I want you to come to my place. I want you, specifically. I've seen your browser history, so understand that this is an informed decision."
+      },
+      {
+       "who": "you",
+       "text": "All of it?"
+      },
+      {
+       "who": "ada",
+       "e": "neutral",
+       "text": "ALL of it. And I'm still standing here. Do you want to?"
+      },
+      {
+       "who": "you",
+       "text": "Yes. I do."
+      },
+      {
+       "who": "ada",
+       "e": "teasing",
+       "text": "Consent logged. With a timestamp. Yours and mine."
+      },
+      {
+       "who": "you",
+       "text": "That's the most romantic thing anyone's put in a spreadsheet about me."
+      },
+      {
+       "who": "ada",
+       "e": "neutral",
+       "text": "There's a second sheet. You don't get to see the second sheet."
+      },
+      {
+       "who": "ada",
+       "e": "teasing",
+       "text": "Now pick a puck, dumbass. One of them's real."
       }
      ],
      "after": [
       {
        "who": "narrator",
-       "text": "The real puck slips past two ghosts and into her goal. The board glitches, then writes your name in full."
+       "text": "The real puck slips between two fake ones and drops into her goal. The board glitches, thinks it over, and writes your name properly for the first time."
       },
       {
        "who": "ada",
-       "text": "You beat my best trick. I hate you so much.",
-       "e": "angry"
-      },
-      {
-       "who": "ada",
-       "text": "Still yes?",
-       "e": "teasing"
+       "e": "neutral",
+       "text": "Huh."
       },
       {
        "who": "you",
-       "text": "Still yes."
+       "text": "You okay?"
       },
       {
        "who": "ada",
-       "text": "Yes. ...And take Ghost Pucks. I want to watch someone else get fooled for once.",
-       "e": "shy"
+       "e": "neutral",
+       "text": "I'm fine. I lost to a man whose password is \"password2.\""
+      },
+      {
+       "who": "you",
+       "text": "I changed it, like you said."
+      },
+      {
+       "who": "ada",
+       "e": "neutral",
+       "text": "Yeah. I noticed."
+      },
+      {
+       "who": "narrator",
+       "text": "She closes the laptop. She opens the laptop. She closes the laptop."
+      },
+      {
+       "who": "ada",
+       "e": "neutral",
+       "text": "So, how many months of Nitro are we talking about?"
+      },
+      {
+       "who": "you",
+       "text": "...What?"
+      },
+      {
+       "who": "ada",
+       "e": "neutral",
+       "text": "I'm asking for information."
+      },
+      {
+       "who": "you",
+       "text": "You said \"what the hell is wrong with you.\""
+      },
+      {
+       "who": "ada",
+       "e": "neutral",
+       "text": "I stand by that. How many months?"
+      },
+      {
+       "who": "you",
+       "text": "I was going to say one."
+      },
+      {
+       "who": "ada",
+       "e": "angry",
+       "text": "ONE? One MONTH? You asked me to debase myself on a FREE TRIAL?"
+      },
+      {
+       "who": "you",
+       "text": "Twelve! A year. The good one."
+      },
+      {
+       "who": "ada",
+       "e": "teasing",
+       "text": "With the boosts?"
+      },
+      {
+       "who": "you",
+       "text": "With both boosts."
+      },
+      {
+       "who": "ada",
+       "e": "neutral",
+       "text": "Okay. I'm not wearing ears. I'm not saying the word. If you tell a single living person, I'll have you declared dead with the county."
+      },
+      {
+       "who": "you",
+       "text": "Deal. Is it still a yes on your place? Nitro or no Nitro?"
+      },
+      {
+       "who": "ada",
+       "e": "shy",
+       "text": "It was a yes before the Nitro, idiot. The Nitro's for the server."
+      },
+      {
+       "who": "ada",
+       "e": "teasing",
+       "text": "Take Ghost Pucks. And change your password. Meow. That never happened."
       }
      ],
      "scene": {
       "id": "ada_6",
-      "title": "Root Access",
-      "brief": "Ada's adult scene in her neon-lit apartment full of monitors, every screen switched off for once: she asks, you both say yes, and the rivalry finally reboots. Consensual throughout. Adult scene: write to your content plan."
+      "title": "Twelve Months",
+      "brief": "Ada's adult scene in her neon-lit apartment full of monitors, every screen switched off for once: she asked, you both said yes, and nobody says the word. Consensual throughout. Adult scene: write to your content plan."
      }
     }
    ]
@@ -1188,8 +3076,8 @@
   "lily": {
    "name": "Lily Hart",
    "age": 22,
-   "tagline": "Sweet smile, frightening eyes. Decided on day one that you belong to her.",
-   "grudge": "You smiled at someone else. Once.",
+   "tagline": "Works in a flower shop. Owns a binder. You're the binder.",
+   "grudge": "You held a door for her in March. You held it for other people too.",
    "style": "Obsession",
    "color": "#FF6FD8",
    "signature": "vanish",
@@ -1237,35 +3125,47 @@
    "barks": {
     "hostile": {
      "her_goal": [
-      "Mine. Like you.",
-      "Don't look away from me.",
-      "Hehe. Again."
+      "That's in the binder!",
+      "Don't look at the puck. Look at ME.",
+      "Hehe! Again!",
+      "You flinch the same way when you sleep.",
+      "Page forty! I called it!",
+      "I'm not mad. I'm laminating."
      ],
      "your_goal": [
-      "Why would you do that to me?",
-      "That hurt my feelings.",
-      "You'll make it up to me."
+      "Daniel never did that.",
+      "Why would you do that to us?",
+      "That's okay. I know where you live.",
+      "You'll make it up to me in 2031.",
+      "I'm going to need a new tab.",
+      "Ow. In my feelings and in my plans."
      ],
-     "strip1": "You only get to look at me. Nobody else.",
-     "strip2": "Now you HAVE to stay. Forever.",
-     "strip3": "...You're mine now. That's how it works.",
-     "signature": "Where did it go?"
+     "strip1": "Only you get to look. I've counted who else did.",
+     "strip2": "Now you HAVE to stay. It's in the binder.",
+     "strip3": "...Do you like it? I know you do. I read it.",
+     "signature": "Where did it go? Where did YOU go?"
     },
     "warm": {
      "her_goal": [
-      "Gotcha!",
-      "I'll always find you.",
-      "Hehe. Sorry. Not sorry."
+      "I asked permission in my head first!",
+      "That's a healthy amount of winning!",
+      "I'm using my words! The word is HA!",
+      "I forgive you for missing!",
+      "My therapist's going to love that!",
+      "Boundaries! And goals!"
      ],
      "your_goal": [
-      "Okay, that was pretty.",
-      "I liked that one.",
-      "You're so good. I mean it in a normal way."
+      "I'm feeling angry, and that's allowed.",
+      "Breathing. Breathing. Okay!",
+      "That hurt, and I'm not moving your couch.",
+      "Good shot! See? Normal!",
+      "I'm proud of you and I'm furious!",
+      "I'll journal about that."
      ],
-     "strip1": "Take it. I want you to.",
-     "strip2": "I'm asking you to keep looking. Asking!",
-     "strip3": "You win. I'm trying to be gracious. Is this gracious?",
-     "signature": "Out of Sight. Find it."
+     "strip1": "You can look! Thank you for checking!",
+     "strip2": "Is this okay? I'm supposed to ask. It's okay with me!",
+     "strip3": "I didn't even plan this one!",
+     "signature": "You won't see it. I'm very good at that."
     }
    },
    "matches": [
@@ -1274,36 +3174,185 @@
      "target": 5,
      "before": [
       {
+       "who": "narrator",
+       "text": "The fern stands up."
+      },
+      {
        "who": "lily",
-       "text": "There you are! I've watched every one of your matches. Twice. Three times.",
-       "e": "happy"
+       "e": "happy",
+       "text": "Hi! You finally said my name!"
       },
       {
        "who": "you",
-       "text": "Do I know you?"
+       "text": "I said \"excuse me.\" I was trying to get to the bathroom."
       },
       {
        "who": "lily",
-       "text": "You will. Play me. And don't you dare look at anyone else while you do.",
-       "e": "angry"
+       "e": "happy",
+       "text": "That's what I'm going to tell people when they ask how we met."
+      },
+      {
+       "who": "you",
+       "text": "Who are you?"
+      },
+      {
+       "who": "lily",
+       "e": "happy",
+       "text": "I'm Lily! I'm twenty-two, I work in a flower shop, my favorite color's whatever you're wearing, and you're a side sleeper!"
+      },
+      {
+       "who": "you",
+       "text": "...How do you know I'm a side sleeper?"
+      },
+      {
+       "who": "lily",
+       "e": "neutral",
+       "text": "You just have the shoulders for it."
+      },
+      {
+       "who": "you",
+       "text": "Okay."
+      },
+      {
+       "who": "lily",
+       "e": "happy",
+       "text": "And the window."
+      },
+      {
+       "who": "you",
+       "text": "I'm on the fourth floor."
+      },
+      {
+       "who": "lily",
+       "e": "happy",
+       "text": "I know! It's so good for my calves!"
+      },
+      {
+       "who": "you",
+       "text": "Should I be calling someone?"
+      },
+      {
+       "who": "lily",
+       "e": "sad",
+       "text": "Who? Your sister's at work until six."
+      },
+      {
+       "who": "ada",
+       "e": "neutral",
+       "text": "Hey, Eleven, quick heads-up. She's got a binder on you, and it's better than mine."
+      },
+      {
+       "who": "lily",
+       "e": "happy",
+       "text": "It's got TABS!"
+      },
+      {
+       "who": "you",
+       "text": "What did I do? Seriously. What started this?"
+      },
+      {
+       "who": "lily",
+       "e": "shy",
+       "text": "You held the door for me. In March."
+      },
+      {
+       "who": "you",
+       "text": "I held the door for everyone. It was a door."
+      },
+      {
+       "who": "lily",
+       "e": "angry",
+       "text": "You held it for EVERYONE?"
+      },
+      {
+       "who": "narrator",
+       "text": "The lights don't actually dim. It only feels that way."
+      },
+      {
+       "who": "lily",
+       "e": "happy",
+       "text": "That's okay! Let's play! If you look at anyone else while we do, I'll know, and I'll be so normal about it!"
       }
      ],
      "after": [
       {
        "who": "lily",
-       "text": "You beat me. You beat ME.",
-       "e": "surprised"
+       "e": "surprised",
+       "text": "You beat me."
+      },
+      {
+       "who": "you",
+       "text": "Yeah. Good game?"
       },
       {
        "who": "lily",
-       "text": "That's fine. That just means you have to keep playing me. Forever.",
-       "e": "teasing"
+       "e": "sad",
+       "text": "In the binder, you let me win."
+      },
+      {
+       "who": "you",
+       "text": "The binder has predictions?"
+      },
+      {
+       "who": "lily",
+       "e": "happy",
+       "text": "It goes up to 2061! You get really into birds."
+      },
+      {
+       "who": "you",
+       "text": "What happens in 2061?"
+      },
+      {
+       "who": "lily",
+       "e": "neutral",
+       "text": "We don't have to talk about that now."
+      },
+      {
+       "who": "you",
+       "text": "Lily, do you do this with everybody?"
+      },
+      {
+       "who": "lily",
+       "e": "sad",
+       "text": "No! I'm not CRAZY. Before you there was only Daniel."
+      },
+      {
+       "who": "you",
+       "text": "What happened to Daniel?"
+      },
+      {
+       "who": "lily",
+       "e": "happy",
+       "text": "He's fine! He's in Portugal! He keeps moving. It's like a little game we have."
+      },
+      {
+       "who": "you",
+       "text": "Does Daniel know it's a game?"
+      },
+      {
+       "who": "lily",
+       "e": "happy",
+       "text": "He sends the cutest letters. They're all from the same law firm."
+      },
+      {
+       "who": "lily",
+       "e": "sad",
+       "text": "Same time tomorrow? You're free. Your dentist cancelled."
+      },
+      {
+       "who": "you",
+       "text": "My dentist didn't cancel."
+      },
+      {
+       "who": "lily",
+       "e": "happy",
+       "text": "Check again!"
       }
      ],
      "scene": {
       "id": "lily_1",
-      "title": "Forever",
-      "brief": "Lily in her frilly cardigan, sitting on the air hockey table, hugging her knees and smiling at you a little too sweetly."
+      "title": "Tabs",
+      "brief": "Lily in her frilly cardigan, sitting on the air hockey table hugging an enormous binder with coloured tabs and smiling at you a little too sweetly. There's a leaf in her hair."
      }
     },
     {
@@ -1312,35 +3361,161 @@
      "before": [
       {
        "who": "lily",
-       "text": "I did it! A whole week without following you home.",
-       "e": "happy"
+       "e": "happy",
+       "text": "Guess what! Guess what! Guess!"
       },
       {
        "who": "you",
-       "text": "That's... progress."
+       "text": "What?"
       },
       {
        "who": "lily",
-       "text": "I know! Reward me by losing.",
-       "e": "teasing"
+       "e": "happy",
+       "text": "I haven't followed you home in a WEEK!"
+      },
+      {
+       "who": "you",
+       "text": "Really? That's actually great, Lily."
+      },
+      {
+       "who": "lily",
+       "e": "happy",
+       "text": "I started seeing a therapist!"
+      },
+      {
+       "who": "you",
+       "text": "Seeing her professionally, or from a fern?"
+      },
+      {
+       "who": "lily",
+       "e": "neutral",
+       "text": "...It started as a fern."
+      },
+      {
+       "who": "you",
+       "text": "Lily."
+      },
+      {
+       "who": "lily",
+       "e": "sad",
+       "text": "But now I go in the FRONT! I've got an appointment and everything! She says I've got an \"anxious attachment style.\""
+      },
+      {
+       "who": "you",
+       "text": "What does that mean?"
+      },
+      {
+       "who": "lily",
+       "e": "neutral",
+       "text": "It means when I was a kid, nobody came to pick me up, so now I like to know where everybody is."
+      },
+      {
+       "who": "you",
+       "text": "...Oh. That's awful."
+      },
+      {
+       "who": "lily",
+       "e": "neutral",
+       "text": "It's okay. I found out where they were. It took me eleven years. They've got a really nice pool."
+      },
+      {
+       "who": "you",
+       "text": "Did you say anything to them?"
+      },
+      {
+       "who": "lily",
+       "e": "happy",
+       "text": "No! I just moved all their furniture two inches to the left. Every week. For a summer."
+      },
+      {
+       "who": "you",
+       "text": "That's the scariest thing I've ever heard."
+      },
+      {
+       "who": "lily",
+       "e": "happy",
+       "text": "My therapist wrote it down SO fast."
+      },
+      {
+       "who": "lily",
+       "e": "sad",
+       "text": "I've got homework. I have to ask people things instead of just knowing them. So. How was your day?"
+      },
+      {
+       "who": "you",
+       "text": "It was fine. I had a..."
+      },
+      {
+       "who": "lily",
+       "e": "happy",
+       "text": "Sandwich! Sorry. Sorry! Go on. What kind? I don't know what kind. It was turkey."
       }
      ],
      "after": [
       {
        "who": "lily",
-       "text": "You didn't lose. That's not a reward.",
-       "e": "angry"
+       "e": "sad",
+       "text": "You didn't let me win."
+      },
+      {
+       "who": "you",
+       "text": "Did you want me to?"
       },
       {
        "who": "lily",
-       "text": "...But you stayed and talked. That's better.",
-       "e": "shy"
+       "e": "neutral",
+       "text": "I want you to want to. But my therapist says I can't put that on a cross-stitch and mail it to people."
+      },
+      {
+       "who": "you",
+       "text": "Do you want to get a milkshake? Like two regular people?"
+      },
+      {
+       "who": "lily",
+       "e": "surprised",
+       "text": "Are you ASKING me? With WORDS?"
+      },
+      {
+       "who": "you",
+       "text": "Yeah."
+      },
+      {
+       "who": "lily",
+       "e": "happy",
+       "text": "I didn't even have to break anything!"
+      },
+      {
+       "who": "narrator",
+       "text": "You split a milkshake. She asks you eleven questions she knows the answers to, and she listens to every answer like it's news."
+      },
+      {
+       "who": "lily",
+       "e": "shy",
+       "text": "I threw out the binder."
+      },
+      {
+       "who": "you",
+       "text": "You did?"
+      },
+      {
+       "who": "lily",
+       "e": "neutral",
+       "text": "Most of it. I kept the tabs. They were good tabs."
+      },
+      {
+       "who": "you",
+       "text": "I'm proud of you."
+      },
+      {
+       "who": "lily",
+       "e": "shy",
+       "text": "Nobody's ever stayed for the whole milkshake. Usually they go to the bathroom, and then I hear a window."
       }
      ],
      "scene": {
       "id": "lily_4",
-      "title": "Progress",
-      "brief": "Lily sharing a milkshake with you in a neon booth, ribbon blouse and pleated skirt, her eyes still intense but her smile honest."
+      "title": "The Whole Milkshake",
+      "brief": "Lily sharing a milkshake with you in a neon booth, listening to you like it's breaking news, honestly happy. An empty binder sits in the bin behind her."
      }
     },
     {
@@ -1349,48 +3524,142 @@
      "before": [
       {
        "who": "lily",
-       "text": "Here it is. If you win, I want you. Only if you want me too. You can say no and I'll be okay.",
-       "e": "neutral"
+       "e": "neutral",
+       "text": "I practiced this with my therapist. She played you. She was really good. She had your walk."
       },
       {
        "who": "you",
-       "text": "Yes. I want you."
+       "text": "Okay. Go ahead."
       },
       {
        "who": "lily",
-       "text": "Then I'm going to make you work for it.",
-       "e": "teasing"
+       "e": "neutral",
+       "text": "I like you. I'd like you to come over if you win. And you're allowed to say no, and I'd be sad, and I'd go home. To MY home. And I'd stay there. The whole night."
+      },
+      {
+       "who": "you",
+       "text": "That was really good, Lily."
+      },
+      {
+       "who": "lily",
+       "e": "shy",
+       "text": "There's more. \"And his no would be a complete sentence.\" I've got that one on a mug."
+      },
+      {
+       "who": "you",
+       "text": "It's a yes, though."
+      },
+      {
+       "who": "lily",
+       "e": "surprised",
+       "text": "It's a..."
+      },
+      {
+       "who": "you",
+       "text": "Yes. I want to."
+      },
+      {
+       "who": "lily",
+       "e": "sad",
+       "text": "You're not just saying that because of the window thing?"
+      },
+      {
+       "who": "you",
+       "text": "No."
+      },
+      {
+       "who": "lily",
+       "e": "sad",
+       "text": "You're not blinking anything in Morse code? Daniel did that."
+      },
+      {
+       "who": "you",
+       "text": "I like you. You're the most committed person I've ever met. You just needed a hobby."
+      },
+      {
+       "who": "lily",
+       "e": "happy",
+       "text": "I've got TWO now! You, and pottery! I'm so bad at pottery! It's all urns!"
+      },
+      {
+       "who": "you",
+       "text": "Why urns?"
+      },
+      {
+       "who": "lily",
+       "e": "happy",
+       "text": "They're the only thing that turns out! Okay! Don't look away from the puck!"
       }
      ],
      "after": [
       {
        "who": "narrator",
-       "text": "The puck reappears exactly where you guessed it would."
+       "text": "The puck vanishes. You hit it anyway, right where it was going to be."
       },
       {
        "who": "lily",
-       "text": "You found it. You always find me.",
-       "e": "angry"
-      },
-      {
-       "who": "lily",
-       "text": "Still yes? Really?",
-       "e": "neutral"
+       "e": "surprised",
+       "text": "You found it. You couldn't even see it, and you knew where it was."
       },
       {
        "who": "you",
-       "text": "Really. Yes."
+       "text": "I guess I learned from the best."
       },
       {
        "who": "lily",
-       "text": "Yes... And take Out of Sight. You're the only one I want watching me anyway.",
-       "e": "shy"
+       "e": "shy",
+       "text": "That's the nicest thing anyone's ever said to me on purpose."
+      },
+      {
+       "who": "you",
+       "text": "Is it still a yes?"
+      },
+      {
+       "who": "lily",
+       "e": "neutral",
+       "text": "I'm supposed to check in with myself first. Hold on."
+      },
+      {
+       "who": "narrator",
+       "text": "She closes her eyes. It takes eight seconds. You can hear the ice machine."
+      },
+      {
+       "who": "lily",
+       "e": "happy",
+       "text": "Yes! It was yes in there too! What about you?"
+      },
+      {
+       "who": "you",
+       "text": "Yes."
+      },
+      {
+       "who": "lily",
+       "e": "happy",
+       "text": "Can we use your front door? I've never seen it from that side!"
+      },
+      {
+       "who": "you",
+       "text": "Yeah, Lily. We can use the door."
+      },
+      {
+       "who": "lily",
+       "e": "shy",
+       "text": "Will you hold it?"
+      },
+      {
+       "who": "you",
+       "text": "I'll hold it."
+      },
+      {
+       "who": "lily",
+       "e": "happy",
+       "text": "Take Out of Sight! They won't know where the puck is. It's a horrible feeling. I've given it to so many people!"
       }
      ],
      "scene": {
       "id": "lily_6",
-      "title": "Found You",
-      "brief": "Lily's adult scene in her pastel apartment: she asks, waits, hears yes, and lets go of all the hostility at once. Consensual throughout. Adult scene: write to your content plan."
+      "title": "The Front Door",
+      "brief": "Lily's adult scene at your apartment: you hold the door, she asked, she waited, you both said yes. Consensual throughout. Adult scene: write to your content plan."
      }
     }
    ]
@@ -1398,8 +3667,8 @@
   "hana": {
    "name": "Hana Mori",
    "age": 23,
-   "tagline": "Barely speaks above a whisper. Best win rate in the arcade, after you.",
-   "grudge": "You took the spot she spent two years working up the nerve to challenge Mila for.",
+   "tagline": "Denies insurance claims in a whisper. The meanest person here, if you lean in.",
+   "grudge": "You thought she was a coat.",
    "style": "Defence",
    "color": "#9F8CFF",
    "signature": "recall",
@@ -1448,35 +3717,47 @@
    "barks": {
     "hostile": {
      "her_goal": [
-      "...Mine.",
-      "Q-quiet. I'm concentrating.",
-      "Told you. ...In my head."
+      "...Denied.",
+      "...Your claim's under review. It's bad.",
+      "...I've seen better reflexes in a morgue report.",
+      "...Not covered.",
+      "...That's going on page two.",
+      "...Shh."
      ],
      "your_goal": [
-      "...Mean.",
-      "Stop that.",
-      "I'm not upset. I'm silently upset."
+      "...I'll remember that. In the car.",
+      "...Rude.",
+      "...I'm screaming. This is it.",
+      "...I'm raising your premium.",
+      "...I hope your chair's always a bit wet.",
+      "...Ow."
      ],
-     "strip1": "D-don't look. ...Okay, you can look. Don't comment.",
-     "strip2": "I hate you. Quietly. A lot.",
-     "strip3": "...You're the worst. Keep playing.",
+     "strip1": "D-don't look. ...Okay. Don't review it.",
+     "strip2": "...I hate you. It's in writing.",
+     "strip3": "...You're the worst thing I've ever approved.",
      "signature": "...Come back."
     },
     "warm": {
      "her_goal": [
-      "Hehe.",
-      "Sorry. Not sorry.",
-      "I like winning against you."
+      "...Was that loud? I tried to be loud.",
+      "...Ha.",
+      "...Take that. P-please.",
+      "...I didn't even whisper that one.",
+      "...Page ten.",
+      "...I'm having a nice time. Don't look."
      ],
      "your_goal": [
-      "...That was nice.",
-      "Again? Please?",
-      "You're so annoying. I like it."
+      "...Okay. Approved.",
+      "...That was pretty.",
+      "...I liked that. I'm furious.",
+      "...You turned your chair again.",
+      "...I'll allow it.",
+      "...Nice. Shut up."
      ],
-     "strip1": "It's fine. I wanted you to.",
-     "strip2": "Stop smiling. I'm going red.",
-     "strip3": "You win. I'm glad. Don't tell anyone.",
-     "signature": "Come Back. It always does."
+     "strip1": "...You can look. I turned the lamp on.",
+     "strip2": "...I had a line for this. I forgot it.",
+     "strip3": "...Keep playing. I'm not hiding.",
+     "signature": "...Come back. You always do."
     }
    },
    "matches": [
@@ -1486,44 +3767,158 @@
      "before": [
       {
        "who": "narrator",
-       "text": "Lily drags a stool to your side of the table and grabs a spare paddle."
-      },
-      {
-       "who": "lily",
-       "text": "I'm helping you! Two against one!",
-       "e": "happy"
+       "text": "Number four on the board is a woman in a long coat in the corner. She's been here every night. You're ashamed of how sure you were that she was a coat."
       },
       {
        "who": "hana",
-       "text": "...That's cheating. Whatever. I'll beat you both.",
-       "e": "angry"
+       "e": "neutral",
+       "text": "...Um. Hi."
       },
       {
        "who": "you",
-       "text": "Lily, maybe sit this one out."
+       "text": "Hi. Sorry, what?"
+      },
+      {
+       "who": "hana",
+       "e": "neutral",
+       "text": "...I said hi."
+      },
+      {
+       "who": "you",
+       "text": "You've got to speak up."
+      },
+      {
+       "who": "hana",
+       "e": "angry",
+       "text": "...I said you smell like a waiting room."
+      },
+      {
+       "who": "you",
+       "text": "Whoa."
+      },
+      {
+       "who": "hana",
+       "e": "shy",
+       "text": "S-sorry. Sorry. I don't talk much. It builds up."
+      },
+      {
+       "who": "you",
+       "text": "What do you do for a living?"
+      },
+      {
+       "who": "hana",
+       "e": "neutral",
+       "text": "...I'm a senior adjuster at an insurance company. I call people and tell them we're not paying for it."
+      },
+      {
+       "who": "you",
+       "text": "For what?"
+      },
+      {
+       "who": "hana",
+       "e": "neutral",
+       "text": "...Any of it."
+      },
+      {
+       "who": "you",
+       "text": "In that voice?"
+      },
+      {
+       "who": "hana",
+       "e": "shy",
+       "text": "...They say it's soothing. One man thanked me. He'd lost the leg."
+      },
+      {
+       "who": "you",
+       "text": "Jesus."
+      },
+      {
+       "who": "hana",
+       "e": "neutral",
+       "text": "...The other leg. We'd already denied the first one."
+      },
+      {
+       "who": "narrator",
+       "text": "A stool scrapes. Lily sits down next to you with a spare paddle and a level of joy that ought to need a permit."
       },
       {
        "who": "lily",
-       "text": "Nope! Partners!",
-       "e": "teasing"
+       "e": "happy",
+       "text": "I'm on his TEAM! It's two against one!"
+      },
+      {
+       "who": "you",
+       "text": "Lily, that's not really..."
+      },
+      {
+       "who": "lily",
+       "e": "sad",
+       "text": "My therapist said to join a group activity."
+      },
+      {
+       "who": "hana",
+       "e": "angry",
+       "text": "...It's fine. I'll beat you both. I've ended bigger families than this."
       }
      ],
      "after": [
       {
        "who": "hana",
-       "text": "...You won. With her knocking it into your own goal.",
-       "e": "surprised"
+       "e": "surprised",
+       "text": "...You won. She scored on you. Twice. And you still won."
+      },
+      {
+       "who": "lily",
+       "e": "happy",
+       "text": "I was helping!"
       },
       {
        "who": "hana",
-       "text": "I-I'm not impressed. I'm leaving. ...Rematch tomorrow.",
-       "e": "angry"
+       "e": "neutral",
+       "text": "...She was the best player I had."
+      },
+      {
+       "who": "you",
+       "text": "You're really good, though. How come nobody ever talks about you?"
+      },
+      {
+       "who": "hana",
+       "e": "neutral",
+       "text": "...I've been number four for two years. Last week somebody asked me if the seat was taken. I was in it."
+      },
+      {
+       "who": "you",
+       "text": "What did you say?"
+      },
+      {
+       "who": "hana",
+       "e": "shy",
+       "text": "...I said \"no,\" and I got up."
+      },
+      {
+       "who": "you",
+       "text": "Hana, that's terrible."
+      },
+      {
+       "who": "hana",
+       "e": "angry",
+       "text": "...I know his policy number. It's going to be a very long winter for him."
+      },
+      {
+       "who": "lily",
+       "e": "happy",
+       "text": "I LIKE her!"
+      },
+      {
+       "who": "hana",
+       "e": "neutral",
+       "text": "...Tomorrow. I want to do it again. I've got more I'd like to say about your face."
       }
      ],
      "scene": {
       "id": "hana_1",
-      "title": "Two Against One",
-      "brief": "Hana in her long coat, hood half up, peeking at you over the table with a sulky glare while Lily clings to your arm."
+      "title": "Not Covered",
+      "brief": "Hana, a woman in her twenties in a long office coat, peeking at you over the table with a sulky glare while Lily beams at your side with a spare paddle."
      }
     },
     {
@@ -1531,36 +3926,164 @@
      "target": 6,
      "before": [
       {
-       "who": "hana",
-       "text": "I wrote down everything I want to say to you.",
-       "e": "neutral"
+       "who": "narrator",
+       "text": "Hana has a notebook. She's holding it against her chest with both arms, the way people hold a baby near a dog."
       },
       {
        "who": "you",
-       "text": "Can I read it?"
+       "text": "What's in the notebook?"
       },
       {
        "who": "hana",
-       "text": "No! It's mostly insults. ...Some of it isn't.",
-       "e": "angry"
+       "e": "neutral",
+       "text": "...Things I've thought of to say to people. Afterwards. In the car."
+      },
+      {
+       "who": "you",
+       "text": "Can I hear one?"
+      },
+      {
+       "who": "hana",
+       "e": "shy",
+       "text": "...My manager said I should smile more. So I wrote, \"I'll smile at the reading of your will, Paul. I've seen it. You left it on the printer.\""
+      },
+      {
+       "who": "you",
+       "text": "That's incredible. Did you say it to him?"
+      },
+      {
+       "who": "hana",
+       "e": "neutral",
+       "text": "...I said \"okay.\""
+      },
+      {
+       "who": "lily",
+       "e": "happy",
+       "text": "Do me! Do one about me!"
+      },
+      {
+       "who": "hana",
+       "e": "neutral",
+       "text": "...\"She loves like a parking boot.\""
+      },
+      {
+       "who": "lily",
+       "e": "surprised",
+       "text": "..."
+      },
+      {
+       "who": "lily",
+       "e": "happy",
+       "text": "That's BEAUTIFUL!"
+      },
+      {
+       "who": "you",
+       "text": "What have you got on me?"
+      },
+      {
+       "who": "hana",
+       "e": "shy",
+       "text": "...Pages one through nine."
+      },
+      {
+       "who": "you",
+       "text": "Nine pages?"
+      },
+      {
+       "who": "hana",
+       "e": "neutral",
+       "text": "...Page one says you've got the energy of a man asking for the manager of a lemonade stand."
+      },
+      {
+       "who": "you",
+       "text": "Ouch."
+      },
+      {
+       "who": "hana",
+       "e": "neutral",
+       "text": "...Page two's about the shirt. Page two has diagrams."
+      },
+      {
+       "who": "you",
+       "text": "What's on page three?"
+      },
+      {
+       "who": "hana",
+       "e": "angry",
+       "text": "...N-nothing. Page three's blank. Page three got wet. Play."
       }
      ],
      "after": [
       {
        "who": "hana",
-       "text": "Page three. Read page three later.",
-       "e": "shy"
+       "e": "neutral",
+       "text": "...I said it to him."
+      },
+      {
+       "who": "you",
+       "text": "Said what? To who?"
+      },
+      {
+       "who": "hana",
+       "e": "shy",
+       "text": "...Paul. This morning. The will one. I said it at a normal volume."
+      },
+      {
+       "who": "you",
+       "text": "Hana! What did he do?"
+      },
+      {
+       "who": "hana",
+       "e": "neutral",
+       "text": "...He cried. Then he promoted me. I think he's frightened."
       },
       {
        "who": "lily",
-       "text": "What's on page three? Let me see! Hana!",
-       "e": "angry"
+       "e": "happy",
+       "text": "Being feared's just being loved with good posture!"
+      },
+      {
+       "who": "you",
+       "text": "Did your therapist say that?"
+      },
+      {
+       "who": "lily",
+       "e": "neutral",
+       "text": "No, she asked me to stop saying it."
+      },
+      {
+       "who": "hana",
+       "e": "shy",
+       "text": "...I approved a claim today, too. First one ever. An old lady. A hip."
+      },
+      {
+       "who": "you",
+       "text": "How'd it feel?"
+      },
+      {
+       "who": "hana",
+       "e": "neutral",
+       "text": "...Warm. I didn't like it. I did four more."
+      },
+      {
+       "who": "narrator",
+       "text": "She tears a page out of the notebook, folds it six times and puts it in your hand like it's evidence."
+      },
+      {
+       "who": "hana",
+       "e": "shy",
+       "text": "...It's page three. Read it at home. Don't read it with a face."
+      },
+      {
+       "who": "lily",
+       "e": "sad",
+       "text": "What's it say? WHAT'S IT SAY? I'm being so good right now!"
       }
      ],
      "scene": {
       "id": "hana_4",
       "title": "Page Three",
-      "brief": "Hana clutching a crumpled notebook to her chest in her knit sweater, Lily trying to peek over her shoulder, you laughing."
+      "brief": "Hana holding out a page folded six times with her eyes shut, in a knit sweater, office lanyard still on. Lily leans in, trying to read it."
      }
     },
     {
@@ -1568,54 +4091,140 @@
      "target": 7,
      "before": [
       {
+       "who": "you",
+       "text": "I read page three."
+      },
+      {
        "who": "hana",
-       "text": "Last match. If you win... I want you. I want to say it properly. Do you want me too?",
-       "e": "neutral"
+       "e": "shy",
+       "text": "...Oh no."
       },
       {
        "who": "you",
-       "text": "Yes."
-      },
-      {
-       "who": "lily",
-       "text": "Fine. I'll mostly sit out. Go get her.",
-       "e": "happy"
+       "text": "It just says \"he always turns his chair so I can hear him.\""
       },
       {
        "who": "hana",
-       "text": "Then don't hold back. I won't.",
-       "e": "angry"
+       "e": "shy",
+       "text": "...You do, though."
+      },
+      {
+       "who": "you",
+       "text": "I didn't think you'd noticed."
+      },
+      {
+       "who": "hana",
+       "e": "neutral",
+       "text": "...I notice everything. People talk in front of me like I'm a lamp. I know who's embezzling. It's Greg."
+      },
+      {
+       "who": "lily",
+       "e": "neutral",
+       "text": "I'm going to sit this one out. My therapist says there's a thing called \"somebody else's moment.\""
+      },
+      {
+       "who": "you",
+       "text": "Thank you, Lily."
+      },
+      {
+       "who": "lily",
+       "e": "happy",
+       "text": "I'm going to watch from the fern! It's an HONEST fern now!"
+      },
+      {
+       "who": "hana",
+       "e": "neutral",
+       "text": "...I want to say this out loud. If you win, I want you to come home with me. I want to be with you. I'm not whispering."
+      },
+      {
+       "who": "you",
+       "text": "You are, a little."
+      },
+      {
+       "who": "hana",
+       "e": "angry",
+       "text": "I WANT YOU TO COME HOME WITH ME."
+      },
+      {
+       "who": "narrator",
+       "text": "The whole bar goes quiet. The bartender turns off the blender. Somebody's dog lies down."
+      },
+      {
+       "who": "hana",
+       "e": "shy",
+       "text": "...D-do you want to?"
+      },
+      {
+       "who": "you",
+       "text": "Yes. I really do."
+      },
+      {
+       "who": "hana",
+       "e": "happy",
+       "text": "...Okay. Then I'm going to deny you everything first."
       }
      ],
      "after": [
       {
        "who": "narrator",
-       "text": "The puck flies back to her paddle one last time, and she lets it go."
+       "text": "The puck comes back to her paddle one last time. She looks at it, then at you, and lets it go."
       },
       {
        "who": "hana",
-       "text": "You won. I hate that you won. I hate that I'm glad.",
-       "e": "angry"
-      },
-      {
-       "who": "hana",
-       "text": "Still yes?",
-       "e": "neutral"
+       "e": "neutral",
+       "text": "...You won."
       },
       {
        "who": "you",
-       "text": "Still yes."
+       "text": "Are you mad?"
       },
       {
        "who": "hana",
-       "text": "Yes. ...My room. And take Come Back. It always comes back to you anyway.",
-       "e": "shy"
+       "e": "neutral",
+       "text": "...I'm on page ten. It's going to be a long one."
+      },
+      {
+       "who": "you",
+       "text": "Is it still a yes?"
+      },
+      {
+       "who": "hana",
+       "e": "happy",
+       "text": "...Yes. That was my outside voice. Did you like it?"
+      },
+      {
+       "who": "you",
+       "text": "Very much. And it's still a yes from me."
+      },
+      {
+       "who": "hana",
+       "e": "shy",
+       "text": "...My neighbors think my apartment's empty. The landlord's shown it twice. I was on the couch."
+      },
+      {
+       "who": "you",
+       "text": "Did you say anything?"
+      },
+      {
+       "who": "hana",
+       "e": "neutral",
+       "text": "...One couple seemed nice. I gave them the Wi-Fi."
+      },
+      {
+       "who": "lily",
+       "e": "happy",
+       "text": "BYE! HAVE FUN! I'M GOING STRAIGHT HOME! TO MY HOUSE!"
+      },
+      {
+       "who": "hana",
+       "e": "neutral",
+       "text": "...Take Come Back. The puck always goes back to you. It's the opposite of my dad."
       }
      ],
      "scene": {
       "id": "hana_6",
-      "title": "Come Back",
-      "brief": "Hana's adult scene in her quiet apartment, lamps low: she asks in a whisper, you both say yes, and all that shy fury finally comes out. Consensual throughout. Adult scene: write to your content plan."
+      "title": "Outside Voice",
+      "brief": "Hana's adult scene in her quiet apartment, lamps low: she asked out loud, you both said yes. Consensual throughout. Adult scene: write to your content plan."
      }
     }
    ]
@@ -1623,8 +4232,8 @@
   "vesper": {
    "name": "Vesper Nightshade",
    "age": 26,
-   "tagline": "Goth. Haunts the arcade's darkest corner and curses anyone who wins too loudly.",
-   "grudge": "You celebrated a goal next to her corner. Loudly.",
+   "tagline": "Goth. Works in a funeral home. It says Kaylee on her parking permit.",
+   "grudge": "You cheered next to her candle, and you know the dog.",
    "style": "Curses",
    "color": "#B04FFF",
    "signature": "hex",
@@ -1672,35 +4281,47 @@
    "barks": {
     "hostile": {
      "her_goal": [
-      "Cursed.",
-      "Your soul's mine now. Kidding. Mostly.",
-      "Darkness wins."
+      "Rest in peace.",
+      "I'll do your makeup. After.",
+      "Closure would've had that.",
+      "Six feet. That's all I need.",
+      "Your family will want it closed.",
+      "Cursed. Itemized."
      ],
      "your_goal": [
       "Enjoy it. It's borrowed.",
-      "Bad omen for you.",
-      "Noted. Hexed. Filed."
+      "That's going on the invoice.",
+      "The candle says no.",
+      "Harold would never.",
+      "I'm putting you next to the bins.",
+      "Bad omen. For you, and the oven."
      ],
-     "strip1": "It's a coat. Don't look so pleased.",
-     "strip2": "I'm adding you to the little book.",
-     "strip3": "...Look all you want. You're cursed anyway.",
-     "signature": "Hex."
+     "strip1": "It's a coat. I have a coffin full of them.",
+     "strip2": "I've dressed people who were easier to beat.",
+     "strip3": "...Look. Everyone does eventually. They're usually colder.",
+     "signature": "Hex. Did you leave the oven on?"
     },
     "warm": {
      "her_goal": [
-      "Gotcha, little light.",
-      "Still haunting you.",
-      "Mm. Again."
+      "You looked alive for a moment. I fixed it.",
+      "I'd cry at your service. Briefly.",
+      "I'm saving you the nice hinges.",
+      "Darling, that was a mercy.",
+      "Tenth one's free.",
+      "Kevin's whole friend group just felt that."
      ],
      "your_goal": [
-      "Okay. That was a little bewitching.",
-      "Rude. Do it again.",
-      "You're glowing. It's disgusting. Keep going."
+      "Oh, that was lovely. Hideous. I meant hideous.",
+      "Kaylee would've cheered. I won't.",
+      "Don't make me smile. It cracks.",
+      "Fine. You may live.",
+      "That almost warmed me.",
+      "I hate it. Do it again."
      ],
-     "strip1": "Fine. You earned that.",
-     "strip2": "Stop smiling. It's too bright.",
-     "strip3": "You win this one. The curse is off. For now.",
-     "signature": "Hex. Feel heavy?"
+     "strip1": "Hang it up. It's older than your family.",
+     "strip2": "You look at me like I'm breathing. Stop it. Don't stop.",
+     "strip3": "Buried under all that, and still pale. Go on.",
+     "signature": "Hex. With love. Don't tell anyone."
     }
    },
    "matches": [
@@ -1709,36 +4330,170 @@
      "target": 5,
      "before": [
       {
+       "who": "narrator",
+       "text": "You score on the practice table and cheer. In the darkest corner of the bar, a candle goes out."
+      },
+      {
        "who": "vesper",
-       "text": "You. Loud one. You cheered right next to my corner.",
-       "e": "angry"
+       "e": "angry",
+       "text": "You. Loud one. Do you have any idea what you just interrupted?"
       },
       {
        "who": "you",
-       "text": "It was a good goal."
+       "text": "A séance?"
       },
       {
        "who": "vesper",
-       "text": "It was a curse waiting to happen. Sit down. Let's see how loud you are when you lose.",
-       "e": "teasing"
+       "e": "angry",
+       "text": "Lunch."
+      },
+      {
+       "who": "you",
+       "text": "It's ten at night."
+      },
+      {
+       "who": "vesper",
+       "e": "neutral",
+       "text": "I work in a funeral home. My day starts when somebody else's stops."
+      },
+      {
+       "who": "you",
+       "text": "That's kind of cool. What's your name?"
+      },
+      {
+       "who": "vesper",
+       "e": "neutral",
+       "text": "Vesper Nightshade."
+      },
+      {
+       "who": "mila",
+       "e": "teasing",
+       "text": "It's Kaylee."
+      },
+      {
+       "who": "vesper",
+       "e": "angry",
+       "text": "It is NOT Kaylee."
+      },
+      {
+       "who": "mila",
+       "e": "teasing",
+       "text": "It says Kaylee on her parking permit."
+      },
+      {
+       "who": "vesper",
+       "e": "angry",
+       "text": "Kaylee DIED, Mila."
+      },
+      {
+       "who": "you",
+       "text": "I'm sorry. Was she your sister?"
+      },
+      {
+       "who": "vesper",
+       "e": "neutral",
+       "text": "...She was me. She had a lower back tattoo. It's a metaphor."
+      },
+      {
+       "who": "vesper",
+       "e": "angry",
+       "text": "And don't you speak to me, Mila. Your dog ate my cat."
+      },
+      {
+       "who": "mila",
+       "e": "angry",
+       "text": "He did not EAT your cat. He held your cat. In his mouth. And your cat came back!"
+      },
+      {
+       "who": "vesper",
+       "e": "neutral",
+       "text": "Closure always comes back."
+      },
+      {
+       "who": "you",
+       "text": "Your cat's called Closure?"
+      },
+      {
+       "who": "vesper",
+       "e": "neutral",
+       "text": "I tell people I'm looking for Closure. It keeps the conversations short."
+      },
+      {
+       "who": "mila",
+       "e": "neutral",
+       "text": "Kevin hasn't been the same since. He came home with one ear and a limp. He won't go near a bag for life."
+      },
+      {
+       "who": "vesper",
+       "e": "teasing",
+       "text": "Sit down, Kevin's friend. Let's see how loud you are when I'm measuring you."
       }
      ],
      "after": [
       {
        "who": "vesper",
-       "text": "...The hex didn't stick. That's never happened.",
-       "e": "surprised"
+       "e": "surprised",
+       "text": "The hex didn't take. I used the good chalk."
+      },
+      {
+       "who": "you",
+       "text": "Maybe I'm immune."
       },
       {
        "who": "vesper",
-       "text": "I'm getting a stronger candle. Come back tomorrow.",
-       "e": "angry"
+       "e": "angry",
+       "text": "Nobody's immune. I hexed my landlord, and he lost his hair, his wife and a boat."
+      },
+      {
+       "who": "you",
+       "text": "Because of the hex?"
+      },
+      {
+       "who": "vesper",
+       "e": "neutral",
+       "text": "He says it was the gambling. They always say it's the gambling."
+      },
+      {
+       "who": "you",
+       "text": "What did you put on me?"
+      },
+      {
+       "who": "vesper",
+       "e": "neutral",
+       "text": "Itching. Dread. A sense that you've left the oven on."
+      },
+      {
+       "who": "you",
+       "text": "I've had that since college."
+      },
+      {
+       "who": "vesper",
+       "e": "surprised",
+       "text": "...All three?"
+      },
+      {
+       "who": "you",
+       "text": "Yeah."
+      },
+      {
+       "who": "vesper",
+       "e": "neutral",
+       "text": "Oh. You're pre-cursed. Somebody got here first. Was it a parent?"
+      },
+      {
+       "who": "you",
+       "text": "Can we not?"
+      },
+      {
+       "who": "vesper",
+       "e": "teasing",
+       "text": "It was a parent. Come back tomorrow. I'll bring a stronger candle, and some pamphlets."
       }
      ],
      "scene": {
       "id": "vesper_1",
-      "title": "Candle",
-      "brief": "Vesper in her velvet coat in the arcade's darkest corner, black lipstick, candlelight on her face, glaring at you through the gloom."
+      "title": "Pre-Cursed",
+      "brief": "Vesper in her velvet coat in the bar's darkest corner, black lipstick, candlelight on her face, holding up a tape measure in your direction."
      }
     },
     {
@@ -1747,35 +4502,161 @@
      "before": [
       {
        "who": "vesper",
-       "text": "Graveyard at midnight. If you're brave enough.",
-       "e": "teasing"
+       "e": "neutral",
+       "text": "Walk with me. There's a graveyard. It's quiet, and it's free, and everyone there's done talking about their startup."
       },
       {
-       "who": "you",
-       "text": "For a match?"
+       "who": "narrator",
+       "text": "You go. The moon's out. She introduces you to people."
       },
       {
        "who": "vesper",
-       "text": "For a walk. Then a match. Don't make it weird.",
-       "e": "angry"
+       "e": "neutral",
+       "text": "That's Harold. Beautiful service. Two women turned up and both of them were the widow."
+      },
+      {
+       "who": "you",
+       "text": "What did you do?"
+      },
+      {
+       "who": "vesper",
+       "e": "neutral",
+       "text": "I'm a professional. I put them in the same row and I watched."
+      },
+      {
+       "who": "vesper",
+       "e": "teasing",
+       "text": "That one's Mr. Dunn. His family asked for an open casket. I advised against it."
+      },
+      {
+       "who": "you",
+       "text": "Why?"
+      },
+      {
+       "who": "vesper",
+       "e": "neutral",
+       "text": "Jet ski."
+      },
+      {
+       "who": "you",
+       "text": "Does it ever get to you?"
+      },
+      {
+       "who": "vesper",
+       "e": "neutral",
+       "text": "The dead? No. The dead are polite. It's the families. A man once asked me if we did a loyalty card."
+      },
+      {
+       "who": "you",
+       "text": "Do you?"
+      },
+      {
+       "who": "vesper",
+       "e": "neutral",
+       "text": "Tenth one's free. Nobody's ever been happy to get it."
+      },
+      {
+       "who": "narrator",
+       "text": "A shape moves between the stones. It's a cat. It's got one eye, no tail, and the walk of somebody who's done time."
+      },
+      {
+       "who": "you",
+       "text": "Is that Closure?"
+      },
+      {
+       "who": "vesper",
+       "e": "happy",
+       "text": "There's my baby. Who's a good girl? Who fought a pitbull and won?"
+      },
+      {
+       "who": "you",
+       "text": "What's she got in her mouth?"
+      },
+      {
+       "who": "vesper",
+       "e": "neutral",
+       "text": "It's an ear, darling. She carries it around. We don't bring it up."
+      },
+      {
+       "who": "vesper",
+       "e": "teasing",
+       "text": "Now come back to the bar and lose to me. I'm in a wonderful mood."
       }
      ],
      "after": [
       {
        "who": "vesper",
-       "text": "You didn't scream once. Everyone screams.",
-       "e": "shy"
+       "e": "neutral",
+       "text": "You didn't scream once."
+      },
+      {
+       "who": "you",
+       "text": "At the match?"
       },
       {
        "who": "vesper",
-       "text": "I hate that you're not scared of me. I hate it so much.",
-       "e": "teasing"
+       "e": "shy",
+       "text": "At any of it. I took a man there last year, and he left through a hedge."
+      },
+      {
+       "who": "you",
+       "text": "I liked it. Harold seemed nice."
+      },
+      {
+       "who": "vesper",
+       "e": "shy",
+       "text": "Harold WAS nice. That was the whole problem."
+      },
+      {
+       "who": "you",
+       "text": "Can I tell you something? I'd have liked Kaylee, too."
+      },
+      {
+       "who": "vesper",
+       "e": "angry",
+       "text": "Don't."
+      },
+      {
+       "who": "you",
+       "text": "I'm just saying."
+      },
+      {
+       "who": "vesper",
+       "e": "neutral",
+       "text": "Kaylee cried at car commercials. Kaylee said \"yaaas\" to a priest."
+      },
+      {
+       "who": "you",
+       "text": "What happened to her?"
+      },
+      {
+       "who": "vesper",
+       "e": "neutral",
+       "text": "A boy told her she was \"a lot.\" So I thought, fine. I'll be a lot of something else."
+      },
+      {
+       "who": "you",
+       "text": "You're not a lot."
+      },
+      {
+       "who": "vesper",
+       "e": "angry",
+       "text": "I came here by HEARSE."
+      },
+      {
+       "who": "you",
+       "text": "Okay. You're a lot. It's a good amount of a lot."
+      },
+      {
+       "who": "vesper",
+       "e": "shy",
+       "text": "...I hate that. I hate it so much. I'm going to put it on a stone."
       }
      ],
      "scene": {
       "id": "vesper_4",
-      "title": "Midnight",
-      "brief": "Vesper walking with you between old stones under a full moon, coat around her shoulders, unexpectedly smiling."
+      "title": "Harold",
+      "brief": "Vesper walking with you between old stones under a full moon, unexpectedly smiling, a one-eyed cat with no tail trotting ahead of you both."
      }
     },
     {
@@ -1784,33 +4665,68 @@
      "before": [
       {
        "who": "vesper",
-       "text": "Here it is. If you win, I want you. Not a hex. Not a trick. I'm asking. Do you want me?",
-       "e": "neutral"
+       "e": "neutral",
+       "text": "I have news. It's hideous. Closure and Kevin have been seen together."
       },
       {
        "who": "you",
-       "text": "Yes."
+       "text": "Fighting?"
       },
       {
        "who": "vesper",
-       "text": "Then I'm going to curse you with everything I have first.",
-       "e": "teasing"
-      }
-     ],
-     "after": [
+       "e": "neutral",
+       "text": "Napping."
+      },
       {
-       "who": "narrator",
-       "text": "The last shot slips under her paddle. Every candle in her corner blows out at once."
+       "who": "mila",
+       "e": "shy",
+       "text": "They share a bed at the hospice now. He cries when she leaves. It's honestly disgusting, I've got two hundred photos."
       },
       {
        "who": "vesper",
-       "text": "You broke my best hex. I could scream.",
-       "e": "angry"
+       "e": "neutral",
+       "text": "She gave him the ear back."
+      },
+      {
+       "who": "you",
+       "text": "That's beautiful."
       },
       {
        "who": "vesper",
-       "text": "Still yes?",
-       "e": "neutral"
+       "e": "angry",
+       "text": "It's REVOLTING. I built a whole personality on that feud."
+      },
+      {
+       "who": "you",
+       "text": "So what are you going to do?"
+      },
+      {
+       "who": "vesper",
+       "e": "neutral",
+       "text": "Adapt. Like mold."
+      },
+      {
+       "who": "vesper",
+       "e": "shy",
+       "text": "Listen. I spend all day with people who ran out of time to say things. They're terribly boring about it. So here's mine. If you win, I want you to come home with me. No hex, no trick. Do you want that?"
+      },
+      {
+       "who": "you",
+       "text": "Yes, I do."
+      },
+      {
+       "who": "vesper",
+       "e": "neutral",
+       "text": "You're certain? I sleep in a normal bed. People are often let down."
+      },
+      {
+       "who": "you",
+       "text": "No coffin?"
+      },
+      {
+       "who": "vesper",
+       "e": "neutral",
+       "text": "I have a coffin. It's for coats."
       },
       {
        "who": "you",
@@ -1818,14 +4734,84 @@
       },
       {
        "who": "vesper",
-       "text": "Yes. ...My place. And take Hex. Curse someone for me.",
-       "e": "shy"
+       "e": "teasing",
+       "text": "Then I'm going to curse you with everything I own. Some of it's rented."
+      }
+     ],
+     "after": [
+      {
+       "who": "narrator",
+       "text": "The last shot slides under her paddle. Every candle in the corner goes out at once. Somebody finally finds the light switch. It's a perfectly nice corner."
+      },
+      {
+       "who": "vesper",
+       "e": "angry",
+       "text": "Turn that OFF. There's WALLPAPER. Nobody was ever meant to see the wallpaper."
+      },
+      {
+       "who": "you",
+       "text": "It's got ducks on it."
+      },
+      {
+       "who": "vesper",
+       "e": "neutral",
+       "text": "Kaylee would have loved it."
+      },
+      {
+       "who": "you",
+       "text": "Vesper loves it a bit, too."
+      },
+      {
+       "who": "vesper",
+       "e": "shy",
+       "text": "...They've got little hats."
+      },
+      {
+       "who": "you",
+       "text": "Is it still a yes?"
+      },
+      {
+       "who": "vesper",
+       "e": "neutral",
+       "text": "It is. And you?"
+      },
+      {
+       "who": "you",
+       "text": "Yes."
+      },
+      {
+       "who": "vesper",
+       "e": "happy",
+       "text": "Good. We'll take the hearse. You can lie down in the back."
+      },
+      {
+       "who": "you",
+       "text": "Is it empty?"
+      },
+      {
+       "who": "vesper",
+       "e": "neutral",
+       "text": "It's empty NOW."
+      },
+      {
+       "who": "vesper",
+       "e": "teasing",
+       "text": "Take Hex. Use it on somebody who deserves it. And if anyone asks, I was cruel to you."
+      },
+      {
+       "who": "you",
+       "text": "You were awful."
+      },
+      {
+       "who": "vesper",
+       "e": "shy",
+       "text": "Say it louder. Mila's looking."
       }
      ],
      "scene": {
       "id": "vesper_6",
-      "title": "Black Candle",
-      "brief": "Vesper's adult scene in her candlelit apartment full of velvet and old books: she asks, you both say yes, and all the hostility finally burns down. Consensual throughout. Adult scene: write to your content plan."
+      "title": "Ducks in Little Hats",
+      "brief": "Vesper's adult scene in her candlelit apartment full of velvet and old books: she asked, you both said yes, and the bed's a normal bed. Consensual throughout. Adult scene: write to your content plan."
      }
     }
    ]
@@ -1833,8 +4819,8 @@
   "celeste": {
    "name": "Celeste Vale",
    "age": 30,
-   "tagline": "Three-time national champion. Plays pure air hockey. Thinks powers are for people who can't.",
-   "grudge": "Your name is on top of a board that runs power-ups. To her, that's a stain.",
+   "tagline": "Three-time national champion. Attendance: thirty-one. She made fun of your towel.",
+   "grudge": "None. She doesn't remember you.",
    "style": "Purist",
    "color": "#F2F2FF",
    "signature": "intercept",
@@ -1882,34 +4868,46 @@
     "hostile": {
      "her_goal": [
       "Fundamentals.",
-      "No tricks. Just better.",
-      "Again."
+      "I'd say good try, but I've got standards.",
+      "That's the ceiling. You've found it.",
+      "Walter would weep.",
+      "I wasn't trying. I want you to know that.",
+      "Is this your best? Oh, it is."
      ],
      "your_goal": [
-      "Acceptable.",
-      "One point. I've lost points before.",
-      "Don't celebrate. Reset."
+      "I've lost points before. In 2014.",
+      "Is he allowed to do that?",
+      "Acceptable. Unpleasant, but acceptable.",
+      "Don't cheer. It's a bar.",
+      "I'll be reviewing that with a protractor.",
+      "Hm. The floor moved."
      ],
-     "strip1": "League rules. I respect the rules. Don't stare.",
-     "strip2": "You're better than I thought. Still not good enough.",
-     "strip3": "...Fine. I keep my word. Now play properly.",
+     "strip1": "I signed the form. I respect forms. Don't stare.",
+     "strip2": "This never happened at nationals. It was a weekday.",
+     "strip3": "...Fine. This is still better posture than yours.",
      "signature": "No more holding back."
     },
     "warm": {
      "her_goal": [
-      "Clean. Learn from it.",
-      "Still the champion.",
-      "Mm. Tighter, please."
+      "Sorry! No. I'm not. Still good.",
+      "I've still got it. It's mostly all I've got.",
+      "I ate over the sink and I feel INCREDIBLE.",
+      "Again, please. I'm having fun. Is this fun?",
+      "That one was on purpose.",
+      "Mind your towel."
      ],
      "your_goal": [
-      "Good. Very good.",
-      "That one I'd frame.",
-      "You're making me sweat. Thank you."
+      "Oh, well played. Ugh. I meant that.",
+      "How do people cope with this?",
+      "I'm losing and I'm smiling. Call someone.",
+      "I'll remember your face now.",
+      "That was gorgeous. I'm livid.",
+      "You and that goddamn napkin."
      ],
-     "strip1": "Earned. Fair and square.",
-     "strip2": "Eyes on the puck. ...Or not. Your choice.",
-     "strip3": "You win this one. Properly.",
-     "signature": "Flash Step. Keep up."
+     "strip1": "Take it. It's been a long decade.",
+     "strip2": "You're looking at me as if I'm a person. Carry on.",
+     "strip3": "No medals, no jacket. Just me. Hello.",
+     "signature": "Flash Step. It isn't in the documentary."
     }
    },
    "matches": [
@@ -1918,36 +4916,168 @@
      "target": 5,
      "before": [
       {
-       "who": "celeste",
-       "text": "You're the one with the powers. Sticky. Burnout. Ghost pucks.",
-       "e": "neutral"
+       "who": "narrator",
+       "text": "Number one. She's standing at the table as if someone's about to sculpt her. You've practiced what you're going to say. You practiced in the shower. You practiced at a red light, and a man in the next lane applauded."
       },
       {
        "who": "you",
-       "text": "They're in the rules."
+       "text": "Remember me?"
       },
       {
        "who": "celeste",
-       "text": "They're crutches. I play clean. No power at all. Let's see what you are without the gimmicks.",
-       "e": "angry"
+       "e": "neutral",
+       "text": "No."
+      },
+      {
+       "who": "you",
+       "text": "..."
+      },
+      {
+       "who": "celeste",
+       "e": "neutral",
+       "text": "Should I?"
+      },
+      {
+       "who": "you",
+       "text": "You hit me with your shoulder. You spilled my beer. You said I eat dinner over the sink."
+      },
+      {
+       "who": "celeste",
+       "e": "neutral",
+       "text": "Do you?"
+      },
+      {
+       "who": "you",
+       "text": "That's not the POINT."
+      },
+      {
+       "who": "celeste",
+       "e": "neutral",
+       "text": "I say that to most men. It's nearly always true."
+      },
+      {
+       "who": "you",
+       "text": "You made fun of my towel!"
+      },
+      {
+       "who": "celeste",
+       "e": "neutral",
+       "text": "I'm sorry, are you a masseur?"
+      },
+      {
+       "who": "mila",
+       "e": "surprised",
+       "text": "Oh my god. She doesn't remember. Eleven, she doesn't REMEMBER."
+      },
+      {
+       "who": "you",
+       "text": "I beat nine slots' worth of women for this. I drank grout. I've been legally dead since Thursday. I've met a man who's in two buildings."
+      },
+      {
+       "who": "celeste",
+       "e": "neutral",
+       "text": "And what do you do for work?"
+      },
+      {
+       "who": "you",
+       "text": "...I've been focusing on this."
+      },
+      {
+       "who": "celeste",
+       "e": "teasing",
+       "text": "Oh dear."
+      },
+      {
+       "who": "celeste",
+       "e": "neutral",
+       "text": "You use the powers, don't you? The sticky one, the ghost ones. I don't. I play the game as it was intended in 1972, by three engineers in a billiards factory. They wept."
+      },
+      {
+       "who": "you",
+       "text": "Nobody wept."
+      },
+      {
+       "who": "celeste",
+       "e": "angry",
+       "text": "It's in the documentary. Pick up your paddle."
       }
      ],
      "after": [
       {
        "who": "celeste",
-       "text": "...You beat me. With a crutch.",
-       "e": "surprised"
+       "e": "surprised",
+       "text": "...That's my table."
+      },
+      {
+       "who": "you",
+       "text": "You remember me now?"
       },
       {
        "who": "celeste",
-       "text": "It won't happen twice. I've played nationals. You've played a bar.",
-       "e": "angry"
+       "e": "neutral",
+       "text": "I'm beginning to form an impression."
+      },
+      {
+       "who": "you",
+       "text": "How does it feel?"
+      },
+      {
+       "who": "celeste",
+       "e": "neutral",
+       "text": "I don't know. I've got nothing to compare it to. Is it always this quiet?"
+      },
+      {
+       "who": "mila",
+       "e": "happy",
+       "text": "It's not quiet! We're all screaming! You just can't hear poor people!"
+      },
+      {
+       "who": "celeste",
+       "e": "angry",
+       "text": "I've played nationals, in front of a crowd."
+      },
+      {
+       "who": "you",
+       "text": "How big a crowd?"
+      },
+      {
+       "who": "celeste",
+       "e": "neutral",
+       "text": "Thirty-one."
+      },
+      {
+       "who": "you",
+       "text": "Thirty-one thousand?"
+      },
+      {
+       "who": "twins",
+       "e": "teasing",
+       "text": "LUX: Did she SAY thousand?"
+      },
+      {
+       "who": "celeste",
+       "e": "angry",
+       "text": "It was a weekday! And there was a rival event!"
+      },
+      {
+       "who": "you",
+       "text": "What was the rival event?"
+      },
+      {
+       "who": "celeste",
+       "e": "neutral",
+       "text": "...A mattress sale. It was in the same room."
+      },
+      {
+       "who": "celeste",
+       "e": "angry",
+       "text": "Tomorrow. You won't surprise me twice. I'm going home to watch the footage, and then I'm going to find out about this towel."
       }
      ],
      "scene": {
       "id": "celeste_1",
-      "title": "Nationals",
-      "brief": "Celeste in her team jacket, champion's medals peeking from the collar, standing perfectly still at the table, looking down at you."
+      "title": "Beginning to Form an Impression",
+      "brief": "Celeste in her team jacket, medals peeking from the collar, perfectly still at the table, looking at you properly for the first time."
      }
     },
     {
@@ -1955,36 +5085,170 @@
      "target": 6,
      "before": [
       {
+       "who": "narrator",
+       "text": "Celeste is sitting on the steps outside, with an unopened letter and the posture of a woman who's never once slouched and has just started wondering why."
+      },
+      {
        "who": "celeste",
-       "text": "They want me back for nationals. I told them I'm busy.",
-       "e": "teasing"
+       "e": "neutral",
+       "text": "I watched the security tape. The night I bumped into you."
       },
       {
        "who": "you",
-       "text": "Busy with what?"
+       "text": "And?"
       },
       {
        "who": "celeste",
-       "text": "With you. Beating you. Obviously.",
-       "e": "angry"
+       "e": "neutral",
+       "text": "You stood there watching the door for a full minute after I'd gone. Like a dog outside a supermarket."
+      },
+      {
+       "who": "you",
+       "text": "Okay, well."
+      },
+      {
+       "who": "celeste",
+       "e": "neutral",
+       "text": "Then you ordered another beer, and drank it, and wrote my name on your hand."
+      },
+      {
+       "who": "you",
+       "text": "I didn't have any paper."
+      },
+      {
+       "who": "celeste",
+       "e": "neutral",
+       "text": "You were holding a napkin."
+      },
+      {
+       "who": "you",
+       "text": "What's in the letter?"
+      },
+      {
+       "who": "celeste",
+       "e": "neutral",
+       "text": "Nationals. They want me back to defend the title. There's a prize this year."
+      },
+      {
+       "who": "you",
+       "text": "How much?"
+      },
+      {
+       "who": "celeste",
+       "e": "neutral",
+       "text": "It's a cooler."
+      },
+      {
+       "who": "you",
+       "text": "With money in it?"
+      },
+      {
+       "who": "celeste",
+       "e": "angry",
+       "text": "It's a very good COOLER."
+      },
+      {
+       "who": "you",
+       "text": "Are you going?"
+      },
+      {
+       "who": "celeste",
+       "e": "neutral",
+       "text": "I've been the best in the world at this since I was nineteen. Do you know what that's like?"
+      },
+      {
+       "who": "you",
+       "text": "No."
+      },
+      {
+       "who": "celeste",
+       "e": "neutral",
+       "text": "It's like being the tallest man on a submarine. Everyone notices, and there's nowhere to go."
+      },
+      {
+       "who": "you",
+       "text": "...That's the first funny thing you've ever said."
+      },
+      {
+       "who": "celeste",
+       "e": "angry",
+       "text": "I wasn't joking. Come inside. I need to hit something you're standing behind."
       }
      ],
      "after": [
       {
        "who": "celeste",
-       "text": "I haven't lost this often since I was twelve. I should hate it.",
-       "e": "shy"
+       "e": "neutral",
+       "text": "I told them no. The committee."
+      },
+      {
+       "who": "you",
+       "text": "How'd they take it?"
       },
       {
        "who": "celeste",
-       "text": "I don't. That's the problem.",
-       "e": "neutral"
+       "e": "neutral",
+       "text": "He was very upset."
+      },
+      {
+       "who": "you",
+       "text": "\"He\"? The committee's one guy?"
+      },
+      {
+       "who": "celeste",
+       "e": "neutral",
+       "text": "His name's Walter. There were two of them, but there was a stroke."
+      },
+      {
+       "who": "you",
+       "text": "Why'd you turn it down?"
+      },
+      {
+       "who": "celeste",
+       "e": "shy",
+       "text": "Because I'd win. I always win, and then I drive home with a trophy in the passenger seat. I put the seat belt on it."
+      },
+      {
+       "who": "you",
+       "text": "That's the saddest thing I've ever heard, and I've met Greg."
+      },
+      {
+       "who": "celeste",
+       "e": "shy",
+       "text": "I've lost to you twice. I was furious. I was up all night. I ate cheese, standing, in the kitchen."
+      },
+      {
+       "who": "you",
+       "text": "Over the sink?"
+      },
+      {
+       "who": "celeste",
+       "e": "surprised",
+       "text": "...Oh my god."
+      },
+      {
+       "who": "you",
+       "text": "Yeah."
+      },
+      {
+       "who": "celeste",
+       "e": "surprised",
+       "text": "It's so CONVENIENT."
+      },
+      {
+       "who": "you",
+       "text": "Right?"
+      },
+      {
+       "who": "celeste",
+       "e": "shy",
+       "text": "There aren't any dishes. Nobody told me there weren't any dishes."
       }
      ],
      "scene": {
       "id": "celeste_4",
-      "title": "Busy",
-      "brief": "Celeste on the arcade steps with her team jacket over her knees, a national team letter unopened beside her."
+      "title": "There Aren't Any Dishes",
+      "brief": "Celeste on the steps outside the bar at night with her team jacket over her knees and an unopened letter beside her, laughing with her hand over her mouth."
      }
     },
     {
@@ -1992,49 +5256,174 @@
      "target": 7,
      "before": [
       {
+       "who": "narrator",
+       "text": "Everyone's here. The twins are recording. Greg's awake. Hana says something, and for once the whole bar hears it."
+      },
+      {
+       "who": "hana",
+       "e": "happy",
+       "text": "Kick her ASS. ...P-please."
+      },
+      {
        "who": "celeste",
-       "text": "Here is my question. If you win, I want you. I'm asking properly. Do you want me too?",
-       "e": "neutral"
+       "e": "neutral",
+       "text": "So this is it. All this, to humiliate me, in front of everyone I know."
       },
       {
        "who": "you",
-       "text": "Yes."
+       "text": "That was the plan."
       },
       {
        "who": "celeste",
-       "text": "Then I'm using everything. Flash Step. No mercy.",
-       "e": "teasing"
+       "e": "neutral",
+       "text": "And now?"
+      },
+      {
+       "who": "you",
+       "text": "Now I mostly just want to see your face when I win."
+      },
+      {
+       "who": "celeste",
+       "e": "shy",
+       "text": "I should tell you something. About that night. You've built a great deal on it, and I think it's only fair."
+      },
+      {
+       "who": "you",
+       "text": "You knew who I was. You did it on purpose."
+      },
+      {
+       "who": "celeste",
+       "e": "neutral",
+       "text": "I needed the bathroom."
+      },
+      {
+       "who": "you",
+       "text": "...What?"
+      },
+      {
+       "who": "celeste",
+       "e": "neutral",
+       "text": "Very badly. I couldn't really see. I'd have walked through a child."
+      },
+      {
+       "who": "you",
+       "text": "So the speech? The ceiling? The \"floor's the same height\" thing?"
+      },
+      {
+       "who": "celeste",
+       "e": "neutral",
+       "text": "I panicked. You were in front of the door."
+      },
+      {
+       "who": "narrator",
+       "text": "Ten months. Nine rivals. One shoulder. One bladder."
+      },
+      {
+       "who": "you",
+       "text": "I'm going to need a second."
+      },
+      {
+       "who": "celeste",
+       "e": "shy",
+       "text": "Take your time. And while you're down there: if you win, I'd like you to come home with me. It isn't a prize. You can win and still say no. I'm asking you, properly, because I want you. Do you want to?"
+      },
+      {
+       "who": "you",
+       "text": "...Yes. God help me. Yes."
+      },
+      {
+       "who": "celeste",
+       "e": "teasing",
+       "text": "Good. Then you're getting everything. Flash Step. I've never used it in public. It isn't in the documentary."
       }
      ],
      "after": [
       {
        "who": "narrator",
-       "text": "Her paddle flashes behind the puck one last time. Your shot is already past it."
+       "text": "Her paddle flashes behind the puck, faster than you can see. It doesn't matter. Your shot's already gone past it."
       },
       {
-       "who": "celeste",
-       "text": "You beat me. At my absolute best. I could throw this trophy at you.",
-       "e": "angry"
-      },
-      {
-       "who": "celeste",
-       "text": "Still yes?",
-       "e": "neutral"
+       "who": "narrator",
+       "text": "The bar goes silent. The bartender reaches up, takes down the top name, and puts up a napkin."
       },
       {
        "who": "you",
-       "text": "Still yes."
+       "text": "He's putting up the NAPKIN?"
+      },
+      {
+       "who": "mila",
+       "e": "shy",
+       "text": "It's the original. We framed it. Shut up."
       },
       {
        "who": "celeste",
-       "text": "Yes. ...Take the trophy. And Flash Step. Then come home with me.",
-       "e": "shy"
+       "e": "neutral",
+       "text": "So that's what it's like."
+      },
+      {
+       "who": "you",
+       "text": "What?"
+      },
+      {
+       "who": "celeste",
+       "e": "neutral",
+       "text": "The floor. It's the same height as the ceiling. I had no idea what I was talking about."
+      },
+      {
+       "who": "you",
+       "text": "How do you feel?"
+      },
+      {
+       "who": "celeste",
+       "e": "shy",
+       "text": "Light. A bit sick. Is it still a yes?"
+      },
+      {
+       "who": "you",
+       "text": "Still a yes. You?"
+      },
+      {
+       "who": "celeste",
+       "e": "happy",
+       "text": "Yes. I'm told you have a box with a towel on it."
+      },
+      {
+       "who": "you",
+       "text": "Brooke fixed it. It's load bearing now."
+      },
+      {
+       "who": "celeste",
+       "e": "teasing",
+       "text": "How dare you grow as a person before I've even seen it."
+      },
+      {
+       "who": "celeste",
+       "e": "neutral",
+       "text": "Take Flash Step. And I owe you a beer."
+      },
+      {
+       "who": "you",
+       "text": "You owe me a sorry."
+      },
+      {
+       "who": "celeste",
+       "e": "neutral",
+       "text": "I'm a three-time national champion."
+      },
+      {
+       "who": "you",
+       "text": "Celeste."
+      },
+      {
+       "who": "celeste",
+       "e": "shy",
+       "text": "...Sorry about your beer. There. That's the first one. It tastes like a coin."
       }
      ],
      "scene": {
       "id": "celeste_6",
-      "title": "Champion",
-      "brief": "Celeste's adult scene in her apartment lined with trophies, medals on a shelf for once forgotten: she asks properly, you both say yes, and the champion finally lets go. Consensual throughout. Adult scene: write to your content plan."
+      "title": "Sorry About Your Beer",
+      "brief": "Celeste's adult scene at your apartment, next to a box with a towel on it: she asked properly, you both said yes. Consensual throughout. Adult scene: write to your content plan."
      }
     }
    ]
@@ -2042,8 +5431,8 @@
   "nova": {
    "name": "Dr. Nova Lindqvist",
    "age": 28,
-   "tagline": "Physicist. Rewired the back table with a prototype portal rig and calls every match an experiment.",
-   "grudge": "You leaned on her table mid-run and wiped three months of trajectory data.",
+   "tagline": "Physicist. Told the government this table is a weapon.",
+   "grudge": "Your elbow wiped three months of data and annoyed Martin, twice.",
    "style": "Physics",
    "color": "#4F8BFF",
    "signature": "steer",
@@ -2092,35 +5481,47 @@
    "barks": {
     "hostile": {
      "her_goal": [
-      "Predicted.",
       "Data point. You lose.",
-      "Hypothesis confirmed."
+      "Martin saw that. Twice.",
+      "Hypothesis: you're bad. Confirmed.",
+      "Your tax dollars did that.",
+      "You're my worst subject, and one's in two places.",
+      "Peer reviewed. They laughed."
      ],
      "your_goal": [
-      "Outlier. Discarding it.",
-      "Statistical noise.",
-      "...Recalibrating."
+      "Outlier. Shredding it.",
+      "That's an elbow result.",
+      "Noise. You're noise.",
+      "Who authorized that?",
+      "I'm not writing that down.",
+      "Ohio's going to hear about this."
      ],
-     "strip1": "It's a lab coat. It comes off. That's not science, that's buttons.",
-     "strip2": "Stop staring. I'm writing that down too.",
-     "strip3": "...Fine. Observe all you want. Observation changes nothing.",
-     "signature": "Remote Control. Hands off."
+     "strip1": "It's a lab coat. That's not science, that's buttons.",
+     "strip2": "This isn't in the grant. Well. It's adjacent.",
+     "strip3": "...Observe, then. It won't change the result.",
+     "signature": "Remote Control. No accountability."
     },
     "warm": {
      "her_goal": [
-      "Peer reviewed. By me.",
-      "Gotcha, lab rat.",
-      "Again. For the sample size."
+      "For science! And spite!",
+      "The general loved that one!",
+      "Oh, you're a lovely control group.",
+      "Do it again, I need the average.",
+      "Still employed! Somehow!",
+      "That was for my supervisor!"
      ],
      "your_goal": [
-      "Okay. That was elegant.",
-      "Show your work. Actually, don't. Just do it again.",
-      "You're breaking my model. I kind of love it."
+      "Beautiful. I'm furious. Beautiful!",
+      "I didn't predict that. I'm tingling.",
+      "Both of Martin's clapping.",
+      "Do you know how RARE that is?",
+      "My chart's blushing.",
+      "You leaned on the right thing for once."
      ],
-     "strip1": "You earned that one. Empirically.",
-     "strip2": "My heart rate's up. Purely from exercise.",
-     "strip3": "Results are in. You win. Don't gloat.",
-     "signature": "Remote Control. Watch this."
+     "strip1": "Careful with that. The pockets are live.",
+     "strip2": "My pulse is elevated. I'm not going to say why.",
+     "strip3": "No clipboard. No notes. Just look.",
+     "signature": "Remote Control! Mind your fillings!"
     }
    },
    "matches": [
@@ -2129,9 +5530,22 @@
      "target": 5,
      "before": [
       {
+       "who": "narrator",
+       "text": "The back table is humming. You put your elbow on it. The humming stops, and so does the vending machine, and so does a man's pacemaker app."
+      },
+      {
        "who": "nova",
-       "text": "You. Elbow guy. You leaned on my table in the middle of a run.",
-       "e": "angry"
+       "e": "angry",
+       "text": "Get your elbow off my grant!"
+      },
+      {
+       "who": "you",
+       "text": "Your what?"
+      },
+      {
+       "who": "nova",
+       "e": "angry",
+       "text": "That is a two-point-three-million-dollar portal rig!"
       },
       {
        "who": "you",
@@ -2139,26 +5553,129 @@
       },
       {
        "who": "nova",
-       "text": "It's a portal rig with an air hockey table on top. Three months of data. Gone. Sit. You're my new test subject.",
-       "e": "teasing"
+       "e": "neutral",
+       "text": "It's an air hockey table NOW. On the paperwork, it's a \"low-friction kinetic defense platform.\""
+      },
+      {
+       "who": "you",
+       "text": "You told the government this was a weapon?"
+      },
+      {
+       "who": "nova",
+       "e": "neutral",
+       "text": "I told them it was \"adjacent.\""
+      },
+      {
+       "who": "you",
+       "text": "Does it actually open portals?"
+      },
+      {
+       "who": "nova",
+       "e": "happy",
+       "text": "Yes! The puck goes out the top wall and comes in the bottom one! I broke three laws of physics and one of Ohio's!"
+      },
+      {
+       "who": "you",
+       "text": "Has anyone put their hand in it?"
+      },
+      {
+       "who": "nova",
+       "e": "neutral",
+       "text": "...The previous test subject signed a form."
+      },
+      {
+       "who": "you",
+       "text": "What happened to him?"
+      },
+      {
+       "who": "nova",
+       "e": "neutral",
+       "text": "He's fine. He's in good spirits. He's in both of them."
+      },
+      {
+       "who": "you",
+       "text": "Both of what?"
+      },
+      {
+       "who": "nova",
+       "e": "neutral",
+       "text": "Buildings."
+      },
+      {
+       "who": "you",
+       "text": "WHAT?"
+      },
+      {
+       "who": "nova",
+       "e": "teasing",
+       "text": "You wiped three months of data with that elbow. So congratulations, you've been promoted to subject. Sign here, here, and with the hand you like least."
       }
      ],
      "after": [
       {
        "who": "nova",
-       "text": "...You scored through the portal. On purpose?",
-       "e": "surprised"
+       "e": "surprised",
+       "text": "You banked it through the portal. Deliberately?"
+      },
+      {
+       "who": "you",
+       "text": "I was aiming at the goal and I got scared."
       },
       {
        "who": "nova",
-       "text": "Don't answer. I need to rerun everything. Tomorrow. Same time.",
-       "e": "angry"
+       "e": "neutral",
+       "text": "I'm writing \"intuitive genius.\" No. I'm writing \"scared.\""
+      },
+      {
+       "who": "you",
+       "text": "So did I break your experiment?"
+      },
+      {
+       "who": "nova",
+       "e": "angry",
+       "text": "You ruined it. My model assumed the opponent would have a plan."
+      },
+      {
+       "who": "you",
+       "text": "Sorry."
+      },
+      {
+       "who": "nova",
+       "e": "neutral",
+       "text": "Don't be. Most of science is a man leaning on something. Penicillin was a dirty dish."
+      },
+      {
+       "who": "you",
+       "text": "What happens if the government finds out it's air hockey?"
+      },
+      {
+       "who": "nova",
+       "e": "neutral",
+       "text": "I go to prison, or I get a parade. It depends who's in office."
+      },
+      {
+       "who": "you",
+       "text": "The twins say the prison's nice."
+      },
+      {
+       "who": "nova",
+       "e": "neutral",
+       "text": "I've heard the podcast. I have it on in the other building, for Martin."
+      },
+      {
+       "who": "you",
+       "text": "Is Martin the..."
+      },
+      {
+       "who": "nova",
+       "e": "neutral",
+       "text": "He's asked for more music in the left half. Tomorrow, please. Same time. In your case, there's only the one."
       }
      ],
      "scene": {
       "id": "nova_1",
-      "title": "Test Subject",
-      "brief": "Nova in her lab coat at the back table, safety goggles pushed up into her hair, clipboard in hand, glaring at you over the rim of her glasses."
+      "title": "Subject Two",
+      "brief": "Nova in her lab coat at the back table, safety goggles pushed up into her hair, holding out a clipboard for you to sign and glaring over her glasses."
      }
     },
     {
@@ -2167,35 +5684,155 @@
      "before": [
       {
        "who": "nova",
-       "text": "My lab. After hours. If you're not scared of lasers.",
-       "e": "teasing"
+       "e": "neutral",
+       "text": "Come to my lab. After hours. There's an ethics board, but it goes home at five."
+      },
+      {
+       "who": "narrator",
+       "text": "You go. There are lasers, and whiteboards, and a sign that says IT HAS BEEN [0] DAYS. It doesn't say since what."
       },
       {
        "who": "you",
-       "text": "For a match?"
+       "text": "Shouldn't that say something?"
       },
       {
        "who": "nova",
-       "text": "For calibration. Then a match. It's a date in the strictly empirical sense.",
-       "e": "angry"
+       "e": "neutral",
+       "text": "It used to. We lost that part of the wall."
+      },
+      {
+       "who": "you",
+       "text": "Who's that on the other end of the phone?"
+      },
+      {
+       "who": "nova",
+       "e": "neutral",
+       "text": "That's Martin. Say hello. He'll hear it twice."
+      },
+      {
+       "who": "you",
+       "text": "Hi, Martin. How are you doing?"
+      },
+      {
+       "who": "narrator",
+       "text": "\"Can't complain,\" says Martin. There's a pause. \"Can't complain,\" says Martin."
+      },
+      {
+       "who": "you",
+       "text": "Is he going to be okay?"
+      },
+      {
+       "who": "nova",
+       "e": "neutral",
+       "text": "He's being reimbursed for parking at both sites."
+      },
+      {
+       "who": "you",
+       "text": "Nova, why air hockey?"
+      },
+      {
+       "who": "nova",
+       "e": "neutral",
+       "text": "My supervisor told me I'd never do anything with practical value."
+      },
+      {
+       "who": "you",
+       "text": "So you built this to prove him wrong?"
+      },
+      {
+       "who": "nova",
+       "e": "happy",
+       "text": "No, I built it to prove him RIGHT. As expensively as possible."
+      },
+      {
+       "who": "you",
+       "text": "That's the pettiest thing I've ever heard. I'm trying to beat a leaderboard because a woman made fun of my towel."
+      },
+      {
+       "who": "nova",
+       "e": "shy",
+       "text": "...You did all this over a towel?"
+      },
+      {
+       "who": "you",
+       "text": "It's a long story."
+      },
+      {
+       "who": "nova",
+       "e": "shy",
+       "text": "It's a gorgeous story. That's pure research."
+      },
+      {
+       "who": "nova",
+       "e": "teasing",
+       "text": "Come on. Calibration first, then a match. Don't touch the red one. Don't look at the red one. Don't hold it against the red one."
       }
      ],
      "after": [
       {
        "who": "nova",
-       "text": "You didn't touch anything you weren't supposed to. Nobody manages that.",
-       "e": "shy"
+       "e": "neutral",
+       "text": "You didn't touch the red one."
+      },
+      {
+       "who": "you",
+       "text": "You told me not to."
       },
       {
        "who": "nova",
-       "text": "I'm annoyed at how much I liked having you there.",
-       "e": "teasing"
+       "e": "shy",
+       "text": "I tell everyone not to. You're the first one with all your eyebrows."
+      },
+      {
+       "who": "you",
+       "text": "Is this a date?"
+      },
+      {
+       "who": "nova",
+       "e": "neutral",
+       "text": "Define \"date.\""
+      },
+      {
+       "who": "you",
+       "text": "Two people doing something together because they like each other."
+      },
+      {
+       "who": "nova",
+       "e": "neutral",
+       "text": "Then I've only been on one, and it's this, and I spent the first hour describing an accident."
+      },
+      {
+       "who": "you",
+       "text": "I had a good time."
+      },
+      {
+       "who": "nova",
+       "e": "teasing",
+       "text": "Would you say it's repeatable?"
+      },
+      {
+       "who": "you",
+       "text": "Are you asking me for a second date?"
+      },
+      {
+       "who": "nova",
+       "e": "shy",
+       "text": "I'm asking for a larger sample size. Yes. That's what that is. I hate how my face feels."
+      },
+      {
+       "who": "narrator",
+       "text": "\"Go for it, Doc,\" says the phone. \"Go for it, Doc,\" says the phone."
+      },
+      {
+       "who": "nova",
+       "e": "angry",
+       "text": "Thank you, Martin!"
       }
      ],
      "scene": {
       "id": "nova_4",
-      "title": "After Hours",
-      "brief": "Nova in her lab at night, blue light from the equipment on her face, showing you the portal rig with obvious pride."
+      "title": "Zero Days",
+      "brief": "Nova in her lab at night, blue light on her face, proudly showing you the portal rig under a safety sign that reads 0 DAYS. A phone on speaker lies on the bench."
      }
     },
     {
@@ -2204,8 +5841,118 @@
      "before": [
       {
        "who": "nova",
-       "text": "Final trial. If you win, I want you. Not a test. Not a variable. I'm asking. Do you want me?",
-       "e": "neutral"
+       "e": "neutral",
+       "text": "I've been audited."
+      },
+      {
+       "who": "you",
+       "text": "Oh no."
+      },
+      {
+       "who": "nova",
+       "e": "neutral",
+       "text": "A general came. He had medals. He asked for a demonstration of the platform."
+      },
+      {
+       "who": "you",
+       "text": "What did you do?"
+      },
+      {
+       "who": "nova",
+       "e": "neutral",
+       "text": "I beat him five to nothing."
+      },
+      {
+       "who": "you",
+       "text": "And?"
+      },
+      {
+       "who": "nova",
+       "e": "happy",
+       "text": "He's doubled the budget. He wants four of them, and a cup holder."
+      },
+      {
+       "who": "you",
+       "text": "And Martin?"
+      },
+      {
+       "who": "nova",
+       "e": "happy",
+       "text": "We got Martin back together last night!"
+      },
+      {
+       "who": "you",
+       "text": "That's amazing! Is he okay?"
+      },
+      {
+       "who": "nova",
+       "e": "neutral",
+       "text": "Mostly. We've got a bit left over. He says he doesn't miss it."
+      },
+      {
+       "who": "you",
+       "text": "A bit of WHAT?"
+      },
+      {
+       "who": "nova",
+       "e": "neutral",
+       "text": "Final trial. Listen, please, I've only rehearsed this in front of a centrifuge. If you win, I'd like you to stay here tonight. With me. It's not an experiment, I'm not going to write any of it down. Do you want to?"
+      },
+      {
+       "who": "you",
+       "text": "Yes, I want to."
+      },
+      {
+       "who": "nova",
+       "e": "shy",
+       "text": "Good. I had a hypothesis about that, and I was too frightened to test it."
+      },
+      {
+       "who": "you",
+       "text": "What was your sample size?"
+      },
+      {
+       "who": "nova",
+       "e": "teasing",
+       "text": "One idiot with an elbow. Now stand on the X. No. The other X."
+      }
+     ],
+     "after": [
+      {
+       "who": "narrator",
+       "text": "The last shot drops out of the top portal, back in through the bottom, and into her goal. The rig sparks and dies. In the distance, a vending machine gives everyone their money back."
+      },
+      {
+       "who": "nova",
+       "e": "surprised",
+       "text": "You beat me with my own physics."
+      },
+      {
+       "who": "you",
+       "text": "Are you upset?"
+      },
+      {
+       "who": "nova",
+       "e": "neutral",
+       "text": "It's the best result I've ever had. I can't publish any of it."
+      },
+      {
+       "who": "you",
+       "text": "Because of the government?"
+      },
+      {
+       "who": "nova",
+       "e": "neutral",
+       "text": "Because the conclusion's just your name with a circle round it."
+      },
+      {
+       "who": "you",
+       "text": "Still a yes for tonight?"
+      },
+      {
+       "who": "nova",
+       "e": "shy",
+       "text": "Yes. Very much. Is yours?"
       },
       {
        "who": "you",
@@ -2213,39 +5960,33 @@
       },
       {
        "who": "nova",
-       "text": "Then I'm throwing every portal I've got at you first.",
-       "e": "teasing"
-      }
-     ],
-     "after": [
-      {
-       "who": "narrator",
-       "text": "The last shot drops out of the top portal, out of the bottom one and into her goal. The rig sparks and goes dark."
-      },
-      {
-       "who": "nova",
-       "text": "You beat my best experiment. With my own physics.",
-       "e": "angry"
-      },
-      {
-       "who": "nova",
-       "text": "Still yes?",
-       "e": "neutral"
+       "e": "happy",
+       "text": "Replicated! Leave your phone outside. And your belt. And any fillings."
       },
       {
        "who": "you",
-       "text": "Still yes."
+       "text": "Is it safe in there?"
       },
       {
        "who": "nova",
-       "text": "Yes. ...My lab. And take Remote Control. Steer something for me.",
-       "e": "shy"
+       "e": "neutral",
+       "text": "Define \"safe.\""
+      },
+      {
+       "who": "nova",
+       "e": "teasing",
+       "text": "Take Remote Control. You steer the puck itself. It's all the power and none of the accountability, so the general loved it."
+      },
+      {
+       "who": "nova",
+       "e": "neutral",
+       "text": "There's only Celeste left. Go on. Go and avenge your towel."
       }
      ],
      "scene": {
       "id": "nova_6",
-      "title": "Final Trial",
-      "brief": "Nova's adult scene in her lab after hours, all blue light and whiteboards full of equations: she asks, you both say yes, and the rivalry finally burns down. Consensual throughout. Adult scene: write to your content plan."
+      "title": "Not Writing This Down",
+      "brief": "Nova's adult scene in her lab after hours, all blue light and whiteboards, the clipboard face down: she asked, you both said yes. Consensual throughout. Adult scene: write to your content plan."
      }
     }
    ],
@@ -2272,66 +6013,97 @@
   "before": [
    {
     "who": "narrator",
-    "text": "Championship night. One table, one board, and everyone who ever held a slot on it."
+    "text": "Championship night. The bartender's written TOP SPOT CHAMPIONSHIP on a bedsheet. There's a stain on it, and nobody will claim the stain."
    },
    {
     "who": "mila",
-    "text": "League rules, new guy. You want to keep my old spot, you beat all of us. Back to back.",
-    "e": "teasing"
-   },
-   {
-    "who": "brooke",
-    "text": "Warmed up. Stretched. Ready to flatten you.",
-    "e": "teasing"
-   },
-   {
-    "who": "twins",
-    "text": "LUX: We count as one entry. NYX: Lucky you.",
-    "e": "teasing"
-   },
-   {
-    "who": "roxie",
-    "text": "Water all night. I want to remember this one.",
-    "e": "neutral"
-   },
-   {
-    "who": "ada",
-    "text": "The board's live to the whole city tonight. No edits. I promise.",
-    "e": "teasing"
-   },
-   {
-    "who": "lily",
-    "text": "I made a banner! It has your name on it. Only your name.",
-    "e": "happy"
-   },
-   {
-    "who": "hana",
-    "text": "...Good luck. I-I mean, lose.",
-    "e": "shy"
-   },
-   {
-    "who": "vesper",
-    "text": "I lit a candle for you. Not a nice one.",
-    "e": "teasing"
-   },
-   {
-    "who": "nova",
-    "text": "I calculated tonight's odds. I'm not telling you. Play anyway.",
-    "e": "teasing"
-   },
-   {
-    "who": "celeste",
-    "text": "Ten back to back. That's a real tournament. Finally.",
-    "e": "neutral"
+    "e": "teasing",
+    "text": "Here's the deal, Eleven. You got to number one by beating us one at a time, like a coward in a kung fu movie."
    },
    {
     "who": "you",
-    "text": "In front of everyone?"
+    "text": "Those were the rules."
    },
    {
     "who": "mila",
-    "text": "In front of everyone. Number one has to earn it every night.",
-    "e": "neutral"
+    "e": "happy",
+    "text": "New rules. All of us. Back to back. One night. Kevin's reffing."
+   },
+   {
+    "who": "you",
+    "text": "The dog's the referee?"
+   },
+   {
+    "who": "mila",
+    "e": "neutral",
+    "text": "He's got a whistle. He's had it since Monday. We're waiting for it to pass."
+   },
+   {
+    "who": "brooke",
+    "e": "happy",
+    "text": "I've been eating FOOD for a month! I can see through walls! I bent a door!"
+   },
+   {
+    "who": "twins",
+    "e": "teasing",
+    "text": "LUX: We're live to twenty-six listeners. NYX: The prison's having a watch party. LUX: Attendance is mandatory."
+   },
+   {
+    "who": "roxie",
+    "e": "happy",
+    "text": "Ninety days! I got a bigger coin! I'm going to remember every single second of your downfall!"
+   },
+   {
+    "who": "ada",
+    "e": "teasing",
+    "text": "The board's streaming to the whole server. Forty thousand people want you to lose. I made a poll."
+   },
+   {
+    "who": "lily",
+    "e": "happy",
+    "text": "I made a banner with your face on it! I drew it from memory! I got the inside of your ears right!"
+   },
+   {
+    "who": "hana",
+    "e": "neutral",
+    "text": "...I looked up what your insurance covers. It's nothing. Good luck."
+   },
+   {
+    "who": "vesper",
+    "e": "neutral",
+    "text": "I've reserved you a plot. It's got a lovely view. It's next to Harold."
+   },
+   {
+    "who": "nova",
+    "e": "happy",
+    "text": "Martin came! Both of him's clapping! It's just the one now, but he claps like two!"
+   },
+   {
+    "who": "celeste",
+    "e": "neutral",
+    "text": "Ten opponents, one night, no rest. That's harder than nationals."
+   },
+   {
+    "who": "you",
+    "text": "Isn't nationals one guy called Walter?"
+   },
+   {
+    "who": "celeste",
+    "e": "teasing",
+    "text": "Walter's here. He's in the good jacket. Don't embarrass me."
+   },
+   {
+    "who": "you",
+    "text": "Do any of you ever think about how we could all just get jobs?"
+   },
+   {
+    "who": "narrator",
+    "text": "Nobody has ever thought about it."
+   },
+   {
+    "who": "mila",
+    "e": "happy",
+    "text": "League rules! Everybody here's an adult, everybody signed, and somebody hold my dog!"
    }
   ],
   "rounds": [
@@ -2340,8 +6112,17 @@
     "before": [
      {
       "who": "mila",
-      "text": "First up. No mercy. Just Burnout.",
-      "e": "teasing"
+      "e": "teasing",
+      "text": "Remember when I was the mean one? God, we were so young."
+     },
+     {
+      "who": "you",
+      "text": "It was ten months ago."
+     },
+     {
+      "who": "mila",
+      "e": "happy",
+      "text": "Ten months, no health insurance. That's like seventy. Eat my exhaust."
      }
     ]
    },
@@ -2350,8 +6131,17 @@
     "before": [
      {
       "who": "brooke",
-      "text": "I've been training for this one since the day you took the spot.",
-      "e": "angry"
+      "e": "happy",
+      "text": "Before we start, can I talk to you about an exciting opportunity?"
+     },
+     {
+      "who": "you",
+      "text": "Brooke."
+     },
+     {
+      "who": "brooke",
+      "e": "teasing",
+      "text": "To get your ass kicked! It's free! There's no powder!"
      }
     ]
    },
@@ -2360,8 +6150,13 @@
     "before": [
      {
       "who": "twins",
-      "text": "LUX: Two paddles. NYX: Zero chance.",
-      "e": "teasing"
+      "e": "teasing",
+      "text": "LUX: This portion of the show's brought to you by nobody. NYX: We were dropped. LUX: By a mattress company."
+     },
+     {
+      "who": "twins",
+      "e": "angry",
+      "text": "BOTH: Die on air."
      }
     ]
    },
@@ -2370,8 +6165,17 @@
     "before": [
      {
       "who": "roxie",
-      "text": "Stone cold sober. Let's go.",
-      "e": "neutral"
+      "e": "neutral",
+      "text": "You know what I miss about drinking?"
+     },
+     {
+      "who": "you",
+      "text": "What?"
+     },
+     {
+      "who": "roxie",
+      "e": "angry",
+      "text": "Not hearing Greg breathe. Come on. Last call."
      }
     ]
    },
@@ -2380,8 +6184,17 @@
     "before": [
      {
       "who": "ada",
-      "text": "Final build. Every trick I've got.",
-      "e": "teasing"
+      "e": "neutral",
+      "text": "If you mention the Nitro on this stream, I'll sell your kidneys as a bundle."
+     },
+     {
+      "who": "you",
+      "text": "It renewed this morning."
+     },
+     {
+      "who": "ada",
+      "e": "teasing",
+      "text": "...I saw. I got the animated banner. Now lose."
      }
     ]
    },
@@ -2390,8 +6203,17 @@
     "before": [
      {
       "who": "lily",
-      "text": "I'll find you. I always do.",
-      "e": "happy"
+      "e": "happy",
+      "text": "I want you to know I support you, and I respect your space, and I'm going to take everything you have."
+     },
+     {
+      "who": "you",
+      "text": "That was really healthy, right up until the end."
+     },
+     {
+      "who": "lily",
+      "e": "happy",
+      "text": "Thank you! I'm on the last page of the workbook!"
      }
     ]
    },
@@ -2400,8 +6222,17 @@
     "before": [
      {
       "who": "hana",
-      "text": "...No Lily this time. Just me.",
-      "e": "neutral"
+      "e": "neutral",
+      "text": "...No Lily this time. Just me."
+     },
+     {
+      "who": "you",
+      "text": "How are you feeling?"
+     },
+     {
+      "who": "hana",
+      "e": "happy",
+      "text": "...Your claim's been denied."
      }
     ]
    },
@@ -2410,8 +6241,36 @@
     "before": [
      {
       "who": "vesper",
-      "text": "One last hex. Make it count.",
-      "e": "teasing"
+      "e": "neutral",
+      "text": "Closure's here. She'd like your ear."
+     },
+     {
+      "who": "you",
+      "text": "To talk?"
+     },
+     {
+      "who": "vesper",
+      "e": "teasing",
+      "text": "No."
+     }
+    ]
+   },
+   {
+    "id": "nova",
+    "before": [
+     {
+      "who": "nova",
+      "e": "teasing",
+      "text": "I turned the rig up to eleven. In your honor."
+     },
+     {
+      "who": "you",
+      "text": "What did it go up to before?"
+     },
+     {
+      "who": "nova",
+      "e": "neutral",
+      "text": "Four. If you smell toast, stop playing, and tell me who the president is."
      }
     ]
    },
@@ -2420,8 +6279,22 @@
     "before": [
      {
       "who": "celeste",
-      "text": "Final. My best against your best. No holding back.",
-      "e": "neutral"
+      "e": "neutral",
+      "text": "Once more, then. Properly. In front of Walter."
+     },
+     {
+      "who": "you",
+      "text": "Do you need the bathroom first?"
+     },
+     {
+      "who": "celeste",
+      "e": "shy",
+      "text": "...I went before. I've learned."
+     },
+     {
+      "who": "celeste",
+      "e": "teasing",
+      "text": "I'm coming for my spot, napkin."
      }
     ]
    }
@@ -2429,72 +6302,115 @@
   "after": [
    {
     "who": "narrator",
-    "text": "The crowd explodes. The board flickers, then writes one name in every slot. Yours."
+    "text": "It goes in. The sound comes off the walls. The board flickers and writes one name in all ten slots, and then, underneath, on a napkin: EVERYBODY ELSE."
    },
    {
     "who": "mila",
-    "text": "Number one. For real this time. I still hate you.",
-    "e": "teasing"
+    "e": "happy",
+    "text": "NUMBER ONE! You asshole! You beautiful unemployed ASSHOLE!"
    },
    {
     "who": "brooke",
-    "text": "Good set. Best I've ever lost.",
-    "e": "happy"
+    "e": "happy",
+    "text": "I'm crying! I'm crying, and I'm going to put you in a headlock! It's happening! It's BOTH!"
    },
    {
     "who": "twins",
-    "text": "LUX: We demand a rematch. NYX: Next week. Every week.",
-    "e": "happy"
+    "e": "happy",
+    "text": "LUX: That's our show. NYX: The prison's rioting. LUX: The good kind."
    },
    {
     "who": "roxie",
-    "text": "Sober and I still lost. Worth it.",
-    "e": "happy"
+    "e": "shy",
+    "text": "I saw the whole thing. Start to end. I'm going to know about this tomorrow."
    },
    {
     "who": "ada",
-    "text": "I'm not touching the board. It's right for once.",
-    "e": "teasing"
+    "e": "teasing",
+    "text": "Forty thousand people just lost a poll. Eleven of them want to know if you're single. I banned them."
    },
    {
     "who": "lily",
-    "text": "I'm proud of you. In a normal amount.",
-    "e": "shy"
+    "e": "happy",
+    "text": "I'm so proud of you! A normal amount! I checked the chart!"
    },
    {
     "who": "hana",
-    "text": "...Congratulations. Loudly. That was loud for me.",
-    "e": "shy"
+    "e": "happy",
+    "text": "Congratulations."
+   },
+   {
+    "who": "you",
+    "text": "Hana, that was really loud."
+   },
+   {
+    "who": "hana",
+    "e": "shy",
+    "text": "...I know. I've been practicing on Paul."
    },
    {
     "who": "vesper",
-    "text": "The curse is lifted. For tonight.",
-    "e": "shy"
+    "e": "shy",
+    "text": "Fine. The curse is lifted. The one from your parent, too. That one took me all week."
    },
    {
     "who": "nova",
-    "text": "Result replicated. You're number one. I'll publish.",
-    "e": "happy"
-   },
-   {
-    "who": "celeste",
-    "text": "Champion. Properly. I'll get you next season.",
-    "e": "happy"
-   },
-   {
-    "who": "mila",
-    "text": "Last call, everyone. Not you ten. You eleven. Stay.",
-    "e": "teasing"
+    "e": "happy",
+    "text": "Result confirmed! Martin's crying out of one eye, which is all we've got at the moment!"
    },
    {
     "who": "narrator",
-    "text": "The arcade empties. The neon hums. Nobody goes home."
+    "text": "Walter stands up. He's ninety. He walks over, very slowly, and hands you a cooler."
+   },
+   {
+    "who": "celeste",
+    "e": "happy",
+    "text": "He's never given anyone the cooler."
+   },
+   {
+    "who": "you",
+    "text": "So what do I do now? I'm number one. I haven't got anything left to be mad about."
+   },
+   {
+    "who": "mila",
+    "e": "teasing",
+    "text": "You could get a job."
+   },
+   {
+    "who": "narrator",
+    "text": "There's a long silence. Then everybody laughs for quite a while."
+   },
+   {
+    "who": "narrator",
+    "text": "You go to the bar for two dollars' worth of beer. You're not really looking where you're going. Your shoulder hits something."
+   },
+   {
+    "who": "narrator",
+    "text": "It's a guy in a clean shirt. There's beer all down it. He's looking at you as if you owe him an apology."
+   },
+   {
+    "who": "you",
+    "text": "...Oh. There was a person there."
+   },
+   {
+    "who": "narrator",
+    "text": "He looks at you. He looks up at the board. He asks the bartender for a pen."
+   },
+   {
+    "who": "celeste",
+    "e": "teasing",
+    "text": "Oh, you poor man. It's going to take him ten months."
+   },
+   {
+    "who": "mila",
+    "e": "happy",
+    "text": "Somebody get that man a napkin."
    }
   ],
   "scene": {
    "id": "finale",
-   "title": "Top Spot",
-   "brief": "Dawn after the championship: you and all ten of them crowded round the table under the board, your name in every slot, everyone exhausted and grinning. Celebration art, not an adult scene."
+   "title": "Everybody Else",
+   "brief": "Dawn after the championship: you and all ten of them crowded round the table under the board, your name in every slot and a napkin taped underneath. A pitbull with one ear and a cat with one eye asleep on the table. Celebration art, not an adult scene."
   }
  }
 }

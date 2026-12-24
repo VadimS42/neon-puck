@@ -1,17 +1,16 @@
-# Overdrive Angels: prototype v0.10.1
+# Overdrive Angels: prototype v0.11.0
 
 An 18+ arcade air hockey game in Godot 4.3, built the same way as Charm
 Combo: one `Main.tscn`, every screen built in code, data in JSON, art found
 by path with placeholders until it exists.
 
-**The hook:** strip air hockey. A bar chain bought the Afterglow, a neon
-arcade lounge, and sent you as its new night manager. The regulars hate
-you (you towed Mila's bike, took Juno's job, your league night stole Kat's
-crowd at the bar across the street, and you're the face of the company
-Sable sold her lounge to). They play the Last Call League: one table,
-first to N, and every layer an opponent loses makes her weaker. Beat each
-of them six times to win her over, then win the Last Call Championship
-to buy the Afterglow back.
+**The hook:** strip air hockey, told as a dark, deadpan comedy. Celeste, the
+three-time national champion, walks into you at the Afterglow, spills your
+beer and makes fun of you. There are ten names on the bar's board, and
+you're number eleven, on a napkin. Out of pure spite you beat your way up it
+one rival at a time, three matches each, win them over, and then face all ten
+back to back in the Top Spot Championship. Everyone is an adult and everyone
+signed the league waiver.
 
 ## Run it
 
@@ -38,6 +37,15 @@ instead. Keep the same key file between builds or phones refuse the update.
 Controls: the paddle follows the mouse or your finger (WASD / arrows / left
 stick also work). Click the table, press Space or A, or tap SMASH to arm a
 power smash when your Heat is full. Esc pauses.
+
+## What's new in v0.11.0: new story
+
+- **The whole story is rewritten as dark, edgy comedy**, with 1,070+ lines of dialogue (it was 237) and 320 in-match taunts. It opens with Celeste shoulder-bumping you, and the board now runs in story order: Mila is number ten, Celeste is number one.
+- **Running stories** that carry across matches: Mila's pitbull Kevin and Vesper's cat Closure, Brooke's powder, the twins' podcast, Roxie's month sober, Ada's Nitro, Lily's therapist, Hana's notebook, Nova's test subject Martin, and Celeste's shoulder.
+- **Nova plays in the championship.** She was missing from the rounds even though it was billed as all ten.
+- Existing saves see the new opening once. Matches you already won don't replay their dialogue; reset progress in Settings to read everything from the start.
+- All-ages mode stars out the swearing. The jokes themselves are still adult.
+- All dialogue is in `data/heroines.json`. Scene ids and art paths are unchanged; their titles and briefs follow the new story.
 
 ## What's new in v0.10.1: new name
 
@@ -228,14 +236,12 @@ power smash when your Heat is full. Esc pauses.
   Kat: Slingshot, Sable: Hook). It's announced when she arms it, it's always the same shot,
   and her card tells you how to stop it. Block it for Heat; let it in and
   your Heat drains.
-- **Hostile-to-love story.** Four heroines, 6 matches each: Hates you →
-  Rival → Grudging respect → Friendly → Crushing on you → Falling for you
-  → Yours, shown on her roster card. Kat unlocks after 4 story wins and
-  Sable after you win over two of the others. Winning over all four opens
-  the Last Call Championship: all four back to back, then the epilogue.
+- **Hostile-to-love story.** Ten rivals, 3 matches each, from "Hates you" to
+  "Yours", shown on her roster card. They open in order, and winning over all
+  ten opens the Top Spot Championship: all ten back to back, then the epilogue.
   A prologue sets it up, dialogue plays before and after every match, and
   she taunts or reacts in a speech bubble during play (hostile lines in
-  her first two matches, flirty ones after).
+  her first match, warmer ones after).
 - **Learn their shots.** Win a heroine over completely and she teaches you
   her signature shot; pick it as your power shot on the roster.
 - **Light grind, never in front of a scene.** Matches pay XP and tips.

@@ -21,7 +21,7 @@ func _ready() -> void:
 	m.add_child(v)
 	v.add_child(UI.label("How to play", 34, UI.PINK))
 	var rows := [
-		["Story", "Mila has held number one on the Afterglow's board for two years and won't shut up about it. You've vowed to take her spot. Beat each girl six times to win her over: every win changes what she thinks of you and unlocks a scene, and winning her over completely teaches you her signature shot."],
+		["Story", "Celeste, number one on the Afterglow's board, walked into you, spilled your beer and made fun of your towel. You're number eleven on a list of ten. Beat your way up: three matches against each girl to win her over. Every win changes what she thinks of you and unlocks a scene, and winning her over completely teaches you her signature shot."],
 		["Level up", "Every match pays XP and tips, win or lose. Later story matches need a level: pickup games and cups get you there. Spend tips in the Pro Shop on gear (for good) and power-ups (one match each)."],
 		["Move", "Your paddle follows the mouse. On a phone, touch anywhere and a joystick appears under your thumb. Keys / left stick work too. You can't cross the centre line."],
 		["Score", "First to the match target wins. Shots are pure physics: where and how hard you hit is where the puck goes. Nothing is rolled."],

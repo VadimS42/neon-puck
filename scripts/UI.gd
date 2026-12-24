@@ -314,3 +314,19 @@ static func status_bar(pos: Vector2) -> Control:
 		h.add_child(ci)
 	h.add_child(label("%d tips" % GameState.tips, 22, GOLD))
 	return p
+
+
+## Dialogue as shown: in All-ages mode the swearing is starred out.
+static var _swears: RegEx
+
+
+static func clean(text: String) -> String:
+	if not GameState.sfw:
+		return text
+	if _swears == null:
+		_swears = RegEx.create_from_string("(?i)(fuck|shit|bitch|asshole|dumbass|\\bass\\b)")
+	var out := text
+	for m in _swears.search_all(text):
+		var w := m.get_string()
+		out = out.substr(0, m.get_start()) + w[0] + "*".repeat(w.length() - 1) + out.substr(m.get_end())
+	return out
