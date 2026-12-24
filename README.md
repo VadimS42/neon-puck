@@ -1,4 +1,4 @@
-# Overdrive Angels: prototype v0.12.0
+# Overdrive Angels: prototype v0.12.1
 
 An 18+ arcade air hockey game in Godot 4.3, built the same way as Charm
 Combo: one `Main.tscn`, every screen built in code, data in JSON, art found
@@ -36,6 +36,12 @@ instead. Keep the same key file between builds or phones refuse the update.
 Controls: the paddle follows the mouse (WASD / arrows / left
 stick also work). Click the table, press Space or A, or tap SMASH to arm a
 power smash when your Heat is full. Esc pauses.
+
+## What's new in v0.12.1: silhouettes and skipping
+
+- **Locked girls are silhouettes.** On the roster, a girl you haven't unlocked shows only as a dark outline edged in her colour (`silhouette` in `scripts/HeroinePortrait.gd`). Her first gallery picture stays locked too. Girls who turn up in someone else's story before that, like Celeste in the opening, are still drawn normally there.
+- **Skip scene.** The skip button in dialogue is now finger-sized, also on upright phones, and jumps past the whole conversation, open choices included.
+- **Story dialogue: on / always skip** in Settings goes past every conversation without showing it.
 
 ## What's new in v0.12.0: new story
 

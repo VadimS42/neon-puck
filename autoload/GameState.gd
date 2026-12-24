@@ -49,6 +49,8 @@ var slide_speed := 1.5
 var losses := {}
 ## Test toggle: your power meter never runs out.
 var test_power := false
+## Settings: go past every conversation without showing it.
+var skip_dialogue := false
 ## "synthwave" (the original retrowave score) or "classic" (the older tracks)
 var soundtrack := "synthwave"
 ## "high" (full-resolution 3D, glow, animated backdrop) or "low" (half-res 3D,
@@ -185,7 +187,7 @@ func scene_unlocked(scene_id: String) -> bool:
 
 
 func stage_unlocked(id: String, stage: int) -> bool:
-	return unlock_all or stage == 0 or stages_seen.has("%s_%d" % [id, stage])
+	return unlock_all or (stage == 0 and is_unlocked(id)) or stages_seen.has("%s_%d" % [id, stage])
 
 
 func diff() -> Dictionary:
@@ -269,6 +271,7 @@ func save() -> void:
 		"touch_control": touch_control,
 		"slide_speed": slide_speed,
 		"test_power": test_power,
+		"skip_dialogue": skip_dialogue,
 		"soundtrack": soundtrack,
 		"graphics": graphics,
 		"age_ok": age_ok,
@@ -311,6 +314,7 @@ func load_save() -> void:
 	touch_control = "slide" if String(d.get("touch_control", "")) == "slide" else "joystick"
 	slide_speed = float(d.get("slide_speed", 1.5))
 	test_power = bool(d.get("test_power", false))
+	skip_dialogue = bool(d.get("skip_dialogue", false))
 	soundtrack = String(d.get("soundtrack", "synthwave"))
 	graphics = String(d.get("graphics", ""))
 	age_ok = bool(d.get("age_ok", false))

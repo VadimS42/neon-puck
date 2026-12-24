@@ -93,8 +93,7 @@ func _card(row: HBoxContainer, id: String) -> Button:
 	p.add_child(v)
 	var por := HeroinePortrait.new(id, 0, "card")
 	por.custom_minimum_size = Vector2(258, 200)
-	if not unlocked:
-		por.modulate = Color(0.35, 0.35, 0.4)
+	por.silhouette = not unlocked
 	v.add_child(por)
 	var name_row := HBoxContainer.new()
 	name_row.add_child(UI.label(String(h.get("name", id)), 22, col))

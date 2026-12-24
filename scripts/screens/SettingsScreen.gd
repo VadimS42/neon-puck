@@ -81,7 +81,17 @@ func _ready() -> void:
 		GameState.sfw = not GameState.sfw
 		GameState.save()
 		sfw_btn.text = "All-ages mode: on" if GameState.sfw else "All-ages mode: off")
-	v.add_child(sfw_btn)
+	var talk_btn := UI.button(_talk_text(), func(): pass, 20, UI.PINK)
+	talk_btn.pressed.connect(func():
+		GameState.skip_dialogue = not GameState.skip_dialogue
+		GameState.save()
+		talk_btn.text = _talk_text())
+	var srow := HBoxContainer.new()
+	srow.add_theme_constant_override("separation", 10)
+	v.add_child(srow)
+	for b: Button in [sfw_btn, talk_btn]:
+		srow.add_child(b)
+		b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	var fs := UI.button("Toggle fullscreen", func():
 		GameState.fullscreen = not GameState.fullscreen
 		GameState.save()
@@ -155,6 +165,10 @@ func _slide_index() -> int:
 		if absf(float(s[i]) - GameState.slide_speed) < 0.01:
 			return i
 	return 1
+
+
+func _talk_text() -> String:
+	return "Story dialogue: %s" % ("always skip" if GameState.skip_dialogue else "on")
 
 
 func _joy_text() -> String:
