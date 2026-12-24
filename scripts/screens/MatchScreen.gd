@@ -316,7 +316,7 @@ func _bark(key: String) -> void:
 		_bark_i += 1
 	if String(line) == "":
 		return
-	bubble_lbl.text = "\"%s\"" % String(line)
+	bubble_lbl.text = "\"%s\"" % UI.clean(String(line))
 	bubble.visible = true
 	bubble.size = Vector2(322, 0)
 	bubble_t = 2.8

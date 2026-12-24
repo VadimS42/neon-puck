@@ -1,17 +1,15 @@
-# Overdrive Angels: prototype v0.11.0
+# Overdrive Angels: prototype v0.12.0
 
 An 18+ arcade air hockey game in Godot 4.3, built the same way as Charm
 Combo: one `Main.tscn`, every screen built in code, data in JSON, art found
 by path with placeholders until it exists.
 
-**The hook:** strip air hockey. A bar chain bought the Afterglow, a neon
-arcade lounge, and sent you as its new night manager. The regulars hate
-you (you towed Mila's bike, took Juno's job, your league night stole Kat's
-crowd at the bar across the street, and you're the face of the company
-Sable sold her lounge to). They play the Last Call League: one table,
-first to N, and every layer an opponent loses makes her weaker. Beat each
-of them six times to win her over, then win the Last Call Championship
-to buy the Afterglow back.
+**The hook:** strip air hockey, told as a dark, deadpan comedy. Celeste, the
+three-time national champion, walks into you at the Afterglow, spills your
+beer and insults your shirt. There are ten names on the bar's board, so out
+of pure spite you beat your way up it one rival at a time, three matches
+each, win them over, and then face all ten back to back in the Top Spot
+Championship. Everyone is an adult and everyone signed the waiver.
 
 ## Run it
 
@@ -38,6 +36,16 @@ instead. Keep the same key file between builds or phones refuse the update.
 Controls: the paddle follows the mouse (WASD / arrows / left
 stick also work). Click the table, press Space or A, or tap SMASH to arm a
 power smash when your Heat is full. Esc pauses.
+
+## What's new in v0.12.0: new story
+
+- **The whole story is new**: a dark, deadpan comedy told in short lines, with about 1,340 lines of dialogue (it was 237) and 320 new in-match taunts. No narrator: people just talk.
+- **The plot:** Celeste shoulder-checks you, spills your beer and insults your shirt, so you pay sixty dollars to beat your way up a ten-name board. Mila is tenth, Celeste is first. Each girl's story runs across her three matches, and side characters (Gary, Brandon the pitbull, Craig, Kyle in the wall) carry over between them.
+- **Choices.** The opening and every girl's second match have a choice with its own lines. It changes the conversation, not the outcome. In `data/heroines.json` a choice is a line with `"who": "choice"` and `options`; side characters are `"who": "extra"` with a `name`.
+- **Nova plays in the championship.** She was missing from the rounds even though it was billed as all ten.
+- Existing saves see the new opening once. Matches you already won don't replay their dialogue; reset progress in Settings to read everything from the start.
+- Every character is an adult and every romance scene is asked for and agreed to. All-ages mode stars out the swearing, but the jokes themselves stay adult.
+- Scene ids and art paths are unchanged; their titles and briefs follow the new story.
 
 ## What's new in v0.11.0: the girls' art
 
@@ -243,14 +251,12 @@ power smash when your Heat is full. Esc pauses.
   Kat: Slingshot, Sable: Hook). It's announced when she arms it, it's always the same shot,
   and her card tells you how to stop it. Block it for Heat; let it in and
   your Heat drains.
-- **Hostile-to-love story.** Four heroines, 6 matches each: Hates you →
-  Rival → Grudging respect → Friendly → Crushing on you → Falling for you
-  → Yours, shown on her roster card. Kat unlocks after 4 story wins and
-  Sable after you win over two of the others. Winning over all four opens
-  the Last Call Championship: all four back to back, then the epilogue.
+- **Hostile-to-love story.** Ten rivals, 3 matches each, from "Hates you" to
+  "Yours", shown on her roster card. They open in order, and winning over all
+  ten opens the Top Spot Championship: all ten back to back, then the epilogue.
   A prologue sets it up, dialogue plays before and after every match, and
   she taunts or reacts in a speech bubble during play (hostile lines in
-  her first two matches, flirty ones after).
+  her first match, warmer ones after).
 - **Learn their shots.** Win a heroine over completely and she teaches you
   her signature shot; pick it as your power shot on the roster.
 - **Light grind, never in front of a scene.** Matches pay XP and tips.

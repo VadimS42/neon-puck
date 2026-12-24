@@ -128,7 +128,7 @@ func show_menu() -> void:
 
 func show_roster() -> void:
 	if not GameState.prologue_seen:
-		_show(VNScreen.new(self, "mila", GameState.data.get("prologue", []), func():
+		_show(VNScreen.new(self, "celeste", GameState.data.get("prologue", []), func():
 			GameState.prologue_seen = true
 			GameState.save()
 			show_roster()))
@@ -279,7 +279,7 @@ func match_finished(id: String, mi: int, won: bool, rules: MatchRules, ctx: Dict
 				GameState.finale_round = 0
 				var fs: Dictionary = f.get("scene", {})
 				btns.append(["Continue", func():
-					_show(VNScreen.new(self, "mila", f.get("after", []), func():
+					_show(VNScreen.new(self, "celeste", f.get("after", []), func():
 						GameState.see_scene(String(fs.get("id", "")))
 						_show(SceneViewer.new(self, "mila", fs, show_roster))))])
 			else:
@@ -334,7 +334,7 @@ func _debug_open(o: Dictionary) -> void:
 		"howto": show_how_to_play()
 		"credits": show_credits()
 		"vn": start_story_match(id, int(o.get("m", "0")))
-		"prologue": _show(VNScreen.new(self, "mila", GameState.data.get("prologue", []), show_menu))
+		"prologue": _show(VNScreen.new(self, "celeste", GameState.data.get("prologue", []), show_menu))
 		"match":
 			var ms := MatchScreen.new(self, id, int(o.get("m", "0")))
 			ms.debug_stage = int(o.get("stage", "0"))
