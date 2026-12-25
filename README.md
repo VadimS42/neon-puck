@@ -1,4 +1,4 @@
-# Overdrive Angels: prototype v0.12.2
+# Overdrive Angels: prototype v0.12.3
 
 An 18+ arcade air hockey game in Godot 4.3, built the same way as Charm
 Combo: one `Main.tscn`, every screen built in code, data in JSON, art found
@@ -36,6 +36,11 @@ instead. Keep the same key file between builds or phones refuse the update.
 Controls: the paddle follows the mouse (WASD / arrows / left
 stick also work). Click the table, press Space or A, or tap SMASH to arm a
 power smash when your Heat is full. Esc pauses.
+
+## What's new in v0.12.3: her card is in the pause menu
+
+- **The match screen is just the table.** Her picture, hearts, outfit and signature meter moved to the pause menu, and the table fills the space they left. The warning when she readies her signature stays.
+- What she says in a match shows in the score bar, or in its own line above the table on upright phones.
 
 ## What's new in v0.12.2: Roxie's drinking scene
 

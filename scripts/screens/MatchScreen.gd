@@ -1,21 +1,21 @@
 ## MatchScreen.gd: one air hockey match.
 ##
-## Layout (1280x800): score bar on top, the table on the left, her card on
-## the right (portrait at her current strip stage, outfit layers and what
-## each one does, Composure pips, her signature meter), your Heat meter and
-## the SMASH button along the bottom.
+## Layout (1280x800): score bar on top, the table across the whole width, your
+## Heat meter and the SMASH button along the bottom. Her card (portrait at her
+## current strip stage, outfit layers, Composure pips, her signature meter) is
+## in the pause menu.
 class_name MatchScreen
 extends Control
 
 ## Layout for a 1280x800 screen; wider screens widen the table (see _layout).
 var TABLE_POS := Vector2(24, 92)
 ## The 3D table's on-screen box (Table3D draws into it).
-var VIEW_SIZE := Vector2(864, 500)
+var VIEW_SIZE := Vector2(1232, 590)
 ## Extra width beyond 16:10, and the vertical offset on taller screens.
 var wide := 0.0
 var off_y := 0.0
-## Portrait phones: the table stands on end (your goal at the bottom), her
-## panel becomes a strip across the top.
+## Portrait phones: the table stands on end (your goal at the bottom), and in
+## the pause menu her card is a strip above the buttons.
 var tall := false
 var _rebuilding := false
 ## The joke open-world HUD (first story match against Mila only).
@@ -47,6 +47,7 @@ var hint_lbl: Label
 var _calm_t := 0.0  # seconds of play, for the idle tips
 var banners: VBoxContainer
 var pause_layer: Control
+var resume_btn: Button
 var bubble: PanelContainer
 var bubble_lbl: Label
 var bubble_t := 0.0
@@ -129,17 +130,12 @@ func _build_ui() -> void:
 	wide = maxf(0.0, vs.x - 1280.0)
 	off_y = maxf(0.0, (vs.y - 800.0) * 0.5)
 	TABLE_POS = Vector2(24, 92 + off_y)
-	VIEW_SIZE = Vector2(864 + wide, 500)
-	if _touch or OS.has_feature("mobile"):
-		# Touch: the power button lives on the table, so the Heat strip
-		# below can be slim and the table gets the height.
-		VIEW_SIZE.y = 590.0
+	VIEW_SIZE = Vector2(1232 + wide, 590)
 	if tall:
 		wide = vs.x - 1280.0
 		off_y = 0.0
-		TABLE_POS = Vector2(16, 300)
-		var bottom_h := 104.0 if (_touch or OS.has_feature("mobile")) else 190.0
-		VIEW_SIZE = Vector2(vs.x - 32.0, vs.y - TABLE_POS.y - bottom_h - 8.0)
+		TABLE_POS = Vector2(16, 134)  # leaves her a line to talk on
+		VIEW_SIZE = Vector2(vs.x - 32.0, vs.y - TABLE_POS.y - 112.0)
 	add_child(UI.background())
 	_build_top()
 	table = Table3D.new()
@@ -163,7 +159,6 @@ func _build_ui() -> void:
 	banners.alignment = BoxContainer.ALIGNMENT_BEGIN
 	banners.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(banners)
-	_build_side()
 	_build_bubble()
 	_build_bottom()
 	if heroine_id == "mila" and match_index == 0 and String(ctx.get("mode", "story")) == "story" and not autoplay:
@@ -191,7 +186,7 @@ func _apply_debug_stage() -> void:
 func _build_top() -> void:
 	var bar := HBoxContainer.new()
 	bar.position = Vector2(24, 14 + off_y) if not tall else Vector2(16, 10)
-	bar.size = Vector2(864 + wide, 60) if not tall else Vector2(get_viewport_rect().size.x - 32.0, 60)
+	bar.size = Vector2(1232 + wide, 60) if not tall else Vector2(get_viewport_rect().size.x - 32.0, 60)
 	bar.add_theme_constant_override("separation", 20)
 	add_child(bar)
 	score_lbl = UI.label("", 40, UI.INK)
@@ -212,20 +207,17 @@ func _build_top() -> void:
 	bar.add_child(pause_btn)
 
 
-func _build_side() -> void:
+## Her card, shown in the pause menu.
+func _build_card() -> Control:
 	var col := UI.hcolor(heroine_id)
 	var p := UI.panel(UI.PANEL, 16, col)
-	p.position = Vector2(906 + wide, 14 + off_y)
-	p.size = Vector2(354, 772)
-	add_child(p)
 	var v := VBoxContainer.new()
 	v.add_theme_constant_override("separation", 6)
 	portrait = HeroinePortrait.new(heroine_id, 0, "stage")
 	portrait.custom_minimum_size = Vector2(322, 440)
 	if tall:
-		# A strip across the top: her picture left, the rest beside it.
-		p.position = Vector2(16, 80)
-		p.size = Vector2(get_viewport_rect().size.x - 32.0, 210)
+		# A strip: her picture left, the rest beside it.
+		p.custom_minimum_size = Vector2(get_viewport_rect().size.x - 32.0, 210)
 		var h := HBoxContainer.new()
 		h.add_theme_constant_override("separation", 14)
 		p.add_child(h)
@@ -290,19 +282,31 @@ func _build_side() -> void:
 		v.add_child(her_bar)
 	her_sig_lbl.tooltip_text = String(_h.get("signature_tip", ""))
 	her_sig_lbl.mouse_filter = Control.MOUSE_FILTER_PASS
+	return p
 
 
-## Her speech bubble over the portrait: taunts, reactions, strip lines.
+## What she says: taunts, reactions, strip lines. It sits in the score bar, or
+## just under it on upright phones, so it never covers the puck.
+const BUBBLE_X := 350.0
+
+
 func _build_bubble() -> void:
 	bubble = UI.panel(Color(UI.BG, 0.92), 12, UI.hcolor(heroine_id))
-	bubble.position = Vector2(922 + wide, 64 + off_y) if not tall else Vector2(190, 230)
-	bubble.custom_minimum_size = Vector2(322, 0)
+	bubble.position = Vector2(BUBBLE_X, 10 + off_y) if not tall else Vector2(16, 78)
 	bubble.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	bubble.visible = false
 	add_child(bubble)
 	bubble_lbl = UI.wrap_label("", 17, UI.INK)
-	bubble_lbl.custom_minimum_size = Vector2(294, 0)
 	bubble.add_child(bubble_lbl)
+
+
+## The room between the score and the match text. When a cup's text leaves too
+## little, she talks over it.
+func _bubble_w() -> float:
+	if tall:
+		return get_viewport_rect().size.x - 32.0
+	var free := target_lbl.global_position.x - 16.0 - BUBBLE_X
+	return free if free >= 340.0 else view_btn.global_position.x - 16.0 - BUBBLE_X
 
 
 func _bark(key: String) -> void:
@@ -316,17 +320,20 @@ func _bark(key: String) -> void:
 		_bark_i += 1
 	if String(line) == "":
 		return
-	bubble_lbl.text = "\"%s\"" % UI.clean(String(line))
+	bubble_lbl.text = "%s: \"%s\"" % [UI.first_name(heroine_id), UI.clean(String(line))]
+	var w := _bubble_w()
+	bubble_lbl.custom_minimum_size.x = w - 28.0
+	bubble.custom_minimum_size.x = w
 	bubble.visible = true
-	bubble.size = Vector2(322, 0)
+	bubble.size = Vector2(w, 0)
+	target_lbl.modulate.a = 0.0 if not tall and bubble.get_rect().end.x > target_lbl.global_position.x else 1.0
 	bubble_t = 2.8
 
 
 func _build_bottom() -> void:
-	var slim := _touch or OS.has_feature("mobile")
 	var p := UI.panel(UI.PANEL, 16, UI.CYAN)
 	p.position = Vector2(24, TABLE_POS.y + VIEW_SIZE.y + 8.0)
-	p.size = Vector2(864 + wide, 186 if not slim else 800.0 + off_y - p.position.y - 10.0)
+	p.size = Vector2(1232 + wide, 800.0 + off_y - p.position.y - 10.0)
 	if tall:
 		p.position.x = 16.0
 		p.size = Vector2(VIEW_SIZE.x, get_viewport_rect().size.y - p.position.y - 10.0)
@@ -340,24 +347,17 @@ func _build_bottom() -> void:
 	var left := VBoxContainer.new()
 	left.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	row.add_child(left)
-	if not slim:
-		left.add_child(UI.label("Your Heat", 18, UI.CYAN))
 	my_bar = _bar(UI.CYAN)
-	my_bar.custom_minimum_size = Vector2(560 if not tall else 380, 26 if not slim else 20)
+	my_bar.custom_minimum_size = Vector2(560 if not tall else 380, 20)
 	left.add_child(my_bar)
-	smash_btn = UI.button("SMASH", _try_arm, 26 if not slim else 20, UI.GOLD)
-	smash_btn.custom_minimum_size = Vector2(220, 70) if not slim else Vector2(180, 48)
-	if tall:
-		smash_btn.custom_minimum_size.x = 200.0
+	smash_btn = UI.button("SMASH", _try_arm, 20, UI.GOLD)
+	smash_btn.custom_minimum_size = Vector2(200, 48)
 	smash_btn.focus_mode = Control.FOCUS_NONE
 	smash_btn.icon = ArtAssets.power_icon(rules.sim.paddle(0).power_kind)
 	smash_btn.add_theme_constant_override("icon_max_width", 30)
 	row.add_child(smash_btn)
-	hint_lbl = UI.wrap_label("", 16 if not slim else 14, UI.INK_SOFT)
-	if slim:
-		left.add_child(hint_lbl)
-	else:
-		v.add_child(hint_lbl)
+	hint_lbl = UI.wrap_label("", 14 if _touch else 16, UI.INK_SOFT)
+	left.add_child(hint_lbl)
 	if _touch or OS.has_feature("mobile"):
 		_build_touch_controls()
 		# The round POWER pad does the same job: one button is enough.
@@ -455,14 +455,22 @@ func _build_pause() -> void:
 	var c := CenterContainer.new()
 	UI.fill(c)
 	pause_layer.add_child(c)
+	# Her card next to the buttons, or above them on upright phones.
+	var both := BoxContainer.new()
+	both.vertical = tall
+	both.add_theme_constant_override("separation", 20)
+	c.add_child(both)
+	both.add_child(_build_card())
 	var p := UI.panel(UI.PANEL, 18, UI.PINK)
-	c.add_child(p)
+	p.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	both.add_child(p)
 	var v := VBoxContainer.new()
 	v.add_theme_constant_override("separation", 12)
 	v.custom_minimum_size = Vector2(340, 0)
 	p.add_child(v)
 	v.add_child(UI.label("Paused", 34, UI.PINK, HORIZONTAL_ALIGNMENT_CENTER))
-	v.add_child(UI.button("Resume", _toggle_pause))
+	resume_btn = UI.button("Resume", _toggle_pause)
+	v.add_child(resume_btn)
 	v.add_child(UI.button("Restart match", _restart, 22, UI.CYAN))
 	if _touch or OS.has_feature("mobile"):
 		var tc := UI.button(GameState.touch_control_text(), func(): pass, 22, UI.GOLD)
@@ -488,7 +496,7 @@ func _toggle_pause() -> void:
 		joy.release()
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 	if paused:
-		(pause_layer.get_child(0).get_child(0).get_child(0).get_child(1) as Button).grab_focus()
+		resume_btn.grab_focus()
 
 
 var _last_power_ms := -1000
@@ -731,6 +739,7 @@ func _process(_d: float) -> void:
 		bubble_t -= _d
 		if bubble_t <= 0.0:
 			bubble.visible = false
+			target_lbl.modulate.a = 1.0
 	var a: int = rules.sim.paddle(0).score
 	var b: int = rules.sim.paddle(1).score
 	score_lbl.text = "YOU  %d : %d  %s" % [a, b, UI.first_name(heroine_id).to_upper()]
