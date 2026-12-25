@@ -57,7 +57,8 @@ var soundtrack := "synthwave"
 ## no glow, still backdrop). Phones start on low.
 var graphics := ""
 var age_ok := false
-var fullscreen := false
+## The desktop game opens in fullscreen until you turn it off.
+var fullscreen := is_desktop()
 ## Match camera: 0 = top view, 1 = player view (Table3D.View).
 var camera_view := 1
 ## Set by the headless test so it never touches your save.
@@ -318,7 +319,7 @@ func load_save() -> void:
 	soundtrack = String(d.get("soundtrack", "synthwave"))
 	graphics = String(d.get("graphics", ""))
 	age_ok = bool(d.get("age_ok", false))
-	fullscreen = bool(d.get("fullscreen", false))
+	fullscreen = bool(d.get("fullscreen", is_desktop()))
 	camera_view = int(d.get("camera_view", 1))
 	prologue_seen = bool(d.get("prologue_seen", false)) and int(d.get("prologue_version", 1)) >= PROLOGUE_VERSION
 	tutorial_seen = bool(d.get("tutorial_seen", false))
@@ -659,6 +660,23 @@ func unlocks_between(a: int, b: int) -> Array:
 ## A phone or tablet: a touch screen on a mobile OS (web or native).
 static func is_phone() -> bool:
 	return OS.has_feature("web_android") or OS.has_feature("web_ios") or OS.has_feature("mobile")
+
+
+## The installed computer game (not the browser, not the Godot editor).
+static func is_desktop() -> bool:
+	return OS.has_feature("template") and OS.has_feature("pc")
+
+
+## Lay the screen out for fingers. A laptop with a touch screen still plays
+## the desktop game with its mouse, so only phones and browsers count.
+static func touch_ui() -> bool:
+	return is_phone() or (DisplayServer.is_touchscreen_available() and not is_desktop())
+
+
+func set_fullscreen(on: bool) -> void:
+	fullscreen = on
+	save()
+	DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_FULLSCREEN if on else DisplayServer.WINDOW_MODE_WINDOWED)
 
 
 func toggle_touch_control() -> void:

@@ -211,7 +211,7 @@ func _xp_until(lv: int) -> int:
 
 func _shot_picker() -> void:
 	# Thirteen powers don't fit in one row: it scrolls sideways.
-	var touch := DisplayServer.is_touchscreen_available()
+	var touch := GameState.touch_ui()
 	var sc := ScrollContainer.new()
 	sc.position = Vector2(40, 728) if not touch else Vector2(84, 722)
 	sc.size = Vector2(1120, 58) if not touch else Vector2(1000, 74)

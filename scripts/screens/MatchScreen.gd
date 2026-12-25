@@ -65,7 +65,7 @@ var use_keys := false
 ## Touch screens: which finger steers, and whether to ignore emulated clicks
 ## (on a phone every touch is also a click, which would arm the smash).
 var _drag_idx := -1
-var _touch := DisplayServer.is_touchscreen_available()
+var _touch := GameState.touch_ui()
 ## Mobile: a floating joystick (appears under the thumb) steers the paddle.
 var joy: Joystick
 var power_pad: Button
@@ -491,6 +491,12 @@ func _toggle_pause() -> void:
 		(pause_layer.get_child(0).get_child(0).get_child(0).get_child(1) as Button).grab_focus()
 
 
+## Alt-Tab on a computer pauses the match.
+func _notification(what: int) -> void:
+	if what == NOTIFICATION_APPLICATION_FOCUS_OUT and GameState.is_desktop() and is_inside_tree() and not _rebuilding and not paused and not autoplay:
+		_toggle_pause()
+
+
 var _last_power_ms := -1000
 
 
@@ -819,6 +825,9 @@ func _process(_d: float) -> void:
 	# Hide the system cursor over the table: your paddle is the cursor.
 	var over := Rect2(TABLE_POS, VIEW_SIZE).has_point(get_local_mouse_position())
 	var want := Input.MOUSE_MODE_HIDDEN if over and not paused and ending < 0.0 else Input.MOUSE_MODE_VISIBLE
+	if GameState.is_desktop() and GameState.fullscreen and not paused and ending < 0.0:
+		# Fullscreen with a second monitor: a fast swing must not leave the game.
+		want = Input.MOUSE_MODE_CONFINED_HIDDEN if over else Input.MOUSE_MODE_CONFINED
 	if Input.mouse_mode != want and DisplayServer.get_name() != "headless":
 		Input.mouse_mode = want
 

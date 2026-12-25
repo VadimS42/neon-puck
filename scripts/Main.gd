@@ -16,7 +16,9 @@ func _ready() -> void:
 	set_anchors_preset(Control.PRESET_FULL_RECT)
 	# Phones with 120-185 Hz screens would otherwise draw every frame twice
 	# or three times over for no visible gain.
-	Engine.max_fps = 60
+	# A computer follows its monitor instead (vsync); the cap there only
+	# matters if the graphics driver has vsync forced off.
+	Engine.max_fps = 240 if GameState.is_desktop() else 60
 	# A full-window backdrop behind the centred screens on wide displays.
 	add_child(UI.background())
 	host = Control.new()
@@ -56,6 +58,15 @@ func _notification(what: int) -> void:
 		ev.action = "ui_cancel"
 		ev.pressed = true
 		Input.parse_input_event(ev)
+
+
+## F11 or Alt+Enter: fullscreen on and off, from any screen.
+func _input(e: InputEvent) -> void:
+	if not (e is InputEventKey and e.pressed and not e.echo) or OS.has_feature("web"):
+		return
+	if e.keycode == KEY_F11 or (e.keycode == KEY_ENTER and e.alt_pressed):
+		GameState.set_fullscreen(not GameState.fullscreen)
+		get_viewport().set_input_as_handled()
 
 
 func _show(screen: Control) -> void:

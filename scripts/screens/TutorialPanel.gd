@@ -10,6 +10,8 @@ extends Control
 
 signal closed
 
+## Left out of the first page on desktop.
+const PHONE_TIP := "On a phone, put your thumb down anywhere and a joystick appears under it. Prefer to slide your finger? Pause and tap Touch control. "
 const PAGES := [
 	{"title": "MOVE AND SHOOT", "img": "move", "text": "Your paddle follows the mouse. On a phone, put your thumb down anywhere and a joystick appears under it. Prefer to slide your finger? Pause and tap Touch control. Arrow keys and WASD work too.\n\nHit the puck into her goal. Banks off the walls beat her more often than raw speed, and she can't cover every angle.\n\nPress [color=#FFC94F]V[/color] or the view button to swap between the player view and the top view."},
 	{"title": "HEAT AND POWERS", "img": "heat", "text": "Every hit, save and bank shot fills your [color=#3FD7FF]Heat[/color] bar.\n\nWhen it's full, press [color=#FFC94F]Space[/color], click the table or tap [color=#FFC94F]POWER[/color] to fire the power you picked on the roster.\n\nYou start with Sticky, which costs a third of the bar. Level up and win girls over to learn more powers."},
@@ -109,7 +111,7 @@ func _show() -> void:
 	var p: Dictionary = PAGES[page]
 	_title.text = String(p.title)
 	_pic.texture = ArtAssets.ui("tutorial/" + String(p.img))
-	_text.text = String(p.text)
+	_text.text = String(p.text).replace(PHONE_TIP, "") if GameState.is_desktop() else String(p.text)
 	_count.text = "%d/%d" % [page + 1, PAGES.size()]
 	_prev.disabled = page == 0
 	_next.text = "GOT IT" if page == PAGES.size() - 1 else "NEXT >"
