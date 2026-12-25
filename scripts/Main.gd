@@ -191,7 +191,7 @@ func prematch(id: String, mi: int, ctx: Dictionary) -> void:
 
 
 func start_pickup(id: String) -> void:
-	var ctx := {"mode": "pickup", "target": int(GameState.prog.get("pickup", {}).get("target", 5))}
+	var ctx := {"mode": "pickup", "target": int(GameState.prog.get("pickup", {}).get("target", 3))}
 	prematch(id, GameState.side_match_index(id, ctx), ctx)
 
 
@@ -205,7 +205,7 @@ func start_cup_round() -> void:
 	var r := int(run["round"])
 	var id := String(run["opponents"][r])
 	var boosts: Array = c.get("round_boost", [])
-	var ctx := {"mode": "cup", "cup": String(run["id"]), "round": r, "target": int(c.get("target", 5)), "boost": float(boosts[mini(r, boosts.size() - 1)]) if not boosts.is_empty() else 0.0}
+	var ctx := {"mode": "cup", "cup": String(run["id"]), "round": r, "target": int(c.get("target", 3)), "boost": float(boosts[mini(r, boosts.size() - 1)]) if not boosts.is_empty() else 0.0}
 	prematch(id, GameState.side_match_index(id, ctx), ctx)
 
 
@@ -226,7 +226,7 @@ func finale_round() -> void:
 	var rd: Dictionary = f["rounds"][r]
 	var id := String(rd["id"])
 	var boosts: Array = f.get("boost", [0.0])
-	var ctx := {"mode": "finale", "round": r, "target": int(f.get("target", 7)), "boost": float(boosts[mini(r, boosts.size() - 1)])}
+	var ctx := {"mode": "finale", "round": r, "target": int(f.get("target", 3)), "boost": float(boosts[mini(r, boosts.size() - 1)])}
 	_talk(id, rd.get("before", []), func(): prematch(id, GameState.side_match_index(id, ctx), ctx))
 
 
@@ -381,8 +381,8 @@ func _debug_open(o: Dictionary) -> void:
 			GameState.no_save = true
 			var r := MatchRules.new()
 			r.setup(id, 0)
-			r.sim.paddle(0).score = 5
-			r.sim.paddle(1).score = 3
+			r.sim.paddle(0).score = 3
+			r.sim.paddle(1).score = 1
 			r.layers_lost = 2
 			r.smash_goals = 1
 			r.player_won = o.get("won", "1") == "1"

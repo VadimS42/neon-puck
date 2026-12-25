@@ -96,7 +96,7 @@ func _finale() -> void:
 		var rd: Dictionary = f["rounds"][r]
 		var id := String(rd["id"])
 		t_read += rd.get("before", []).size() * READ_LINE
-		var ctx := {"mode": "finale", "round": r, "target": int(f.get("target", 7)), "boost": float(f["boost"][r])}
+		var ctx := {"mode": "finale", "round": r, "target": int(f.get("target", 3)), "boost": float(f["boost"][r])}
 		while not _play(id, gs.side_match_index(id, ctx), ctx).player_won and n_matches < 400:
 			pass
 	t_read += f.get("after", []).size() * READ_LINE + READ_SCENE
@@ -129,7 +129,7 @@ func _side_step() -> void:
 	for id in gs.unlocked_heroines():
 		if pick == "" or gs.wins(id) < gs.wins(pick):
 			pick = id
-	var ctx2 := {"mode": "pickup", "target": int(gs.prog.get("pickup", {}).get("target", 5))}
+	var ctx2 := {"mode": "pickup", "target": int(gs.prog.get("pickup", {}).get("target", 3))}
 	_play(pick, gs.side_match_index(pick, ctx2), ctx2)
 
 

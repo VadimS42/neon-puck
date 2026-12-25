@@ -74,7 +74,7 @@ func _status() -> void:
 
 func _mode_text() -> String:
 	match String(ctx.get("mode", "story")):
-		"pickup": return "pickup game, first to %d" % int(ctx.get("target", 5))
+		"pickup": return "pickup game, first to %d" % int(ctx.get("target", 3))
 		"cup":
 			var c := GameState.cup(String(ctx.get("cup", "")))
 			return "%s round %d" % [String(c.get("name", "")), int(ctx.get("round", 0)) + 1]

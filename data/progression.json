@@ -38,7 +38,7 @@
    "name": "Smash",
    "level": 2,
    "seconds": 0,
-   "desc": "Space with full Heat arms it: your next hit flies at top speed. Score with it to take a whole layer."
+   "desc": "Space with full Heat arms it: your next hit flies at top speed and knocks her paddle away if she gets in front of it. Score with it to take a whole layer."
   },
   {
    "kind": "magnet",
@@ -92,7 +92,7 @@
    "icon": "spotlight",
    "price": 120,
    "level": 2,
-   "desc": "Her Composure is 1 lower per layer: she strips faster."
+   "desc": "Her last layer has 1 heart instead of 2: a plain win strips her completely."
   },
   {
    "id": "hype",
@@ -361,7 +361,7 @@
   }
  ],
  "pickup": {
-  "target": 5,
+  "target": 3,
   "level_offset": 0
  },
  "tournaments": [
@@ -372,7 +372,7 @@
    "entry": 100,
    "requires_wins": 1,
    "rounds": 3,
-   "target": 5,
+   "target": 3,
    "round_boost": [
     0.0,
     0.05,
@@ -399,7 +399,7 @@
    "entry": 300,
    "requires_wins": 4,
    "rounds": 3,
-   "target": 6,
+   "target": 3,
    "round_boost": [
     0.05,
     0.1,
@@ -426,7 +426,7 @@
    "entry": 600,
    "requires_wins": 7,
    "rounds": 4,
-   "target": 7,
+   "target": 3,
    "round_boost": [
     0.1,
     0.15,

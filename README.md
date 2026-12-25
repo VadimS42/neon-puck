@@ -1,4 +1,4 @@
-# Overdrive Angels: prototype v0.13.0
+# Overdrive Angels: prototype v0.14.0
 
 An 18+ arcade air hockey game in Godot 4.3, built the same way as Charm
 Combo: one `Main.tscn`, every screen built in code, data in JSON, art found
@@ -51,6 +51,14 @@ instead. Keep the same key file between builds or phones refuse the update.
 Controls: the paddle follows the mouse (WASD / arrows / left
 stick also work). Click the table, press Space or A, or tap SMASH to arm a
 power smash when your Heat is full. Esc pauses.
+
+## What's new in v0.14.0: Smash hits back, first to 3
+
+- **Smash knocks her paddle away.** Get it on target and her paddle is flung back and out of control for 0.6 seconds while the puck glances past. Blocking a Smash no longer gives her Heat, and it leaves your paddle faster. Tune it with the `SMASH_*` constants in `scripts/game/PuckSim.gd`.
+- **Every match is first to 3**: story, pickup games, cups and the championship (`target` in the two data files).
+- **Hearts fit the shorter match.** Her first two layers have 1 heart each and the last has 2 (`LAYER_HEARTS` in `scripts/game/MatchRules.gd`), so a plain 3-goal win takes two layers and the last needs a power goal or the Spotlight power-up.
+- **Girls' powers show how to get them.** They still unlock only by beating all three of her story matches; the locked buttons now count your wins (0/3).
+- `tools/rules_test.gd` checks these rules: `godot --headless --path . -s tools/rules_test.gd`.
 
 ## What's new in v0.13.0: Windows desktop version
 
@@ -308,11 +316,11 @@ power smash when your Heat is full. Esc pauses.
   she strips faster, Heat fills faster, her signature charges slower,
   speed and power, a Heat refill at her match point). 1 to 3 slots by level,
   picked on the loadout screen before each match.
-- **Pickup games.** First to 5 against anyone you've unlocked, with a win
+- **Pickup games.** First to 3 against anyone you've unlocked, with a win
   streak bonus.
 - **Cups.** Bronze, Silver and Gold: pay the entry, win 3 or 4 rounds in a
   row as opponents sharpen, take the prize and a cup scene.
-- **Short matches.** First to 5, 5, 6, 6, 7, 7 across her six matches.
+- **Short matches.** Every match is first to 3.
 - **All-ages mode** in Settings for a separate SFW build (uses `*_sfw.png`
   art when present).
 
@@ -322,7 +330,7 @@ power smash when your Heat is full. Esc pauses.
 | --- | --- |
 | Luck-based matches, "slot machine" shots | Deterministic physics; no hidden rolls on your shots |
 | AI returns everything | She sees the puck late (`reaction`), has a capped paddle speed and acceleration, and gets weaker per layer |
-| 30-minute matches | First to 5-7 |
+| 30-minute matches | First to 3 |
 | Grind gates scenes | Levels gate only the next story match, never a scene; each win unlocks its scene at once |
 | Finished too fast / not enough to do | About 2.5 to 3 hours of story alone (28 story matches), plus a shop, power-ups, cups and pickup games |
 | Story hidden in the gallery | Dialogue plays before and after every match, in the main flow |
