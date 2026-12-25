@@ -60,6 +60,11 @@ power smash when your Heat is full. Esc pauses.
 - **Mouse stays in the game** during a fullscreen match, so a fast swing can't slip onto a second monitor. Alt-Tab pauses the match.
 - **Touch-screen laptops get the mouse layout**, and the touch settings are hidden on desktop.
 
+## What's new in v0.12.3: her card is in the pause menu
+
+- **The match screen is just the table.** Her picture, hearts, outfit and signature meter moved to the pause menu, and the table fills the space they left. The warning when she readies her signature stays.
+- What she says in a match shows in the score bar, or in its own line above the table on upright phones.
+
 ## What's new in v0.12.2: Roxie's drinking scene
 
 - **After you beat Roxie the first time**, Gary cuts her off and the two of you drink your way through the cabinet under the sink: three "cocktails", three sobriety tests you win by failing, and a choice in the middle. Her second match picks up from that night.
