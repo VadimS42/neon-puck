@@ -23,7 +23,7 @@ func _ready() -> void:
 	var rows := [
 		["Story", "Celeste, number one on the board, spilled your beer and insulted your shirt. Beat your way up to her, three matches per girl. Every win unlocks a scene, and the third teaches you her signature shot."],
 		["Level up", "Every match pays XP and tips, win or lose. Later story matches need a level: pickup games and cups get you there. Spend tips in the Pro Shop on gear (for good) and power-ups (one match each)."],
-		["Move", "Your paddle follows the mouse. On a phone, touch anywhere and a joystick appears under your thumb, or switch Touch control to Slide finger (Settings or the pause menu) and the paddle copies your finger. Keys / left stick work too."],
+		["Move", "Your paddle follows the mouse. " + ("" if GameState.is_desktop() else "On a phone, touch anywhere and a joystick appears under your thumb, or switch Touch control to Slide finger (Settings or the pause menu) and the paddle copies your finger. ") + "Keys / left stick work too."],
 		["Score", "First to the match target wins. Shots are pure physics: where and how hard you hit is where the puck goes. Nothing is rolled."],
 		["Heat", "Hits, saves and goals fill your Heat meter. Your starter power, STICKY, costs a third of it: press Space (or click, or tap the button), touch the puck and it sticks; press Space again to launch it. Smash (level 2) and the others need a full meter."],
 		["Powers", "Unlock SMASH at level 2, MAGNET at level 3 and SLOW-MO at level 5, then pick one on the roster. Space with full Heat fires it. Magnet pulls the puck to your paddle and holds it (Space again flings it at her goal); Slow-mo makes the puck and her paddle crawl while you keep full speed. Only you get these."],

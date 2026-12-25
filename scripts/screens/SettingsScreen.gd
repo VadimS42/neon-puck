@@ -67,6 +67,8 @@ func _ready() -> void:
 		GameState.save()
 		joy_btn.text = _joy_text())
 	trow.add_child(joy_btn)
+	# Joystick and slide steering are for fingers.
+	trow.visible = not GameState.is_desktop()
 	for b: Button in [tc_btn, joy_btn]:
 		b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	var tp_btn := UI.button("", func(): pass, 20, UI.GOLD)
@@ -92,16 +94,14 @@ func _ready() -> void:
 	for b: Button in [sfw_btn, talk_btn]:
 		srow.add_child(b)
 		b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	var fs := UI.button("Toggle fullscreen", func():
-		GameState.fullscreen = not GameState.fullscreen
-		GameState.save()
-		DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_FULLSCREEN if GameState.fullscreen else DisplayServer.WINDOW_MODE_WINDOWED), 20, UI.CYAN)
+	var fs := UI.button("Toggle fullscreen" if OS.has_feature("web") else "Toggle fullscreen (F11)", func():
+		GameState.set_fullscreen(not GameState.fullscreen), 20, UI.CYAN)
 	var grow := HBoxContainer.new()
 	grow.add_theme_constant_override("separation", 10)
 	v.add_child(grow)
 	grow.add_child(fs)
 	var gfx := UI.button("", func(): pass, 20, UI.GOLD)
-	gfx.text = "Graphics: %s" % ("Low (smoother on phones)" if GameState.low_graphics() else "High")
+	gfx.text = "Graphics: %s" % ("Low (smoother)" if GameState.low_graphics() else "High")
 	gfx.pressed.connect(func():
 		GameState.graphics = "high" if GameState.low_graphics() else "low"
 		GameState.save()

@@ -1,4 +1,4 @@
-# Overdrive Angels: prototype v0.12.3
+# Overdrive Angels: prototype v0.13.0
 
 An 18+ arcade air hockey game in Godot 4.3, built the same way as Charm
 Combo: one `Main.tscn`, every screen built in code, data in JSON, art found
@@ -14,6 +14,21 @@ Championship. Everyone is an adult and everyone signed the waiver.
 ## Run it
 
 Open this folder in Godot 4.3 and press F5. Window is 1280x800 and scales.
+
+## Windows build (the main version)
+
+```
+godot --headless --path . --export-release "Windows Desktop" build/windows/OverdriveAngels.exe
+```
+
+That makes one self-contained 64-bit .exe with no installer. Create
+`build/windows` first. For the game's icon and name to show on the file,
+set `export/windows/rcedit` in Godot's Editor Settings to
+[rcedit](https://github.com/electron/rcedit/releases) (on Linux and Mac also
+`export/windows/wine`). The .exe isn't code-signed, so Windows SmartScreen
+warns the first time. Saves are in `%APPDATA%\NeonPuck`; browser saves are
+separate and don't carry over.
+
 ## Android APK
 
 `export_presets.cfg` has an Android preset (landscape, arm64 + armv7,
@@ -36,6 +51,14 @@ instead. Keep the same key file between builds or phones refuse the update.
 Controls: the paddle follows the mouse (WASD / arrows / left
 stick also work). Click the table, press Space or A, or tap SMASH to arm a
 power smash when your Heat is full. Esc pauses.
+
+## What's new in v0.13.0: Windows desktop version
+
+- **A Windows game** instead of a browser page: the "Windows Desktop" preset exports a single .exe. The browser and Android presets are still there.
+- **Fullscreen from the start.** F11 or Alt+Enter switches to a window and back, and the choice is remembered.
+- **Follows your monitor's refresh rate.** The 60 fps cap now only applies to phones and the browser.
+- **Mouse stays in the game** during a fullscreen match, so a fast swing can't slip onto a second monitor. Alt-Tab pauses the match.
+- **Touch-screen laptops get the mouse layout**, and the touch settings are hidden on desktop.
 
 ## What's new in v0.12.3: her card is in the pause menu
 
