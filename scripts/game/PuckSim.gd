@@ -28,6 +28,15 @@ const HEAT_MAX := 100.0
 const SUBSTEPS := 4
 ## Pause after a goal before the puck is live again.
 const GOAL_PAUSE := 1.1
+## Smash: a paddle that gets in its way is flung back at SMASH_KNOCK (px/s)
+## and out of control for SMASH_STUN seconds.
+const SMASH_SPEED := 1700.0
+const SMASH_KNOCK := 1500.0
+const SMASH_STUN := 0.6
+## How far the paddle turns the puck (0 = not at all, 1 = a normal bounce)
+## and how much of its speed is left afterwards.
+const SMASH_GLANCE := 0.3
+const SMASH_KEEP := 0.75
 ## Slingshot signature: launch speed and how fast it picks up (px/s^2).
 const SLING_START := 420.0
 const SLING_ACCEL := 1900.0
@@ -977,6 +986,17 @@ func _collide_paddle(p: Paddle) -> void:
 		p.hit_cool = 0.4
 		events.append({"kind": "knocked", "side": p.team, "strong": true, "pos": p.pos})
 		return
+	# Smash: the paddle that gets in the way goes flying and the puck glances
+	# off it toward the goal. You aim it, so an off-line smash can still miss.
+	# It is not a save (no Heat for her) and a goal off it is a power goal.
+	if powered >= 0 and power_kind == "smash" and p.team != powered and before.length() > 300.0:
+		p.stun = SMASH_STUN
+		p.vel = before.normalized() * SMASH_KNOCK
+		p.hit_cool = SMASH_STUN
+		puck_vel = before.normalized().lerp(puck_vel.normalized(), SMASH_GLANCE).normalized() * before.length() * SMASH_KEEP
+		shot_no += 1
+		events.append({"kind": "knocked", "side": p.team, "strong": true, "pos": p.pos})
+		return
 	# Shoulder Check: returning her passes jars your paddle back.
 	if knockback_from >= 0 and p.team != knockback_from and last_hitter == knockback_from and before.length() > 350.0:
 		_on_hit(p, before)
@@ -1065,7 +1085,7 @@ func _launch_power(p: Paddle) -> void:
 			var dir := puck_vel.normalized() if speed > 1.0 else Vector2(1, 0)
 			if p.side == 1 and dir.x > 0.0:
 				dir.x = -dir.x
-			puck_vel = dir * clampf(maxf(speed * 1.6, 1550.0) * k, 0.0, puck_cap)
+			puck_vel = dir * clampf(maxf(speed * 1.6, SMASH_SPEED) * k, 0.0, puck_cap)
 		"bullet":
 			puck_vel = (p.power_aim - puck_pos).normalized() * 1550.0 * k
 		"ricochet":

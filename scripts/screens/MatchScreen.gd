@@ -815,7 +815,7 @@ func _process(_d: float) -> void:
 	elif rules.sim.slow_left > 0.0:
 		hint_lbl.text = "Slow-mo: the puck and her paddle crawl, you don't."
 	elif me.armed:
-		hint_lbl.text = ("Smash armed: your next hit flies at top speed." if rules.sim.paddle(0).power_kind == "smash" else "%s armed: your next touch fires it at her goal." % _shot_name()) + " Score with it to take a whole layer."
+		hint_lbl.text = ("Smash armed: your next hit flies at top speed and knocks her paddle away." if rules.sim.paddle(0).power_kind == "smash" else "%s armed: your next touch fires it at her goal." % _shot_name()) + " Score with it to take a whole layer."
 	elif me.power_kind == "sticky" and me.heat >= MatchRules.STICKY_COST:
 		hint_lbl.text = "Sticky ready: press Space, click the table, or tap STICKY. Catch the puck, then Space again to launch."
 	elif me.heat >= PuckSim.HEAT_MAX and (me.power_kind in ["magnet", "slowmo"] or me.power_kind in PuckSim.INSTANT_KINDS):
@@ -894,6 +894,8 @@ func _on_event(e: Dictionary) -> void:
 			SFX.play("knock", 1.0 if e.get("strong", false) else 1.4)
 			if e.side == 0 and e.get("strong", false):
 				_banner("POWER STRIKE! Your paddle got blown back.", UI.hcolor(heroine_id), 1.2)
+			elif e.side == 1 and rules.sim.power_kind == "smash":
+				_banner("SMASHED!", UI.GOLD, 0.8)
 		"decoy_pop":
 			SFX.play("decoy")
 		"power_saved":

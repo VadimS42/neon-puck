@@ -24,10 +24,10 @@ func _ready() -> void:
 		["Story", "Celeste, number one on the board, spilled your beer and insulted your shirt. Beat your way up to her, three matches per girl. Every win unlocks a scene, and the third teaches you her signature shot."],
 		["Level up", "Every match pays XP and tips, win or lose. Later story matches need a level: pickup games and cups get you there. Spend tips in the Pro Shop on gear (for good) and power-ups (one match each)."],
 		["Move", "Your paddle follows the mouse. " + ("" if GameState.is_desktop() else "On a phone, touch anywhere and a joystick appears under your thumb, or switch Touch control to Slide finger (Settings or the pause menu) and the paddle copies your finger. ") + "Keys / left stick work too."],
-		["Score", "First to the match target wins. Shots are pure physics: where and how hard you hit is where the puck goes. Nothing is rolled."],
+		["Score", "First to 3 goals wins. Shots are pure physics: where and how hard you hit is where the puck goes. Nothing is rolled."],
 		["Heat", "Hits, saves and goals fill your Heat meter. Your starter power, STICKY, costs a third of it: press Space (or click, or tap the button), touch the puck and it sticks; press Space again to launch it. Smash (level 2) and the others need a full meter."],
-		["Powers", "Unlock SMASH at level 2, MAGNET at level 3 and SLOW-MO at level 5, then pick one on the roster. Space with full Heat fires it. Magnet pulls the puck to your paddle and holds it (Space again flings it at her goal); Slow-mo makes the puck and her paddle crawl while you keep full speed. Only you get these."],
-		["Strip", "She has Composure pips. Each goal you score knocks one off; a smash that scores knocks off a whole layer. Each layer she loses lowers one of her stats (shown on her card in the pause menu), so she gets weaker as she strips."],
+		["Powers", "Pick one on the roster. SMASH (level 2) is your fastest shot and sends her paddle flying if she gets in the way. MAGNET (level 3) pulls in the puck and holds it until you press Space again. SLOW-MO (level 5) slows the puck and her paddle. Beat all three of a girl's matches to get her power."],
+		["Strip", "Each goal takes one of her hearts, a power goal takes the whole layer. Her first two layers have 1 heart each, the last has 2. Every layer she loses makes her weaker (see her card in the pause menu)."],
 		["Her shot", "When her meter fills she arms her signature shot and the game tells you. Each heroine always uses the same one, so you can learn to stop it. Block it and you gain Heat; let it in and your Heat drains."],
 		["Difficulty", "Story, Normal or Hard in Settings, any time. Story slows her down and fills your Heat faster. The gallery can be unlocked outright in Settings."],
 	]

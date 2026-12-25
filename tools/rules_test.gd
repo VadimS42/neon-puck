@@ -1,0 +1,112 @@
+## Checks the rules players rely on: what Smash does to a paddle in its way,
+## first to 3, how layers come off, and how the girls' powers unlock.
+##   godot --headless --path . -s tools/rules_test.gd
+extends SceneTree
+
+var fails := 0
+var gs
+
+
+func _init() -> void:
+	await process_frame
+	gs = root.get_node("GameState")
+	gs.no_save = true
+	gs.reset_progress()
+	gs.unlock_all = false
+	_smash()
+	_targets()
+	_layers()
+	_powers()
+	print("rules_test: %s" % ("all passed" if fails == 0 else "%d FAILED" % fails))
+	quit(mini(fails, 1))
+
+
+func _check(what: String, ok: bool) -> void:
+	print(("ok    " if ok else "FAIL  ") + what)
+	if not ok:
+		fails += 1
+
+
+## Your smash is on its way at her paddle, slightly off centre.
+func _smash() -> void:
+	var sim := PuckSim.new()
+	var her: PuckSim.Paddle = sim.paddle(1)
+	her.pos = Vector2(760, 270)
+	her.target = her.pos
+	sim.puck_pos = Vector2(600, 280)
+	sim.puck_vel = Vector2(1700, 0)
+	sim.last_hitter = 0
+	sim.powered = 0
+	sim.power_kind = "smash"
+	var knocked := false
+	var goal := {}
+	var far := her.pos.x
+	for i in 60:
+		sim.step(1.0 / 120.0)
+		far = maxf(far, her.pos.x)
+		for e in sim.events:
+			if e.kind == "knocked" and e.side == 1:
+				knocked = true
+			elif e.kind == "goal":
+				goal = e
+		sim.events.clear()
+		if not goal.is_empty():
+			break
+	_check("smash knocks her paddle", knocked)
+	_check("her paddle is flung back", far > 800.0)
+	_check("blocking a smash gives her no heat", her.heat == 0.0)
+	_check("the puck carries on into the goal", int(goal.get("scorer", -1)) == 0)
+	_check("and counts as a power goal", bool(goal.get("power", false)))
+
+
+func _targets() -> void:
+	var ok := true
+	for id in gs.order():
+		for m in gs.heroine(id)["matches"]:
+			ok = ok and int(m["target"]) == 3
+	for c in gs.prog["tournaments"]:
+		ok = ok and int(c["target"]) == 3
+	ok = ok and int(gs.prog["pickup"]["target"]) == 3 and int(gs.finale()["target"]) == 3
+	_check("every match is first to 3", ok)
+
+
+func _win(power_on: int, ctx: Dictionary = {}) -> MatchRules:
+	var r := MatchRules.new()
+	r.setup("mila", 0, ctx)
+	for g in 3:
+		_check("still playing at %d goals" % g, not r.over) if g == 2 else null
+		r.sim.paddle(0).score += 1
+		r._on_sim_event({"kind": "goal", "scorer": 0, "bank": false, "power": g == power_on})
+	return r
+
+
+func _layers() -> void:
+	var plain := _win(-1)
+	_check("3 goals win the match", plain.over and plain.player_won)
+	_check("3 plain goals take 2 layers", plain.layers_lost == 2)
+	_check("a power goal takes the last layer", _win(2).layers_lost == 3)
+	_check("Spotlight: 3 plain goals take all 3", _win(-1, {"powerups": ["spotlight"]}).layers_lost == 3)
+
+
+func _has(kind: String) -> bool:
+	for s in gs.shots():
+		if s["kind"] == kind:
+			return true
+	return false
+
+
+func _powers() -> void:
+	gs.level = gs.max_level()
+	var leaked := false
+	for id in gs.order():
+		var h: Dictionary = gs.heroine(id)
+		leaked = leaked or _has(String(h.get("player_power", h["signature"])))
+	_check("max level alone unlocks no girl's power", not leaked)
+	for id in gs.order():
+		var h: Dictionary = gs.heroine(id)
+		var kind := String(h.get("player_power", h["signature"]))
+		gs.record_win(id, 0)
+		gs.record_win(id, 1)
+		var early := _has(kind)
+		gs.record_win(id, 2)
+		_check("%s: %s after 3 wins, not 2" % [id, kind], not early and _has(kind))

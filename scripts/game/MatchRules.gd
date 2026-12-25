@@ -4,8 +4,9 @@
 ## outfit. MatchScreen drives it with your input and draws it; the headless
 ## test drives it with a bot. Both get the same rules.
 ##
-## Stripping: she has Composure, `composure_per_layer` points per outfit
-## layer. Every goal you score knocks off 1; a power smash goal knocks off a
+## Stripping: she has Composure, LAYER_HEARTS points per outfit layer. Matches
+## are first to 3, so three plain goals take two layers and the last one needs
+## a power goal. Every goal you score knocks off 1; a power smash goal knocks off a
 ## whole layer at once. When it runs out a layer comes off, and that layer's
 ## stat (paddle speed, size or reactions) drops for the rest of the match.
 ## Her goals win back 1 Composure (never a layer).
@@ -16,11 +17,15 @@ var sim := PuckSim.new()
 var brain := AIBrain.new()
 var heroine_id := ""
 var match_index := 0
-var target := 7
+var target := 3
 var layers_lost := 0
 var layer_count := 3
-var composure_per_layer := 2
-var composure := 2
+const LAYER_HEARTS := [1, 1, 2]
+## Hearts on the layer she's wearing now.
+var composure_per_layer := 1
+var composure := 1
+## The Spotlight power-up: 1 heart fewer per layer, down to 1.
+var _spotlight := false
 var over := false
 var player_won := false
 ## Game-level events for the screen: strip, goal, power, signature_ready...
@@ -64,16 +69,15 @@ func setup(id: String, mi: int, context: Dictionary = {}) -> void:
 	match_index = mi
 	var h: Dictionary = gs.heroine(id)
 	var m: Dictionary = h.get("matches", [])[mi]
-	target = int(ctx.get("target", m.get("target", 7)))
+	target = int(ctx.get("target", m.get("target", 3)))
 	boost = float(ctx.get("boost", 0.0))
 	layer_count = h.get("layers", []).size()
-	composure_per_layer = int(h.get("composure", 2))
-	composure = composure_per_layer
 	brain.side = 1
 	brain.setup(hash(id) + mi * 7919)
 	gs.apply_player(sim.paddle(0))
 	sim.paddle(1).heat_mult = 0.6 * float(h.get("stats", {}).get("heat", 1.0))
 	_apply_powerups(ctx.get("powerups", []))
+	_dress_layer()
 	passive = String(h.get("passive", ""))
 	_setup_passive()
 	apply_her(0)
@@ -124,8 +128,7 @@ func _apply_powerups(ids: Array) -> void:
 			"grip":
 				me.radius *= 1.2
 			"spotlight":
-				composure_per_layer = maxi(1, composure_per_layer - 1)
-				composure = composure_per_layer
+				_spotlight = true
 			"hype":
 				me.heat_mult *= 1.4
 			"wink":
@@ -268,13 +271,21 @@ func _on_sim_event(e: Dictionary) -> void:
 				events.append({"kind": "match_over", "won": player_won})
 
 
+## Full hearts for the layer she's down to.
+func _dress_layer() -> void:
+	composure_per_layer = int(LAYER_HEARTS[mini(layers_lost, LAYER_HEARTS.size() - 1)])
+	if _spotlight:
+		composure_per_layer = maxi(1, composure_per_layer - 1)
+	composure = composure_per_layer
+
+
 func _hit_composure(dmg: int) -> void:
 	if layers_lost >= layer_count:
 		return
 	composure -= dmg
 	if composure <= 0:
 		layers_lost += 1
-		composure = composure_per_layer
+		_dress_layer()
 		apply_her(layers_lost)
 		gs.see_stage(heroine_id, layers_lost)
 		events.append({"kind": "strip", "stage": layers_lost})

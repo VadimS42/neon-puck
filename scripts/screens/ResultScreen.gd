@@ -54,7 +54,7 @@ func _ready() -> void:
 		v.add_child(UI.label("Scene unlocked: " + String(scene.get("title", "")), 22, UI.PINK))
 		v.add_child(UI.label("%s now: %s" % [UI.first_name(heroine_id), GameState.attitude(heroine_id)], 20, UI.hcolor(heroine_id)))
 		if GameState.story_done(heroine_id) and match_index == GameState.match_count(heroine_id) - 1:
-			v.add_child(UI.label("You learned her %s! Pick it on the roster." % String(h.get("signature_name", "")), 19, UI.GOLD))
+			v.add_child(UI.label("You learned %s! Pick it on the roster." % String(h.get("player_power_name", h.get("signature_name", ""))), 19, UI.GOLD))
 		else:
 			var nl := GameState.match_level(heroine_id, match_index + 1)
 			if nl > GameState.level:

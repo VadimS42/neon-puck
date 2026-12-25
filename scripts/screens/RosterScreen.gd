@@ -260,7 +260,13 @@ func _shot_picker() -> void:
 				b.text = "%s Lv%d" % [sh["name"], sh["level"]]
 				b.tooltip_text = "Unlocks at level %d. " % sh["level"] + b.tooltip_text
 		elif not ok:
-			b.tooltip_text = String(GameState.heroine(sh["from"]).get("perk_text", ""))
+			# Only beating her unlocks it. Girls you haven't met stay unnamed.
+			var from := String(sh["from"])
+			if GameState.is_unlocked(from):
+				b.text = "%s %d/%d" % [sh["name"], GameState.wins(from), GameState.match_count(from)]
+				b.tooltip_text = "Locked. " + String(GameState.heroine(from).get("perk_text", ""))
+			else:
+				b.tooltip_text = "Locked. Beat the girl who uses it in all %d of her story matches." % GameState.match_count(from)
 		row.add_child(b)
 		shot_btns[kind] = b
 	if not learned.has(GameState.player_shot):
