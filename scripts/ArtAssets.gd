@@ -28,10 +28,9 @@ static func _try(path: String) -> Texture2D:
 	return null
 
 
-## Power icon: res://art/ui/powers/<kind>.svg (Tabler Icons, MIT).
+## Power icon: res://art/ui/powers/<kind>.png.
 static func power_icon(kind: String) -> Texture2D:
-	var path := "res://art/ui/powers/%s.svg" % kind
-	return load(path) if ResourceLoader.exists(path) else null
+	return icon("powers/" + kind)
 
 
 ## 3D table texture: res://art/3d/<name>.png (floor, wall, table_top,
@@ -41,10 +40,11 @@ static func tex3d(name: String) -> Texture2D:
 	return _try("res://art/3d/%s.png" % name)
 
 
-## UI icon: res://art/ui/icons/<name>.png (Kenney CC0 icons from Charm Combo
-## plus our own from tools/make_icons.py; see data/credits.txt).
+## Any icon, drawn by tools/make_icons.mjs. A bare name is an interface icon
+## (res://art/ui/icons/<name>.png); "powers/hex", "passives/drunk",
+## "powerups/energy" and "gear/paddle_2" look in those folders.
 static func icon(name: String) -> Texture2D:
-	return _try("res://art/ui/icons/%s.png" % name)
+	return _try("res://art/ui/%s.png" % (name if "/" in name else "icons/" + name))
 
 
 ## Match portrait at strip stage 0..3 (0 = fully dressed).

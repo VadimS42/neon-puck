@@ -26,7 +26,7 @@ func _ready() -> void:
 	var l := UI.wrap_label(text, 18, UI.INK)
 	l.custom_minimum_size = Vector2(1180, 0)
 	scroll.add_child(l)
-	var back := UI.button("Back", main.show_menu, 20, UI.LINE)
+	var back := UI.button("Back", main.show_menu, 20, UI.LINE, "back")
 	back.position = Vector2(40, 735)
 	add_child(back)
 	back.call_deferred("grab_focus")

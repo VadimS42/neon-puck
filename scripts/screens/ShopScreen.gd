@@ -29,11 +29,11 @@ func _ready() -> void:
 	add_child(tabs)
 	for k in [["gear", "Gear"], ["powerups", "Power-ups"]]:
 		var key: String = k[0]
-		var b := UI.button(k[1], func(): _tab(key), 18, UI.CYAN, "shoppingBasket" if key == "gear" else "energy")
+		var b := UI.button(k[1], func(): _tab(key), 18, UI.CYAN, "gear/paddle_4" if key == "gear" else "powerups/energy")
 		b.toggle_mode = true
 		tabs.add_child(b)
 		tab_btns[key] = b
-	var bk := UI.button("Back", back, 20, UI.LINE)
+	var bk := UI.button("Back", back, 20, UI.LINE, "back")
 	bk.position = Vector2(1150, 735)
 	add_child(bk)
 	_tab("gear")
@@ -96,21 +96,33 @@ func _gear_card(item: Dictionary) -> Control:
 	p.custom_minimum_size = Vector2(290, 104)
 	var v := VBoxContainer.new()
 	v.add_theme_constant_override("separation", 2)
-	p.add_child(v)
-	v.add_child(UI.label("%s  %s" % [String(item["name"]), "★".repeat(int(item.get("tier", 1)))], 17, UI.INK if not locked else UI.INK_SOFT))
+	v.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	var h := HBoxContainer.new()
+	h.add_theme_constant_override("separation", 10)
+	p.add_child(h)
+	var pic := VBoxContainer.new()
+	pic.add_theme_constant_override("separation", 0)
+	h.add_child(pic)
+	var art := UI.icon_rect("gear/" + gid, 64)
+	if locked:
+		art.modulate = Color(0.55, 0.5, 0.7, 0.75)
+	pic.add_child(art)
+	pic.add_child(UI.label("★".repeat(int(item.get("tier", 1))), 11, UI.GOLD if not locked else UI.INK_SOFT, HORIZONTAL_ALIGNMENT_CENTER))
+	h.add_child(v)
+	v.add_child(UI.label(String(item["name"]), 17, UI.INK if not locked else UI.INK_SOFT))
 	var st: Dictionary = item.get("stats", {})
 	var parts := []
 	for k in st:
 		parts.append("%s +%d%%" % [String(k).capitalize(), int(st[k])])
 	v.add_child(UI.label(", ".join(parts) if not parts.is_empty() else "No bonus", 14, UI.INK_SOFT))
 	if on:
-		v.add_child(UI.label("Equipped", 15, UI.GOLD))
+		v.add_child(UI.icon_label("check", "Equipped", 15, UI.GOLD, 20))
 	elif owned:
 		v.add_child(UI.button("Equip", _equip.bind(gid), 14, UI.CYAN))
 	elif locked:
-		v.add_child(UI.label("Level %d · %d tips" % [int(item["level"]), int(item["price"])], 15, UI.INK_SOFT))
+		v.add_child(UI.icon_label("lock", "Level %d · %d tips" % [int(item["level"]), int(item["price"])], 14, UI.INK_SOFT, 20))
 	else:
-		var b := UI.button("Buy · %d tips" % int(item["price"]), _buy_gear.bind(gid), 14, UI.GOLD)
+		var b := UI.button("Buy · %d tips" % int(item["price"]), _buy_gear.bind(gid), 14, UI.GOLD, "coin")
 		b.disabled = GameState.tips < int(item["price"])
 		v.add_child(b)
 	return p
@@ -129,7 +141,7 @@ func _powerups() -> Control:
 		var r := HBoxContainer.new()
 		r.add_theme_constant_override("separation", 16)
 		panel.add_child(r)
-		r.add_child(UI.icon_rect(String(p.get("icon", "")), 54))
+		r.add_child(UI.icon_rect("powerups/" + String(p.get("icon", "")), 60))
 		var info := VBoxContainer.new()
 		info.custom_minimum_size = Vector2(600, 0)
 		info.add_child(UI.label(String(p["name"]), 19, UI.INK if not locked else UI.INK_SOFT))
@@ -140,9 +152,9 @@ func _powerups() -> Control:
 		own.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 		r.add_child(own)
 		if locked:
-			r.add_child(UI.label("Level %d" % int(p["level"]), 17, UI.INK_SOFT))
+			r.add_child(UI.icon_label("lock", "Level %d" % int(p["level"]), 17, UI.INK_SOFT))
 		else:
-			var b := UI.button("Buy · %d tips" % int(p["price"]), _buy_powerup.bind(pid), 15, UI.GOLD)
+			var b := UI.button("Buy · %d tips" % int(p["price"]), _buy_powerup.bind(pid), 15, UI.GOLD, "coin")
 			b.disabled = GameState.tips < int(p["price"])
 			b.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 			r.add_child(b)

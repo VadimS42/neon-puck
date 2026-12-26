@@ -53,7 +53,7 @@ func _ready() -> void:
 	text_lbl = UI.wrap_label("", 24)
 	text_lbl.custom_minimum_size = Vector2(1080, 0)
 	v.add_child(text_lbl)
-	skip_btn = UI.button("Skip scene", _finish, 26, UI.CYAN)
+	skip_btn = UI.button("Skip scene", _finish, 26, UI.CYAN, "forward")
 	add_child(skip_btn)
 	_fit_skip()
 	get_viewport().size_changed.connect(_fit_skip)

@@ -52,6 +52,13 @@ Controls: the paddle follows the mouse (WASD / arrows / left
 stick also work). Click the table, press Space or A, or tap SMASH to arm a
 power smash when your Heat is full. Esc pauses.
 
+## What's new in v0.15.0: new icons
+
+- **Every icon is redrawn** in one style, from the menu tiles and app icon down to the button glyphs, tips coin, hearts and cups. All of it is original vector art in `tools/icons/`; `node tools/make_icons.mjs` turns it into the PNGs (it needs Playwright).
+- **Every power has its own icon** (`art/ui/powers/`), including Lux's Pull and Nyx's Push. New ones: the girls' passives (`art/ui/passives/`) and all 19 pieces of gear (`art/ui/gear/`).
+- **They show up in more places**: bigger on the power strip, on every girl's roster and pause card, on the loadout, in the match announcements, and on the result screen when you learn a power. The power-ups you brought are icons in the match's top bar; hover for what they do.
+- Icons import with mipmaps and the project's default texture filter uses them, so large files stay clean at small sizes.
+
 ## What's new in v0.14.1: Back works in the Pro Shop
 
 - **Back and Esc leave the Pro Shop when you opened it from the loadout screen.** They did nothing there before. You return to the same match with your power-ups still picked.
@@ -182,7 +189,7 @@ power smash when your Heat is full. Esc pauses.
 ## What's new in v0.8.0
 
 - Loading screen: a bouncing neon puck over a glowing floor line, with a progress bar (web/loader_head.html, set as the web export's head include).
-- Main menu: big icon tiles in a slanted bar along the bottom over the live table, with PLAY raised in the middle. The placeholder icons are in art/ui/menu/ (tools/make_menu_icons.py), and the artist brief is docs/ART_BRIEF_MENU.md.
+- Main menu: big icon tiles in a slanted bar along the bottom over the live table, with PLAY raised in the middle. The icons are in art/ui/menu/, and the artist brief is docs/ART_BRIEF_MENU.md.
 - First-play tutorial: a paged panel (picture plus text, 4 pages) before your first match. You can open it again from How to play.
 - First story match against Mila only: a deliberately over-the-top open-world HUD. It has a compass strip, a minimap with question marks and fog, a quest tracker ("Defeat the Girl", "Use spacebar power 0/67", "Collect Neon Feathers"...), XP popups on every touch and a stream of pointless notifications.
 
@@ -234,7 +241,7 @@ power smash when your Heat is full. Esc pauses.
 
 - Power effects: waves flow in to a paddle that pulls (Magnet, Lux's Pull, Come Back) and out from one that pushes (Repel, Nyx's Push). Hits throw sparks, goals burst, power shots and goals shake the screen.
 - New sound effects for every power, made in code by tools/make_sfx.py. To replace one, drop a real file with the same name into audio/sfx/ (.ogg or .wav).
-- Power icons from Tabler Icons (MIT, license in art/ui/powers/).
+- Power icons (replaced by our own in v0.15.0).
 - Paddles on the same half now bump into each other instead of overlapping (the twins, and you and Lily).
 - Touch screens get a joystick in the bottom-left of the HUD.
 - Test mode (Settings): play any girl's match straight away.
@@ -403,8 +410,7 @@ screen, from `data/credits.txt`):
 
 | Path | What | Licence |
 | --- | --- | --- |
-| `art/ui/icons/` white icons (trophy, shoppingBasket, gear, question, information, star, home, exit, right, return, fastForward) | Game Icons by Kenney | CC0 (`LICENSE_kenney.txt`) |
-| `art/ui/icons/` coin, heart_full, heart_empty and the power-up icons | Drawn for Overdrive Angels by `tools/make_icons.py` (flat neon, no licence to track) | Ours |
+| `art/ui/` icons, `icon.png` | Drawn for Overdrive Angels by `tools/make_icons.mjs` (no licence to track) | Ours |
 | `audio/music/lounge.ogg`, `scene.ogg` | Sascha Ende, "Sexy Scene Instrumentals Vol. 4" and "Sexy Scene Vol. 3" | CC BY 4.0, credit required |
 | `audio/music/match.ogg` | Alex McCulloch, "Binary Underwater Village" | CC0 |
 

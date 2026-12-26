@@ -8,7 +8,7 @@ config/quit_on_go_back=false
 
 config/name="Overdrive Angels"
 config/description="An 18+ arcade air hockey game. Beat the regulars of an after-hours lounge one-on-one: every power smash that scores takes a layer, and every layer she loses makes her weaker."
-config/version="0.14.1"
+config/version="0.15.0"
 run/main_scene="res://scenes/Main.tscn"
 config/icon="res://icon.png"
 config/features=PackedStringArray("4.3", "GL Compatibility")
@@ -44,6 +44,8 @@ common/max_physics_steps_per_frame=16
 
 [rendering]
 
+; Icons are drawn much smaller than their files: mipmaps keep them clean.
+textures/canvas_textures/default_texture_filter=2
 renderer/rendering_method="gl_compatibility"
 renderer/rendering_method.mobile="gl_compatibility"
 textures/vram_compression/import_etc2_astc=true

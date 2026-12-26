@@ -7,8 +7,7 @@ assets, and keep the credits in `data/credits.txt` (shown on the Credits screen)
 |---|---|---|---|---|
 | **Monoton** (Vernon Adams) | Neon-tube logo on the title screen | `art/fonts/Monoton-Regular.ttf` | SIL OFL 1.1 (`art/fonts/OFL_Monoton.txt`) | https://fonts.google.com/specimen/Monoton |
 | **Rajdhani** Bold and SemiBold (Indian Type Foundry) | Buttons, headings, scores, menu entries | `art/fonts/Rajdhani-*.ttf` | SIL OFL 1.1 (`art/fonts/OFL_Rajdhani.txt`) | https://fonts.google.com/specimen/Rajdhani |
-| **Tabler Icons** (Paweł Kuna) | Power icons, including the new steering wheel for Remote Control | `art/ui/powers/*.svg` | MIT (`art/ui/powers/LICENSE_tabler.txt`) | https://tabler.io/icons |
-| **Kenney Game Icons** | Menu and shop icons | `art/ui/icons/*.png` | CC0 (`art/ui/icons/LICENSE_kenney.txt`) | https://kenney.nl/assets/game-icons |
+| Icons | Powers, passives, power-ups, gear, menu, buttons, app icon | `art/ui/`, `icon.png` | Ours: drawn for the game by `tools/make_icons.mjs`, no licence needed | this repo |
 | **Kenney Impact Sounds**, **Digital Audio** | Puck hits, walls, goals, powers | `audio/sfx/*.ogg` | CC0 (`audio/sfx/LICENSE_kenney.txt`) | https://kenney.nl/assets/impact-sounds, https://kenney.nl/assets/digital-audio |
 | **Kenney Interface Sounds** | Menu hover (`ui_hover`), confirm (`ui_confirm`), back (`ui_back`) | `audio/sfx/ui_*.ogg` | CC0 | https://kenney.nl/assets/interface-sounds |
 | **Kenney Sci-Fi Sounds** | Wormhole portals (`portal`), Remote Control (`steer`) | `audio/sfx/portal*.ogg`, `audio/sfx/steer.ogg` | CC0 | https://kenney.nl/assets/sci-fi-sounds |
