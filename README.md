@@ -1,4 +1,4 @@
-# Overdrive Angels: prototype v0.14.0
+# Overdrive Angels: prototype v0.14.1
 
 An 18+ arcade air hockey game in Godot 4.3, built the same way as Charm
 Combo: one `Main.tscn`, every screen built in code, data in JSON, art found
@@ -51,6 +51,11 @@ instead. Keep the same key file between builds or phones refuse the update.
 Controls: the paddle follows the mouse (WASD / arrows / left
 stick also work). Click the table, press Space or A, or tap SMASH to arm a
 power smash when your Heat is full. Esc pauses.
+
+## What's new in v0.14.1: Back works in the Pro Shop
+
+- **Back and Esc leave the Pro Shop when you opened it from the loadout screen.** They did nothing there before. You return to the same match with your power-ups still picked.
+- `tools/back_test.gd` checks every way into the shop: `godot --headless --path . -s tools/back_test.gd`.
 
 ## What's new in v0.14.0: Smash hits back, first to 3
 

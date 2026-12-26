@@ -14,11 +14,12 @@ var slots_lbl: Label
 var status: Control
 
 
-func _init(m, id: String, mi: int, context: Dictionary) -> void:
+func _init(m, id: String, mi: int, context: Dictionary, picks: Array = []) -> void:
 	main = m
 	heroine_id = id
 	match_index = mi
 	ctx = context
+	chosen = picks.duplicate()
 
 
 func _ready() -> void:
@@ -59,7 +60,7 @@ func _ready() -> void:
 	right.add_child(row)
 	var go := UI.button("Start match", _start, 26)
 	row.add_child(go)
-	row.add_child(UI.button("Pro Shop", func(): main.show_shop(func(): main.prematch(heroine_id, match_index, ctx)), 20, UI.GOLD))
+	row.add_child(UI.button("Pro Shop", func(): main.shop_from_loadout(heroine_id, match_index, ctx, chosen), 20, UI.GOLD))
 	row.add_child(UI.button("Back", _back, 20, UI.LINE))
 	_rebuild()
 	go.call_deferred("grab_focus")

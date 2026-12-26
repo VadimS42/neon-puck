@@ -182,12 +182,12 @@ func start_story_match(id: String, mi: int) -> void:
 	_talk(id, m.get("before", []), func(): prematch(id, mi, {"mode": "story"}))
 
 
-## Loadout screen: pick power-ups, then play.
-func prematch(id: String, mi: int, ctx: Dictionary) -> void:
+## Loadout screen: pick power-ups, then play. `picks` are already chosen.
+func prematch(id: String, mi: int, ctx: Dictionary, picks: Array = []) -> void:
 	if GameState.powerup_slots() <= 0:
 		play_match(id, mi, ctx)
 		return
-	_show(PreMatchScreen.new(self, id, mi, ctx))
+	_show(PreMatchScreen.new(self, id, mi, ctx, picks))
 
 
 func start_pickup(id: String) -> void:
@@ -236,6 +236,13 @@ func play_match(id: String, mi: int, ctx: Dictionary = {}) -> void:
 
 func show_shop(back: Callable = Callable()) -> void:
 	_show(ShopScreen.new(self, back if back.is_valid() else show_roster))
+
+
+## The shop, opened from the loadout screen: Back returns to that loadout.
+## The way back has to be made here, not in PreMatchScreen: a lambda made in
+## a screen stops working once that screen is freed.
+func shop_from_loadout(id: String, mi: int, ctx: Dictionary, picks: Array) -> void:
+	show_shop(func(): prematch(id, mi, ctx, picks))
 
 
 func show_cups() -> void:
