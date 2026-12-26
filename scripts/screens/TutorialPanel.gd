@@ -82,17 +82,18 @@ func _ready() -> void:
 	nav.alignment = BoxContainer.ALIGNMENT_END
 	nav.add_theme_constant_override("separation", 16)
 	card.add_child(nav)
-	_prev = UI.button("<", func(): _turn(-1), 30, UI.CYAN)
+	_prev = UI.button("", func(): _turn(-1), 30, UI.CYAN, "left")
 	_prev.custom_minimum_size = Vector2(70, 56)
 	nav.add_child(_prev)
 	_count = UI.heading("", 40, Color.WHITE, "Rajdhani-Bold")
 	_count.custom_minimum_size = Vector2(90, 0)
 	_count.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	nav.add_child(_count)
-	_next = UI.button("NEXT >", func(): _turn(1), 26, UI.PINK)
+	_next = UI.button("NEXT", func(): _turn(1), 26, UI.PINK, "right")
+	_next.icon_alignment = HORIZONTAL_ALIGNMENT_RIGHT
 	_next.custom_minimum_size = Vector2(140, 56)
 	nav.add_child(_next)
-	var skip := UI.button("Skip", _close, 18, UI.LINE)
+	var skip := UI.button("Skip", _close, 18, UI.LINE, "forward")
 	skip.position = Vector2(40, h - 80)
 	card.add_child(skip)
 	_show()
@@ -114,7 +115,9 @@ func _show() -> void:
 	_text.text = String(p.text).replace(PHONE_TIP, "") if GameState.is_desktop() else String(p.text)
 	_count.text = "%d/%d" % [page + 1, PAGES.size()]
 	_prev.disabled = page == 0
-	_next.text = "GOT IT" if page == PAGES.size() - 1 else "NEXT >"
+	var last := page == PAGES.size() - 1
+	_next.text = "GOT IT" if last else "NEXT"
+	_next.icon = ArtAssets.icon("check" if last else "right")
 
 
 func _close() -> void:

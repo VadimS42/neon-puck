@@ -153,6 +153,15 @@ func shots() -> Array:
 	return out
 
 
+## The power you'd bring to a match right now (Sticky if your pick is locked).
+func current_shot() -> Dictionary:
+	var all := shots()
+	for sh in all:
+		if sh["kind"] == player_shot:
+			return sh
+	return all[0]
+
+
 ## Player-only powers (progression.json "powers"): unlocked by level,
 ## picked like a power shot, fired with Space when your Heat is full.
 ## The heroines never get these.

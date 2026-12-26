@@ -102,6 +102,7 @@ static func button(text: String, cb: Callable, size: int = 22, accent: Color = P
 	b.add_theme_color_override("font_color", INK)
 	b.add_theme_color_override("font_hover_color", Color.WHITE)
 	b.add_theme_color_override("font_disabled_color", Color(INK_SOFT, 0.5))
+	b.add_theme_color_override("icon_disabled_color", Color(1, 1, 1, 0.6))
 	var normal := box(Color(PANEL_2, 0.92), 8, Color(accent, 0.75), 1)
 	normal.border_width_left = 4
 	var hover := box(accent.darkened(0.55), 8, accent, 1)
@@ -269,6 +270,33 @@ static func icon_rect(name: String, px: int = 32) -> TextureRect:
 	r.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	r.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	return r
+
+
+## An icon with a word or two after it.
+static func icon_label(icon_name: String, text: String, size: int = 20, color: Color = INK, px: int = 0) -> HBoxContainer:
+	var h := HBoxContainer.new()
+	h.add_theme_constant_override("separation", 8)
+	h.add_child(icon_rect(icon_name, px if px > 0 else size + 10))
+	var l := label(text, size, color)
+	l.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	h.add_child(l)
+	return h
+
+
+## Her signature power, and her passive if she has one, as hoverable icons.
+static func her_icons(id: String, px: int) -> Array:
+	var h := GameState.heroine(id)
+	var out := []
+	var sig := icon_rect("powers/" + String(h.get("signature", "")), px)
+	sig.tooltip_text = "%s: %s" % [h.get("signature_name", ""), h.get("signature_tip", "")]
+	out.append(sig)
+	if String(h.get("passive", "")) != "":
+		var pas := icon_rect("passives/" + String(h["passive"]), px)
+		pas.tooltip_text = "%s (always on): %s" % [h.get("passive_name", ""), h.get("passive_tip", "")]
+		out.append(pas)
+	for r: TextureRect in out:
+		r.mouse_filter = Control.MOUSE_FILTER_PASS
+	return out
 
 
 static func hcolor(id: String) -> Color:

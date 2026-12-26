@@ -39,13 +39,13 @@ func _ready() -> void:
 		dr.add_child(b)
 		diff_btns[k] = b
 	v.add_child(UI.wrap_label("Story: she's slower and your Heat fills faster. Hard: she's quicker and reads the puck sooner.", 16, UI.INK_SOFT))
-	unlock_btn = UI.button("", _toggle_unlock, 20, UI.CYAN)
+	unlock_btn = UI.button("", _toggle_unlock, 20, UI.CYAN, "flask")
 	v.add_child(unlock_btn)
 	var trow := HBoxContainer.new()
 	trow.add_theme_constant_override("separation", 10)
 	v.add_child(trow)
-	var joy_btn := UI.button(_joy_text(), func(): pass, 20, UI.CYAN)
-	var tc_btn := UI.button(GameState.touch_control_text(), func(): pass, 20, UI.GOLD)
+	var joy_btn := UI.button(_joy_text(), func(): pass, 20, UI.CYAN, "joystick")
+	var tc_btn := UI.button(GameState.touch_control_text(), func(): pass, 20, UI.GOLD, "touch")
 	tc_btn.pressed.connect(func():
 		GameState.toggle_touch_control()
 		tc_btn.text = GameState.touch_control_text()
@@ -71,19 +71,19 @@ func _ready() -> void:
 	trow.visible = not GameState.is_desktop()
 	for b: Button in [tc_btn, joy_btn]:
 		b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	var tp_btn := UI.button("", func(): pass, 20, UI.GOLD)
+	var tp_btn := UI.button("", func(): pass, 20, UI.GOLD, "bolt")
 	tp_btn.text = "Test: unlimited power %s" % ("ON" if GameState.test_power else "off")
 	tp_btn.pressed.connect(func():
 		GameState.test_power = not GameState.test_power
 		GameState.save()
 		tp_btn.text = "Test: unlimited power %s" % ("ON" if GameState.test_power else "off"))
 	v.add_child(tp_btn)
-	var sfw_btn := UI.button("All-ages mode: on" if GameState.sfw else "All-ages mode: off", func(): pass, 20, UI.CYAN)
+	var sfw_btn := UI.button("All-ages mode: on" if GameState.sfw else "All-ages mode: off", func(): pass, 20, UI.CYAN, "shield")
 	sfw_btn.pressed.connect(func():
 		GameState.sfw = not GameState.sfw
 		GameState.save()
 		sfw_btn.text = "All-ages mode: on" if GameState.sfw else "All-ages mode: off")
-	var talk_btn := UI.button(_talk_text(), func(): pass, 20, UI.PINK)
+	var talk_btn := UI.button(_talk_text(), func(): pass, 20, UI.PINK, "talk")
 	talk_btn.pressed.connect(func():
 		GameState.skip_dialogue = not GameState.skip_dialogue
 		GameState.save()
@@ -95,12 +95,12 @@ func _ready() -> void:
 		srow.add_child(b)
 		b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	var fs := UI.button("Toggle fullscreen" if OS.has_feature("web") else "Toggle fullscreen (F11)", func():
-		GameState.set_fullscreen(not GameState.fullscreen), 20, UI.CYAN)
+		GameState.set_fullscreen(not GameState.fullscreen), 20, UI.CYAN, "screen")
 	var grow := HBoxContainer.new()
 	grow.add_theme_constant_override("separation", 10)
 	v.add_child(grow)
 	grow.add_child(fs)
-	var gfx := UI.button("", func(): pass, 20, UI.GOLD)
+	var gfx := UI.button("", func(): pass, 20, UI.GOLD, "graphics")
 	gfx.text = "Graphics: %s" % ("Low (smoother)" if GameState.low_graphics() else "High")
 	gfx.pressed.connect(func():
 		GameState.graphics = "high" if GameState.low_graphics() else "low"
@@ -109,20 +109,22 @@ func _ready() -> void:
 	grow.add_child(gfx)
 	for b: Button in [fs, gfx]:
 		b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	var snd := UI.button("Sound: on" if SFX.enabled else "Sound: off", func(): pass, 20, UI.CYAN)
+	var snd := UI.button("Sound: on" if SFX.enabled else "Sound: off", func(): pass, 20, UI.CYAN, "sound_on" if SFX.enabled else "sound_off")
 	snd.pressed.connect(func():
 		SFX.enabled = not SFX.enabled
+		snd.icon = ArtAssets.icon("sound_on" if SFX.enabled else "sound_off")
 		snd.text = "Sound: on" if SFX.enabled else "Sound: off")
 	var arow := HBoxContainer.new()
 	arow.add_theme_constant_override("separation", 10)
 	v.add_child(arow)
 	arow.add_child(snd)
-	var mus := UI.button("Music: on" if Music.enabled else "Music: off", func(): pass, 20, UI.CYAN)
+	var mus := UI.button("Music: on" if Music.enabled else "Music: off", func(): pass, 20, UI.CYAN, "music_on" if Music.enabled else "music_off")
 	mus.pressed.connect(func():
 		Music.set_enabled(not Music.enabled)
+		mus.icon = ArtAssets.icon("music_on" if Music.enabled else "music_off")
 		mus.text = "Music: on" if Music.enabled else "Music: off")
 	arow.add_child(mus)
-	var st := UI.button("", func(): pass, 20, UI.PINK)
+	var st := UI.button("", func(): pass, 20, UI.PINK, "track")
 	st.text = "Soundtrack: %s" % ("Synthwave" if GameState.soundtrack == "synthwave" else "Classic")
 	st.pressed.connect(func():
 		GameState.soundtrack = "classic" if GameState.soundtrack == "synthwave" else "synthwave"
@@ -134,8 +136,8 @@ func _ready() -> void:
 		b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	v.add_child(UI.button("Reset story progress", func():
 		GameState.reset_progress()
-		main.show_settings(back), 18, UI.BAD))
-	var bk := UI.button("Back", back, 22, UI.LINE)
+		main.show_settings(back), 18, UI.BAD, "trash"))
+	var bk := UI.button("Back", back, 22, UI.LINE, "back")
 	v.add_child(bk)
 	_refresh()
 	diff_btns[GameState.difficulty].call_deferred("grab_focus")

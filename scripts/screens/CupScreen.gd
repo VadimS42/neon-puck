@@ -38,9 +38,9 @@ func _ready() -> void:
 		var l := UI.label("%s in progress: round %d of %d vs %s" % [String(c["name"]), r + 1, int(c["rounds"]), String(GameState.heroine(opp).get("name", opp))], 22, UI.GOLD)
 		l.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		h.add_child(l)
-		first = UI.button("Play round %d" % (r + 1), main.start_cup_round, 20)
+		first = UI.button("Play round %d" % (r + 1), main.start_cup_round, 20, UI.PINK, "play")
 		h.add_child(first)
-		h.add_child(UI.button("Withdraw", _withdraw, 16, UI.LINE))
+		h.add_child(UI.button("Withdraw", _withdraw, 16, UI.LINE, "exit"))
 		y += 90.0
 	var row := HBoxContainer.new()
 	row.position = Vector2(40, y)
@@ -50,7 +50,7 @@ func _ready() -> void:
 		var b := _cup_card(row, c, not run.is_empty())
 		if first == null and b and not b.disabled:
 			first = b
-	var back := UI.button("Back", main.show_roster, 20, UI.LINE)
+	var back := UI.button("Back", main.show_roster, 20, UI.LINE, "back")
 	back.position = Vector2(1150, 735)
 	add_child(back)
 	(first if first else back).call_deferred("grab_focus")
@@ -66,7 +66,10 @@ func _cup_card(row: HBoxContainer, c: Dictionary, busy: bool) -> Button:
 	var v := VBoxContainer.new()
 	v.add_theme_constant_override("separation", 8)
 	p.add_child(v)
-	v.add_child(UI.label(String(c["name"]) + ("  ★ won" if won else ""), 30, col))
+	var top := UI.icon_label("cup_" + cid, String(c["name"]), 30, col, 92)
+	v.add_child(top)
+	if won:
+		top.add_child(UI.icon_label("check", "won", 18, UI.GOOD, 22))
 	v.add_child(UI.label("%d rounds · first to %d" % [int(c["rounds"]), int(c["target"])], 18, UI.INK))
 	v.add_child(UI.label("Opponents get sharper each round", 15, UI.INK_SOFT))
 	v.add_child(UI.label("Needs level %d and %d story wins" % [int(c["level"]), int(c["requires_wins"])], 16, UI.INK_SOFT))
@@ -81,16 +84,15 @@ func _cup_card(row: HBoxContainer, c: Dictionary, busy: bool) -> Button:
 	sp.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	v.add_child(sp)
 	var block := GameState.cup_block(cid)
-	var b := UI.button(("Enter again" if won else "Enter") + " · %d tips" % int(c["entry"]) if block == "" else block, _enter.bind(cid), 20, col)
+	var b := UI.button(("Enter again" if won else "Enter") + " · %d tips" % int(c["entry"]) if block == "" else block, _enter.bind(cid), 20, col, "coin" if block == "" else "lock")
 	b.disabled = busy or block != ""
 	v.add_child(b)
 	return b
 
 
 func _trophy() -> Control:
-	var r := UI.icon_rect("trophy", 40)
-	r.position = Vector2(150, 24)
-	r.modulate = UI.GOLD
+	var r := UI.icon_rect("trophy", 48)
+	r.position = Vector2(130, 16)
 	return r
 
 

@@ -58,6 +58,8 @@ var _hitstop := 0.0
 ## Where the puck crossed the goal line (the sim respots it at once).
 var _last_puck_y := PuckSim.H * 0.5
 var _edge: ColorRect
+## The power-ups in play, as icons in the top bar.
+var boosts: HBoxContainer
 
 var countdown := 3.2
 var paused := false
@@ -113,6 +115,7 @@ func relayout() -> void:
 	layer_rows = []
 	joy = null
 	power_pad = null
+	boosts = null
 	_joy_idx = -1
 	_drag_idx = -1
 	_rebuilding = true
@@ -198,11 +201,21 @@ func _build_top() -> void:
 	target_lbl.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	if not tall:
 		bar.add_child(target_lbl)
-	view_btn = UI.button("VIEW", _toggle_view, 18, UI.CYAN)
+		boosts = HBoxContainer.new()
+		boosts.add_theme_constant_override("separation", 4)
+		for pid in ctx.get("powerups", []):
+			var info := GameState.powerup(pid)
+			var bi := UI.icon_rect("powerups/" + String(info.get("icon", pid)), 44)
+			bi.tooltip_text = "%s: %s" % [info.get("name", pid), info.get("desc", "")]
+			bi.mouse_filter = Control.MOUSE_FILTER_PASS
+			boosts.add_child(bi)
+		boosts.visible = boosts.get_child_count() > 0
+		bar.add_child(boosts)
+	view_btn = UI.button("VIEW", _toggle_view, 18, UI.CYAN, "view")
 	view_btn.focus_mode = Control.FOCUS_NONE
 	view_btn.tooltip_text = "Switch between top view and player view (V)"
 	bar.add_child(view_btn)
-	var pause_btn := UI.button("Pause", _toggle_pause, 18, UI.LINE)
+	var pause_btn := UI.button("Pause", _toggle_pause, 18, UI.LINE, "pause")
 	pause_btn.focus_mode = Control.FOCUS_NONE
 	bar.add_child(pause_btn)
 
@@ -253,8 +266,14 @@ func _build_card() -> Control:
 	var sp := Control.new()
 	sp.custom_minimum_size = Vector2(0, 6 if not tall else 2)
 	v.add_child(sp)
+	var kit := HBoxContainer.new()
+	kit.add_theme_constant_override("separation", 8)
+	v.add_child(kit)
+	for r: Control in UI.her_icons(heroine_id, 48 if not tall else 34):
+		kit.add_child(r)
 	her_sig_lbl = UI.label("Signature: %s" % String(_h.get("signature_name", "")), 18, col)
-	v.add_child(her_sig_lbl)
+	her_sig_lbl.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	kit.add_child(her_sig_lbl)
 	her_bar = _bar(col)
 	twin_bar = null
 	if rules.twin != null:
@@ -264,8 +283,9 @@ func _build_card() -> Control:
 		v.add_child(hb)
 		var l1 := UI.label("Lux · Pull", 14, UI.CYAN)
 		l1.custom_minimum_size = Vector2(84, 0)
+		hb.add_child(UI.icon_rect("powers/twin_pull", 26))
 		hb.add_child(l1)
-		her_bar.custom_minimum_size.x = 228.0
+		her_bar.custom_minimum_size.x = 194.0
 		her_bar.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		hb.add_child(her_bar)
 		var hb2 := HBoxContainer.new()
@@ -273,9 +293,10 @@ func _build_card() -> Control:
 		v.add_child(hb2)
 		var l2 := UI.label("Nyx · Push", 14, UI.PINK)
 		l2.custom_minimum_size = Vector2(84, 0)
+		hb2.add_child(UI.icon_rect("powers/twin_push", 26))
 		hb2.add_child(l2)
 		twin_bar = _bar(UI.PINK)
-		twin_bar.custom_minimum_size.x = 228.0
+		twin_bar.custom_minimum_size.x = 194.0
 		twin_bar.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		hb2.add_child(twin_bar)
 	else:
@@ -306,7 +327,7 @@ func _bubble_w() -> float:
 	if tall:
 		return get_viewport_rect().size.x - 32.0
 	var free := target_lbl.global_position.x - 16.0 - BUBBLE_X
-	return free if free >= 340.0 else view_btn.global_position.x - 16.0 - BUBBLE_X
+	return free if free >= 300.0 else view_btn.global_position.x - 16.0 - BUBBLE_X
 
 
 func _bark(key: String) -> void:
@@ -327,6 +348,8 @@ func _bark(key: String) -> void:
 	bubble.visible = true
 	bubble.size = Vector2(w, 0)
 	target_lbl.modulate.a = 0.0 if not tall and bubble.get_rect().end.x > target_lbl.global_position.x else 1.0
+	if boosts != null:
+		boosts.modulate.a = target_lbl.modulate.a
 	bubble_t = 2.8
 
 
@@ -354,7 +377,7 @@ func _build_bottom() -> void:
 	smash_btn.custom_minimum_size = Vector2(200, 48)
 	smash_btn.focus_mode = Control.FOCUS_NONE
 	smash_btn.icon = ArtAssets.power_icon(rules.sim.paddle(0).power_kind)
-	smash_btn.add_theme_constant_override("icon_max_width", 30)
+	smash_btn.add_theme_constant_override("icon_max_width", 42)
 	row.add_child(smash_btn)
 	hint_lbl = UI.wrap_label("", 14 if _touch else 16, UI.INK_SOFT)
 	left.add_child(hint_lbl)
@@ -392,7 +415,7 @@ func _build_touch_controls() -> void:
 	power_pad.icon = ArtAssets.power_icon(rules.sim.paddle(0).power_kind)
 	power_pad.icon_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	power_pad.vertical_icon_alignment = VERTICAL_ALIGNMENT_TOP
-	power_pad.add_theme_constant_override("icon_max_width", 56)
+	power_pad.add_theme_constant_override("icon_max_width", 92)
 	power_pad.position = Vector2(TABLE_POS.x + VIEW_SIZE.x - 190.0 - 24.0, TABLE_POS.y + VIEW_SIZE.y * 0.5 - 40.0)
 	if tall:
 		power_pad.position = Vector2(TABLE_POS.x + VIEW_SIZE.x - 190.0 - 16.0, TABLE_POS.y + VIEW_SIZE.y - 190.0 - 150.0)
@@ -428,12 +451,6 @@ func _mode_text() -> String:
 			t += " · CHAMPIONSHIP round %d of %d" % [int(ctx.get("round", 0)) + 1, GameState.finale().get("rounds", []).size()]
 		_:
 			t += " · match %d of %d" % [match_index + 1, GameState.match_count(heroine_id)]
-	var pu: Array = ctx.get("powerups", [])
-	if not pu.is_empty():
-		var names := []
-		for pid in pu:
-			names.append(String(GameState.powerup(pid).get("name", pid)))
-		t += "\n" + ", ".join(names)
 	return t
 
 
@@ -469,11 +486,11 @@ func _build_pause() -> void:
 	v.custom_minimum_size = Vector2(340, 0)
 	p.add_child(v)
 	v.add_child(UI.label("Paused", 34, UI.PINK, HORIZONTAL_ALIGNMENT_CENTER))
-	resume_btn = UI.button("Resume", _toggle_pause)
+	resume_btn = UI.button("Resume", _toggle_pause, 22, UI.PINK, "play")
 	v.add_child(resume_btn)
-	v.add_child(UI.button("Restart match", _restart, 22, UI.CYAN))
+	v.add_child(UI.button("Restart match", _restart, 22, UI.CYAN, "restart"))
 	if _touch or OS.has_feature("mobile"):
-		var tc := UI.button(GameState.touch_control_text(), func(): pass, 22, UI.GOLD)
+		var tc := UI.button(GameState.touch_control_text(), func(): pass, 22, UI.GOLD, "touch")
 		tc.pressed.connect(func():
 			GameState.toggle_touch_control()
 			tc.text = GameState.touch_control_text()
@@ -482,7 +499,7 @@ func _build_pause() -> void:
 				rules.touch_ease = false
 				rules.apply_her(rules.layers_lost))
 		v.add_child(tc)
-	v.add_child(UI.button("Forfeit to roster", func(): main.forfeit(ctx), 22, UI.LINE))
+	v.add_child(UI.button("Forfeit to roster", func(): main.forfeit(ctx), 22, UI.LINE, "exit"))
 
 
 func _toggle_pause() -> void:
@@ -846,6 +863,7 @@ func _on_event(e: Dictionary) -> void:
 		owhud.on_event(e)
 	var her_name := UI.first_name(heroine_id)
 	var sig := String(_h.get("signature_name", ""))
+	var sig_icon := "powers/" + String(_h.get("signature", ""))
 	_fx(e)
 	match String(e.kind):
 		"hit":
@@ -855,37 +873,38 @@ func _on_event(e: Dictionary) -> void:
 		"armed":
 			if String(e.get("power", "")) == "burnout":
 				if e.side == 1:
-					_banner("%s hits BURNOUT! Your goal grows, hers shrinks." % her_name, UI.hcolor(heroine_id), 2.2)
+					_banner("%s hits BURNOUT! Your goal grows, hers shrinks." % her_name, UI.hcolor(heroine_id), 2.2, "powers/burnout")
 					SFX.play("warn")
 					_bark("signature")
 				else:
-					_banner("BURNOUT! Her goal is wide open.", UI.GOLD, 2.2)
+					_banner("BURNOUT! Her goal is wide open.", UI.GOLD, 2.2, "powers/burnout")
 			elif e.get("instant", false):
 				var pname := _power_label(String(e.get("power", "")))
+				var picon := "powers/" + String(e.get("power", ""))
 				if e.side == 1:
-					_banner("%s uses %s!" % [her_name, pname], UI.hcolor(heroine_id), 1.8)
+					_banner("%s uses %s!" % [her_name, pname], UI.hcolor(heroine_id), 1.8, picon)
 					SFX.play("warn")
 					_bark("signature")
 				else:
-					_banner(pname, UI.GOLD, 1.4)
+					_banner(pname, UI.GOLD, 1.4, picon)
 			elif e.side == 1:
-				_banner("%s readies %s!" % [her_name, sig.to_upper()], UI.hcolor(heroine_id))
+				_banner("%s readies %s!" % [her_name, sig.to_upper()], UI.hcolor(heroine_id), 1.6, sig_icon)
 				SFX.play("warn")
 				_bark("signature")
 			else:
-				_banner("%s ARMED" % _shot_name().to_upper(), UI.GOLD)
+				_banner("%s ARMED" % _shot_name().to_upper(), UI.GOLD, 1.6, "powers/" + String(rules.sim.paddle(0).power_kind))
 		"power_shot":
 			SFX.play("smash")
 		"sticky_on":
-			_banner("STICKY", UI.PINK, 0.9)
+			_banner("STICKY", UI.PINK, 0.9, "powers/sticky")
 		"burnout_end":
 			_banner("Goals back to normal", UI.INK_SOFT, 1.0)
 		"magnet_on":
-			_banner("MAGNET", UI.PINK, 1.0)
+			_banner("MAGNET", UI.PINK, 1.0, "powers/magnet")
 		"magnet_catch":
 			SFX.play("catch")
 		"slow_on":
-			_banner("SLOW-MO", UI.CYAN, 1.0)
+			_banner("SLOW-MO", UI.CYAN, 1.0, "powers/slowmo")
 		"stutter":
 			SFX.play("warn")
 		"swerve":
@@ -893,20 +912,20 @@ func _on_event(e: Dictionary) -> void:
 		"knocked":
 			SFX.play("knock", 1.0 if e.get("strong", false) else 1.4)
 			if e.side == 0 and e.get("strong", false):
-				_banner("POWER STRIKE! Your paddle got blown back.", UI.hcolor(heroine_id), 1.2)
+				_banner("POWER STRIKE! Your paddle got blown back.", UI.hcolor(heroine_id), 1.2, "powers/powerstrike")
 			elif e.side == 1 and rules.sim.power_kind == "smash":
-				_banner("SMASHED!", UI.GOLD, 0.8)
+				_banner("SMASHED!", UI.GOLD, 0.8, "powers/smash")
 		"decoy_pop":
 			SFX.play("decoy")
 		"power_saved":
 			if e.side == 0:
-				_banner("Blocked her %s! +Heat" % sig, UI.CYAN)
+				_banner("Blocked her %s! +Heat" % sig, UI.CYAN, 1.6, "shield")
 		"save":
 			pass
 		"second_wind":
-			_banner("SECOND WIND! Heat full.", UI.GOLD)
+			_banner("SECOND WIND! Heat full.", UI.GOLD, 1.6, "powerups/comeback")
 		"flustered":
-			_banner("Her %s went in. Your Heat drained." % sig, UI.BAD)
+			_banner("Her %s went in. Your Heat drained." % sig, UI.BAD, 1.6, sig_icon)
 		"goal":
 			if e.scorer == 0:
 				SFX.play("goal")
@@ -1159,7 +1178,8 @@ func _refresh_side() -> void:
 const CHROME_BANNERS := ["GO!", "GOAL!", "SMASH GOAL!", "BANK SHOT GOAL!", "YOU WIN!"]
 
 
-func _banner(text: String, color: Color, life: float = 1.6) -> void:
+## `icon` (an ArtAssets.icon name) goes in front of the text.
+func _banner(text: String, color: Color, life: float = 1.6, icon: String = "") -> void:
 	var l := UI.label(text, 34, color, HORIZONTAL_ALIGNMENT_CENTER)
 	l.add_theme_color_override("font_outline_color", Color(0, 0, 0, 0.85))
 	l.add_theme_constant_override("outline_size", 8)
@@ -1178,13 +1198,26 @@ func _banner(text: String, color: Color, life: float = 1.6) -> void:
 		l.resized.connect(func(): l.pivot_offset = l.size * 0.5)
 		l.scale = Vector2(1.4, 1.4)
 		l.create_tween().tween_property(l, "scale", Vector2.ONE, 0.18).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
-	banners.add_child(l)
+	var row: Control = l
+	if icon != "" and ArtAssets.icon(icon):
+		row = HBoxContainer.new()
+		(row as HBoxContainer).alignment = BoxContainer.ALIGNMENT_CENTER
+		row.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		row.add_theme_constant_override("separation", 12)
+		var pic := UI.icon_rect(icon, 64)
+		row.add_child(pic)
+		l.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+		row.add_child(l)
+		pic.pivot_offset = Vector2(32, 32)
+		pic.scale = Vector2(1.5, 1.5)
+		pic.create_tween().tween_property(pic, "scale", Vector2.ONE, 0.22).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+	banners.add_child(row)
 	while banners.get_child_count() > 3:
 		banners.get_child(0).free()
-	var tw := l.create_tween()
+	var tw := row.create_tween()
 	tw.tween_interval(life)
-	tw.tween_property(l, "modulate:a", 0.0, 0.4)
-	tw.tween_callback(l.queue_free)
+	tw.tween_property(row, "modulate:a", 0.0, 0.4)
+	tw.tween_callback(row.queue_free)
 
 
 
