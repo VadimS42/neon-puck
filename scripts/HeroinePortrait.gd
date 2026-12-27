@@ -34,7 +34,36 @@ void fragment() {
 	COLOR = vec4(mix(rim.rgb, fill.rgb, inner), a);
 }
 """
+## Moves the picture inside its frame instead of moving the control: Godot
+## snaps controls to whole pixels, which turned her breathing into 1 px hops.
+## Her head and shoulders move, her waist stays put, and nothing goes up past
+## where it was drawn, because her hair already touches the top of the frame.
+const MOTION_CODE := """
+shader_type canvas_item;
+uniform vec4 region = vec4(0.0, 0.0, 1.0, 1.0); // the part of the texture shown
+uniform float drop = 0.0;  // how far her head is below its drawn place
+uniform float widen = 0.0; // shoulders and chest filling out
+uniform float lean = 0.0;  // sideways, most at the head
+varying vec4 tint;
+void vertex() {
+	tint = COLOR;
+}
+void fragment() {
+	vec2 p = (UV - region.xy) / region.zw;
+	float h = 1.0 - p.y;
+	float dy = drop * smoothstep(0.0, 0.6, h);
+	float dx = lean * h * h;
+	dx += (p.x - 0.5) * widen * smoothstep(0.1, 0.35, h) * (1.0 - smoothstep(0.4, 0.6, h));
+	vec2 uv = UV - vec2(dx, dy) * region.zw;
+	vec4 c = texture(TEXTURE, uv);
+	c.a *= step(0.0, uv.x) * step(uv.x, 1.0) * step(0.0, uv.y);
+	COLOR = c * tint;
+}
+"""
+const BREATH_SECONDS := 3.8
+const REACT_SECONDS := 0.9
 ## The match portrait breathes and reacts to goals.
+var _motion: ShaderMaterial
 var _t := 0.0
 var _react := ""
 var _react_t := 0.0
@@ -63,6 +92,12 @@ func _ready() -> void:
 		sm.set_shader_parameter("fill", SILHOUETTE)
 		sm.set_shader_parameter("rim", UI.hcolor(heroine_id))
 		_tex_rect.material = sm
+	elif mode == "stage":
+		var ms := Shader.new()
+		ms.code = MOTION_CODE
+		_motion = ShaderMaterial.new()
+		_motion.shader = ms
+		_tex_rect.material = _motion
 	add_child(_tex_rect)
 	resized.connect(refresh)
 	refresh()
@@ -92,6 +127,12 @@ func refresh() -> void:
 		elif mode == "card":
 			_tex_rect.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
 	_tex_rect.texture = tex
+	if _motion != null and tex != null:
+		var part := Rect2(0, 0, 1, 1)
+		if tex is AtlasTexture:
+			var full: Vector2 = tex.atlas.get_size()
+			part = Rect2(tex.region.position / full, tex.region.size / full)
+		_motion.set_shader_parameter("region", Vector4(part.position.x, part.position.y, part.size.x, part.size.y))
 	queue_redraw()
 
 
@@ -112,33 +153,35 @@ func _framed(tex: Texture2D) -> Texture2D:
 ## "cheer" (she scored) or "sulk" (you did).
 func react(kind: String) -> void:
 	_react = kind
-	_react_t = 0.7
+	_react_t = REACT_SECONDS
 	# Her face follows where the art has a second expression.
 	_face_t = 2.5
 	set_expression("teasing" if kind == "cheer" else "surprised")
 
 
-## Moves the whole picture: a slow breath, a bounce when she scores, a
-## recoil when you do.
+## A slow breath with a little sway, a nod when she scores, a shake of the
+## head when you do. Reactions fade in and out, so they never start with a jump.
 func _animate(delta: float) -> void:
 	_t += delta
 	_react_t = maxf(0.0, _react_t - delta)
-	var k := _react_t / 0.7
-	var off := Vector2.ZERO
-	var sc := Vector2(1.0, 1.0 + 0.006 * sin(_t * 2.1))
-	if k > 0.0 and _react == "cheer":
-		off.y = -absf(sin((1.0 - k) * PI * 2.0)) * size.y * 0.035 * k
-		sc *= 1.0 + 0.03 * k
-	elif k > 0.0:
-		off.x = sin(_t * 48.0) * size.x * 0.018 * k
-		sc *= 1.0 - 0.02 * k
-	_tex_rect.pivot_offset = Vector2(size.x * 0.5, size.y)
-	_tex_rect.scale = sc
-	_tex_rect.position = off
+	var breath := 0.5 + 0.5 * sin(_t * TAU / BREATH_SECONDS)
+	var drop := 0.011 * (1.0 - breath)
+	var lean := 0.007 * sin(_t * TAU / (BREATH_SECONDS * 2.3))
+	if _react_t > 0.0:
+		var k := 1.0 - _react_t / REACT_SECONDS
+		var fade := sin(k * PI) * sin(k * PI)
+		if _react == "cheer":
+			drop += 0.022 * fade * (0.5 - 0.5 * cos(k * TAU * 2.0))
+		else:
+			drop += 0.012 * fade
+			lean += 0.02 * fade * sin(k * TAU * 2.0)
+	_motion.set_shader_parameter("drop", drop)
+	_motion.set_shader_parameter("widen", 0.016 * breath)
+	_motion.set_shader_parameter("lean", lean)
 
 
 func _process(delta: float) -> void:
-	if mode == "stage" and _tex_rect != null and _tex_rect.texture != null:
+	if _motion != null and _tex_rect.texture != null:
 		_animate(delta)
 		if _face_t > 0.0:
 			_face_t -= delta

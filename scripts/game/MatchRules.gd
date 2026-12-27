@@ -87,6 +87,8 @@ func _setup_passive() -> void:
 	match passive:
 		"knockback":
 			sim.knockback_from = 1
+			var hard: Array = gs.heroine(heroine_id).get("passive_by_match", [1.0])
+			sim.knockback_mult = float(hard[mini(match_index, hard.size() - 1)])
 		"drunk":
 			sim.drunk = true
 		"clingy":

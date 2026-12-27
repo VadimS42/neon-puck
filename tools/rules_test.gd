@@ -17,6 +17,7 @@ func _init() -> void:
 	_targets()
 	_layers()
 	_powers()
+	_shoulder_check()
 	print("rules_test: %s" % ("all passed" if fails == 0 else "%d FAILED" % fails))
 	quit(mini(fails, 1))
 
@@ -110,3 +111,27 @@ func _powers() -> void:
 		var early := _has(kind)
 		gs.record_win(id, 2)
 		_check("%s: %s after 3 wins, not 2" % [id, kind], not early and _has(kind))
+
+
+## How far your paddle is thrown back by returning one of Brooke's shots.
+func _jarred(mi: int) -> float:
+	var r := MatchRules.new()
+	r.setup("brooke", mi)
+	var sim := r.sim
+	var me: PuckSim.Paddle = sim.paddle(0)
+	me.pos = Vector2(250, 270)
+	me.target = me.pos
+	sim.puck_pos = Vector2(400, 270)
+	sim.puck_vel = Vector2(-1100, 0)
+	sim.last_hitter = 1
+	var back := 0.0
+	for i in 60:
+		sim.step(1.0 / 120.0)
+		back = maxf(back, 250.0 - me.pos.x)
+	return back
+
+
+func _shoulder_check() -> void:
+	var d := [_jarred(0), _jarred(1), _jarred(2)]
+	print("      Shoulder Check throws you back %d, %d, %d px" % d)
+	_check("Brooke's knockback grows with each match", d[0] > 5.0 and d[1] > d[0] * 1.3 and d[2] > d[1] * 1.3)
