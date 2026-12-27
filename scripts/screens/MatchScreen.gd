@@ -40,6 +40,10 @@ var layer_rows: Array = []
 var her_bar: ProgressBar
 ## The twins: Nyx's own meter under Lux's.
 var twin_bar: ProgressBar = null
+## Her power meter over the table, on screen all match: one row per meter,
+## [row, bar, name label].
+var her_meter: PanelContainer
+var her_rows: Array = []
 var her_sig_lbl: Label
 var my_bar: ProgressBar
 var smash_btn: Button
@@ -155,9 +159,10 @@ func _build_ui() -> void:
 	_edge.material = em
 	_edge.visible = false
 	add_child(_edge)
+	_build_her_meter()
 	banners = VBoxContainer.new()
 	# Portrait: below the neon sign, over the empty floor behind the table.
-	banners.position = TABLE_POS + Vector2(0, 30 if not tall else VIEW_SIZE.y * 0.17)
+	banners.position = TABLE_POS + Vector2(0, 50 if not tall else VIEW_SIZE.y * 0.17)
 	banners.size = Vector2(VIEW_SIZE.x, 200)
 	banners.alignment = BoxContainer.ALIGNMENT_BEGIN
 	banners.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -169,6 +174,9 @@ func _build_ui() -> void:
 			owhud = OpenWorldHUD.new()
 			owhud.screen = self
 		owhud.area = Rect2(TABLE_POS, VIEW_SIZE)
+		if tall:
+			# Upright, her meter runs across the top of the view.
+			owhud.area = owhud.area.grow_side(SIDE_TOP, -52.0)
 		add_child(owhud)
 	_build_pause()
 	view_btn.text = table.view_name()
@@ -217,6 +225,48 @@ func _build_top() -> void:
 	var pause_btn := UI.button("Pause", _toggle_pause, 18, UI.LINE, "pause")
 	pause_btn.focus_mode = Control.FOCUS_NONE
 	bar.add_child(pause_btn)
+
+
+## Her power meter, in the top left corner of the table (right across it on
+## upright phones). The twins have one each. On wide screens it is one slim
+## line that stays on the rail, so the top view never loses the puck under it.
+func _build_her_meter() -> void:
+	her_rows = []
+	her_meter = UI.panel(Color(UI.BG, 0.9), 8, UI.hcolor(heroine_id))
+	var st := (her_meter.get_theme_stylebox("panel") as StyleBoxFlat).duplicate() as StyleBoxFlat
+	st.set_content_margin_all(4 if tall else 1)
+	st.content_margin_left = 8
+	st.content_margin_right = 10
+	st.border_width_top = 1
+	st.shadow_size = 0
+	her_meter.add_theme_stylebox_override("panel", st)
+	her_meter.position = TABLE_POS + (Vector2(8, 6) if tall else Vector2.ZERO)
+	her_meter.custom_minimum_size = Vector2(VIEW_SIZE.x - 16.0 if tall else 336.0 if rules.twin == null else 520.0, 0)
+	var v := BoxContainer.new()
+	v.vertical = tall
+	v.add_theme_constant_override("separation", 4 if tall else 18)
+	her_meter.add_child(v)
+	var meters := [["powers/" + String(_h.get("signature", "")), String(_h.get("signature_name", "")), UI.hcolor(heroine_id)]]
+	if rules.twin != null:
+		meters = [["powers/twin_pull", "Lux · Pull", UI.CYAN], ["powers/twin_push", "Nyx · Push", UI.PINK]]
+	for m in meters:
+		var row := HBoxContainer.new()
+		row.add_theme_constant_override("separation", 8)
+		row.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		v.add_child(row)
+		row.add_child(UI.icon_rect(m[0], 26 if tall else 24))
+		var n := UI.heading(m[1], 17 if tall else 16, m[2])
+		n.custom_minimum_size = Vector2(118 if rules.twin == null else 78, 0)
+		n.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+		row.add_child(n)
+		var b := _bar(m[2])
+		b.custom_minimum_size = Vector2(80, 14)
+		b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		b.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+		row.add_child(b)
+		her_rows.append([row, b, n])
+	InfoTip.ignore_mouse(her_meter)
+	add_child(her_meter)
 
 
 ## Her card, shown in the pause menu.
@@ -779,6 +829,14 @@ func _process(_d: float) -> void:
 		power_pad.scale = Vector2.ONE * (1.0 + 0.03 * (pulse - 1.0) / 0.35 if not power_pad.disabled else 1.0)
 	if twin_bar != null and rules.twin != null:
 		twin_bar.value = rules.twin.heat
+	# Celeste has no power until her last match: no meter to watch.
+	her_meter.visible = her.power_kind != "none"
+	for i in her_rows.size():
+		var p: PuckSim.Paddle = her if i == 0 else rules.twin
+		var mb: ProgressBar = her_rows[i][1]
+		mb.value = lerpf(mb.value, p.heat, glide)
+		var hot := p.heat >= PuckSim.HEAT_MAX or p.armed
+		(her_rows[i][0] as Control).modulate = Color(pulse, pulse, pulse) if hot else Color.WHITE
 	var sim := rules.sim
 	var need := MatchRules.STICKY_COST if me.power_kind == "sticky" else PuckSim.HEAT_MAX
 	smash_btn.disabled = me.heat < need and not me.armed and sim.magnet_left <= 0.0 and not sim.magnet_hold

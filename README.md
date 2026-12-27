@@ -52,9 +52,10 @@ Controls: the paddle follows the mouse (WASD / arrows / left
 stick also work). Click the table, press Space or A, or tap SMASH to arm a
 power smash when your Heat is full. Esc pauses.
 
-## What's new in v0.15.1: hover to learn
+## What's new in v0.15.1: hover to learn, her meter in view
 
 - **Point at a power icon and a card explains it** straight away: its name, whose it is, and what it does. It works for a girl's power and passive (roster, loadout, pause card), your own powers on the power strip and loadout, and the power-ups in a match. Code: `scripts/InfoTip.gd`.
+- **Her power meter stays on screen** during the match, in the top left corner of the table, and pulses when her power is ready. The twins have one each. Celeste has none until the match where she uses her power.
 
 ## What's new in v0.15.0: new icons
 

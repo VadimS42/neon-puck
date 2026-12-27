@@ -51,10 +51,12 @@ func _init() -> void:
 
 func _icons(n: Node, names: Array) -> Array:
 	var out := []
+	var meter = n.get("her_meter")
 	for nm in names:
 		var tex = load("res://art/ui/%s.png" % nm)
 		for r in n.find_children("*", "TextureRect", true, false):
-			if r.texture == tex and r.is_visible_in_tree():
+			# Her power meter shows the same icon but is not a hover target.
+			if r.texture == tex and r.is_visible_in_tree() and not (meter and meter.is_ancestor_of(r)):
 				out.append(r)
 				break
 	_check(out.size() == names.size(), "found %s" % [names])

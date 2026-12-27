@@ -69,17 +69,18 @@ static func _show(c: Control, icon: String, title: String, kind: String, body: S
 	var text := UI.wrap_label(body, 17)
 	text.custom_minimum_size = Vector2(WIDTH - 106.0, 0)
 	v.add_child(text)
-	_ignore_mouse(t.card)
+	ignore_mouse(t.card)
 	c.get_tree().root.add_child(t)
 	t._place()
 
 
-## The card must never sit under the pointer and steal the hover.
-static func _ignore_mouse(n: Node) -> void:
+## Makes `n` and everything in it invisible to the mouse, so the card never
+## sits under the pointer and steals the hover.
+static func ignore_mouse(n: Node) -> void:
 	if n is Control:
 		n.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	for k in n.get_children():
-		_ignore_mouse(k)
+		ignore_mouse(k)
 
 
 ## Beside the icon (right, else left), or above/below when neither side fits.
