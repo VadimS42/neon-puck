@@ -65,7 +65,10 @@ func _ready() -> void:
 	yours.add_theme_constant_override("separation", 20)
 	right.add_child(yours)
 	var shot := GameState.current_shot()
-	yours.add_child(UI.icon_label("powers/" + String(shot["kind"]), "Your power: " + String(shot["name"]), 17, UI.GOLD, 40))
+	var sk := String(shot["kind"])
+	var sl := UI.icon_label("powers/" + sk, "Your power: " + String(shot["name"]), 17, UI.GOLD, 40)
+	InfoTip.attach(sl, "powers/" + sk, String(shot["name"]), "Your power. Change it on the roster.", GameState.power_desc(sk))
+	yours.add_child(sl)
 	var gl := UI.label(_gear_text(), 16, UI.INK_SOFT)
 	gl.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	yours.add_child(gl)

@@ -153,6 +153,23 @@ func shots() -> Array:
 	return out
 
 
+## What a power does when you use it, in a sentence or two.
+func power_desc(kind: String) -> String:
+	var own := power_info(kind)
+	if own.is_empty() and kind == "sticky":
+		own = prog.get("starter_power", {})
+	if not own.is_empty():
+		return String(own.get("desc", ""))
+	for id in order():
+		var h := heroine(id)
+		if String(h.get("player_power", h.get("signature", ""))) == kind:
+			# "Win Mila over to learn her Burnout: her goal shrinks ..."
+			var t := String(h.get("perk_text", ""))
+			t = t.substr(t.find(": ") + 2)
+			return t.left(1).to_upper() + t.substr(1)
+	return ""
+
+
 ## The power you'd bring to a match right now (Sticky if your pick is locked).
 func current_shot() -> Dictionary:
 	var all := shots()

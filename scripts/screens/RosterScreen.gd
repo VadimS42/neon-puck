@@ -263,20 +263,20 @@ func _shot_picker() -> void:
 			b.add_theme_constant_override("icon_max_width", 34)
 		b.disabled = not ok
 		b.button_pressed = ok and GameState.player_shot == kind
-		if sh.has("level"):
-			var info := GameState.power_info(kind)
-			b.tooltip_text = String(info.get("desc", ""))
-			if not ok:
-				b.text = "%s Lv%d" % [sh["name"], sh["level"]]
-				b.tooltip_text = "Unlocks at level %d. " % sh["level"] + b.tooltip_text
+		var how := "Yours to use."
+		if not ok and sh.has("level"):
+			b.text = "%s Lv%d" % [sh["name"], sh["level"]]
+			how = "Locked. Unlocks at level %d." % sh["level"]
 		elif not ok:
 			# Only beating her unlocks it. Girls you haven't met stay unnamed.
 			var from := String(sh["from"])
+			var total := GameState.match_count(from)
 			if GameState.is_unlocked(from):
-				b.text = "%s %d/%d" % [sh["name"], GameState.wins(from), GameState.match_count(from)]
-				b.tooltip_text = "Locked. " + String(GameState.heroine(from).get("perk_text", ""))
+				b.text = "%s %d/%d" % [sh["name"], GameState.wins(from), total]
+				how = "Locked. Beat %s in all %d story matches." % [UI.first_name(from), total]
 			else:
-				b.tooltip_text = "Locked. Beat the girl who uses it in all %d of her story matches." % GameState.match_count(from)
+				how = "Locked. Beat the girl who uses it in all %d story matches." % total
+		InfoTip.attach(b, "powers/" + kind, String(sh["name"]), how, GameState.power_desc(kind), UI.GOLD if ok else UI.INK_SOFT)
 		row.add_child(b)
 		shot_btns[kind] = b
 	if not learned.has(GameState.player_shot):

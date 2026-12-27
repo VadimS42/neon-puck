@@ -52,6 +52,10 @@ Controls: the paddle follows the mouse (WASD / arrows / left
 stick also work). Click the table, press Space or A, or tap SMASH to arm a
 power smash when your Heat is full. Esc pauses.
 
+## What's new in v0.15.1: hover to learn
+
+- **Point at a power icon and a card explains it** straight away: its name, whose it is, and what it does. It works for a girl's power and passive (roster, loadout, pause card), your own powers on the power strip and loadout, and the power-ups in a match. Code: `scripts/InfoTip.gd`.
+
 ## What's new in v0.15.0: new icons
 
 - **Every icon is redrawn** in one style, from the menu tiles and app icon down to the button glyphs, tips coin, hearts and cups. All of it is original vector art in `tools/icons/`; `node tools/make_icons.mjs` turns it into the PNGs (it needs Playwright).

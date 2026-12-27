@@ -283,19 +283,17 @@ static func icon_label(icon_name: String, text: String, size: int = 20, color: C
 	return h
 
 
-## Her signature power, and her passive if she has one, as hoverable icons.
+## Her signature power, and her passive if she has one, as icons that explain themselves on hover.
 static func her_icons(id: String, px: int) -> Array:
 	var h := GameState.heroine(id)
 	var out := []
 	var sig := icon_rect("powers/" + String(h.get("signature", "")), px)
-	sig.tooltip_text = "%s: %s" % [h.get("signature_name", ""), h.get("signature_tip", "")]
+	InfoTip.attach(sig, "powers/" + String(h.get("signature", "")), String(h.get("signature_name", "")), "Signature power. Used when the meter fills.", String(h.get("signature_tip", "")), hcolor(id))
 	out.append(sig)
 	if String(h.get("passive", "")) != "":
 		var pas := icon_rect("passives/" + String(h["passive"]), px)
-		pas.tooltip_text = "%s (always on): %s" % [h.get("passive_name", ""), h.get("passive_tip", "")]
+		InfoTip.attach(pas, "passives/" + String(h["passive"]), String(h.get("passive_name", "")), "Passive. Always on.", String(h.get("passive_tip", "")), hcolor(id))
 		out.append(pas)
-	for r: TextureRect in out:
-		r.mouse_filter = Control.MOUSE_FILTER_PASS
 	return out
 
 

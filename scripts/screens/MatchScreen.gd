@@ -206,8 +206,7 @@ func _build_top() -> void:
 		for pid in ctx.get("powerups", []):
 			var info := GameState.powerup(pid)
 			var bi := UI.icon_rect("powerups/" + String(info.get("icon", pid)), 44)
-			bi.tooltip_text = "%s: %s" % [info.get("name", pid), info.get("desc", "")]
-			bi.mouse_filter = Control.MOUSE_FILTER_PASS
+			InfoTip.attach(bi, "powerups/" + String(info.get("icon", pid)), String(info.get("name", pid)), "Your power-up for this match.", String(info.get("desc", "")))
 			boosts.add_child(bi)
 		boosts.visible = boosts.get_child_count() > 0
 		bar.add_child(boosts)
