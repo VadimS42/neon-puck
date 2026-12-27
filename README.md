@@ -1,4 +1,4 @@
-# Overdrive Angels: prototype v0.14.1
+# Overdrive Angels: prototype v0.15.3
 
 An 18+ arcade air hockey game in Godot 4.3, built the same way as Charm
 Combo: one `Main.tscn`, every screen built in code, data in JSON, art found
@@ -56,6 +56,13 @@ power smash when your Heat is full. Esc pauses.
 
 - **Lux plays white and Nyx plays black**: their mallets, power meters, sparks and power waves. Nyx's black mallet has a light rim so it stands out on the dark table.
 - **Nothing stands behind the table any more**, in every match: the walls, the mural and the AFTERGLOW sign are gone, and the grid floor runs off into the dark.
+
+## What's new in v0.15.2: a smoother, tougher Brooke
+
+- **The girls' pictures move smoothly** on the pause card and result screen. Godot snaps controls to whole pixels, so the slow breath came out as 1 px hops. A small shader in `scripts/HeroinePortrait.gd` now moves the picture inside its frame: chest and shoulders breathe, the head sways a little, the waist stays put.
+- **Brooke plays better**: faster paddle, quicker reactions, better reads and aim, a shorter wind-up (her `stats` in `data/heroines.json`).
+- **Her power meter fills about twice as fast.**
+- **Shoulder Check hits harder in each of her matches**: normal in the first, 1.5x in the second, 2x in the third and the championship (`passive_by_match`).
 
 ## What's new in v0.15.1: hover to learn, her meter in view
 
