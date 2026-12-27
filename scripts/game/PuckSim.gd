@@ -162,6 +162,7 @@ var tip: Dictionary = {}
 var extras: Array = []
 ## Passives (set per heroine by MatchRules).
 var knockback_from := -1   # Shoulder Check: her passes knock your paddle back
+var knockback_mult := 1.0  # how hard and how long; grows over her matches
 var drunk := false         # Tipsy: your paddle sways and responds late
 var clingy := false        # Clingy: the puck drifts toward her paddle on her half
 ## Actives in play.
@@ -1000,8 +1001,8 @@ func _collide_paddle(p: Paddle) -> void:
 	# Shoulder Check: returning her passes jars your paddle back.
 	if knockback_from >= 0 and p.team != knockback_from and last_hitter == knockback_from and before.length() > 350.0:
 		_on_hit(p, before)
-		p.stun = 0.1
-		p.vel = -n * minf(650.0, before.length() * 0.5)
+		p.stun = 0.1 * knockback_mult
+		p.vel = -n * minf(650.0, before.length() * 0.5) * knockback_mult
 		events.append({"kind": "knocked", "side": p.team, "strong": false, "pos": p.pos})
 		return
 	_on_hit(p, before)

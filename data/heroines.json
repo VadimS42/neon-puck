@@ -1,5 +1,5 @@
 {
- "_readme": "All heroines, their play styles, outfit layers and story. Edit freely: the game reads this file at start. Stats: speed = paddle top speed (px/s), size = paddle radius (px), reaction = seconds she sees the puck late (higher is easier), aim = how far her aim wanders (px), bank = 0..1 how often she banks shots, aggression = 0..1 how far forward she plays, heat = optional multiplier on how fast her power meter fills, read = how far (px) she misjudges your shots (higher is easier), strike = 0..1 how hard she swings, craft = 0..1 how often she aims at the side you leave open, windup = seconds she pulls back before a big hit, fake = 0..1 how often she switches sides at the last moment. Layer effects: speed/size multiply, reaction adds. attitude = what she thinks of you as you win: spread over her matches. Each match has a 'level': you need that level to play it (story wins earn most of it; pickup games and cups the rest). Girls open strictly in the order list: each one once you have won all matches of the one before her (unlock = the text shown while locked). barks = lines she says during a match: 'hostile' for her first match, 'warm' after. passive = her always-on rule in your matches (knockback, twins, drunk, flicker, clingy, shadow). player_power = the version of her power you learn, if it differs from her signature. finale = the championship gauntlet after all seven are won over. Every character is an adult. Dialogue lines: who = a heroine id (e = expression), you, narrator, or extra with a name (Gary; alone = nobody else on screen). A line with who = choice has options, each with a text and its own lines; the scene carries on after either one.",
+ "_readme": "All heroines, their play styles, outfit layers and story. Edit freely: the game reads this file at start. Stats: speed = paddle top speed (px/s), size = paddle radius (px), reaction = seconds she sees the puck late (higher is easier), aim = how far her aim wanders (px), bank = 0..1 how often she banks shots, aggression = 0..1 how far forward she plays, heat = optional multiplier on how fast her power meter fills, read = how far (px) she misjudges your shots (higher is easier), strike = 0..1 how hard she swings, craft = 0..1 how often she aims at the side you leave open, windup = seconds she pulls back before a big hit, fake = 0..1 how often she switches sides at the last moment. Layer effects: speed/size multiply, reaction adds. attitude = what she thinks of you as you win: spread over her matches. Each match has a 'level': you need that level to play it (story wins earn most of it; pickup games and cups the rest). Girls open strictly in the order list: each one once you have won all matches of the one before her (unlock = the text shown while locked). barks = lines she says during a match: 'hostile' for her first match, 'warm' after. passive = her always-on rule in your matches (knockback, twins, drunk, flicker, clingy, shadow). passive_by_match = how strong her knockback is in each of her matches (1 = normal). player_power = the version of her power you learn, if it differs from her signature. finale = the championship gauntlet after all seven are won over. Every character is an adult. Dialogue lines: who = a heroine id (e = expression), you, narrator, or extra with a name (Gary; alone = nobody else on screen). A line with who = choice has options, each with a text and its own lines; the scene carries on after either one.",
  "player": {
   "speed": 2600,
   "size": 38
@@ -1004,21 +1004,22 @@
    "perk_text": "Win Brooke over to learn Power Strike: your shot blows her paddle out of the way and keeps its line.",
    "passive": "knockback",
    "passive_name": "Shoulder Check",
-   "passive_tip": "Return one of her shots and your paddle gets jarred back for a moment. Hit, then reset early.",
+   "passive_tip": "Return one of her shots and your paddle gets jarred back. It hits harder in each of her matches. Hit, then reset early.",
+   "passive_by_match": [1.0, 1.5, 2.0],
    "unlock": "Win over Mila first (all 3 of her matches)",
    "unlock_wins": 2,
    "stats": {
-    "speed": 1800,
+    "speed": 2100,
     "size": 39,
-    "reaction": 0.195,
-    "aim": 65,
+    "reaction": 0.165,
+    "aim": 50,
     "bank": 0.15,
     "aggression": 0.7,
-    "heat": 0.55,
-    "read": 68,
+    "heat": 1.2,
+    "read": 48,
     "strike": 1.0,
-    "craft": 0.1,
-    "windup": 0.34,
+    "craft": 0.4,
+    "windup": 0.22,
     "fake": 0
    },
    "layers": [
