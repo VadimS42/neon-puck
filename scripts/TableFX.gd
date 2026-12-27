@@ -106,6 +106,8 @@ shader_type spatial;
 render_mode unshaded;
 uniform sampler2D tex : source_color, filter_linear_mipmap, hint_default_white;
 uniform vec4 tint : source_color = vec4(1.0);
+uniform vec4 rim_col : source_color = vec4(0.0); // alpha 0: same as tint
+uniform float rim_k = 0.8;
 uniform float tex_r = 1.0;
 uniform float flash = 0.0;
 uniform float glow = 1.0;
@@ -125,9 +127,26 @@ void fragment() {
 	vec3 h = normalize(wv + normalize(vec3(-0.35, 0.8, -0.45)));
 	float spec = pow(clamp(dot(nn, h), 0.0, 1.0), 48.0);
 	vec3 c = tint.rgb * t * shade * 1.35 * glow;
-	c += tint.rgb * rim * 0.8 * glow + vec3(spec * 0.7);
+	c += mix(tint.rgb, rim_col.rgb, rim_col.a) * rim * rim_k * glow + vec3(spec * 0.7);
 	ALBEDO = mix(c, vec3(1.3), clamp(flash, 0.0, 0.85));
 	ALPHA = tint.a;
+}
+"""
+
+## The match floor: the neon tile, dimming with distance so the grid runs off
+## into the dark instead of ending at an edge or a wall.
+const FLOOR_CODE := """
+shader_type spatial;
+render_mode unshaded;
+uniform sampler2D tex : source_color, repeat_enable, filter_linear_mipmap_anisotropic;
+uniform vec4 dark : source_color;
+varying vec2 wp;
+void vertex() {
+	wp = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xz;
+}
+void fragment() {
+	float fade = smoothstep(4.5, 17.0, length(wp));
+	ALBEDO = mix(texture(tex, wp / 1.6).rgb * 1.4, dark.rgb, fade);
 }
 """
 

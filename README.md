@@ -52,6 +52,11 @@ Controls: the paddle follows the mouse (WASD / arrows / left
 stick also work). Click the table, press Space or A, or tap SMASH to arm a
 power smash when your Heat is full. Esc pauses.
 
+## What's new in v0.15.3: the twins in black and white, a clear floor
+
+- **Lux plays white and Nyx plays black**: their mallets, power meters, sparks and power waves. Nyx's black mallet has a light rim so it stands out on the dark table.
+- **Nothing stands behind the table any more**, in every match: the walls, the mural and the AFTERGLOW sign are gone, and the grid floor runs off into the dark.
+
 ## What's new in v0.15.1: hover to learn, her meter in view
 
 - **Point at a power icon and a card explains it** straight away: its name, whose it is, and what it does. It works for a girl's power and passive (roster, loadout, pause card), your own powers on the power strip and loadout, and the power-ups in a match. Code: `scripts/InfoTip.gd`.

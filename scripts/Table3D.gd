@@ -1,7 +1,7 @@
 ## Table3D.gd: the match table in 3D.
 ##
-## A SubViewportContainer holding a small 3D scene built in code: lounge
-## floor, back walls and neon sign, the table (surface, rails, goals, legs),
+## A SubViewportContainer holding a small 3D scene built in code: neon grid
+## floor running off into the dark, the table (surface, rails, goals, legs),
 ## both paddles and the puck. It only draws: PuckSim stays the 2D math, and
 ## this maps sim pixels onto the table top (1 px = S metres).
 ##
@@ -56,8 +56,6 @@ var _fov_base := 47.0
 var _focus := 0.0          # the winning goal: the camera leans in on it
 var _focus_at := Vector2.ZERO
 var _confetti: CPUParticles3D
-var _sign: Label3D
-var _sign_t := 0.0
 var ribbon: MeshInstance3D
 var _ribbon_mesh: ImmediateMesh
 var halos: Array = []    # armed glow under each paddle
@@ -76,6 +74,9 @@ var _gw0 := 0.0
 var t := 0.0
 var _cam_tw: Tween
 var _her_col := Color.WHITE
+## Her main mallet and its light. Her colour, except the twins: Lux plays
+## white and Nyx plays black (see _make_paddle for how black stays visible).
+var _pad_col := Color.WHITE
 var _her_brain: AIBrain
 ## Extra paddles (the second twin, Lily on your half): [root, halo] each.
 var extra_nodes: Array = []
@@ -124,6 +125,7 @@ func _ready() -> void:
 	vp.transparent_bg = false
 	add_child(vp)
 	_her_col = UI.hcolor(screen.heroine_id)
+	_pad_col = UI.LUX if _twins() else _her_col
 	_her_brain = screen.rules.get("brain")  # null on the title screen
 	portrait = size.y > size.x * 1.05 and not orbit
 	_build_world()
@@ -365,51 +367,9 @@ func _build_room() -> void:
 	if orbit and ArtAssets.tex3d("sky_pano"):
 		_build_outdoor()
 		return
-	var floor_m := _mat(Color(1, 1, 1), 1.4, ArtAssets.tex3d("floor"))
-	floor_m.uv1_scale = Vector3(10, 10, 1)
-	floor_m.texture_filter = BaseMaterial3D.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS_ANISOTROPIC
-	_plane(Vector2(16, 16), Vector3.ZERO, floor_m)
-	var wall_m := _mat(Color(1, 1, 1), 1.0, ArtAssets.tex3d("wall"))
-	wall_m.uv1_scale = Vector3(4, 1, 1)
-	# Back wall (behind her) and side walls.
-	var back := _box(Vector3(0.2, 4.0, 16.0), Vector3(6.0, 2.0, 0), wall_m)
-	back.name = "BackWall"
-	_box(Vector3(16.0, 4.0, 0.2), Vector3(0, 2.0, -4.5), wall_m)
-	_box(Vector3(16.0, 4.0, 0.2), Vector3(0, 2.0, 4.5), wall_m)
-	# Synthwave sunset mural on the back wall (tools/make_sunset_mural.py),
-	# framed by two neon tubes, with the sign lit over it.
-	var mural_tex := ArtAssets.tex3d("sunset")
-	if mural_tex:
-		var mm := _mat(Color(0.95, 0.9, 1.0), 1.0, mural_tex)
-		mm.texture_filter = BaseMaterial3D.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
-		var mural := MeshInstance3D.new()
-		var q := QuadMesh.new()
-		q.size = Vector2(7.6, 2.97)
-		mural.mesh = q
-		mural.material_override = mm
-		mural.position = Vector3(5.89, 1.95, 0)
-		mural.rotation_degrees = Vector3(0, -90, 0)
-		vp.add_child(mural)
-		var frame_m := _mat(UI.PINK, 2.6, null, true)
-		_box(Vector3(0.04, 0.04, 7.7), Vector3(5.87, 3.45, 0), frame_m)
-		_box(Vector3(0.04, 0.04, 7.7), Vector3(5.87, 0.45, 0), _mat(UI.CYAN, 2.6, null, true))
-	# Neon sign on the back wall and two tube strips.
-	var sign := Label3D.new()
-	sign.text = "AFTERGLOW"
-	sign.font_size = 160
-	sign.pixel_size = 0.006
-	sign.modulate = UI.PINK * 1.6
-	sign.outline_modulate = Color(UI.PINK, 0.35)
-	sign.outline_size = 24
-	sign.shaded = false
-	sign.position = Vector3(5.88, 1.3, 0)
-	sign.rotation_degrees = Vector3(0, -90, 0)
-	vp.add_child(sign)
-	_sign = sign
-	var tube_c := _mat(UI.CYAN, 3.0, null, true)
-	var tube_p := _mat(UI.PINK, 3.0, null, true)
-	_box(Vector3(10.0, 0.04, 0.04), Vector3(0, 3.2, -4.36), tube_p)
-	_box(Vector3(10.0, 0.04, 0.04), Vector3(0, 3.2, 4.36), tube_c)
+	# Just the grid floor, fading into the dark well before its far edge.
+	var floor_m := TableFX.material(TableFX.FLOOR_CODE, {"tex": ArtAssets.tex3d("floor"), "dark": env.background_color})
+	_plane(Vector2(64, 64), Vector3.ZERO, floor_m)
 
 
 ## The title screen's table stands out in the open: a synthwave sky all the
@@ -549,21 +509,25 @@ func _disc(radius: float, height: float, m: Material, parent: Node) -> MeshInsta
 ## gear, power-ups and lost layers show) with the artist's texture on top, a
 ## pool of light under it and a ring for "armed". Returns [root, ring, body
 ## material, light, body].
-func _make_paddle(col: Color, gold_halo: bool) -> Array:
+## `light_col` lights the rim, the pool under it and the ring: a black mallet
+## needs a lighter one or it vanishes on the dark table.
+func _make_paddle(col: Color, gold_halo: bool, light_col := Color.TRANSPARENT) -> Array:
+	if light_col == Color.TRANSPARENT:
+		light_col = col
 	var root := Node3D.new()
 	vp.add_child(root)
 	if _paddle_mesh == null:
 		_paddle_mesh = TableFX.lathe(TableFX.PADDLE_PROFILE)
 	var body := MeshInstance3D.new()
 	body.mesh = _paddle_mesh
-	var m := TableFX.material(TableFX.PIECE_CODE, {"tint": col, "tex": _ptex, "tex_r": 1.0,
-		"glow": 1.0 + 0.8 * (1.0 - clampf(col.get_luminance() * 1.4, 0.0, 1.0))})
+	var m := TableFX.material(TableFX.PIECE_CODE, {"tint": col, "rim_col": light_col, "rim_k": 0.8 if light_col == col else 2.4, "tex": _ptex, "tex_r": 1.0,
+		"glow": 1.0 + 0.8 * (1.0 - clampf(light_col.get_luminance() * 1.4, 0.0, 1.0))})
 	body.material_override = m
 	root.add_child(body)
-	var light := _glow_plane(col, 0.5, root)
+	var light := _glow_plane(light_col, 0.5 if light_col == col else 0.9, root)
 	light.scale = Vector3(1.9, 1, 1.9)
 	light.position.y = 0.002
-	var halo_m := _mat(UI.GOLD if gold_halo else col, 2.5, null, true)
+	var halo_m := _mat(UI.GOLD if gold_halo else light_col, 2.5, null, true)
 	halo_m.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
 	halo_m.albedo_texture = TableFX.glow_tex()
 	halo_m.blend_mode = BaseMaterial3D.BLEND_MODE_ADD
@@ -577,6 +541,10 @@ func _make_paddle(col: Color, gold_halo: bool) -> Array:
 	halo.position.y = 0.004
 	halo.visible = false
 	return [root, halo, m, light, body]
+
+
+func _twins() -> bool:
+	return screen.rules.get("twin") != null
 
 
 ## A soft additive light lying on the table, radius 1.
@@ -605,7 +573,7 @@ func _build_pieces() -> void:
 	var ptex := ArtAssets.tex3d("paddle_top")
 	_ptex = ptex
 	for side in 2:
-		var mk := _make_paddle(UI.CYAN if side == 0 else _her_col, side == 0)
+		var mk := _make_paddle(UI.CYAN if side == 0 else _pad_col, side == 0)
 		paddles.append(mk[0])
 		halos.append(mk[1])
 		pad_glows.append(mk[3])
@@ -813,8 +781,10 @@ func _process(d: float) -> void:
 func _draw_extras(sim: PuckSim) -> void:
 	while extra_nodes.size() < sim.extras.size():
 		var e: PuckSim.Paddle = sim.extras[extra_nodes.size()]
-		var col := _her_col if e.side == 1 else UI.hcolor("lily")
-		extra_nodes.append(_make_paddle(col, false))
+		if e.side == 1:
+			extra_nodes.append(_make_paddle(UI.NYX, false, UI.NYX_LIGHT))
+		else:
+			extra_nodes.append(_make_paddle(UI.hcolor("lily"), false))
 	for i in sim.extras.size():
 		var e2: PuckSim.Paddle = sim.extras[i]
 		var root: Node3D = extra_nodes[i][0]
@@ -830,7 +800,7 @@ func _draw_extras(sim: PuckSim) -> void:
 		var m := h.material_override as StandardMaterial3D
 		if p.armed or (side == 0 and (sim.sticky_left > 0.0 or sim.magnet_hold)):
 			if side == 1:
-				m.albedo_color = Color(_her_col.r * 2.5, _her_col.g * 2.5, _her_col.b * 2.5, 0.35)
+				m.albedo_color = Color(_pad_col.r * 2.5, _pad_col.g * 2.5, _pad_col.b * 2.5, 0.35)
 			continue
 		if p.stun > 0.0:
 			h.visible = true
@@ -844,7 +814,7 @@ func _draw_extras(sim: PuckSim) -> void:
 		elif side == 0:
 			m.albedo_color = Color(UI.GOLD.r * 2.5, UI.GOLD.g * 2.5, UI.GOLD.b * 2.5, 0.35)
 		else:
-			m.albedo_color = Color(_her_col.r * 2.5, _her_col.g * 2.5, _her_col.b * 2.5, 0.35)
+			m.albedo_color = Color(_pad_col.r * 2.5, _pad_col.g * 2.5, _pad_col.b * 2.5, 0.35)
 
 
 ## Fields, the drunk sway and the hacker's flicker.
@@ -852,7 +822,6 @@ func _effects(sim: PuckSim, d: float) -> void:
 	_waves(sim)
 	_tick_bursts(d)
 	_place_camera(d)
-	_tick_sign(d)
 	if orbit:
 		var ang := t * 0.11 + 2.6
 		cam.h_offset = orbit_offset
@@ -885,12 +854,12 @@ func _waves(sim: PuckSim) -> void:
 	if sim.magnet_left > 0.0:
 		em.append([sim.paddle(0), true, UI.PINK, 190.0])
 	if sim.recall_side >= 0:
-		em.append([sim.paddle(sim.recall_side), true, UI.CYAN if sim.recall_side == 0 else _her_col, 230.0])
+		em.append([sim.paddle(sim.recall_side), true, UI.CYAN if sim.recall_side == 0 else _pad_col, 230.0])
 	if sim.her_magnet_left > 0.0 and sim.her_magnet_pad != null:
 		em.append([sim.her_magnet_pad, true, _her_col.lightened(0.25), 190.0])
 	for k in 2:
 		if sim.repel_left[k] > 0.0 and sim.repel_pad[k] != null:
-			em.append([sim.repel_pad[k], false, UI.CYAN if k == 0 else _her_col, PuckSim.REPEL_R])
+			em.append([sim.repel_pad[k], false, UI.CYAN if k == 0 else UI.NYX_LIGHT if _twins() else _her_col, PuckSim.REPEL_R])
 	for e in WAVE_EMITTERS:
 		for j in WAVE_RINGS:
 			var ring: MeshInstance3D = wave_rings[e * WAVE_RINGS + j]
@@ -1134,17 +1103,10 @@ func goal(scorer: int, entry_y: float, big: bool) -> void:
 	_pulse_rail(3 if scorer == 0 else 2, 0.0, 2.5)
 	ripple(Vector2(x, entry_y), UI.CYAN if scorer == 0 else _her_col, 1.6)
 	_kick = 4.0 if big else 2.5
-	_sign_t = 0.9
 
 
 ## The winning shot: confetti, and the camera leans in on that goal.
 func finish(scorer: int) -> void:
-	# The house sign goes dark, or the push-in puts it right behind the result.
-	_sign_t = 0.0
-	if _sign:
-		var tw := create_tween().set_parallel()
-		tw.tween_property(_sign, "modulate", UI.PINK * Color(0.12, 0.12, 0.12), 0.15)
-		tw.tween_property(_sign, "outline_modulate:a", 0.0, 0.15)
 	_focus = 0.0
 	_focus_at = Vector2(PuckSim.W if scorer == 0 else 0.0, PuckSim.H * 0.5)
 	_drop = 0.0
@@ -1256,12 +1218,3 @@ func _draw_ribbon(sim: PuckSim, pcol: Color, hidden: bool) -> void:
 		_ribbon_mesh.surface_set_color(Color(c.r, c.g, c.b, top_a * k * k))
 		_ribbon_mesh.surface_add_vertex(sim_to_world(q - side * wid * k, TOP_Y + 0.0025))
 	_ribbon_mesh.surface_end()
-
-
-## The AFTERGLOW sign buzzes and flickers after a goal.
-func _tick_sign(d: float) -> void:
-	if _sign == null or _sign_t <= 0.0:
-		return
-	_sign_t -= d
-	var on := _sign_t <= 0.0 or sin(t * 47.0) + sin(t * 31.0) > -0.3
-	_sign.modulate = UI.PINK * (1.6 if on else 0.35)

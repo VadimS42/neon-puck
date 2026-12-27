@@ -17,6 +17,11 @@ const GOLD := Color("#FFC94F")
 const GOOD := Color("#5BE38F")
 const BAD := Color("#FF6363")
 const LINE := Color("#4A3A75")
+## The twins' mallets and meters: Lux white, Nyx black. NYX_LIGHT is for what
+## has to show up on a dark background (her outline, name, sparks).
+const LUX := Color("#F7F4FF")
+const NYX := Color("#121016")
+const NYX_LIGHT := Color("#A9A2BC")
 
 ## Type: Rajdhani (display, buttons, headings) and Monoton (the neon sign
 ## logo), both SIL OFL; body text keeps the engine's default sans for

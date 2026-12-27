@@ -161,7 +161,7 @@ func _build_ui() -> void:
 	add_child(_edge)
 	_build_her_meter()
 	banners = VBoxContainer.new()
-	# Portrait: below the neon sign, over the empty floor behind the table.
+	# Portrait: over the empty floor behind the table.
 	banners.position = TABLE_POS + Vector2(0, 50 if not tall else VIEW_SIZE.y * 0.17)
 	banners.size = Vector2(VIEW_SIZE.x, 200)
 	banners.alignment = BoxContainer.ALIGNMENT_BEGIN
@@ -248,7 +248,7 @@ func _build_her_meter() -> void:
 	her_meter.add_child(v)
 	var meters := [["powers/" + String(_h.get("signature", "")), String(_h.get("signature_name", "")), UI.hcolor(heroine_id)]]
 	if rules.twin != null:
-		meters = [["powers/twin_pull", "Lux · Pull", UI.CYAN], ["powers/twin_push", "Nyx · Push", UI.PINK]]
+		meters = [["powers/twin_pull", "Lux · Pull", UI.LUX], ["powers/twin_push", "Nyx · Push", UI.NYX_LIGHT]]
 	for m in meters:
 		var row := HBoxContainer.new()
 		row.add_theme_constant_override("separation", 8)
@@ -259,7 +259,7 @@ func _build_her_meter() -> void:
 		n.custom_minimum_size = Vector2(118 if rules.twin == null else 78, 0)
 		n.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 		row.add_child(n)
-		var b := _bar(m[2])
+		var b := _bar(m[2]) if m[2] != UI.NYX_LIGHT else _nyx_bar()
 		b.custom_minimum_size = Vector2(80, 14)
 		b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		b.size_flags_vertical = Control.SIZE_SHRINK_CENTER
@@ -323,14 +323,14 @@ func _build_card() -> Control:
 	her_sig_lbl = UI.label("Signature: %s" % String(_h.get("signature_name", "")), 18, col)
 	her_sig_lbl.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	kit.add_child(her_sig_lbl)
-	her_bar = _bar(col)
+	her_bar = _bar(col if rules.twin == null else UI.LUX)
 	twin_bar = null
 	if rules.twin != null:
 		# Two meters: Lux fires Pull, Nyx fires Push.
 		var hb := HBoxContainer.new()
 		hb.add_theme_constant_override("separation", 8)
 		v.add_child(hb)
-		var l1 := UI.label("Lux · Pull", 14, UI.CYAN)
+		var l1 := UI.label("Lux · Pull", 14, UI.LUX)
 		l1.custom_minimum_size = Vector2(84, 0)
 		hb.add_child(UI.icon_rect("powers/twin_pull", 26))
 		hb.add_child(l1)
@@ -340,11 +340,11 @@ func _build_card() -> Control:
 		var hb2 := HBoxContainer.new()
 		hb2.add_theme_constant_override("separation", 8)
 		v.add_child(hb2)
-		var l2 := UI.label("Nyx · Push", 14, UI.PINK)
+		var l2 := UI.label("Nyx · Push", 14, UI.NYX_LIGHT)
 		l2.custom_minimum_size = Vector2(84, 0)
 		hb2.add_child(UI.icon_rect("powers/twin_push", 26))
 		hb2.add_child(l2)
-		twin_bar = _bar(UI.PINK)
+		twin_bar = _nyx_bar()
 		twin_bar.custom_minimum_size.x = 194.0
 		twin_bar.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		hb2.add_child(twin_bar)
@@ -478,6 +478,16 @@ func _bar(col: Color) -> ProgressBar:
 	b.custom_minimum_size = Vector2(320, 18)
 	b.add_theme_stylebox_override("background", UI.box(UI.BG, 8, UI.LINE, 1))
 	var f := UI.box(col, 8)
+	f.content_margin_top = 0
+	f.content_margin_bottom = 0
+	b.add_theme_stylebox_override("fill", f)
+	return b
+
+
+## Nyx's meter fills near-black, with a light outline so it shows on the dark bar.
+func _nyx_bar() -> ProgressBar:
+	var b := _bar(UI.NYX)
+	var f := UI.box(UI.NYX.lightened(0.2), 8, UI.NYX_LIGHT, 2)
 	f.content_margin_top = 0
 	f.content_margin_bottom = 0
 	b.add_theme_stylebox_override("fill", f)
@@ -1061,7 +1071,7 @@ func _fx(e: Dictionary) -> void:
 		"hit":
 			# Neon sparks in the hitter's colour, thrown the way the puck went.
 			var sp := float(e.speed)
-			var pad_col := UI.CYAN if int(e.side) == 0 else her_col
+			var pad_col := UI.CYAN if int(e.side) == 0 else her_col if rules.twin == null else UI.LUX
 			table.hit_col = pad_col
 			var hp: PuckSim.Paddle = sim.paddle(int(e.side))
 			var away := pp - hp.pos
@@ -1070,7 +1080,9 @@ func _fx(e: Dictionary) -> void:
 					away = pp - x.pos
 					if x.side != x.team:
 						pad_col = UI.hcolor("lily")
-						table.hit_col = pad_col
+					elif x == rules.twin:
+						pad_col = UI.NYX_LIGHT
+					table.hit_col = pad_col
 			var power := clampf(sp / 1100.0, 0.5, 1.6)
 			table.spark(pp, pad_col, int(clampf(sp / 60.0, 10.0, 34.0)), power, away)
 			table.spark(pp, Color.WHITE, 6, power * 0.7, away)

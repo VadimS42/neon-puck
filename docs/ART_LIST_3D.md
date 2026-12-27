@@ -29,8 +29,7 @@ code change to load them instead of the built-in shapes.
 | File | Size | Tiling | What it is | Notes |
 | --- | --- | --- | --- | --- |
 | `art/3d/table_top.png` | 2048x1152 | no | The playing surface, seen from above. Left edge = your goal, right edge = hers. | Dark surface with a grid of air holes, neon centre line and centre circle, goal creases (half circles) at both ends. Exact 16:9: the table is 2.4 x 1.35 m. Centre line at x = 1024. Goal crease radius ~256 px. Left crease cyan, right crease near-white (it reads as "hers" next to her tinted goal). Keep the middle readable: the puck is small and white. |
-| `art/3d/floor.png` | 512x512 | yes, 10x over 16 m | Lounge floor tile. | Dark rubber or polished concrete with neon seams on the tile edges. Repeats a lot: avoid obvious unique marks. |
-| `art/3d/wall.png` | 1024x512 | yes, 4x horizontally | Back and side walls. | Dark brick or panelling with faint pink/cyan neon spill. Only the lower half is usually on screen. |
+| `art/3d/floor.png` | 512x512 | yes, every 1.6 m | Grid floor tile; it fades into the dark with distance. | Dark rubber or polished concrete with neon seams on the tile edges. Repeats a lot: avoid obvious unique marks. |
 | `art/3d/table_body.png` | 512x256 | yes | The sides of the table cabinet below the rails. | Arcade cabinet panel: dark, a neon stripe top and bottom, maybe a small "AFTERGLOW LEAGUE" decal. |
 | `art/3d/rail.png` | 512x64 | yes, along the rail | Top of the rails around the table. | Brushed dark metal with one bright **white** neon strip down the middle (the game tints it cyan on your end, her colour on hers). |
 | `art/3d/paddle_top.png` | 512x512, transparent | no | Top face of a mallet, seen from above. | **White/greys only** (tinted per side). Outer rim, a raised ring, centre where the handle sits. Transparent outside the circle. |
@@ -38,10 +37,6 @@ code change to load them instead of the built-in shapes.
 
 Optional, nice to have:
 
-- **Neon sign** for the back wall (currently a text "AFTERGLOW" in code): a
-  2048x512 transparent PNG of the lounge logo as neon tubing, white tubes on
-  transparent so it can glow. Path: `art/3d/sign.png` (needs a one-line code
-  hook).
 - **Per-heroine paddle tops** (`art/3d/paddle_top_<id>.png`, same spec) if you
   want each girl's mallet to have its own decal.
 
