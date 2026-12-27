@@ -110,8 +110,6 @@ class Paddle:
 	## Seconds the paddle is knocked out of control (Power Strike, Shoulder
 	## Check): it slides with `vel` and ignores its target.
 	var stun := 0.0
-	## Twins: which twin power fires next.
-	var twin_flip := false
 	## Touch joystick: caps speed and acceleration (1 = full).
 	var speed_scale := 1.0
 
@@ -172,6 +170,9 @@ var repel_left := [0.0, 0.0]
 var repel_pad: Array = [null, null]
 var her_magnet_left := 0.0
 var her_magnet_pad: Paddle
+## The twins take turns: seconds since either one's power last ended.
+var twin_rest := 99.0
+const TWIN_GAP := 1.0
 var recall_side := -1      # Come Back: the puck homes to this side's paddle
 var recall_left := 0.0
 var her_hold := 0.0        # seconds left before she fires a held puck
@@ -271,6 +272,8 @@ func arm(side: int) -> bool:
 	var p: Paddle = paddles[side]
 	if p.heat < HEAT_MAX or p.armed or p.power_kind == "none":
 		return false
+	if p.power_kind == "twins" and not twins_ready():
+		return false
 	p.heat = 0.0
 	if p.power_kind in INSTANT_KINDS:
 		_instant(side, p)
@@ -280,9 +283,19 @@ func arm(side: int) -> bool:
 	return true
 
 
+## True while Lux's Pull (or the puck she caught with it) or Nyx's Push runs.
+func twins_busy() -> bool:
+	return her_magnet_left > 0.0 or her_hold > 0.0 or repel_left[1] > 0.0
+
+
+## The twins never overlap: Pull and Push would fight over the puck.
+func twins_ready() -> bool:
+	return not twins_busy() and twin_rest >= TWIN_GAP
+
+
 ## Nyx (the second twin) fires her Push from her own meter.
 func arm_twin(pad: Paddle) -> bool:
-	if pad.heat < HEAT_MAX:
+	if pad.heat < HEAT_MAX or not twins_ready():
 		return false
 	pad.heat = 0.0
 	repel_left[pad.side] = REPEL_TIME
@@ -461,6 +474,7 @@ func step(dt: float) -> void:
 		sticky_left -= dt
 		if sticky_left <= 0.0:
 			release_magnet()
+	twin_rest = 0.0 if twins_busy() else twin_rest + dt
 	for sd in 2:
 		if repel_left[sd] > 0.0:
 			repel_left[sd] -= dt

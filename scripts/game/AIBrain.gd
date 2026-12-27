@@ -150,7 +150,7 @@ func think(sim: PuckSim, dt: float) -> void:
 			pace = maxf(strike, 0.7)
 			target = _attack(pp, pv, my_pos, r, dt)
 			# Signature shot: arm it when she is about to strike.
-			if meter.heat >= PuckSim.HEAT_MAX and not meter.armed and pad_override == null:
+			if meter.heat >= PuckSim.HEAT_MAX and not meter.armed and pad_override == null and role == "":
 				sim.arm(side)
 		else:
 			# The puck is yours: stand on the line from it to her goal, and
@@ -169,7 +169,7 @@ func think(sim: PuckSim, dt: float) -> void:
 		if not deep:
 			target.x = maxf(target.x, W - 95.0)
 			target.y = lerpf(H * 0.5, _read_y(pp, pv, W - 95.0) if pv.x > 60.0 else pp.y, 0.75)
-		if meter.heat >= PuckSim.HEAT_MAX and not meter.armed and pv.x > 250.0 and pp.x > W * 0.5:
+		if meter.heat >= PuckSim.HEAT_MAX and sim.twins_ready() and _pull_helps(sim, pp, pv, my_pos, r):
 			sim.arm(side)
 	elif role == "attack":
 		# Nyx: up the table, hunting the puck; she leaves the goal to Lux.
@@ -180,7 +180,7 @@ func think(sim: PuckSim, dt: float) -> void:
 			target.x = minf(target.x, W - 200.0)
 		elif not (pp.x > W * 0.5 - R):
 			target = Vector2(W * 0.5 + r + 40.0 + aggression * 60.0, lerpf(H * 0.5, pp.y, 0.7))
-		if me.own_meter and me.heat >= PuckSim.HEAT_MAX and pp.x > W * 0.5 - 60.0 and (pp - my_pos).length() < 220.0:
+		if me.own_meter and me.heat >= PuckSim.HEAT_MAX and sim.twins_ready() and _push_helps(sim, pp, pv, my_pos):
 			sim.arm_twin(me)
 	if lane != 0:
 		var r2 := r + 4.0
@@ -199,6 +199,52 @@ func think(sim: PuckSim, dt: float) -> void:
 		# Her signature always banks off the far wall: it has room to land.
 		aim = Vector2(-30.0, 2.0 * R - _aim_y if pp.y > H * 0.5 else 2.0 * (H - R) - _aim_y)
 	me.power_aim = _mx(aim)
+
+
+## Lux saves her Pull for the last moment, when a shot going in is about to
+## beat her. Used earlier, or on a loose puck, it costs her as many goals as
+## it saves (measured with tools/twins_test.gd).
+func _pull_helps(sim: PuckSim, pp: Vector2, pv: Vector2, my_pos: Vector2, r: float) -> bool:
+	if pv.x < 300.0 or my_pos.x - pp.x > pv.x * 0.1 or not _on_goal(sim, pp, pv):
+		return false
+	return absf(_read_y(pp, pv, my_pos.x) - my_pos.y) > r * 0.5 and _still_coming(sim)
+
+
+## Nyx saves her Push for a shot on goal about to pass her, or for a puck
+## right in front of her when it would fly at an open goal.
+func _push_helps(sim: PuckSim, pp: Vector2, pv: Vector2, my_pos: Vector2) -> bool:
+	var d := pp - my_pos
+	if pv.x > 300.0:
+		if pp.x > my_pos.x or not _on_goal(sim, pp, pv):
+			return false
+		var t := -d.dot(pv) / pv.length_squared()
+		return t > 0.0 and t < 0.3 and (d + pv * t).length() < PuckSim.REPEL_R * 0.7 and _still_coming(sim)
+	if d.x > -20.0 or d.length() > PuckSim.REPEL_R * 0.75 or pv.length() > 400.0:
+		return false
+	# The field throws it straight away from her.
+	var y := my_pos.y + d.y / d.x * -my_pos.x
+	if absf(y - PuckSim.H * 0.5) > sim.goal_w(1 - side) * 0.5 - PuckSim.PUCK_R:
+		return false
+	return _open_lane(sim, pp, Vector2(0.0, y)) and (_mx(sim.puck_pos) - my_pos).length() < PuckSim.REPEL_R
+
+
+## She sees the puck a moment late. Before spending a meter, check the shot
+## isn't already over (saved, or bounced away): that would look silly.
+func _still_coming(sim: PuckSim) -> bool:
+	var v := _mv(sim.puck_vel)
+	return v.x > 200.0 and _mx(sim.puck_pos).x < PuckSim.W - PuckSim.PUCK_R and _on_goal(sim, _mx(sim.puck_pos), v)
+
+
+## Is this shot going into her goal, as far as she can tell?
+func _on_goal(sim: PuckSim, pp: Vector2, pv: Vector2) -> bool:
+	return absf(_read_y(pp, pv, PuckSim.W) - PuckSim.H * 0.5) < sim.goal_w(side) * 0.5 + PuckSim.PUCK_R
+
+
+## True when your paddle isn't standing in the straight line from -> to.
+func _open_lane(sim: PuckSim, from: Vector2, to: Vector2) -> bool:
+	var foe: PuckSim.Paddle = sim.paddle(1 - side)
+	var p := _mx(foe.pos)
+	return Geometry2D.get_closest_point_to_segment(p, from, to).distance_to(p) > foe.radius + PuckSim.PUCK_R + 12.0
 
 
 ## Remote Control: fly the puck at the goal, swinging round your paddle.

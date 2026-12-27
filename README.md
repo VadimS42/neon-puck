@@ -1,4 +1,4 @@
-# Overdrive Angels: prototype v0.15.3
+# Overdrive Angels: prototype v0.15.4
 
 An 18+ arcade air hockey game in Godot 4.3, built the same way as Charm
 Combo: one `Main.tscn`, every screen built in code, data in JSON, art found
@@ -51,6 +51,12 @@ instead. Keep the same key file between builds or phones refuse the update.
 Controls: the paddle follows the mouse (WASD / arrows / left
 stick also work). Click the table, press Space or A, or tap SMASH to arm a
 power smash when your Heat is full. Esc pauses.
+
+## What's new in v0.15.4: the twins use their powers with sense
+
+- **Never both at once**: Pull and Push used to fight over the puck. Now one waits until a second after the other has ended.
+- **Only when it helps**: Lux keeps her Pull for a shot that is about to beat her. Nyx keeps her Push for a shot passing her on its way in, or for a puck in front of her with an open lane to your goal. A full meter waits for its moment.
+- `tools/twins_test.gd` plays the twins against a human-like bot, checks the powers never overlap, and with `dud=1` shows what each one changes.
 
 ## What's new in v0.15.3: the twins in black and white, a clear floor
 
