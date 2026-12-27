@@ -2577,42 +2577,389 @@
       },
       {
        "who": "you",
-       "text": "I'm calling you a cab."
+       "text": "Here's your jacket."
       },
       {
        "who": "roxie",
-       "e": "shy",
-       "text": "Aw. You're calling me stuff."
+       "e": "surprised",
+       "text": "I have a JACKET?"
+      },
+      {
+       "who": "roxie",
+       "e": "happy",
+       "text": "Gary! Two more!"
+      },
+      {
+       "who": "extra",
+       "name": "Gary",
+       "text": "You're cut off, Roxie. Bar's closed. I'm going in the back to count the drawer."
+      },
+      {
+       "who": "roxie",
+       "e": "angry",
+       "text": "You can't cut me off, I LIVE here!"
       },
       {
        "who": "you",
-       "text": "What's your address?"
+       "text": "You live in your car."
+      },
+      {
+       "who": "roxie",
+       "e": "angry",
+       "text": "In his PARKING LOT!"
+      },
+      {
+       "who": "roxie",
+       "e": "teasing",
+       "text": "...Okay, he's gone. Get down here. He never locks the cabinet under the sink."
+      },
+      {
+       "who": "you",
+       "text": "That's the cleaning stuff."
       },
       {
        "who": "roxie",
        "e": "neutral",
-       "text": "It's a blue Corolla."
+       "text": "It's just stuff. Cleaning's one guy's opinion."
       },
       {
-       "who": "brooke",
+       "who": "you",
+       "text": "I should go home."
+      },
+      {
+       "who": "roxie",
        "e": "neutral",
-       "text": "I got her. Come on, Rox. Up. Lift with your legs."
+       "text": "Why, what's at home?"
+      },
+      {
+       "who": "you",
+       "text": "A chair. It faces a wall."
+      },
+      {
+       "who": "roxie",
+       "e": "surprised",
+       "text": "Jesus Christ. And I'M the one with a judge?"
+      },
+      {
+       "who": "you",
+       "text": "...Pour it."
+      },
+      {
+       "who": "roxie",
+       "e": "happy",
+       "text": "Yes! See, if I do this by myself, it's a symptom. There's a pamphlet. If there's two of us, it's a tasting."
+      },
+      {
+       "who": "roxie",
+       "e": "neutral",
+       "text": "Okay. First one. Cooking sherry, pickle juice, and whatever was in the bar mat."
+      },
+      {
+       "who": "you",
+       "text": "The rubber mat? That people spill on?"
+      },
+      {
+       "who": "roxie",
+       "e": "happy",
+       "text": "It's a little bit of everybody's night. I call it the Group Project."
+      },
+      {
+       "who": "you",
+       "text": "It's warm."
+      },
+      {
+       "who": "roxie",
+       "e": "angry",
+       "text": "Don't DESCRIBE it! Fuck Greece!"
+      },
+      {
+       "who": "you",
+       "text": "Sure."
+      },
+      {
+       "who": "roxie",
+       "e": "happy",
+       "text": "Well?"
+      },
+      {
+       "who": "you",
+       "text": "There was a hair in it."
+      },
+      {
+       "who": "roxie",
+       "e": "neutral",
+       "text": "That's the garnish. Now walk in a straight line, heel to toe."
+      },
+      {
+       "who": "you",
+       "text": "Is this the cop test?"
+      },
+      {
+       "who": "roxie",
+       "e": "neutral",
+       "text": "I know all of them. Except here you win if you fail."
+      },
+      {
+       "who": "you",
+       "text": "I'm walking fine."
       },
       {
        "who": "roxie",
        "e": "sad",
-       "text": "I don't want to go with her, she killed a guy!"
+       "text": "I know. It's really hard to watch. Next one."
       },
       {
-       "who": "brooke",
+       "who": "roxie",
+       "e": "neutral",
+       "text": "Vanilla extract, nine breath mints, and a perfume from the lost and found."
+      },
+      {
+       "who": "you",
+       "text": "You can't drink perfume."
+      },
+      {
+       "who": "roxie",
        "e": "angry",
-       "text": "ONE guy!"
+       "text": "It says \"pour femme\" on it! I'm a femme! I POURED it!"
+      },
+      {
+       "who": "you",
+       "text": "..."
+      },
+      {
+       "who": "you",
+       "text": "I can taste my aunt."
+      },
+      {
+       "who": "roxie",
+       "e": "happy",
+       "text": "RIGHT? Everybody gets an aunt!"
+      },
+      {
+       "who": "roxie",
+       "e": "neutral",
+       "text": "Okay, test. Alphabet, backwards."
+      },
+      {
+       "who": "you",
+       "text": "Z. Y. ...Is it a hundred?"
+      },
+      {
+       "who": "roxie",
+       "e": "neutral",
+       "text": "ZYXWVUTSRQPONMLKJIHGFEDCBA."
+      },
+      {
+       "who": "you",
+       "text": "How'd you do that?"
+      },
+      {
+       "who": "roxie",
+       "e": "neutral",
+       "text": "I've been pulled over a lot. I can't do it forwards."
+      },
+      {
+       "who": "choice",
+       "options": [
+        {
+         "text": "TELL HER YOU'RE HAVING FUN",
+         "lines": [
+          {
+           "who": "you",
+           "text": "I think I'm having fun."
+          },
+          {
+           "who": "roxie",
+           "e": "surprised",
+           "text": "Oh my god. Do you need me to call someone?"
+          },
+          {
+           "who": "you",
+           "text": "No. It's just in my arms."
+          },
+          {
+           "who": "roxie",
+           "e": "neutral",
+           "text": "That's the vanilla. It goes away."
+          }
+         ]
+        },
+        {
+         "text": "ASK HER IF SHE'S OKAY",
+         "lines": [
+          {
+           "who": "you",
+           "text": "Are you okay? Like, in general?"
+          },
+          {
+           "who": "roxie",
+           "e": "happy",
+           "text": "I'm great!"
+          },
+          {
+           "who": "you",
+           "text": "You wrung out a mat."
+          },
+          {
+           "who": "roxie",
+           "e": "neutral",
+           "text": "...I was great in 2019. I'm still kinda coasting on that. Hold the funnel."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "who": "roxie",
+       "e": "happy",
+       "text": "Last round!"
+      },
+      {
+       "who": "you",
+       "text": "What is it?"
+      },
+      {
+       "who": "roxie",
+       "e": "neutral",
+       "text": "Blue."
+      },
+      {
+       "who": "you",
+       "text": "Blue what?"
+      },
+      {
+       "who": "roxie",
+       "e": "neutral",
+       "text": "It doesn't say. It used to say, and then somebody peeled it off."
+      },
+      {
+       "who": "you",
+       "text": "There's a comb in it."
+      },
+      {
+       "who": "roxie",
+       "e": "teasing",
+       "text": "So it's got a comb in it. You've had a hair, now you've got a comb. It's a pairing."
+      },
+      {
+       "who": "you",
+       "text": "What are we drinking to?"
+      },
+      {
+       "who": "roxie",
+       "e": "shy",
+       "text": "Aw. Nobody ever asks that. Um. To whatever house I wake up in."
+      },
+      {
+       "who": "you",
+       "text": "To the house."
+      },
+      {
+       "who": "roxie",
+       "e": "happy",
+       "text": "To the HOUSE!"
+      },
+      {
+       "who": "roxie",
+       "e": "neutral",
+       "text": "...Okay. Follow my finger."
+      },
+      {
+       "who": "you",
+       "text": "Which one?"
+      },
+      {
+       "who": "roxie",
+       "e": "neutral",
+       "text": "The one that's moving."
+      },
+      {
+       "who": "you",
+       "text": "That's mine."
+      },
+      {
+       "who": "roxie",
+       "e": "surprised",
+       "text": "Then where's MINE?"
+      },
+      {
+       "who": "you",
+       "text": "I can't feel my name."
+      },
+      {
+       "who": "roxie",
+       "e": "happy",
+       "text": "You FAILED! Oh my god! I'm so proud of you!"
+      },
+      {
+       "who": "you",
+       "text": "Why's the floor up here?"
+      },
+      {
+       "who": "extra",
+       "name": "Gary",
+       "text": "It's eleven in the morning.",
+       "alone": true
+      },
+      {
+       "who": "you",
+       "text": "Stop yelling."
+      },
+      {
+       "who": "extra",
+       "name": "Gary",
+       "text": "You're under the air hockey table."
+      },
+      {
+       "who": "you",
+       "text": "Where's Roxie?"
+      },
+      {
+       "who": "extra",
+       "name": "Gary",
+       "text": "Left around two. Cab guy says, \"Where's home?\" and she goes, \"Surprise me.\""
+      },
+      {
+       "who": "you",
+       "text": "What was the blue stuff?"
+      },
+      {
+       "who": "extra",
+       "name": "Gary",
+       "text": "It's for soaking combs. This was a barbershop before it was a bowling league."
+      },
+      {
+       "who": "you",
+       "text": "Am I gonna die?"
+      },
+      {
+       "who": "extra",
+       "name": "Gary",
+       "text": "I called poison control. I said Roxie's name, and they said, \"Again?\""
+      },
+      {
+       "who": "you",
+       "text": "What do they want me to do?"
+      },
+      {
+       "who": "extra",
+       "name": "Gary",
+       "text": "Drink water, and whatever you do, don't fall asleep."
+      },
+      {
+       "who": "you",
+       "text": "I slept for nine hours."
+      },
+      {
+       "who": "extra",
+       "name": "Gary",
+       "text": "Yeah, I called late."
       }
      ],
      "scene": {
       "id": "roxie_1",
-      "title": "At What?",
-      "brief": "Roxie on a bar stool in a sequin jacket, cocktail in hand, looking down at the score with sincere surprise."
+      "title": "Pour Femme",
+      "brief": "Roxie cross-legged on the floor behind the closed bar in her sequin jacket, proudly holding up a glass of something very blue with a comb in it. Around her: a bottle of vanilla extract, a perfume bottle, a wrung-out bar mat, and you, holding the funnel."
      }
     },
     {
@@ -2635,7 +2982,7 @@
       {
        "who": "roxie",
        "e": "neutral",
-       "text": "I woke up in a house."
+       "text": "So after the blue stuff, I woke up in a house."
       },
       {
        "who": "you",

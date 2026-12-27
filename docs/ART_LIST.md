@@ -84,7 +84,7 @@ Layers, in the order they come off: **Sequin jacket**, **Party top**, **Mini ski
 
 Scenes (her mood goes from hostile to in love across them):
 
-1. **At What?** (`art/scenes/roxie_1.png`): Roxie on a bar stool in a sequin jacket, cocktail in hand, looking down at the score with sincere surprise.
+1. **Pour Femme** (`art/scenes/roxie_1.png`): Roxie cross-legged on the floor behind the closed bar in her sequin jacket, proudly holding up a glass of something very blue with a comb in it. Around her: a bottle of vanilla extract, a perfume bottle, a wrung-out bar mat, and you, holding the funnel.
 2. **Before Noon** (`art/scenes/roxie_4.png`): Roxie on a bench in early morning light with a coffee, wide awake, watching old people walk very fast.
 3. **One Chair** (`art/scenes/roxie_6.png`): Roxie's adult scene in her new room, both of you completely sober: she asked, you both said yes, and there's only one chair. Consensual throughout. Adult scene: write to your content plan.
 
