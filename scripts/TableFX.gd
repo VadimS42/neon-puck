@@ -108,6 +108,7 @@ uniform sampler2D tex : source_color, filter_linear_mipmap, hint_default_white;
 uniform vec4 tint : source_color = vec4(1.0);
 uniform vec4 rim_col : source_color = vec4(0.0); // alpha 0: same as tint
 uniform float rim_k = 0.8;
+uniform float edge = 0.0; // a glowing ring of rim_col round the outside
 uniform float tex_r = 1.0;
 uniform float flash = 0.0;
 uniform float glow = 1.0;
@@ -127,7 +128,8 @@ void fragment() {
 	vec3 h = normalize(wv + normalize(vec3(-0.35, 0.8, -0.45)));
 	float spec = pow(clamp(dot(nn, h), 0.0, 1.0), 48.0);
 	vec3 c = tint.rgb * t * shade * 1.35 * glow;
-	c += mix(tint.rgb, rim_col.rgb, rim_col.a) * rim * rim_k * glow + vec3(spec * 0.7);
+	c += mix(tint.rgb, rim_col.rgb, rim_col.a) * rim * rim_k * glow + vec3(spec * 0.7 * (1.0 - edge));
+	c = mix(c, rim_col.rgb * 1.6, edge * smoothstep(0.74, 0.80, length(lp.xz)));
 	ALBEDO = mix(c, vec3(1.3), clamp(flash, 0.0, 0.85));
 	ALPHA = tint.a;
 }

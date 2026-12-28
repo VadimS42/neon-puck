@@ -543,6 +543,11 @@ func _make_paddle(col: Color, gold_halo: bool, light_col := Color.TRANSPARENT) -
 	return [root, halo, m, light, body]
 
 
+## The twins: Nyx touched the puck last.
+func _nyx_puck(sim: PuckSim) -> bool:
+	return _twins() and sim.powered < 0 and sim.last_hitter == 1 and hit_col == UI.NYX_LIGHT
+
+
 func _twins() -> bool:
 	return screen.rules.get("twin") != null
 
@@ -583,6 +588,7 @@ func _build_pieces() -> void:
 	var holder := Node3D.new()
 	vp.add_child(holder)
 	puck_mat = TableFX.material(TableFX.PIECE_CODE, {"tint": Color.WHITE, "tex": ArtAssets.tex3d("puck_top"), "glow": 1.15})
+	puck_mat.render_priority = 1  # over its own glow and trail
 	puck = _puck_piece(puck_mat, holder)
 	puck_twin = _puck_piece(puck_mat, vp)
 	puck_twin.visible = false
@@ -703,7 +709,7 @@ func _process(d: float) -> void:
 	if sim.powered == 0:
 		pcol = UI.GOLD
 	elif sim.powered == 1:
-		pcol = _her_col
+		pcol = _pad_col
 	pcol.a = (0.06 + 0.06 * sin(t * 40.0)) if hidden else 1.0
 	if vanished:
 		pcol.a = 0.0
@@ -711,7 +717,11 @@ func _process(d: float) -> void:
 		hidden = true
 		pcol = Color(UI.CYAN.r, UI.CYAN.g, UI.CYAN.b, 0.28 + 0.1 * sin(t * 12.0))
 	var shown := pcol if hidden else Color(pcol, 1.0)
-	puck_mat.set_shader_parameter("tint", shown)
+	# Nyx's puck turns black like her mallet, with a white ring to see it by.
+	var black := not hidden and _nyx_puck(sim)
+	puck_mat.set_shader_parameter("tint", UI.NYX if black else shown)
+	puck_mat.set_shader_parameter("rim_col", UI.LUX if black else Color.TRANSPARENT)
+	puck_mat.set_shader_parameter("edge", 1.0 if black else 0.0)
 	_animate_puck(sim, d)
 	puck_twin.visible = false
 	if sim.portals and not vanished:
@@ -990,7 +1000,7 @@ func _puck_glow(sim: PuckSim, pcol: Color, hidden: bool, d: float) -> void:
 	puck_glow.position = sim_to_world(sim.puck_pos, TOP_Y + 0.003)
 	puck_glow.scale = Vector3(r, 1, r)
 	puck_glow.visible = not hidden and puck.visible and _drop < 0.0
-	var a := 0.42 + (0.4 if sim.powered >= 0 else clampf(sp / 4000.0, 0.0, 0.25))
+	var a := (0.8 if _nyx_puck(sim) else 0.42) + (0.4 if sim.powered >= 0 else clampf(sp / 4000.0, 0.0, 0.25))
 	(puck_glow.material_override as StandardMaterial3D).albedo_color = Color(col.r, col.g, col.b, a)
 	embers.position = sim_to_world(sim.puck_pos, TOP_Y + 0.012)
 	embers.emitting = not hidden and _drop < 0.0 and (sim.powered >= 0 or sp > 1100.0)

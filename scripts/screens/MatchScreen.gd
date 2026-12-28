@@ -1066,7 +1066,7 @@ func _fx(e: Dictionary) -> void:
 	var sim := rules.sim
 	var pp := sim.puck_pos
 	var her_col := UI.hcolor(heroine_id)
-	var side_col := UI.GOLD if int(e.get("side", 0)) == 0 else her_col
+	var side_col := UI.GOLD if int(e.get("side", 0)) == 0 else her_col if rules.twin == null else UI.LUX
 	match String(e.kind):
 		"hit":
 			# Neon sparks in the hitter's colour, thrown the way the puck went.
@@ -1098,6 +1098,8 @@ func _fx(e: Dictionary) -> void:
 			if float(e.speed) > 700.0:
 				table.spark(pp, Color(0.6, 0.9, 1.0), 6, 0.6)
 		"power_shot":
+			if int(e.side) == 1:
+				table.hit_col = her_col if rules.twin == null else UI.LUX
 			table.burst(pp, side_col, 25.0, 170.0, 0.45)
 			table.burst(pp, Color.WHITE, 10.0, 90.0, 0.3)
 			table.spark(pp, side_col, 34, 1.8, sim.puck_vel)
