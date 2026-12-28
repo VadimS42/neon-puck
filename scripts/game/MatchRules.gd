@@ -75,7 +75,7 @@ func setup(id: String, mi: int, context: Dictionary = {}) -> void:
 	brain.side = 1
 	brain.setup(hash(id) + mi * 7919)
 	gs.apply_player(sim.paddle(0))
-	sim.paddle(1).heat_mult = 0.6 * float(h.get("stats", {}).get("heat", 1.0))
+	sim.paddle(1).heat_mult = gs.her_meter_rate(heroine_id, match_index)
 	_apply_powerups(ctx.get("powerups", []))
 	_dress_layer()
 	passive = String(h.get("passive", ""))
@@ -165,6 +165,12 @@ func apply_her(layers: int) -> void:
 		# Two small paddles instead of one big one.
 		var her2: PuckSim.Paddle = sim.paddle(1)
 		her2.radius *= 0.74
+		if touch_ease and gs.difficulty != "hard":
+			# Two paddles are a lot to beat with a thumb.
+			her2.max_speed *= 0.88
+			her2.max_accel *= 0.88
+			brain.reaction += 0.02
+			brain.read_err *= 1.2
 		twin.radius = her2.radius
 		twin.max_speed = her2.max_speed
 		twin.max_accel = her2.max_accel
@@ -197,12 +203,6 @@ func use_power() -> bool:
 	if over:
 		return false
 	var me: PuckSim.Paddle = sim.paddle(0)
-	# Last Round: for a few seconds after she uses it, your Space press
-	# swerves the puck into YOUR goal instead.
-	if sim.swerve_window > 0.0:
-		sim.swerve_window = 0.0
-		sim.swerve(1)
-		return true
 	# Anything held on your paddle (Sticky, Magnet, Come Back) launches.
 	if sim.magnet_hold:
 		sim.release_magnet()

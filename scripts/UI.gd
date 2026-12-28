@@ -17,6 +17,11 @@ const GOLD := Color("#FFC94F")
 const GOOD := Color("#5BE38F")
 const BAD := Color("#FF6363")
 const LINE := Color("#4A3A75")
+## The twins' mallets and meters: Lux white, Nyx black. NYX_LIGHT is for what
+## has to show up on a dark background (her outline, name, sparks).
+const LUX := Color("#F7F4FF")
+const NYX := Color("#121016")
+const NYX_LIGHT := Color("#A9A2BC")
 
 ## Type: Rajdhani (display, buttons, headings) and Monoton (the neon sign
 ## logo), both SIL OFL; body text keeps the engine's default sans for
@@ -284,9 +289,14 @@ static func icon_label(icon_name: String, text: String, size: int = 20, color: C
 
 
 ## Her signature power, and her passive if she has one, as icons that explain themselves on hover.
+## A girl you haven't reached yet gets one question mark instead.
 static func her_icons(id: String, px: int) -> Array:
 	var h := GameState.heroine(id)
 	var out := []
+	if not GameState.is_unlocked(id):
+		var q := icon_rect("question", px)
+		InfoTip.attach(q, "question", "Secret powers", "Locked.", "You'll see what she can do once you reach her in the story.", hcolor(id))
+		return [q]
 	var sig := icon_rect("powers/" + String(h.get("signature", "")), px)
 	InfoTip.attach(sig, "powers/" + String(h.get("signature", "")), String(h.get("signature_name", "")), "Signature power. Used when the meter fills.", String(h.get("signature_tip", "")), hcolor(id))
 	out.append(sig)

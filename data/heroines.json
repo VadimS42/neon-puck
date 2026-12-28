@@ -27,6 +27,12 @@
    "heat": 0.85
   }
  },
+ "power_meter": {
+  "_readme": "How fast her power meter fills: (first + per_girl for each girl before her in the order list) x per_match for her 1st, 2nd and 3rd match. A girl's own heat stat, if she has one, multiplies that.",
+  "first": 0.68,
+  "per_girl": 0.04,
+  "per_match": [1.0, 1.15, 1.3]
+ },
  "attitude": [
   "Hates you",
   "Mocks you",
@@ -1015,7 +1021,6 @@
     "aim": 50,
     "bank": 0.15,
     "aggression": 0.7,
-    "heat": 1.2,
     "read": 48,
     "strike": 1.0,
     "craft": 0.4,
@@ -1711,16 +1716,16 @@
    "unlock": "Win over Brooke first (all 3 of her matches)",
    "unlock_wins": 6,
    "stats": {
-    "speed": 1950,
+    "speed": 2100,
     "size": 40,
-    "reaction": 0.185,
-    "aim": 60,
+    "reaction": 0.17,
+    "aim": 50,
     "bank": 0.35,
-    "aggression": 0.55,
-    "read": 58,
-    "strike": 0.65,
-    "craft": 0.15,
-    "windup": 0.2,
+    "aggression": 0.6,
+    "read": 50,
+    "strike": 0.8,
+    "craft": 0.4,
+    "windup": 0.18,
     "fake": 0
    },
    "layers": [
@@ -2328,7 +2333,7 @@
    "color": "#FF5E7A",
    "signature": "swerve",
    "signature_name": "Last Round",
-   "signature_tip": "The puck suddenly turns and heads for the middle of your goal. For 5 seconds after she uses it, pressing Space does it again, so keep your thumb off Space and park in the middle.",
+   "signature_tip": "The puck suddenly turns and heads for the middle of your goal. Park your paddle there.",
    "perk_text": "Win Roxie over to learn Last Round: the puck swerves straight at the middle of her goal.",
    "passive": "drunk",
    "passive_name": "Tipsy",
@@ -4859,7 +4864,6 @@
     "aim": 56,
     "bank": 0.3,
     "aggression": 0.45,
-    "heat": 0.7,
     "read": 72,
     "strike": 0.64,
     "craft": 0.3,
@@ -6261,8 +6265,7 @@
     "strike": 0.9,
     "craft": 0.75,
     "windup": 0.12,
-    "fake": 0.25,
-    "heat": 0.7
+    "fake": 0.25
    },
    "layers": [
     {
@@ -6995,7 +6998,6 @@
     "aim": 56,
     "bank": 0.4,
     "aggression": 0.55,
-    "heat": 0.5,
     "read": 70,
     "strike": 0.66,
     "craft": 0.45,

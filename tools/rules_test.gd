@@ -14,6 +14,8 @@ func _init() -> void:
 	gs.reset_progress()
 	gs.unlock_all = false
 	_smash()
+	_last_round()
+	_meters()
 	_targets()
 	_layers()
 	_powers()
@@ -58,6 +60,36 @@ func _smash() -> void:
 	_check("blocking a smash gives her no heat", her.heat == 0.0)
 	_check("the puck carries on into the goal", int(goal.get("scorer", -1)) == 0)
 	_check("and counts as a power goal", bool(goal.get("power", false)))
+
+
+## Roxie's Last Round turns the puck and does nothing to your Space.
+func _last_round() -> void:
+	gs.player_shot = "sticky"
+	var r := MatchRules.new()
+	r.setup("roxie", 1, {"mode": "pickup"})
+	var me: PuckSim.Paddle = r.sim.paddle(0)
+	r.sim.puck_pos = Vector2(PuckSim.W * 0.5, PuckSim.H * 0.5)
+	r.sim.puck_vel = Vector2(600, 0)
+	r.sim.paddle(1).heat = PuckSim.HEAT_MAX
+	r.sim.arm(1)
+	_check("Last Round sends the puck at your goal", r.sim.puck_vel.x < 0.0)
+	r.sim.puck_vel = Vector2(600, 0)
+	me.heat = PuckSim.HEAT_MAX
+	r.use_power()
+	_check("Space right after is just your own power", r.sim.puck_vel.x > 0.0 and r.sim.sticky_left > 0.0)
+
+
+## Her meter fills faster in each of her matches, and for each later girl.
+func _meters() -> void:
+	var ok := true
+	for i in gs.order().size():
+		var id: String = gs.order()[i]
+		for mi in gs.match_count(id):
+			if mi > 0:
+				ok = ok and gs.her_meter_rate(id, mi) > gs.her_meter_rate(id, mi - 1)
+			if i > 0:
+				ok = ok and gs.her_meter_rate(id, mi) > gs.her_meter_rate(gs.order()[i - 1], mi)
+	_check("her meter: faster each match and each girl", ok)
 
 
 func _targets() -> void:
