@@ -103,6 +103,10 @@ func think(sim: PuckSim, dt: float) -> void:
 	var seen: Array = _history[0]
 	var pp: Vector2 = seen[1] + seen[2] * lag * anticipation
 	var pv: Vector2 = seen[2]
+	if role != "" and sim.last_hitter == side:
+		# The twins know each other's shots: no lag on a puck they hit.
+		pp = sim.puck_pos
+		pv = sim.puck_vel
 	pp = _mx(pp)
 	pv = _mv(pv)
 	if int(seen[3]) != _shot:
@@ -169,6 +173,9 @@ func think(sim: PuckSim, dt: float) -> void:
 		if not deep:
 			target.x = maxf(target.x, W - 95.0)
 			target.y = lerpf(H * 0.5, _read_y(pp, pv, W - 95.0) if pv.x > 60.0 else pp.y, 0.75)
+			if pp.x > my_pos.x and pv.x > 0.0:
+				# Already past her: lunging after it would knock it in.
+				target = my_pos
 		if meter.heat >= PuckSim.HEAT_MAX and sim.twins_ready() and _pull_helps(sim, pp, pv, my_pos, r):
 			sim.arm(side)
 	elif role == "attack":
@@ -178,8 +185,21 @@ func think(sim: PuckSim, dt: float) -> void:
 			pace = 1.0
 			target = _attack(pp, pv, my_pos, r, dt)
 			target.x = minf(target.x, W - 200.0)
+		if pp.x > my_pos.x - r * 0.5 and pp.x > W * 0.5 and (pv.length() > 200.0 or pp.x > W - 230.0):
+			# It got past her. Chasing it from behind would send it into
+			# their own net: she steps off its line and leaves it to Lux.
+			target = _step_aside(pp, pv, my_pos, r)
+		elif sim.her_hold > 0.0:
+			# Lux has it: out of her shot's way.
+			target = _step_aside(pp, _aim_from(sim) - pp, my_pos, r)
 		elif not (pp.x > W * 0.5 - R):
 			target = Vector2(W * 0.5 + r + 40.0 + aggression * 60.0, lerpf(H * 0.5, pp.y, 0.7))
+		if pv.x > 150.0:
+			# Incoming: she slides across to block, never runs home with it.
+			target.x = minf(target.x, my_pos.x)
+		if target.x > my_pos.x + 20.0 and (pp - my_pos).length() < r + R + 120.0:
+			# Backing up with the puck close: slowly, or she bats it home.
+			pace = minf(pace, 0.45)
 		if me.own_meter and me.heat >= PuckSim.HEAT_MAX and sim.twins_ready() and _push_helps(sim, pp, pv, my_pos):
 			sim.arm_twin(me)
 	if lane != 0:
@@ -198,7 +218,60 @@ func think(sim: PuckSim, dt: float) -> void:
 	if me.power_kind == "ricochet":
 		# Her signature always banks off the far wall: it has room to land.
 		aim = Vector2(-30.0, 2.0 * R - _aim_y if pp.y > H * 0.5 else 2.0 * (H - R) - _aim_y)
+	if role == "defend" and sim.her_hold > 0.0:
+		aim = _aim_from(sim)
 	me.power_aim = _mx(aim)
+
+
+## Off the puck's line, to whichever side she is already on.
+func _step_aside(pp: Vector2, dir: Vector2, my_pos: Vector2, r: float) -> Vector2:
+	var H := PuckSim.H
+	var n := dir.normalized() if dir.length() > 40.0 else Vector2(-1, 0)
+	var off := (my_pos - pp).cross(n)
+	var perp := Vector2(n.y, -n.x) * (1.0 if off >= 0.0 else -1.0)
+	var clear := r + PuckSim.PUCK_R + 45.0
+	if absf(off) > clear:
+		return my_pos
+	var to := my_pos + perp * (clear - absf(off) + 10.0)
+	if to.y < r or to.y > H - r:
+		# No room on this side: up the table instead.
+		to.x = my_pos.x - 80.0
+	return to
+
+
+## Lux fires the puck she caught at the side you leave open: either corner
+## of your goal, straight or off a side wall, whichever you are furthest from.
+func _aim_from(sim: PuckSim) -> Vector2:
+	var H := PuckSim.H
+	var R := PuckSim.PUCK_R
+	var from := _mx(sim.puck_pos)
+	var foe := _mx(sim.paddle(1 - side).pos)
+	var reach := sim.goal_w(1 - side) * 0.5 - R - 12.0
+	var best := Vector2(-30.0, H * 0.5)
+	var best_room := -1.0
+	for k: float in [-1.0, 1.0]:
+		var y := H * 0.5 + k * reach
+		for to: Vector2 in [Vector2(-30.0, y), Vector2(-30.0, 2.0 * R - y), Vector2(-30.0, 2.0 * (H - R) - y)]:
+			var room := _path_room(from, to, foe)
+			if to.y != y:
+				room *= 0.8  # a bank takes longer: you have time to move
+			if room > best_room:
+				best_room = room
+				best = to
+	return best
+
+
+## How far `foe` is from the path from -> to, folded at the side walls.
+func _path_room(from: Vector2, to: Vector2, foe: Vector2) -> float:
+	var top := PuckSim.PUCK_R
+	var bot := PuckSim.H - PuckSim.PUCK_R
+	if to.y >= top and to.y <= bot:
+		return Geometry2D.get_closest_point_to_segment(foe, from, to).distance_to(foe)
+	var wall := top if to.y < top else bot
+	var hit := from.lerp(to, (wall - from.y) / (to.y - from.y))
+	var end := Vector2(to.x, 2.0 * wall - to.y)
+	return minf(Geometry2D.get_closest_point_to_segment(foe, from, hit).distance_to(foe),
+		Geometry2D.get_closest_point_to_segment(foe, hit, end).distance_to(foe))
 
 
 ## Lux saves her Pull for the last moment, when a shot going in is about to
