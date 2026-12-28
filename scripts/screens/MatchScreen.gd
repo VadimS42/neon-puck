@@ -864,8 +864,6 @@ func _process(_d: float) -> void:
 		hint_lbl.text = "Sticky paddle! Touch the puck to catch it."
 	elif rules.sim.burnout_left > 0.0:
 		hint_lbl.text = ("BURNOUT: her goal is wide open and yours is tiny. Shoot now!" if rules.sim.burnout_side == 0 else "%s's BURNOUT: your goal is huge and hers is tiny for a few seconds. Defend!" % UI.first_name(heroine_id))
-	elif rules.sim.swerve_window > 0.0:
-		hint_lbl.text = "LAST ROUND: hands off Space! Pressing it now swerves the puck into YOUR goal."
 	elif rules.sim.steer_left > 0.0:
 		hint_lbl.text = ("REMOTE CONTROL: you're flying the puck. Steer it round her paddle and into her goal!" if rules.sim.steer_side == 0 else "REMOTE CONTROL: she's flying the puck and paddles barely push it. Get in its way!")
 	elif rules.sim.vanish_left > 0.0:

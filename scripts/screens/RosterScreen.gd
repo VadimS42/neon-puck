@@ -109,7 +109,8 @@ func _card(row: HBoxContainer, id: String) -> Button:
 	v.add_child(kit)
 	for r: Control in UI.her_icons(id, 44):
 		kit.add_child(r)
-	var kl := UI.label("%s\n%s style" % [h.get("signature_name", ""), h.get("style", "")], 14, UI.INK_SOFT)
+	# Her style gives her powers away too ("Two paddles", "Curses").
+	var kl := UI.label("%s\n%s style" % [h.get("signature_name", ""), h.get("style", "")] if unlocked else "Powers: ???", 14, UI.INK_SOFT)
 	kl.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	kit.add_child(kl)
 	# What she thinks of you.
@@ -264,19 +265,27 @@ func _shot_picker() -> void:
 		b.disabled = not ok
 		b.button_pressed = ok and GameState.player_shot == kind
 		var how := "Yours to use."
+		var icon := "powers/" + kind
+		var title := String(sh["name"])
+		var desc := GameState.power_desc(kind)
 		if not ok and sh.has("level"):
 			b.text = "%s Lv%d" % [sh["name"], sh["level"]]
 			how = "Locked. Unlocks at level %d." % sh["level"]
 		elif not ok:
-			# Only beating her unlocks it. Girls you haven't met stay unnamed.
+			# Only beating her unlocks it. Powers of girls you haven't reached stay secret.
 			var from := String(sh["from"])
 			var total := GameState.match_count(from)
 			if GameState.is_unlocked(from):
 				b.text = "%s %d/%d" % [sh["name"], GameState.wins(from), total]
 				how = "Locked. Beat %s in all %d story matches." % [UI.first_name(from), total]
 			else:
-				how = "Locked. Beat the girl who uses it in all %d story matches." % total
-		InfoTip.attach(b, "powers/" + kind, String(sh["name"]), how, GameState.power_desc(kind), UI.GOLD if ok else UI.INK_SOFT)
+				icon = "question"
+				title = "Secret power"
+				how = "Locked."
+				desc = "It belongs to a girl you haven't reached yet. Keep going in the story to find out."
+				b.text = "???"
+				b.icon = ArtAssets.icon(icon)
+		InfoTip.attach(b, icon, title, how, desc, UI.GOLD if ok else UI.INK_SOFT)
 		row.add_child(b)
 		shot_btns[kind] = b
 	if not learned.has(GameState.player_shot):
