@@ -289,9 +289,14 @@ static func icon_label(icon_name: String, text: String, size: int = 20, color: C
 
 
 ## Her signature power, and her passive if she has one, as icons that explain themselves on hover.
+## A girl you haven't reached yet gets one question mark instead.
 static func her_icons(id: String, px: int) -> Array:
 	var h := GameState.heroine(id)
 	var out := []
+	if not GameState.is_unlocked(id):
+		var q := icon_rect("question", px)
+		InfoTip.attach(q, "question", "Secret powers", "Locked.", "You'll see what she can do once you reach her in the story.", hcolor(id))
+		return [q]
 	var sig := icon_rect("powers/" + String(h.get("signature", "")), px)
 	InfoTip.attach(sig, "powers/" + String(h.get("signature", "")), String(h.get("signature_name", "")), "Signature power. Used when the meter fills.", String(h.get("signature_tip", "")), hcolor(id))
 	out.append(sig)

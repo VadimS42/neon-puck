@@ -266,6 +266,15 @@ func apply_opponent(id: String, match_index: int, layers_lost: int, brain: AIBra
 	brain.ease_off = float(d.get("ease_off", 1.0))
 
 
+## How fast her power meter fills: faster for girls later in the story, and
+## faster again in each of her matches (heroines.json "power_meter").
+func her_meter_rate(id: String, match_index: int) -> float:
+	var m: Dictionary = data.get("power_meter", {})
+	var steps: Array = m.get("per_match", [1.0])
+	var rate := float(m.get("first", 0.6)) + float(m.get("per_girl", 0.0)) * maxi(0, order().find(id))
+	return rate * float(steps[clampi(match_index, 0, steps.size() - 1)]) * float(heroine(id).get("stats", {}).get("heat", 1.0))
+
+
 func apply_player(pad: PuckSim.Paddle) -> void:
 	var p: Dictionary = data.get("player", {})
 	var g := gear_stats()

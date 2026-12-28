@@ -52,9 +52,13 @@ Controls: the paddle follows the mouse (WASD / arrows / left
 stick also work). Click the table, press Space or A, or tap SMASH to arm a
 power smash when your Heat is full. Esc pauses.
 
-## What's new in v0.15.5: the puck takes the twins' colors
+## What's new in v0.15.5: harder twins, puck colors, meters
 
 - **The puck shows which twin hit it**: white after Lux, black after Nyx, with a white ring and a glow so it stays easy to see. Lux's caught-and-fired shot is white too; it used to be cyan, your color.
+- **The twins are harder and smarter.** They stopped chasing the puck into their own net (from about 0.9 to 0.3 own goals a match), read and react better, and Nyx stays out of Lux's shots. When Lux catches the puck she fires at whichever side you leave open, straight or off a wall. A little easier on the touch joystick.
+- **Her meter fills faster** for girls later in the game and in each girl's later matches (`power_meter` in `data/heroines.json`).
+- **Last Round** only turns the puck at your goal. It no longer changes what Space does.
+- **Girls you haven't reached** show ??? for their powers on the roster and the power strip.
 
 ## What's new in v0.15.4: the twins use their powers with sense
 

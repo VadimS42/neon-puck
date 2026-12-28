@@ -7,6 +7,7 @@ extends SceneTree
 var bad := 0
 var shots := ""
 var main
+var _tip_text := ""
 
 
 func _init() -> void:
@@ -32,8 +33,17 @@ func _init() -> void:
 	await _point("loadout", _icons(main.current, ["powers/powerstrike", "passives/knockback", "powers/sticky"]))
 	main._show(load("res://scripts/screens/RosterScreen.gd").new(main))
 	await _wait(3)
-	await _point("roster", _icons(main.current, ["powers/burnout", "passives/twins"]))
-	await _point("strip", [main.current.shot_btns["sticky"], main.current.shot_btns["slowmo"], main.current.shot_btns["powerstrike"]])
+	await _point("roster", _icons(main.current, ["powers/powerstrike", "passives/knockback", "icons/question"]))
+	_check(_tip_text.contains("Secret powers"), "locked girl: card keeps the secret")
+	await _point("strip", [main.current.shot_btns["sticky"], main.current.shot_btns["slowmo"], main.current.shot_btns["powerstrike"], main.current.shot_btns["swerve"]])
+	_check(_tip_text.contains("Secret power"), "locked power on the strip: card keeps the secret")
+	_secrets(gs)
+	gs.progress["roxie"] = 1
+	_check(gs.is_unlocked("roxie") and not gs.is_unlocked("ada"), "Roxie reached, Ada not")
+	main._show(load("res://scripts/screens/RosterScreen.gd").new(main))
+	await _wait(3)
+	_secrets(gs)
+	gs.progress.erase("roxie")
 	main.play_match("brooke", 1, {"mode": "story", "powerups": ["energy"]})
 	await _wait(3)
 	main.current.countdown = 1000.0
@@ -47,6 +57,25 @@ func _init() -> void:
 		_check(gs.power_desc(k).length() > 20, "%s has a description" % k)
 	print("tip test: %s" % ("OK" if bad == 0 else "%d FAILED" % bad))
 	quit(mini(bad, 1))
+
+
+## Nothing on screen names or pictures a power of a girl you haven't reached.
+func _secrets(gs) -> void:
+	var seen := ""
+	for n in main.current.find_children("*", "Control", true, false):
+		if n is Label or n is Button:
+			seen += n.text + "\n"
+		if n is Button and n.icon:
+			seen += n.icon.resource_path + "\n"
+		if n is TextureRect and n.texture:
+			seen += n.texture.resource_path + "\n"
+		seen += n.tooltip_text + "\n"
+	for id in gs.order():
+		var h: Dictionary = gs.heroine(id)
+		var leaks := false
+		for w in [h["signature_name"], h.get("player_power_name", h["signature_name"]), "powers/%s.png" % h["signature"], "powers/%s.png" % h.get("player_power", h["signature"]), "passives/%s.png" % h.get("passive", "none")]:
+			leaks = leaks or seen.contains(w)
+		_check(leaks == gs.is_unlocked(id), "%s: powers %s" % [id, "shown" if gs.is_unlocked(id) else "hidden"])
 
 
 func _icons(n: Node, names: Array) -> Array:
@@ -71,6 +100,9 @@ func _point(where: String, ctls: Array) -> void:
 		var tip = _tip()
 		_check(tip != null, "%s %d: hovering shows a card" % [where, i])
 		if tip:
+			_tip_text = ""
+			for l in tip.card.find_children("*", "Label", true, false):
+				_tip_text += l.text + "\n"
 			var r: Rect2 = tip.card.get_global_rect()
 			_check(root.get_visible_rect().encloses(r) and not r.intersects(c.get_global_rect()), "%s %d: card on screen, beside the icon" % [where, i])
 			if shots != "":
