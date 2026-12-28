@@ -165,6 +165,12 @@ func apply_her(layers: int) -> void:
 		# Two small paddles instead of one big one.
 		var her2: PuckSim.Paddle = sim.paddle(1)
 		her2.radius *= 0.74
+		if touch_ease and gs.difficulty != "hard":
+			# Two paddles are a lot to beat with a thumb.
+			her2.max_speed *= 0.88
+			her2.max_accel *= 0.88
+			brain.reaction += 0.02
+			brain.read_err *= 1.2
 		twin.radius = her2.radius
 		twin.max_speed = her2.max_speed
 		twin.max_accel = her2.max_accel
