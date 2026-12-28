@@ -94,6 +94,11 @@ var portrait := false
 ## coming out of the far portal while it slides through.
 var portal_strips: Array = []
 var puck_twin: MeshInstance3D
+## Later matches: a wavering beam from her paddle to what her passive holds
+## (Lily's grip on the puck, Vesper draining your Heat).
+var _beam_mesh: ImmediateMesh
+var _beam_a := 0.0
+const PORTAL_COL := Color("#7CFFCB")
 ## Power waves: rings flowing IN to a paddle that pulls (Magnet, Lux's Pull,
 ## Come Back) and OUT from one that pushes (Repel, Nyx's Push).
 const WAVE_EMITTERS := 4
@@ -281,6 +286,12 @@ func _place_camera(d: float) -> void:
 		_shake = maxf(0.0, _shake - d * 30.0)
 		var a := _shake * 0.0022
 		tr.origin += tr.basis.x * sin(t * 71.0) * a + tr.basis.y * sin(t * 57.0 + 1.0) * a
+	if sim.tilt_pull > 0.0 and screen.ending < 0.0:
+		# Tipsy, later matches: the table tips about its long axis, and the
+		# puck rolls to the low side.
+		var pivot := Vector3(0, TOP_Y, 0)
+		var tip := Transform3D(Basis(Vector3.RIGHT, -sim.tilt() * sim.tilt_pull * 0.0006), Vector3.ZERO)
+		tr = Transform3D(Basis(), pivot) * tip * Transform3D(Basis(), -pivot) * tr
 	cam.global_transform = tr
 	cam.fov = _fov_base - _kick
 
@@ -468,9 +479,7 @@ func _build_table() -> void:
 		if wormhole:
 			# Wormhole: the long walls are portals, low glowing gates the
 			# puck slides through (out one side, in the other).
-			var pm := _mat(Color("#7CFFCB"), 1.15, null, true)
-			pm.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
-			portal_strips.append(_box(Vector3(tw, 0.008, RAIL_W * 0.9), Vector3(0, TOP_Y - 0.002, sz * (td + RAIL_W * 0.9) * 0.5), pm))
+			portal_strips.append(_box(Vector3(tw, 0.008, RAIL_W * 0.9), Vector3(0, TOP_Y - 0.002, sz * (td + RAIL_W * 0.9) * 0.5), _portal_mat()))
 			for sx in [-1, 1]:
 				_box(Vector3(RAIL_W, RAIL_H, RAIL_W), Vector3(sx * (tw + RAIL_W) * 0.5, TOP_Y + RAIL_H * 0.5, sz * (td + RAIL_W) * 0.5), rail_mats[0 if sz < 0 else 1])
 		else:
@@ -485,11 +494,27 @@ func _build_table() -> void:
 		rail_mats.append(end_m)
 		var side := 0 if sx < 0 else 1
 		for sz in [-1, 1]:
-			ends[side].append(_box(Vector3(RAIL_W, RAIL_H, seg), Vector3(sx * (tw + RAIL_W) * 0.5, TOP_Y + RAIL_H * 0.5, sz * (gw + seg) * 0.5), end_m))
+			if screen.rules.sim.end_portals:
+				# Later matches: beside the goals it's a gate too.
+				var gate := _box(Vector3(RAIL_W * 0.9, 0.008, seg), Vector3(sx * (tw + RAIL_W * 0.9) * 0.5, TOP_Y - 0.002, sz * (gw + seg) * 0.5), _portal_mat())
+				portal_strips.append(gate)
+				ends[side].append(gate)
+			else:
+				ends[side].append(_box(Vector3(RAIL_W, RAIL_H, seg), Vector3(sx * (tw + RAIL_W) * 0.5, TOP_Y + RAIL_H * 0.5, sz * (gw + seg) * 0.5), end_m))
 		# Goal slot: a glowing bar low in the mouth.
 		ends[side].append(_box(Vector3(RAIL_W * 0.6, 0.012, gw), Vector3(sx * (tw + RAIL_W) * 0.5, TOP_Y - 0.01, 0), _mat(col, 3.0, null, true)))
+		if screen.rules.sim.end_portals:
+			# With no rail beside it, posts mark where the goal starts.
+			for sz in [-1, 1]:
+				ends[side].append(_box(Vector3(RAIL_W, RAIL_H, 0.03), Vector3(sx * (tw + RAIL_W) * 0.5, TOP_Y + RAIL_H * 0.5, sz * (gw + 0.03) * 0.5), _mat(col, 1.6, null, true)))
 	for i in rail_mats.size():
 		rail_pulse.append({"at": 0.0, "age": 9.0, "k": 0.0})
+
+
+func _portal_mat() -> StandardMaterial3D:
+	var pm := _mat(PORTAL_COL, 1.15, null, true)
+	pm.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+	return pm
 
 
 func _disc(radius: float, height: float, m: Material, parent: Node) -> MeshInstance3D:
@@ -619,6 +644,12 @@ func _build_pieces() -> void:
 	ribbon.material_override = rm
 	ribbon.custom_aabb = AABB(Vector3(-2, 0, -2), Vector3(4, 2, 4))
 	vp.add_child(ribbon)
+	_beam_mesh = ImmediateMesh.new()
+	var beam := MeshInstance3D.new()
+	beam.mesh = _beam_mesh
+	beam.material_override = rm
+	beam.custom_aabb = ribbon.custom_aabb
+	vp.add_child(beam)
 	_confetti = _make_sparks()
 	_confetti.amount = 90
 	_confetti.lifetime = 1.6
@@ -725,15 +756,20 @@ func _process(d: float) -> void:
 	_animate_puck(sim, d)
 	puck_twin.visible = false
 	if sim.portals and not vanished:
-		var py := sim.puck_pos.y
+		var py := sim.shown_puck().y
 		if py < PuckSim.PUCK_R:
 			puck_twin.visible = true
-			puck_twin.position = sim_to_world(sim.puck_pos + Vector2(0, PuckSim.H))
+			puck_twin.position = sim_to_world(sim.shown_puck() + Vector2(0, PuckSim.H))
 		elif py > PuckSim.H - PuckSim.PUCK_R:
 			puck_twin.visible = true
-			puck_twin.position = sim_to_world(sim.puck_pos - Vector2(0, PuckSim.H))
+			puck_twin.position = sim_to_world(sim.shown_puck() - Vector2(0, PuckSim.H))
+		elif sim.end_portals and absf(py - PuckSim.H * 0.5) > sim.goal_w(0 if sim.shown_puck().x < PuckSim.W * 0.5 else 1) * 0.5:
+			var px := sim.shown_puck().x
+			if px < PuckSim.PUCK_R or px > PuckSim.W - PuckSim.PUCK_R:
+				puck_twin.visible = true
+				puck_twin.position = sim_to_world(sim.shown_puck() + Vector2(PuckSim.W if px < PuckSim.W * 0.5 else -PuckSim.W, 0))
 		for st: MeshInstance3D in portal_strips:
-			(st.material_override as StandardMaterial3D).albedo_color.a = 0.42 + 0.25 * sin(t * 3.0 + st.position.z * 20.0)
+			(st.material_override as StandardMaterial3D).albedo_color.a = 0.55 + 0.2 * sin(t * 3.0 + st.position.z * 20.0 + st.position.x * 3.0)
 	# Ghost Pucks look exactly like the real one (same material).
 	for i in decoy_meshes.size():
 		var dm: MeshInstance3D = decoy_meshes[i]
@@ -742,11 +778,12 @@ func _process(d: float) -> void:
 			var dc: Dictionary = sim.decoys[i]
 			dm.position = sim_to_world(dc.pos)
 	_effects(sim, d)
-	trail_pos.append(sim.puck_pos)
+	trail_pos.append(sim.shown_puck())
 	_puck_glow(sim, pcol, hidden, d)
 	if trail_pos.size() > TRAIL_LEN:
 		trail_pos.pop_front()
 	_draw_ribbon(sim, pcol, hidden)
+	_draw_beam(sim, hidden, d)
 	_light_table(sim, beat, pcol, hidden, d)
 	# Magnet: a pulsing ring around your paddle.
 	# Remote Control: a pulsing ring locks onto the puck in the colour of
@@ -755,7 +792,7 @@ func _process(d: float) -> void:
 	if magnet_ring.visible:
 		var ph := fmod(t * 2.5, 1.0)
 		var rr := (PuckSim.PUCK_R + 10.0 + 40.0 * (1.0 - ph)) * S
-		magnet_ring.position = sim_to_world(sim.puck_pos, TOP_Y + 0.02)
+		magnet_ring.position = sim_to_world(sim.shown_puck(), TOP_Y + 0.02)
 		magnet_ring.scale = Vector3(rr, rr, rr)
 		var rc: Color = UI.CYAN if sim.steer_side == 0 else _her_col
 		rc.a = 0.35 + 0.6 * ph
@@ -772,6 +809,8 @@ func _process(d: float) -> void:
 			b.scale.z = seg / _seg0
 			b.position.z = (-1.0 if k == 0 else 1.0) * (gw + seg) * 0.5
 		(e[2] as MeshInstance3D).scale.z = gw / _gw0
+		for k in range(3, e.size()):
+			(e[k] as MeshInstance3D).position.z = (-1.0 if k == 3 else 1.0) * (gw + 0.03) * 0.5
 	# Sticky paddle: a pink halo while it's ready to catch.
 	var h0: MeshInstance3D = halos[0]
 	if (sim.sticky_left > 0.0 or sim.magnet_hold) and not sim.paddle(0).armed:
@@ -846,11 +885,11 @@ func _effects(sim: PuckSim, d: float) -> void:
 	if sim.drunk:
 		# Tipsy: the whole view rolls and breathes.
 		pivot_offset = size * 0.5
-		rotation = sin(t * 0.8) * 0.03
+		rotation = sin(sim.time * 0.8) * 0.03
 		scale = Vector2.ONE * (1.03 + 0.015 * sin(t * 1.3))
 	if passive == "flicker":
 		_flick -= d
-		if _flick <= -0.15 and randf() < 0.035:
+		if _flick <= -0.15 and randf() < 0.035 * (1.0 + 3.0 * sim.lag_time):
 			_flick = randf_range(0.05, 0.13)
 		var on := _flick > 0.0
 		modulate = Color(0.35, 0.5, 0.4) if on else Color.WHITE
@@ -997,12 +1036,12 @@ func _puck_glow(sim: PuckSim, pcol: Color, hidden: bool, d: float) -> void:
 	var col := pcol if sim.powered >= 0 else hit_col
 	var sp := sim.puck_vel.length()
 	var r := (PuckSim.PUCK_R * (3.4 + 0.25 * sin(t * 9.0)) + sp * 0.012) * S
-	puck_glow.position = sim_to_world(sim.puck_pos, TOP_Y + 0.003)
+	puck_glow.position = sim_to_world(sim.shown_puck(), TOP_Y + 0.003)
 	puck_glow.scale = Vector3(r, 1, r)
 	puck_glow.visible = not hidden and puck.visible and _drop < 0.0
 	var a := (0.8 if _nyx_puck(sim) else 0.42) + (0.4 if sim.powered >= 0 else clampf(sp / 4000.0, 0.0, 0.25))
 	(puck_glow.material_override as StandardMaterial3D).albedo_color = Color(col.r, col.g, col.b, a)
-	embers.position = sim_to_world(sim.puck_pos, TOP_Y + 0.012)
+	embers.position = sim_to_world(sim.shown_puck(), TOP_Y + 0.012)
 	embers.emitting = not hidden and _drop < 0.0 and (sim.powered >= 0 or sp > 1100.0)
 	embers.color = Color(col.r * 1.4, col.g * 1.4, col.b * 1.4)
 
@@ -1059,7 +1098,7 @@ func paddle_hit(side: int, speed: float) -> void:
 ## drops onto its spot after a goal.
 func _animate_puck(sim: PuckSim, d: float) -> void:
 	var holder: Node3D = puck.get_parent()
-	var at := sim_to_world(sim.puck_pos)
+	var at := sim_to_world(sim.shown_puck())
 	_squash = lerpf(_squash, 0.0, minf(1.0, d * 12.0))
 	_spin_v = lerpf(_spin_v, 0.0, minf(1.0, d * 0.8))
 	_spin += _spin_v * d
@@ -1078,8 +1117,8 @@ func _animate_puck(sim: PuckSim, d: float) -> void:
 		else:
 			_drop = -1.0
 			_squash = 1.0
-			ripple(sim.puck_pos, Color.WHITE, 0.7)
-			burst(sim.puck_pos, Color.WHITE, 14.0, 70.0, 0.35)
+			ripple(sim.shown_puck(), Color.WHITE, 0.7)
+			burst(sim.shown_puck(), Color.WHITE, 14.0, 70.0, 0.35)
 	at.y += hgt
 	holder.position = at
 	var stretch := clampf(sim.puck_vel.length() / 1700.0, 0.0, 1.0) * 0.32 * (1.0 - _squash) - 0.22 * _squash
@@ -1179,7 +1218,7 @@ func _light_table(sim: PuckSim, beat: float, pcol: Color, hidden: bool, d: float
 	var w := func(p: Vector2) -> Vector2: return (p - Vector2(PuckSim.W, PuckSim.H) * 0.5) * S
 	var c := pcol if sim.powered >= 0 else hit_col
 	var pk := 0.0 if hidden or _drop >= 0.0 else (1.5 if sim.powered >= 0 else 0.7)
-	top_mat.set_shader_parameter("puck", w.call(sim.puck_pos))
+	top_mat.set_shader_parameter("puck", w.call(sim.shown_puck()))
 	top_mat.set_shader_parameter("puck_col", Vector3(c.r, c.g, c.b) * pk)
 	top_mat.set_shader_parameter("pad_you", w.call(sim.paddle(0).pos))
 	top_mat.set_shader_parameter("pad_her", w.call(sim.paddle(1).pos))
@@ -1196,6 +1235,42 @@ func _light_table(sim: PuckSim, beat: float, pcol: Color, hidden: bool, d: float
 		rc.append(Vector3(col.r, col.g, col.b))
 	top_mat.set_shader_parameter("ripple", rv)
 	top_mat.set_shader_parameter("ripple_col", rc)
+
+
+## Her grip, made visible: Lily's on the puck, Vesper's on your Heat. Only in
+## the matches where that passive has grown.
+func _draw_beam(sim: PuckSim, hidden: bool, d: float) -> void:
+	_beam_mesh.clear_surfaces()
+	var on := false
+	var to := sim.shown_puck()
+	if sim.paused <= 0.0 and screen.countdown <= 0.0 and to.x > PuckSim.W * 0.5:
+		if sim.clingy and sim.cling_pull > 520.0:
+			on = not hidden and sim.powered != 1
+		elif sim.drain and sim.drain_rate > 4.0:
+			on = sim.paddle(0).heat > 0.0
+	_beam_a = move_toward(_beam_a, 1.0 if on else 0.0, d * 6.0)
+	if _beam_a <= 0.0:
+		return
+	var a := sim.paddle(1).pos
+	if sim.drain:
+		to = sim.paddle(0).pos
+	var along := to - a
+	if along.length() < 20.0:
+		return
+	var side := along.normalized().orthogonal()
+	var grip := clampf(sim.cling_pull / 1350.0 if sim.clingy else sim.drain_rate / 10.0, 0.0, 1.0)
+	for strand in 2:
+		_beam_mesh.surface_begin(Mesh.PRIMITIVE_TRIANGLE_STRIP)
+		for i in 25:
+			var k := i / 24.0
+			var wave := sin(k * 9.0 + t * 7.0 + strand * PI) * 11.0 * sin(k * PI)
+			var c := a + along * k + side * wave
+			var wid := (2.0 + 3.0 * grip) * (0.7 + 0.3 * sin(k * 14.0 + t * 12.0))
+			_beam_mesh.surface_set_color(Color(_her_col, 0.75 * _beam_a * grip))
+			_beam_mesh.surface_add_vertex(sim_to_world(c + side * wid, TOP_Y + 0.006))
+			_beam_mesh.surface_set_color(Color(_her_col, 0.75 * _beam_a * grip))
+			_beam_mesh.surface_add_vertex(sim_to_world(c - side * wid, TOP_Y + 0.006))
+		_beam_mesh.surface_end()
 
 
 ## The puck's trail: one ribbon that tapers to nothing.

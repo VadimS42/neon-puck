@@ -162,7 +162,10 @@ var extras: Array = []
 var knockback_from := -1   # Shoulder Check: her passes knock your paddle back
 var knockback_mult := 1.0  # how hard and how long; grows over her matches
 var drunk := false         # Tipsy: your paddle sways and responds late
+var drunk_sway := 1.0      # how far it sways
+var tilt_pull := 0.0       # later matches: the table tips and the puck rolls (px/s^2)
 var clingy := false        # Clingy: the puck drifts toward her paddle on her half
+var cling_pull := 520.0    # how hard (px/s^2)
 ## Actives in play.
 var vanish_left := 0.0     # Out of Sight: the puck is invisible
 var vanish_side := -1
@@ -187,8 +190,23 @@ var ai_fooled := -1        # which decoy her brain is chasing (your Ghost Pucks)
 var hex_left := [0.0, 0.0]
 var intercept_left := [0.0, 0.0]
 var drain := false         # Withering: your Heat drains while the puck is on her half
+var drain_rate := 4.0      # Heat a second
+var drain_steal := 0.0     # the share of it that fills her meter
 ## Wormhole: the long walls are portals, the puck wraps top <-> bottom.
 var portals := false
+## Later matches: so are the end walls beside the goals (left <-> right), and
+## every trip multiplies the puck's speed.
+var end_portals := false
+var portal_boost := 1.0
+## Glitch, later matches: the picture of the puck freezes for `lag_time`
+## seconds about every `lag_every`, then jumps to where the puck really is.
+var lag_time := 0.0
+var lag_every := 0.0
+var lag_left := 0.0
+var _lag_wait := 3.0
+var _lag_no := 0
+var _lag_pos := Vector2.ZERO
+var _lag_shot := 0
 ## Remote Control: who steers the puck, seconds left, and where to.
 var steer_side := -1
 var steer_left := 0.0
@@ -261,6 +279,7 @@ func place_puck(serve_side: int) -> void:
 	magnet_hold = false
 	stutter_state = 0
 	her_hold = 0.0
+	lag_left = 0.0
 	recall_side = -1
 	decoys.clear()
 	ai_fooled = -1
@@ -481,7 +500,13 @@ func step(dt: float) -> void:
 			intercept_left[sd] -= dt
 	if drain and paused <= 0.0 and puck_pos.x > W * 0.5:
 		var me0: Paddle = paddles[0]
-		me0.heat = maxf(0.0, me0.heat - 4.0 * dt)
+		var lost := minf(me0.heat, drain_rate * dt)
+		me0.heat -= lost
+		var her0: Paddle = paddles[1]
+		if drain_steal > 0.0 and not her0.armed:
+			her0.heat = minf(HEAT_MAX, her0.heat + lost * drain_steal)
+	if lag_time > 0.0:
+		_tick_lag(dt * ws)
 	if vanish_left > 0.0:
 		vanish_left -= dt
 	if steer_left > 0.0:
@@ -537,6 +562,40 @@ func step(dt: float) -> void:
 		slow_time = 0.0
 
 
+## Where the puck LOOKS to be: the real spot, except in one of Ada's lag spikes.
+func shown_puck() -> Vector2:
+	return _lag_pos if lag_left > 0.0 else puck_pos
+
+
+## A lag spike never hides a touch: it ends when anyone hits the puck, when
+## it nears your paddle and at the goal line.
+func _tick_lag(dt: float) -> void:
+	var me: Paddle = paddles[0]
+	var clear := paused <= 0.0 and not magnet_hold and her_hold <= 0.0 and steer_left <= 0.0 \
+		and puck_pos.distance_to(me.pos) > me.radius + 110.0 and puck_pos.x > 150.0 and puck_pos.x < W - 60.0
+	if lag_left > 0.0:
+		lag_left -= dt
+		if lag_left <= 0.0 or not clear or shot_no != _lag_shot:
+			lag_left = 0.0
+			events.append({"kind": "lag_end", "from": _lag_pos, "pos": puck_pos})
+		return
+	_lag_wait -= dt
+	if _lag_wait <= 0.0 and clear and puck_vel.length() > 300.0:
+		_lag_no += 1
+		# Uneven gaps (0.7 to 1.3 of the usual), so you can't count them out.
+		_lag_wait = lag_every * (0.7 + 0.6 * fposmod(_lag_no * 0.618, 1.0))
+		lag_left = lag_time
+		_lag_pos = puck_pos
+		_lag_shot = shot_no
+		events.append({"kind": "lag", "pos": puck_pos})
+
+
+## Tipsy: how far the table is tipped right now, -1 (toward the top wall)
+## to 1 (toward the bottom one).
+func tilt() -> float:
+	return sin(time * 0.8) if tilt_pull > 0.0 else 0.0
+
+
 ## Where this paddle's centre can go.
 func reach(p: Paddle) -> Rect2:
 	return _bounds(p)
@@ -586,7 +645,7 @@ func _move_paddles(real_h: float, ws: float = 1.0) -> void:
 			accel_cap = maxf(accel_cap, 90000.0)
 		if drunk and p == paddles[0]:
 			# Tipsy: your paddle sways off your aim and answers late.
-			tgt += Vector2(sin(time * 1.7) * 30.0, cos(time * 1.3) * 24.0)
+			tgt += Vector2(sin(time * 1.7) * 30.0, cos(time * 1.3) * 24.0) * drunk_sway
 			accel_cap = minf(accel_cap, 7000.0)
 		var want := Vector2(clampf(tgt.x, b.position.x, b.end.x), clampf(tgt.y, b.position.y, b.end.y))
 		var d := want - p.pos
@@ -748,6 +807,8 @@ func _ride_her_hold(h: float) -> void:
 ## Fields that bend the puck: Come Back homing, the twins' Pull and Push
 ## (and your Repel), and the yandere's Clingy drift.
 func _power_fields(h: float) -> void:
+	if tilt_pull > 0.0:
+		puck_vel.y += tilt_pull * tilt() * h
 	if recall_side >= 0:
 		var rp: Paddle = paddles[recall_side]
 		var d := rp.pos - puck_pos
@@ -788,7 +849,7 @@ func _power_fields(h: float) -> void:
 	if clingy and puck_pos.x > W * 0.5 and powered != 1:
 		var d4: Vector2 = paddles[1].pos - puck_pos
 		if d4.length() > 1.0:
-			puck_vel += d4.normalized() * 520.0 * h
+			puck_vel += d4.normalized() * cling_pull * h
 
 
 func _recall_arrive(rp: Paddle) -> void:
@@ -823,7 +884,9 @@ func _move_decoys(h: float) -> void:
 			continue
 		dc.vel *= maxf(0.0, 1.0 - FRICTION * h)
 		dc.pos += dc.vel * h
-		if dc.pos.y < PUCK_R:
+		if portals:
+			dc.pos.y = fposmod(dc.pos.y, H)
+		elif dc.pos.y < PUCK_R:
 			dc.pos.y = PUCK_R
 			dc.vel.y = absf(dc.vel.y)
 		elif dc.pos.y > H - PUCK_R:
@@ -832,6 +895,10 @@ func _move_decoys(h: float) -> void:
 		if dc.pos.x < PUCK_R or dc.pos.x > W - PUCK_R:
 			if _in_mouth(dc.pos.y, 0 if dc.pos.x < W * 0.5 else 1):
 				dc.life = 0.0
+				continue
+			if end_portals:
+				if dc.pos.x < 0.0 or dc.pos.x > W:
+					dc.pos.x = fposmod(dc.pos.x, W)
 				continue
 			dc.pos.x = clampf(dc.pos.x, PUCK_R, W - PUCK_R)
 			dc.vel.x = -dc.vel.x
@@ -913,10 +980,10 @@ func _collide_walls() -> void:
 		# Wormhole: out of the top, in at the bottom, same speed.
 		if puck_pos.y < 0.0:
 			puck_pos.y += H
-			events.append({"kind": "portal", "pos": puck_pos})
+			_through_portal(false)
 		elif puck_pos.y > H:
 			puck_pos.y -= H
-			events.append({"kind": "portal", "pos": puck_pos})
+			_through_portal(false)
 	elif puck_pos.y < PUCK_R:
 		puck_pos.y = PUCK_R
 		puck_vel.y = absf(puck_vel.y) * e
@@ -926,7 +993,13 @@ func _collide_walls() -> void:
 		puck_vel.y = -absf(puck_vel.y) * e
 		bounced = true
 	var mouth_open := _in_mouth(puck_pos.y)
-	if not mouth_open:
+	if end_portals:
+		# Beside a goal: out of that end, in at the other, still flying the
+		# same way. A miss at one goal comes back round for a second try.
+		if (puck_pos.x < 0.0 or puck_pos.x > W) and not mouth_open and not _at_post():
+			puck_pos.x += W if puck_pos.x < 0.0 else -W
+			_through_portal(true)
+	elif not mouth_open:
 		if puck_pos.x < PUCK_R and puck_pos.x > -PUCK_R:
 			puck_pos.x = PUCK_R
 			puck_vel.x = absf(puck_vel.x) * e
@@ -952,6 +1025,19 @@ func _collide_walls() -> void:
 		bounces_since_hit += 1
 		if absf(puck_vel.length()) > 250.0:
 			events.append({"kind": "wall", "speed": puck_vel.length()})
+
+
+## Touching a goal post (it bounces off those, portal or not).
+func _at_post() -> bool:
+	var x := 0.0 if puck_pos.x < W * 0.5 else W
+	var half := goal_w(0 if x == 0.0 else 1) * 0.5
+	return minf(puck_pos.distance_to(Vector2(x, H * 0.5 - half)), puck_pos.distance_to(Vector2(x, H * 0.5 + half))) < PUCK_R
+
+
+func _through_portal(end: bool) -> void:
+	if portal_boost > 1.0 and puck_vel.length() < puck_cap:
+		puck_vel = (puck_vel * portal_boost).limit_length(puck_cap)
+	events.append({"kind": "portal", "pos": puck_pos, "end": end})
 
 
 func _collide_paddle(p: Paddle) -> void:
@@ -1012,7 +1098,7 @@ func _collide_paddle(p: Paddle) -> void:
 		_on_hit(p, before)
 		p.stun = 0.1 * knockback_mult
 		p.vel = -n * minf(650.0, before.length() * 0.5) * knockback_mult
-		events.append({"kind": "knocked", "side": p.team, "strong": false, "pos": p.pos})
+		events.append({"kind": "knocked", "side": p.team, "strong": false, "mult": knockback_mult, "pos": p.pos})
 		return
 	_on_hit(p, before)
 
@@ -1031,7 +1117,7 @@ func _unpin(p: Paddle, min_d: float) -> void:
 				sx = -sx
 			puck_pos.x = p.pos.x + sx * (need + 0.5)
 			puck_vel.x = sx * maxf(absf(puck_vel.x), p.vel.length() + 300.0)
-		if not _in_mouth(puck_pos.y) and (puck_pos.x < PUCK_R or puck_pos.x > W - PUCK_R):
+		if not end_portals and not _in_mouth(puck_pos.y) and (puck_pos.x < PUCK_R or puck_pos.x > W - PUCK_R):
 			var wx := PUCK_R if puck_pos.x < PUCK_R else W - PUCK_R
 			puck_pos.x = wx
 			var dx := wx - p.pos.x

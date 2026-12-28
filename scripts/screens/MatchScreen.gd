@@ -96,7 +96,16 @@ func _ready() -> void:
 	_h = GameState.heroine(heroine_id)
 	rules.setup(heroine_id, match_index, ctx)
 	_build_ui()
+	_announce_passive()
 	_maybe_tutorial()
+
+
+## Her passive is stronger than last time: say so while the match counts in.
+func _announce_passive() -> void:
+	if GameState.passive_growth(heroine_id, match_index) == "":
+		return
+	var level: String = ["I", "II", "III"][clampi(match_index, 0, 2)]
+	_banner("%s %s" % [String(_h["passive_name"]).to_upper(), level], UI.hcolor(heroine_id), countdown, "passives/" + String(_h["passive"]))
 
 
 ## First time on the table: the paged tutorial, before the countdown.
@@ -908,7 +917,8 @@ func _process(_d: float) -> void:
 		hint_lbl.text = "%s armed her %s. %s" % [UI.first_name(heroine_id), String(_h.get("signature_name", "")), String(_h.get("signature_tip", ""))]
 	elif _calm_t < 8.0 and String(_h.get("passive_name", "")) != "":
 		# Idle tips show for the first few seconds only, then the bar stays quiet.
-		hint_lbl.text = "%s: %s" % [String(_h.get("passive_name", "")).to_upper(), String(_h.get("passive_tip", ""))]
+		var grown := GameState.passive_growth(heroine_id, match_index)
+		hint_lbl.text = "%s: %s" % [String(_h.get("passive_name", "")).to_upper(), grown if grown != "" else String(_h.get("passive_tip", ""))]
 	elif _calm_t < 8.0:
 		hint_lbl.text = "Hits, saves and goals build Heat. Bank shots off the wall build it fastest."
 	else:
@@ -1163,13 +1173,27 @@ func _fx(e: Dictionary) -> void:
 			table.spark(pp, side_col, 14, 1.0)
 		"portal":
 			SFX.play("portal")
-			var mint := Color("#7CFFCB")
+			var mint := Table3D.PORTAL_COL
 			var py: float = e.pos.y
+			if e.get("end", false):
+				# Beside a goal: in at one end of the table, out at the other.
+				var in_x := 0.0 if e.pos.x < PuckSim.W * 0.5 else PuckSim.W
+				table.burst(Vector2(in_x, py), mint, 10.0, 100.0, 0.35)
+				table.burst(Vector2(PuckSim.W - in_x, py), mint, 100.0, 10.0, 0.35)
+				table.spark(Vector2(in_x, py), mint, 18, 1.0, Vector2(1 if in_x == 0.0 else -1, 0))
+				return
 			var exit_y := 0.0 if py < PuckSim.H * 0.5 else PuckSim.H
 			var x: float = e.pos.x
 			table.burst(Vector2(x, exit_y), mint, 10.0, 70.0, 0.3)
 			table.burst(Vector2(x, PuckSim.H - exit_y), mint, 70.0, 10.0, 0.3)
 			table.spark(Vector2(x, exit_y), mint, 10, 0.7, Vector2(0, 1 if exit_y == 0.0 else -1))
+		"lag":
+			table.burst(e.pos, her_col, 14.0, 40.0, 0.2)
+		"lag_end":
+			# Where the picture froze, and where the puck really is.
+			table.burst(e.from, her_col, 40.0, 10.0, 0.25)
+			table.burst(e.pos, her_col, 50.0, 14.0, 0.25)
+			table.spark(e.pos, her_col, 14, 0.8)
 		"decoy_pop":
 			table.burst(e.pos, Color(0.5, 1.0, 0.4), 10.0, 60.0, 0.25)
 			table.spark(e.pos, Color(0.5, 1.0, 0.4), 12, 0.7)
@@ -1177,6 +1201,13 @@ func _fx(e: Dictionary) -> void:
 			table.burst(e.pos, Color.WHITE, 20.0, 120.0 if e.get("strong", false) else 60.0, 0.35)
 			if e.get("strong", false):
 				table.shake(7.0)
+			elif float(e.get("mult", 1.0)) > 1.0:
+				# Shoulder Check in her later matches: you feel this one.
+				var m := float(e.mult)
+				table.burst(e.pos, her_col, 30.0, 70.0 * m, 0.4)
+				table.spark(e.pos, her_col, int(12.0 * m), 0.6 * m)
+				table.ripple(e.pos, her_col, 0.6 * m)
+				table.shake(3.0 * m)
 		"magnet_catch":
 			table.burst(pp, UI.PINK, 40.0, 10.0, 0.25)
 		"power_saved":
