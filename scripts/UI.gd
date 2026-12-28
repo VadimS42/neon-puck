@@ -302,8 +302,18 @@ static func her_icons(id: String, px: int) -> Array:
 	out.append(sig)
 	if String(h.get("passive", "")) != "":
 		var pas := icon_rect("passives/" + String(h["passive"]), px)
-		InfoTip.attach(pas, "passives/" + String(h["passive"]), String(h.get("passive_name", "")), "Passive. Always on.", String(h.get("passive_tip", "")), hcolor(id))
+		InfoTip.attach(pas, "passives/" + String(h["passive"]), String(h.get("passive_name", "")), "Passive. Always on.", passive_text(id), hcolor(id))
 		out.append(pas)
+	return out
+
+
+## The card's text: what it does, then how it grows in her later matches.
+static func passive_text(id: String) -> String:
+	var out := String(GameState.heroine(id).get("passive_tip", ""))
+	for mi in GameState.match_count(id):
+		var g := GameState.passive_growth(id, mi)
+		if g != "":
+			out += "\nMatch %d: %s" % [mi + 1, g]
 	return out
 
 

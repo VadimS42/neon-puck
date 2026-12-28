@@ -83,21 +83,37 @@ func setup(id: String, mi: int, context: Dictionary = {}) -> void:
 	apply_her(0)
 
 
+## How strong her passive is in this match: heroines.json "passive_by_match"
+## has one list per number, one entry per match.
+func _grown(key: String, fallback: float) -> float:
+	var steps: Array = gs.heroine(heroine_id).get("passive_by_match", {}).get(key, [fallback])
+	return float(steps[mini(match_index, steps.size() - 1)])
+
+
 func _setup_passive() -> void:
 	match passive:
 		"knockback":
 			sim.knockback_from = 1
-			var hard: Array = gs.heroine(heroine_id).get("passive_by_match", [1.0])
-			sim.knockback_mult = float(hard[mini(match_index, hard.size() - 1)])
+			sim.knockback_mult = _grown("hit", 1.0)
 		"drunk":
 			sim.drunk = true
+			sim.drunk_sway = _grown("sway", 1.0)
+			sim.tilt_pull = _grown("tilt", 0.0)
+		"flicker":
+			sim.lag_time = _grown("lag", 0.0)
+			sim.lag_every = _grown("lag_every", 5.0)
 		"clingy":
 			sim.clingy = true
+			sim.cling_pull = _grown("pull", 520.0)
 		"drain":
 			sim.drain = true
+			sim.drain_rate = _grown("rate", 4.0)
+			sim.drain_steal = _grown("steal", 0.0)
 		"portals":
 			sim.portals = true
 			brain.portals = true
+			sim.end_portals = _grown("ends", 0.0) > 0.0
+			sim.portal_boost = _grown("boost", 1.0)
 		"twins":
 			twin = sim.add_extra(1, 1, 30.0)
 			twin_brain = AIBrain.new()
@@ -111,9 +127,9 @@ func _setup_passive() -> void:
 			twin_brain.role = "attack"
 			twin_brain.aggression = minf(1.0, brain.aggression + 0.3)
 		"shadow":
-			shadow = sim.add_extra(0, 1, 28.0)
+			shadow = sim.add_extra(0, 1, _grown("size", 28.0))
 			shadow.power_mult = 0.6
-			shadow.max_speed = 900.0
+			shadow.max_speed = _grown("speed", 900.0)
 			shadow.max_accel = 3200.0
 
 

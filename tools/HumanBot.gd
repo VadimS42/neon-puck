@@ -40,7 +40,7 @@ func think(rules: MatchRules, dt: float) -> void:
 	var me: PuckSim.Paddle = sim.paddle(0)
 	me.speed_scale = speed_scale
 	if sim.vanish_left <= 0.0 or sim.vanish_side == 0 or _seen.is_empty():
-		_seen.append([sim.time, sim.puck_pos, sim.puck_vel])
+		_seen.append([sim.time, sim.shown_puck(), sim.puck_vel])
 	while _seen.size() > 2 and _seen[1][0] <= sim.time - reaction:
 		_seen.pop_front()
 	_power(rules, dt)

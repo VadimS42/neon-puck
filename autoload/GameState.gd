@@ -275,6 +275,13 @@ func her_meter_rate(id: String, match_index: int) -> float:
 	return rate * float(steps[clampi(match_index, 0, steps.size() - 1)]) * float(heroine(id).get("stats", {}).get("heat", 1.0))
 
 
+## What her passive does in this match: the usual tip, or how it has grown
+## (heroines.json "passive_grows", one text per match, "" = the usual).
+func passive_growth(id: String, match_index: int) -> String:
+	var steps: Array = heroine(id).get("passive_grows", [""])
+	return String(steps[clampi(match_index, 0, steps.size() - 1)])
+
+
 func apply_player(pad: PuckSim.Paddle) -> void:
 	var p: Dictionary = data.get("player", {})
 	var g := gear_stats()

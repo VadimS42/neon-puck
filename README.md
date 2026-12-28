@@ -1,4 +1,4 @@
-# Overdrive Angels: prototype v0.15.5
+# Overdrive Angels: prototype v0.15.6
 
 An 18+ arcade air hockey game in Godot 4.3, built the same way as Charm
 Combo: one `Main.tscn`, every screen built in code, data in JSON, art found
@@ -51,6 +51,20 @@ instead. Keep the same key file between builds or phones refuse the update.
 Controls: the paddle follows the mouse (WASD / arrows / left
 stick also work). Click the table, press Space or A, or tap SMASH to arm a
 power smash when your Heat is full. Esc pauses.
+
+## What's new in v0.15.6: passives that grow
+
+Each girl's passive gets stronger in her second and third matches (the championship uses the third). A banner names it while the match counts in, and its hover card lists what each match adds.
+
+- **Nova, Wormhole**: from match 2 the walls beside the goals are portals too, so a miss at one end comes back in from the other. In match 3 every trip also speeds the puck up 15%.
+- **Brooke, Shoulder Check**: 1.6x, then 2.2x as hard, with a shock wave and a shake to match.
+- **Roxie, Tipsy**: the table tips from side to side and the puck rolls to the low side.
+- **Ada, Glitch**: lag spikes. The puck freezes on screen, then jumps to where it really is. Never when it's close to your paddle.
+- **Lily, Clingy**: a stronger pull, with a visible beam from her paddle to the puck.
+- **Hana, Third Wheel**: Lily's paddle on your side gets bigger and faster.
+- **Vesper, Withering**: your Heat drains faster, with a beam to show it, and in match 3 some of it fills her meter.
+- The twins stay as tuned in v0.15.5. Mila and Celeste have no passive.
+- The numbers are `passive_by_match` in `data/heroines.json`, the texts `passive_grows`. `tools/passive_test.gd` checks them.
 
 ## What's new in v0.15.5: harder twins, puck colors, meters
 
