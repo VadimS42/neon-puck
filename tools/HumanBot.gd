@@ -66,7 +66,7 @@ func _power(rules: MatchRules, dt: float) -> void:
 		if _pow_t > 0.6:
 			_pow_t = 0.0
 			rules.use_power()
-	elif sim.swerve_window > 0.0 or sim.paused > 0.0 or me.armed or sim.sticky_left > 0.0:
+	elif sim.paused > 0.0 or me.armed or sim.sticky_left > 0.0:
 		_pow_t = 0.0
 	elif me.heat >= need:
 		_pow_t += dt

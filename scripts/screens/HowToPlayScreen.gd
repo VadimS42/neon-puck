@@ -2,6 +2,11 @@
 class_name HowToPlayScreen
 extends Control
 
+const HEAD_ICONS := {
+	"Story": "talk", "Level up": "star", "Move": "touch", "Score": "trophy", "Heat": "heat", "Powers": "powers/smash",
+	"Strip": "heart_full", "Her shot": "powers/hex", "Difficulty": "gear",
+}
+
 var main
 
 
@@ -36,8 +41,9 @@ func _ready() -> void:
 		var h := HBoxContainer.new()
 		h.add_theme_constant_override("separation", 18)
 		p.add_child(h)
+		h.add_child(UI.icon_rect(HEAD_ICONS[r[0]], 34))
 		var t := UI.label(r[0], 20, UI.CYAN)
-		t.custom_minimum_size = Vector2(130, 0)
+		t.custom_minimum_size = Vector2(100, 0)
 		h.add_child(t)
 		var d := UI.wrap_label(r[1], 16)
 		d.size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -46,9 +52,9 @@ func _ready() -> void:
 	var row := HBoxContainer.new()
 	row.add_theme_constant_override("separation", 14)
 	v.add_child(row)
-	var b := UI.button("Back", main.show_menu)
+	var b := UI.button("Back", main.show_menu, 22, UI.PINK, "back")
 	row.add_child(b)
-	row.add_child(UI.button("Show the tutorial", func(): add_child(TutorialPanel.new()), 22, UI.GOLD))
+	row.add_child(UI.button("Show the tutorial", func(): add_child(TutorialPanel.new()), 22, UI.GOLD, "question"))
 	b.call_deferred("grab_focus")
 
 

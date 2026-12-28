@@ -11,8 +11,7 @@ Classic match theme: "Binary Underwater Village" by Alex McCulloch (Pro Sensory)
 CC BY 4.0: https://creativecommons.org/licenses/by/4.0/
 
 ICONS
-Tips, hearts and power-up icons: drawn for Overdrive Angels (tools/make_icons.py)
-Menu icons: Game Icons by Kenney (www.kenney.nl), CC0
+All icons: drawn for Overdrive Angels (tools/make_icons.mjs)
 
 ENGINE
 Made with Godot Engine (godotengine.org), MIT license.
@@ -20,7 +19,6 @@ Copyright (c) 2014-present Godot Engine contributors. Copyright (c) 2007-2014 Ju
 
 Edit this file (data/credits.txt) to fill in names. It is shown on the Credits screen.
 
-Power icons: Tabler Icons by Pawel Kuna (MIT), tabler.io
 Sound effects: Kenney (kenney.nl), CC0: Impact Sounds, Interface Sounds, Digital Audio, Sci-Fi Sounds
 Fonts: Monoton by Vernon Adams, and Rajdhani by Indian Type Foundry, both SIL Open Font License 1.1 (Google Fonts)
 

@@ -32,7 +32,7 @@ func _ready() -> void:
 	hub.position = Vector2(860, 62)
 	hub.add_theme_constant_override("separation", 10)
 	add_child(hub)
-	hub.add_child(UI.button("Pro Shop", func(): main.show_shop(), 18, UI.GOLD, "shoppingBasket"))
+	hub.add_child(UI.button("Pro Shop", func(): main.show_shop(), 18, UI.GOLD, "shop"))
 	var cups := UI.button("Cups" + (" · in progress" if not GameState.cup_run.is_empty() else ""), main.show_cups, 18, UI.CYAN, "trophy")
 	hub.add_child(cups)
 	if GameState.finale_open():
@@ -58,12 +58,14 @@ func _ready() -> void:
 	var row := HBoxContainer.new()
 	row.add_theme_constant_override("separation", 16)
 	scroll.add_child(row)
-	var la := UI.button("<", func(): _scroll_by(-608), 22, UI.LINE)
+	var la := UI.button("", func(): _scroll_by(-608), 22, UI.LINE, "left")
 	la.position = Vector2(4, 380)
+	la.add_theme_constant_override("icon_max_width", 14)
 	la.focus_mode = Control.FOCUS_NONE
 	add_child(la)
-	var ra := UI.button(">", func(): _scroll_by(608), 22, UI.LINE)
-	ra.position = Vector2(1244, 380)
+	var ra := UI.button("", func(): _scroll_by(608), 22, UI.LINE, "right")
+	ra.position = Vector2(1236, 380)
+	ra.add_theme_constant_override("icon_max_width", 14)
 	ra.focus_mode = Control.FOCUS_NONE
 	add_child(ra)
 	var first: Button = null
@@ -72,8 +74,8 @@ func _ready() -> void:
 		if first == null and b:
 			first = b
 	_shot_picker()
-	var back := UI.button("Back", main.show_menu, 20, UI.LINE, "return")
-	back.position = Vector2(1170, 740)
+	var back := UI.button("Back", main.show_menu, 20, UI.LINE, "back")
+	back.position = Vector2(1160, 740)
 	add_child(back)
 	if first:
 		first.call_deferred("grab_focus")
@@ -102,7 +104,15 @@ func _card(row: HBoxContainer, id: String) -> Button:
 	var tl := UI.wrap_label(String(h.get("tagline", "")), 14, UI.INK)
 	tl.custom_minimum_size = Vector2(258, 0)
 	v.add_child(tl)
-	v.add_child(UI.label("%s style · %s" % [h.get("style", ""), h.get("signature_name", "")], 14, UI.INK_SOFT))
+	var kit := HBoxContainer.new()
+	kit.add_theme_constant_override("separation", 6)
+	v.add_child(kit)
+	for r: Control in UI.her_icons(id, 44):
+		kit.add_child(r)
+	# Her style gives her powers away too ("Two paddles", "Curses").
+	var kl := UI.label("%s\n%s style" % [h.get("signature_name", ""), h.get("style", "")] if unlocked else "Powers: ???", 14, UI.INK_SOFT)
+	kl.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	kit.add_child(kl)
 	# What she thinks of you.
 	var att := HBoxContainer.new()
 	att.add_child(UI.label("Thinks: ", 14, UI.INK_SOFT))
@@ -214,15 +224,15 @@ func _shot_picker() -> void:
 	var touch := GameState.touch_ui()
 	var sc := ScrollContainer.new()
 	sc.position = Vector2(40, 728) if not touch else Vector2(84, 722)
-	sc.size = Vector2(1120, 58) if not touch else Vector2(1000, 74)
+	sc.size = Vector2(1108, 58) if not touch else Vector2(1000, 74)
 	shot_scroll = sc
 	if touch:
 		# Arrows either side, and the strip drags with a finger (_input).
-		var lb := UI.button("<", func(): sc.scroll_horizontal -= 320, 26, UI.CYAN)
+		var lb := UI.button("", func(): sc.scroll_horizontal -= 320, 26, UI.CYAN, "left")
 		lb.position = Vector2(20, 726)
 		lb.custom_minimum_size = Vector2(56, 60)
 		add_child(lb)
-		var rb := UI.button(">", func(): sc.scroll_horizontal += 320, 26, UI.CYAN)
+		var rb := UI.button("", func(): sc.scroll_horizontal += 320, 26, UI.CYAN, "right")
 		rb.position = Vector2(1092, 726)
 		rb.custom_minimum_size = Vector2(56, 60)
 		add_child(rb)
@@ -247,26 +257,35 @@ func _shot_picker() -> void:
 		var b := UI.button(String(sh["name"]), func(): _pick(kind), 18 if touch else 14, UI.GOLD if ok else UI.LINE)
 		if touch:
 			b.custom_minimum_size = Vector2(0, 58)
-			b.add_theme_constant_override("icon_max_width", 26)
+			b.add_theme_constant_override("icon_max_width", 46)
 		b.toggle_mode = true
 		b.icon = ArtAssets.power_icon(kind)
-		b.add_theme_constant_override("icon_max_width", 18)
+		if not touch:
+			b.add_theme_constant_override("icon_max_width", 34)
 		b.disabled = not ok
 		b.button_pressed = ok and GameState.player_shot == kind
-		if sh.has("level"):
-			var info := GameState.power_info(kind)
-			b.tooltip_text = String(info.get("desc", ""))
-			if not ok:
-				b.text = "%s Lv%d" % [sh["name"], sh["level"]]
-				b.tooltip_text = "Unlocks at level %d. " % sh["level"] + b.tooltip_text
+		var how := "Yours to use."
+		var icon := "powers/" + kind
+		var title := String(sh["name"])
+		var desc := GameState.power_desc(kind)
+		if not ok and sh.has("level"):
+			b.text = "%s Lv%d" % [sh["name"], sh["level"]]
+			how = "Locked. Unlocks at level %d." % sh["level"]
 		elif not ok:
-			# Only beating her unlocks it. Girls you haven't met stay unnamed.
+			# Only beating her unlocks it. Powers of girls you haven't reached stay secret.
 			var from := String(sh["from"])
+			var total := GameState.match_count(from)
 			if GameState.is_unlocked(from):
-				b.text = "%s %d/%d" % [sh["name"], GameState.wins(from), GameState.match_count(from)]
-				b.tooltip_text = "Locked. " + String(GameState.heroine(from).get("perk_text", ""))
+				b.text = "%s %d/%d" % [sh["name"], GameState.wins(from), total]
+				how = "Locked. Beat %s in all %d story matches." % [UI.first_name(from), total]
 			else:
-				b.tooltip_text = "Locked. Beat the girl who uses it in all %d of her story matches." % GameState.match_count(from)
+				icon = "question"
+				title = "Secret power"
+				how = "Locked."
+				desc = "It belongs to a girl you haven't reached yet. Keep going in the story to find out."
+				b.text = "???"
+				b.icon = ArtAssets.icon(icon)
+		InfoTip.attach(b, icon, title, how, desc, UI.GOLD if ok else UI.INK_SOFT)
 		row.add_child(b)
 		shot_btns[kind] = b
 	if not learned.has(GameState.player_shot):

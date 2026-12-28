@@ -102,6 +102,7 @@ static func button(text: String, cb: Callable, size: int = 22, accent: Color = P
 	b.add_theme_color_override("font_color", INK)
 	b.add_theme_color_override("font_hover_color", Color.WHITE)
 	b.add_theme_color_override("font_disabled_color", Color(INK_SOFT, 0.5))
+	b.add_theme_color_override("icon_disabled_color", Color(1, 1, 1, 0.6))
 	var normal := box(Color(PANEL_2, 0.92), 8, Color(accent, 0.75), 1)
 	normal.border_width_left = 4
 	var hover := box(accent.darkened(0.55), 8, accent, 1)
@@ -269,6 +270,36 @@ static func icon_rect(name: String, px: int = 32) -> TextureRect:
 	r.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	r.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	return r
+
+
+## An icon with a word or two after it.
+static func icon_label(icon_name: String, text: String, size: int = 20, color: Color = INK, px: int = 0) -> HBoxContainer:
+	var h := HBoxContainer.new()
+	h.add_theme_constant_override("separation", 8)
+	h.add_child(icon_rect(icon_name, px if px > 0 else size + 10))
+	var l := label(text, size, color)
+	l.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	h.add_child(l)
+	return h
+
+
+## Her signature power, and her passive if she has one, as icons that explain themselves on hover.
+## A girl you haven't reached yet gets one question mark instead.
+static func her_icons(id: String, px: int) -> Array:
+	var h := GameState.heroine(id)
+	var out := []
+	if not GameState.is_unlocked(id):
+		var q := icon_rect("question", px)
+		InfoTip.attach(q, "question", "Secret powers", "Locked.", "You'll see what she can do once you reach her in the story.", hcolor(id))
+		return [q]
+	var sig := icon_rect("powers/" + String(h.get("signature", "")), px)
+	InfoTip.attach(sig, "powers/" + String(h.get("signature", "")), String(h.get("signature_name", "")), "Signature power. Used when the meter fills.", String(h.get("signature_tip", "")), hcolor(id))
+	out.append(sig)
+	if String(h.get("passive", "")) != "":
+		var pas := icon_rect("passives/" + String(h["passive"]), px)
+		InfoTip.attach(pas, "passives/" + String(h["passive"]), String(h.get("passive_name", "")), "Passive. Always on.", String(h.get("passive_tip", "")), hcolor(id))
+		out.append(pas)
+	return out
 
 
 static func hcolor(id: String) -> Color:

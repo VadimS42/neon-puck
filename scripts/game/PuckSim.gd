@@ -175,7 +175,6 @@ var recall_side := -1      # Come Back: the puck homes to this side's paddle
 var recall_left := 0.0
 var her_hold := 0.0        # seconds left before she fires a held puck
 var her_hold_pad: Paddle
-var swerve_window := 0.0   # Last Round: your Space press also swerves the puck
 ## Ghost Pucks: decoys that look like the puck; they never score.
 var decoys: Array = []
 var decoy_owner := -1
@@ -298,8 +297,6 @@ func _instant(side: int, p: Paddle) -> void:
 			start_burnout(side)
 		"swerve":
 			swerve(side)
-			if side == 1:
-				swerve_window = 5.0
 		"vanish":
 			vanish_left = VANISH_TIME
 			vanish_side = side
@@ -477,8 +474,6 @@ func step(dt: float) -> void:
 		if steer_left <= 0.0:
 			steer_side = -1
 			events.append({"kind": "steer_off"})
-	if swerve_window > 0.0:
-		swerve_window -= dt
 	if her_magnet_left > 0.0:
 		her_magnet_left -= dt
 	if recall_left > 0.0:

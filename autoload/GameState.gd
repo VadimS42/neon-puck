@@ -153,6 +153,32 @@ func shots() -> Array:
 	return out
 
 
+## What a power does when you use it, in a sentence or two.
+func power_desc(kind: String) -> String:
+	var own := power_info(kind)
+	if own.is_empty() and kind == "sticky":
+		own = prog.get("starter_power", {})
+	if not own.is_empty():
+		return String(own.get("desc", ""))
+	for id in order():
+		var h := heroine(id)
+		if String(h.get("player_power", h.get("signature", ""))) == kind:
+			# "Win Mila over to learn her Burnout: her goal shrinks ..."
+			var t := String(h.get("perk_text", ""))
+			t = t.substr(t.find(": ") + 2)
+			return t.left(1).to_upper() + t.substr(1)
+	return ""
+
+
+## The power you'd bring to a match right now (Sticky if your pick is locked).
+func current_shot() -> Dictionary:
+	var all := shots()
+	for sh in all:
+		if sh["kind"] == player_shot:
+			return sh
+	return all[0]
+
+
 ## Player-only powers (progression.json "powers"): unlocked by level,
 ## picked like a power shot, fired with Space when your Heat is full.
 ## The heroines never get these.
@@ -238,6 +264,15 @@ func apply_opponent(id: String, match_index: int, layers_lost: int, brain: AIBra
 	brain.strike = float(s.get("strike", 0.9))
 	brain.fake = float(s.get("fake", 0.0))
 	brain.ease_off = float(d.get("ease_off", 1.0))
+
+
+## How fast her power meter fills: faster for girls later in the story, and
+## faster again in each of her matches (heroines.json "power_meter").
+func her_meter_rate(id: String, match_index: int) -> float:
+	var m: Dictionary = data.get("power_meter", {})
+	var steps: Array = m.get("per_match", [1.0])
+	var rate := float(m.get("first", 0.6)) + float(m.get("per_girl", 0.0)) * maxi(0, order().find(id))
+	return rate * float(steps[clampi(match_index, 0, steps.size() - 1)]) * float(heroine(id).get("stats", {}).get("heat", 1.0))
 
 
 func apply_player(pad: PuckSim.Paddle) -> void:
