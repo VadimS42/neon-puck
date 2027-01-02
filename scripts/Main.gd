@@ -72,7 +72,7 @@ func _input(e: InputEvent) -> void:
 func _show(screen: Control) -> void:
 	if screen is MatchScreen:
 		Music.play("match")
-	elif screen is SceneViewer:
+	elif screen is SceneViewer or screen is StoryScene:
 		Music.play("scene")
 	else:
 		Music.play("lounge")
@@ -281,7 +281,7 @@ func match_finished(id: String, mi: int, won: bool, rules: MatchRules, ctx: Dict
 							show_roster()
 							return
 						GameState.see_scene(String(scene.get("id", "")))
-						_show(SceneViewer.new(self, id, scene, show_roster)))])
+						_show(_scene_screen(id, scene, show_roster)))])
 			else:
 				btns.append(["Rematch", func(): prematch(id, mi, again)])
 				if GameState.difficulty != "story":
@@ -338,8 +338,15 @@ func match_finished(id: String, mi: int, won: bool, rules: MatchRules, ctx: Dict
 	_show(ResultScreen.new(self, id, mi, rules, ctx, rew, btns))
 
 
+## A scene with written pictures plays as a story; the rest are one picture.
+func _scene_screen(id: String, scene: Dictionary, done: Callable) -> Control:
+	if scene.has("pictures"):
+		return StoryScene.new(self, id, scene, done)
+	return SceneViewer.new(self, id, scene, done)
+
+
 func open_scene(id: String, scene: Dictionary) -> void:
-	_show(SceneViewer.new(self, id, scene, show_gallery))
+	_show(_scene_screen(id, scene, show_gallery))
 
 
 func open_stage(id: String, stage: int) -> void:
@@ -387,7 +394,7 @@ func _debug_open(o: Dictionary) -> void:
 				var keeper: PuckSim.Paddle = ms.rules.sim.paddle(1 if mine else 0)
 				keeper.pos.y = 120.0
 				keeper.stun = 1.5
-		"scene": _show(SceneViewer.new(self, id, GameState.heroine(id)["matches"].back()["scene"], show_roster))
+		"scene": _show(_scene_screen(id, GameState.heroine(id)["matches"].back()["scene"], show_roster))
 		"result":
 			GameState.no_save = true
 			var r := MatchRules.new()

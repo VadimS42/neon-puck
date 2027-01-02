@@ -13,7 +13,7 @@ n = len(order)
 ages = ", ".join(str(H[i]["age"]) for i in order)
 cups = prog.get("tournaments", [])
 fin = d.get("finale", {})
-n_scenes = sum(1 for i in order for m in H[i]["matches"] if "scene" in m)
+n_scenes = sum(len(m["scene"].get("pictures", [0])) for i in order for m in H[i]["matches"] if "scene" in m)
 extra = len(cups) + (1 if fin else 0)
 
 o = []
@@ -30,7 +30,7 @@ w("paddles and the puck.\n")
 w("## Priority order\n")
 w("1. **Strip stages** for each heroine (%d images). The match is where players" % (n * 4))
 w("   spend their time, and the portrait changing is the core reward.")
-w("2. **Story scenes** (%d CGs). One per heroine, after her last match." % n_scenes)
+w("2. **Story scenes** (%d CGs). One scene per heroine, after her last match." % n_scenes)
 w("3. **Table, puck and paddles** (%d images). Cheap, and they lift the whole look." % (n + 3))
 w("4. **Dialogue expressions** (up to %d). Start with `vn_neutral` per heroine;" % (n * 7))
 w("   every missing expression falls back to it.")
@@ -49,7 +49,7 @@ w("| `art/heroines/<id>/stage_3.png` | 1024x1440 | After the third layer | Last 
 w("| `art/heroines/<id>/vn_<expression>.png` | 1024x1440 | Dialogue | Expressions: neutral, happy, shy, surprised, teasing, sad, angry. Dressed (stage 0 outfit). |")
 w("| `art/heroines/<id>/card.png` | 700x600 | Roster card (optional) | Falls back to stage_0. |")
 w("| `art/table/paddle_<id>.png` | 256x256 | Her paddle | Round, top-down, in her colour. |")
-w("| `art/scenes/<id>_6.png` | 1920x1080 | Reward for winning her last match | Her romance scene, see the briefs below. A good candidate for animation later. |\n")
+w("| `art/scenes/<id>_6.png` | 1920x1080 | Reward for winning her last match | Her romance scene, see the briefs below. A scene told in several pictures lists its own file names there. A good candidate for animation later. |\n")
 
 for i in order:
     h = H[i]
@@ -59,7 +59,12 @@ for i in order:
     for m in h["matches"]:
         if "scene" in m:
             sc = m["scene"]
-            w("Scene: **%s** (`art/scenes/%s.png`): %s" % (sc["title"], sc["id"], sc["brief"]))
+            if "pictures" in sc:
+                w("Scene: **%s**, %d pictures in this order:\n" % (sc["title"], len(sc["pictures"])))
+                for p in sc["pictures"]:
+                    w("- `art/scenes/%s.png`: %s" % (p["id"], p["brief"]))
+            else:
+                w("Scene: **%s** (`art/scenes/%s.png`): %s" % (sc["title"], sc["id"], sc["brief"]))
     w("")
 
 w("## Cup and championship scenes\n")

@@ -52,6 +52,11 @@ Controls: the paddle follows the mouse (WASD / arrows / left
 stick also work). Click the table, press Space or A, or tap SMASH to arm a
 power smash when your Heat is full. Esc pauses.
 
+## Written scenes: Brooke's ending
+
+- **Brooke's last scene, "Everyone Signs the Waiver", has its text.** It plays as dialogue under three pictures: `art/scenes/brooke_6_1.png`, `brooke_6_2.png` and `brooke_6_3.png`. A missing file shows the scene placeholder.
+- Any scene in `data/heroines.json` can do the same with a `pictures` list (id, brief, lines). Lines marked `adult` are left out in All-ages mode.
+
 ## What's new in v0.16.1: one scene per girl, at the end
 
 - **A girl's scene only comes after her third and last win.** The scene cards after the first and second wins are gone (20 of them). Those wins play their dialogue and go back to the roster.

@@ -15,7 +15,7 @@ paddles and the puck.
 
 1. **Strip stages** for each heroine (40 images). The match is where players
    spend their time, and the portrait changing is the core reward.
-2. **Story scenes** (10 CGs). One per heroine, after her last match.
+2. **Story scenes** (12 CGs). One scene per heroine, after her last match.
 3. **Table, puck and paddles** (13 images). Cheap, and they lift the whole look.
 4. **Dialogue expressions** (up to 70). Start with `vn_neutral` per heroine;
    every missing expression falls back to it.
@@ -38,7 +38,7 @@ Replace `<id>` with `mila`, `brooke`, `twins`, `roxie`, `ada`, `lily`, `hana`, `
 | `art/heroines/<id>/vn_<expression>.png` | 1024x1440 | Dialogue | Expressions: neutral, happy, shy, surprised, teasing, sad, angry. Dressed (stage 0 outfit). |
 | `art/heroines/<id>/card.png` | 700x600 | Roster card (optional) | Falls back to stage_0. |
 | `art/table/paddle_<id>.png` | 256x256 | Her paddle | Round, top-down, in her colour. |
-| `art/scenes/<id>_6.png` | 1920x1080 | Reward for winning her last match | Her romance scene, see the briefs below. A good candidate for animation later. |
+| `art/scenes/<id>_6.png` | 1920x1080 | Reward for winning her last match | Her romance scene, see the briefs below. A scene told in several pictures lists its own file names there. A good candidate for animation later. |
 
 ### Mila Reyes (25), `mila`, colour #FF4F8B
 
@@ -54,7 +54,11 @@ Personal trainer. One client died, and her bookings went up. She starts out hati
 
 Layers, in the order they come off: **Zip hoodie**, **Compression top**, **Gym shorts**.
 
-Scene: **Everyone Signs the Waiver** (`art/scenes/brooke_6.png`): Brooke's adult scene at her place: she carried you to the car, she asked, you both said yes. Consensual throughout. Adult scene: write to your content plan.
+Scene: **Everyone Signs the Waiver**, 3 pictures in this order:
+
+- `art/scenes/brooke_6_1.png`: Brooke's place, just inside. The waiver is signed, she's kissing you and her clothes are coming off.
+- `art/scenes/brooke_6_2.png`: Brooke's bed. The two of you having sex, both into it, her hand flat on your chest.
+- `art/scenes/brooke_6_3.png`: Brooke's bed, right at the end and just after. The sheet has come off the corner and she's still holding on to you.
 
 ### Lux & Nyx Moreau (24), `twins`, colour #3DE8FF
 
@@ -164,9 +168,9 @@ click, win, lose. Missing files play a synthesized blip.
 | Group | Files |
 | --- | --- |
 | Strip stages | 40 |
-| Story scenes | 10 |
+| Story scenes | 12 |
 | Cup and championship scenes | 4 |
 | Dialogue expressions | 10 to 70 |
 | Paddles, puck, table | 13 |
 | Backgrounds and logo | 3 |
-| **Total** | **80 to 140** |
+| **Total** | **82 to 142** |

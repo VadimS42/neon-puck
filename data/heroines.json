@@ -1,5 +1,5 @@
 {
- "_readme": "All heroines, their play styles, outfit layers and story. Edit freely: the game reads this file at start. Stats: speed = paddle top speed (px/s), size = paddle radius (px), reaction = seconds she sees the puck late (higher is easier), aim = how far her aim wanders (px), bank = 0..1 how often she banks shots, aggression = 0..1 how far forward she plays, heat = optional multiplier on how fast her power meter fills, read = how far (px) she misjudges your shots (higher is easier), strike = 0..1 how hard she swings, craft = 0..1 how often she aims at the side you leave open, windup = seconds she pulls back before a big hit, fake = 0..1 how often she switches sides at the last moment. Layer effects: speed/size multiply, reaction adds. attitude = what she thinks of you as you win: spread over her matches. Only her last match has a 'scene': it plays after that win (a match without one goes back to the roster). Each match has a 'level': you need that level to play it (story wins earn most of it; pickup games and cups the rest). Girls open strictly in the order list: each one once you have won all matches of the one before her (unlock = the text shown while locked). barks = lines she says during a match: 'hostile' for her first match, 'warm' after. passive = her always-on rule in your matches (knockback, twins, drunk, flicker, clingy, shadow). passive_by_match = the passive's numbers for her 1st, 2nd and 3rd match: hit = knockback strength, sway = how far your paddle drifts, tilt = how hard the tipping table rolls the puck, lag / lag_every = length of a lag spike and seconds between them, pull = how hard the puck clings, size / speed = Lily's paddle, rate / steal = Heat drained a second and the share she gets, ends = 1 when the walls beside the goals are portals, boost = speed gained per portal trip. passive_grows = what players are told about it, per match. player_power = the version of her power you learn, if it differs from her signature. finale = the championship gauntlet after all seven are won over. Every character is an adult. Dialogue lines: who = a heroine id (e = expression), you, narrator, or extra with a name (Gary; alone = nobody else on screen). A line with who = choice has options, each with a text and its own lines; the scene carries on after either one.",
+ "_readme": "All heroines, their play styles, outfit layers and story. Edit freely: the game reads this file at start. Stats: speed = paddle top speed (px/s), size = paddle radius (px), reaction = seconds she sees the puck late (higher is easier), aim = how far her aim wanders (px), bank = 0..1 how often she banks shots, aggression = 0..1 how far forward she plays, heat = optional multiplier on how fast her power meter fills, read = how far (px) she misjudges your shots (higher is easier), strike = 0..1 how hard she swings, craft = 0..1 how often she aims at the side you leave open, windup = seconds she pulls back before a big hit, fake = 0..1 how often she switches sides at the last moment. Layer effects: speed/size multiply, reaction adds. attitude = what she thinks of you as you win: spread over her matches. Only her last match has a 'scene': it plays after that win (a match without one goes back to the roster). A scene with 'pictures' plays as dialogue under them, in order: each has an id (art/scenes/<id>.png), a brief for the placeholder and its lines; lines marked 'adult' are left out in All-ages mode. Each match has a 'level': you need that level to play it (story wins earn most of it; pickup games and cups the rest). Girls open strictly in the order list: each one once you have won all matches of the one before her (unlock = the text shown while locked). barks = lines she says during a match: 'hostile' for her first match, 'warm' after. passive = her always-on rule in your matches (knockback, twins, drunk, flicker, clingy, shadow). passive_by_match = the passive's numbers for her 1st, 2nd and 3rd match: hit = knockback strength, sway = how far your paddle drifts, tilt = how hard the tipping table rolls the puck, lag / lag_every = length of a lag spike and seconds between them, pull = how hard the puck clings, size / speed = Lily's paddle, rate / steal = Heat drained a second and the share she gets, ends = 1 when the walls beside the goals are portals, boost = speed gained per portal trip. passive_grows = what players are told about it, per match. player_power = the version of her power you learn, if it differs from her signature. finale = the championship gauntlet after all seven are won over. Every character is an adult. Dialogue lines: who = a heroine id (e = expression), you, narrator, or extra with a name (Gary; alone = nobody else on screen). A line with who = choice has options, each with a text and its own lines; the scene carries on after either one.",
  "player": {
   "speed": 2600,
   "size": 38
@@ -1673,7 +1673,80 @@
      "scene": {
       "id": "brooke_6",
       "title": "Everyone Signs the Waiver",
-      "brief": "Brooke's adult scene at her place: she carried you to the car, she asked, you both said yes. Consensual throughout. Adult scene: write to your content plan."
+      "brief": "Brooke's adult scene at her place: she carried you to the car, she asked, you both said yes. Consensual throughout. Adult scene: write to your content plan.",
+      "pictures": [
+        {
+          "id": "brooke_6_1",
+          "brief": "Brooke's place, just inside. The waiver is signed, she's kissing you and her clothes are coming off.",
+          "lines": [
+            {"who": "narrator", "text": "Brooke's apartment has a squat rack where the couch should go and a clean square on the counter where the microwave used to be. She put you down a minute ago and she's been looking for a pen ever since."},
+            {"who": "brooke", "e": "happy", "text": "Found one! It's from the funeral home. They sent a basket."},
+            {"who": "you", "text": "You've actually got a waiver."},
+            {"who": "brooke", "e": "neutral", "text": "I printed you a fresh one. Craig's had coffee on it."},
+            {"who": "you", "text": "\"Participant will tell Brooke right away if anything hurts, feels weird or stops being fun.\""},
+            {"who": "brooke", "e": "neutral", "text": "That goes for me too, I signed the bottom. You can quit whenever you want and I won't yell. I'll want to yell, but I'll go do it in the kitchen."},
+            {"who": "you", "text": "What's this one? \"Participant has eaten.\""},
+            {"who": "brooke", "e": "neutral", "text": "Have you?"},
+            {"who": "you", "text": "We had eggs."},
+            {"who": "brooke", "e": "angry", "text": "That was DAYS ago!"},
+            {"who": "narrator", "text": "You eat a banana standing up while she watches. Then you sign, and she hangs the clipboard on the rack and kisses you hard enough to move you back a step."},
+            {"who": "brooke", "e": "shy", "text": "So I had a plan for this. There was a whole warm-up. Then you kissed my neck at a red light and I forgot it."},
+            {"who": "narrator", "text": "She gets the hoodie off in one pull and then gets stuck in the compression top with both arms over her head.", "adult": true},
+            {"who": "brooke", "e": "angry", "text": "Don't laugh! It's supposed to be tight, that's what I paid for! Help me!", "adult": true},
+            {"who": "narrator", "text": "It takes both of you. By the time it's off you've got your mouth on her shoulder and she's stopped complaining about the top.", "adult": true},
+            {"who": "brooke", "e": "shy", "text": "You can touch me, you know. You've been really polite since the door and I don't want you to be.", "adult": true},
+            {"who": "you", "text": "Where do you want me to start?", "adult": true},
+            {"who": "brooke", "e": "shy", "text": "My back. I work so hard on my back and nobody ever says anything.", "adult": true},
+            {"who": "you", "text": "It's a great back. I noticed it the first day, when you were yelling at me about Craig.", "adult": true},
+            {"who": "brooke", "e": "happy", "text": "Thank you! Okay, bedroom. I'm carrying you again.", "adult": true}
+          ]
+        },
+        {
+          "id": "brooke_6_2",
+          "brief": "Brooke's bed. The two of you having sex, both into it, her hand flat on your chest.",
+          "lines": [
+            {"who": "narrator", "text": "She drops you on the bed, kicks off the shorts and climbs in after you. She's warm all over and heavier than she looks, and she's already pulling at your belt.", "adult": true},
+            {"who": "brooke", "e": "neutral", "text": "Condoms are in the drawer. Under the resistance bands.", "adult": true},
+            {"who": "you", "text": "This is a box of a hundred.", "adult": true},
+            {"who": "brooke", "e": "neutral", "text": "I buy everything in bulk. You still good?", "adult": true},
+            {"who": "you", "text": "Yeah. Are you?", "adult": true},
+            {"who": "brooke", "e": "shy", "text": "Yes. God, yes, come here.", "adult": true},
+            {"who": "narrator", "text": "She gets a leg around you and pulls you into her, and whatever she was about to say about your hips turns into a moan. Her hand goes flat on your chest and stays there.", "adult": true},
+            {"who": "you", "text": "Are you taking my pulse?", "adult": true},
+            {"who": "brooke", "e": "teasing", "text": "One forty. That's a really good number. Keep doing exactly that.", "adult": true},
+            {"who": "you", "text": "Like this?", "adult": true},
+            {"who": "brooke", "e": "shy", "text": "Yeah. Slower, though. I mean it, I wanna feel it.", "adult": true},
+            {"who": "narrator", "text": "You take it slow, and she moves with you and runs out of instructions. That lasts about a minute.", "adult": true},
+            {"who": "brooke", "e": "shy", "text": "Okay, harder now. Please. Fuck, don't tell Mila I said please.", "adult": true},
+            {"who": "you", "text": "You're arching your back.", "adult": true},
+            {"who": "brooke", "e": "angry", "text": "Do NOT correct my form right now!", "adult": true}
+          ]
+        },
+        {
+          "id": "brooke_6_3",
+          "brief": "Brooke's bed, right at the end and just after. The sheet has come off the corner and she's still holding on to you.",
+          "lines": [
+            {"who": "narrator", "text": "She comes with her forehead against yours and a fistful of sheet, swearing the whole way through it, and you're about four seconds behind her. Someone downstairs starts hitting the ceiling with a broom.", "adult": true},
+            {"who": "brooke", "e": "happy", "text": "SORRY, DENISE! ...She thinks it's deadlifts.", "adult": true},
+            {"who": "brooke", "e": "neutral", "text": "Wait, don't get up yet. How's your arm?"},
+            {"who": "you", "text": "It's gone numb."},
+            {"who": "brooke", "e": "surprised", "text": "Numb how? Which arm?"},
+            {"who": "you", "text": "The one you're lying on."},
+            {"who": "brooke", "e": "happy", "text": "Oh, thank God."},
+            {"who": "narrator", "text": "She rolls off it and rubs it until the feeling comes back, and then she keeps hold of your hand."},
+            {"who": "brooke", "e": "shy", "text": "I was so nervous about this. I did two hundred push-ups this morning just to have something to do."},
+            {"who": "you", "text": "I couldn't tell you were nervous."},
+            {"who": "brooke", "e": "teasing", "text": "But you could tell about the push-ups."},
+            {"who": "you", "text": "Yeah, I could tell about the push-ups."},
+            {"who": "brooke", "e": "shy", "text": "You can stay over, if you want. I get up at five, but I'll try and be quiet with the blender."},
+            {"who": "you", "text": "I'd like that. I'll probably hate the blender."},
+            {"who": "brooke", "e": "happy", "text": "Everybody does! Here, drink this. The whole glass."},
+            {"who": "brooke", "e": "teasing", "text": "And then I kinda want to go again. You can say no, it's in the paperwork.", "adult": true},
+            {"who": "you", "text": "Give me ten minutes.", "adult": true},
+            {"who": "brooke", "e": "happy", "text": "I'm setting a timer!", "adult": true}
+          ]
+        }
+      ]
      }
     }
    ]
