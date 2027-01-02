@@ -55,6 +55,8 @@ var resume_btn: Button
 var bubble: PanelContainer
 var bubble_lbl: Label
 var bubble_t := 0.0
+## What the other twin still has to say, after the one talking now.
+var _bubble_next: Array = []
 var _bark_i := 0
 
 ## Seconds the table is frozen on a hard hit.
@@ -231,7 +233,7 @@ func _build_top() -> void:
 		for pid in ctx.get("powerups", []):
 			var info := GameState.powerup(pid)
 			var bi := UI.icon_rect("powerups/" + String(info.get("icon", pid)), 44)
-			InfoTip.attach(bi, "powerups/" + String(info.get("icon", pid)), String(info.get("name", pid)), "Your power-up for this match.", String(info.get("desc", "")))
+			InfoTip.attach(bi, "powerups/" + String(info.get("icon", pid)), String(info.get("name", pid)), "Your power-up for this match.", UI.about(heroine_id, String(info.get("desc", ""))))
 			boosts.add_child(bi)
 		boosts.visible = boosts.get_child_count() > 0
 		bar.add_child(boosts)
@@ -407,7 +409,17 @@ func _bark(key: String) -> void:
 		_bark_i += 1
 	if String(line) == "":
 		return
-	bubble_lbl.text = "%s: \"%s\"" % [UI.first_name(heroine_id), UI.clean(String(line))]
+	_bubble_next = UI.voices(String(line))
+	if _bubble_next.is_empty():
+		_say([UI.first_name(heroine_id), UI.hcolor(heroine_id), UI.BG, String(line)])
+	else:
+		_say(_bubble_next.pop_front())
+
+
+## Shows one line in the bubble: [name, border colour, box colour, text].
+func _say(v: Array) -> void:
+	bubble_lbl.text = "%s: \"%s\"" % [v[0], UI.clean(String(v[3]))]
+	bubble.add_theme_stylebox_override("panel", UI.panel_style(v[2], 12, v[1]))
 	var w := _bubble_w()
 	bubble_lbl.custom_minimum_size.x = w - 28.0
 	bubble.custom_minimum_size.x = w
@@ -416,7 +428,7 @@ func _bark(key: String) -> void:
 	target_lbl.modulate.a = 0.0 if not tall and bubble.get_rect().end.x > target_lbl.global_position.x else 1.0
 	if boosts != null:
 		boosts.modulate.a = target_lbl.modulate.a
-	bubble_t = 2.8
+	bubble_t = 2.8 if _bubble_next.is_empty() else 1.7
 
 
 func _build_bottom() -> void:
@@ -838,7 +850,9 @@ func _process(_d: float) -> void:
 		return
 	if bubble_t > 0.0:
 		bubble_t -= _d
-		if bubble_t <= 0.0:
+		if bubble_t <= 0.0 and not _bubble_next.is_empty():
+			_say(_bubble_next.pop_front())
+		elif bubble_t <= 0.0:
 			bubble.visible = false
 			target_lbl.modulate.a = 1.0
 	var a: int = rules.sim.paddle(0).score
@@ -888,35 +902,35 @@ func _process(_d: float) -> void:
 	if countdown > 0.0:
 		hint_lbl.text = "Get ready... %d" % int(ceil(countdown - 0.2))
 	elif rules.sim.magnet_hold:
-		hint_lbl.text = "The puck is stuck to your paddle. Line up, then press Space (or LAUNCH) to fire it at her goal."
+		hint_lbl.text = UI.about(heroine_id, "The puck is stuck to your paddle. Line up, then press Space (or LAUNCH) to fire it at her goal.")
 	elif rules.sim.sticky_left > 0.0:
 		hint_lbl.text = "Sticky paddle! Touch the puck to catch it."
 	elif rules.sim.burnout_left > 0.0:
-		hint_lbl.text = ("BURNOUT: her goal is wide open and yours is tiny. Shoot now!" if rules.sim.burnout_side == 0 else "%s's BURNOUT: your goal is huge and hers is tiny for a few seconds. Defend!" % UI.first_name(heroine_id))
+		hint_lbl.text = UI.about(heroine_id, ("BURNOUT: her goal is wide open and yours is tiny. Shoot now!" if rules.sim.burnout_side == 0 else "%s's BURNOUT: your goal is huge and hers is tiny for a few seconds. Defend!" % UI.first_name(heroine_id)))
 	elif rules.sim.steer_left > 0.0:
-		hint_lbl.text = ("REMOTE CONTROL: you're flying the puck. Steer it round her paddle and into her goal!" if rules.sim.steer_side == 0 else "REMOTE CONTROL: she's flying the puck and paddles barely push it. Get in its way!")
+		hint_lbl.text = UI.about(heroine_id, ("REMOTE CONTROL: you're flying the puck. Steer it round her paddle and into her goal!" if rules.sim.steer_side == 0 else "REMOTE CONTROL: she's flying the puck and paddles barely push it. Get in its way!"))
 	elif rules.sim.vanish_left > 0.0:
-		hint_lbl.text = "OUT OF SIGHT: the puck is invisible. Remember its line." if rules.sim.vanish_side == 1 else "OUT OF SIGHT: she can't see it. Follow the ghost and shoot!"
+		hint_lbl.text = UI.about(heroine_id, "OUT OF SIGHT: the puck is invisible. Remember its line." if rules.sim.vanish_side == 1 else "OUT OF SIGHT: she can't see it. Follow the ghost and shoot!")
 	elif rules.sim.hex_left[0] > 0.0:
 		hint_lbl.text = "HEXED: your paddle is slow and heavy. Stay in front of your goal."
 	elif rules.sim.hex_left[1] > 0.0:
-		hint_lbl.text = "HEX: her paddle is slow. Attack now!"
+		hint_lbl.text = UI.about(heroine_id, "HEX: her paddle is slow. Attack now!")
 	elif not rules.sim.decoys.is_empty() and rules.sim.decoy_owner == 1:
 		hint_lbl.text = "GHOST PUCKS: only one is real. Fakes pop when you touch them."
 	elif rules.sim.intercept_left[1] > 0.0:
-		hint_lbl.text = "FLASH STEP: she snaps behind anything on her side. Keep it on yours."
+		hint_lbl.text = UI.about(heroine_id, "FLASH STEP: she snaps behind anything on her side. Keep it on yours.")
 	elif rules.sim.intercept_left[0] > 0.0:
 		hint_lbl.text = "FLASH STEP: your paddle snaps behind the puck on your side."
 	elif rules.sim.recall_side == 1 or rules.sim.her_hold > 0.0:
-		hint_lbl.text = "The puck is going back to her paddle. Get between it and your goal!"
+		hint_lbl.text = UI.about(heroine_id, "The puck is going back to her paddle. Get between it and your goal!")
 	elif rules.sim.repel_left[0] > 0.0:
 		hint_lbl.text = "REPEL: the puck is batted away from your paddle."
 	elif rules.sim.magnet_left > 0.0:
 		hint_lbl.text = "Magnet on: the puck is pulled to your paddle while it's on your side."
 	elif rules.sim.slow_left > 0.0:
-		hint_lbl.text = "Slow-mo: the puck and her paddle crawl, you don't."
+		hint_lbl.text = UI.about(heroine_id, "Slow-mo: the puck and her paddle crawl, you don't.")
 	elif me.armed:
-		hint_lbl.text = ("Smash armed: your next hit flies at top speed and knocks her paddle away." if rules.sim.paddle(0).power_kind == "smash" else "%s armed: your next touch fires it at her goal." % _shot_name()) + " Score with it to take a whole layer."
+		hint_lbl.text = UI.about(heroine_id, ("Smash armed: your next hit flies at top speed and knocks her paddle away." if rules.sim.paddle(0).power_kind == "smash" else "%s armed: your next touch fires it at her goal." % _shot_name()) + " Score with it to take a whole layer.")
 	elif me.power_kind == "sticky" and me.heat >= MatchRules.STICKY_COST:
 		hint_lbl.text = "Sticky ready: press Space, click the table, or tap STICKY. Catch the puck, then Space again to launch."
 	elif me.heat >= PuckSim.HEAT_MAX and (me.power_kind in ["magnet", "slowmo"] or me.power_kind in PuckSim.INSTANT_KINDS):
@@ -924,7 +938,7 @@ func _process(_d: float) -> void:
 	elif me.heat >= PuckSim.HEAT_MAX:
 		hint_lbl.text = "Heat full! Click the table, press Space / A, or tap SMASH to arm a power smash."
 	elif her.armed:
-		hint_lbl.text = "%s armed her %s. %s" % [UI.first_name(heroine_id), String(_h.get("signature_name", "")), String(_h.get("signature_tip", ""))]
+		hint_lbl.text = UI.about(heroine_id, "%s armed her %s. " % [UI.first_name(heroine_id), String(_h.get("signature_name", ""))]) + String(_h.get("signature_tip", ""))
 	elif _calm_t < 8.0 and String(_h.get("passive_name", "")) != "":
 		# Idle tips show for the first few seconds only, then the bar stays quiet.
 		var grown := GameState.passive_growth(heroine_id, match_index)
@@ -962,18 +976,18 @@ func _on_event(e: Dictionary) -> void:
 					SFX.play("warn")
 					_bark("signature")
 				else:
-					_banner("BURNOUT! Her goal is wide open.", UI.GOLD, 2.2, "powers/burnout")
+					_banner(UI.about(heroine_id, "BURNOUT! Her goal is wide open."), UI.GOLD, 2.2, "powers/burnout")
 			elif e.get("instant", false):
 				var pname := _power_label(String(e.get("power", "")))
 				var picon := "powers/" + String(e.get("power", ""))
 				if e.side == 1:
-					_banner("%s uses %s!" % [her_name, pname], UI.hcolor(heroine_id), 1.8, picon)
+					_banner(UI.about(heroine_id, "%s uses %s!" % [her_name, pname]), UI.hcolor(heroine_id), 1.8, picon)
 					SFX.play("warn")
 					_bark("signature")
 				else:
 					_banner(pname, UI.GOLD, 1.4, picon)
 			elif e.side == 1:
-				_banner("%s readies %s!" % [her_name, sig.to_upper()], UI.hcolor(heroine_id), 1.6, sig_icon)
+				_banner(UI.about(heroine_id, "%s readies %s!" % [her_name, sig.to_upper()]), UI.hcolor(heroine_id), 1.6, sig_icon)
 				SFX.play("warn")
 				_bark("signature")
 			else:
@@ -1004,13 +1018,13 @@ func _on_event(e: Dictionary) -> void:
 			SFX.play("decoy")
 		"power_saved":
 			if e.side == 0:
-				_banner("Blocked her %s! +Heat" % sig, UI.CYAN, 1.6, "shield")
+				_banner(UI.about(heroine_id, "Blocked her %s! +Heat" % sig), UI.CYAN, 1.6, "shield")
 		"save":
 			pass
 		"second_wind":
 			_banner("SECOND WIND! Heat full.", UI.GOLD, 1.6, "powerups/comeback")
 		"flustered":
-			_banner("Her %s went in. Your Heat drained." % sig, UI.BAD, 1.6, sig_icon)
+			_banner(UI.about(heroine_id, "Her %s went in. Your Heat drained." % sig), UI.BAD, 1.6, sig_icon)
 		"goal":
 			if e.scorer == 0:
 				SFX.play("goal")
@@ -1026,7 +1040,7 @@ func _on_event(e: Dictionary) -> void:
 			else:
 				SFX.play("goal_against")
 				_bark("her_goal")
-				_banner("%s scores" % her_name, UI.hcolor(heroine_id))
+				_banner(UI.about(heroine_id, "%s scores" % her_name), UI.hcolor(heroine_id))
 			_refresh_side()
 		"strip":
 			var stage := int(e.stage)
@@ -1047,7 +1061,7 @@ func _on_event(e: Dictionary) -> void:
 				_banner("YOU WIN!", UI.GOLD, 2.5)
 				SFX.play("win")
 			else:
-				_banner("%s wins this one" % her_name, UI.BAD, 2.5)
+				_banner(UI.about(heroine_id, "%s wins this one" % her_name), UI.BAD, 2.5)
 				SFX.play("lose")
 
 

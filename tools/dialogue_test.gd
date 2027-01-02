@@ -50,6 +50,9 @@ func _init() -> void:
 				await process_frame
 				count += 1
 				_text(vn.text_lbl.text)
+				for tag in ["LUX:", "NYX:", "BOTH:"]:
+					if vn.text_lbl.text.contains(tag):
+						_fail("twins sharing a box", vn.text_lbl.text)
 				var h: float = vn.box.get_combined_minimum_size().y
 				tallest = maxf(tallest, h)
 				if h > MAX_BOX:
