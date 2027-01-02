@@ -6,7 +6,7 @@
 ##
 ## Stripping: she has Composure, LAYER_HEARTS points per outfit layer. Matches
 ## are first to 3, so three plain goals take two layers and the last one needs
-## a power goal. Every goal you score knocks off 1; a power smash goal knocks off a
+## a power goal. Every goal you score knocks off 1; a power shot goal knocks off a
 ## whole layer at once. When it runs out a layer comes off, and that layer's
 ## stat (paddle speed, size or reactions) drops for the rest of the match.
 ## Her goals win back 1 Composure (never a layer).
@@ -212,9 +212,9 @@ func step(dt: float) -> void:
 	sim.events.clear()
 
 
-## Space / SMASH. With Smash or a learned signature picked, a full Heat
-## meter arms it. With Magnet or Slow-mo picked (player-only powers), a full
-## meter fires it at once; Space again lets go of a held puck.
+## Space / POWER. A full Heat meter arms or fires the power you learned from a
+## girl; Space again lets go of a held puck. Sticky, Magnet and Slow-mo can't
+## be picked in the game: only the tests use them.
 func use_power() -> bool:
 	if over:
 		return false
@@ -228,7 +228,7 @@ func use_power() -> bool:
 			if sim.sticky_left > 0.0 or me.heat < STICKY_COST:
 				return false
 			me.heat -= STICKY_COST
-			sim.start_sticky(_power_seconds("sticky", 5.0))
+			sim.start_sticky(5.0)
 			return true
 		"magnet":
 			if sim.magnet_left > 0.0:
@@ -237,13 +237,13 @@ func use_power() -> bool:
 			if me.heat < PuckSim.HEAT_MAX:
 				return false
 			me.heat = 0.0
-			sim.start_magnet(_power_seconds("magnet", 3.0))
+			sim.start_magnet(3.0)
 			return true
 		"slowmo":
 			if sim.slow_left > 0.0 or me.heat < PuckSim.HEAT_MAX:
 				return false
 			me.heat = 0.0
-			sim.start_slow(_power_seconds("slowmo", 3.5))
+			sim.start_slow(3.5)
 			return true
 		_:
 			return sim.arm(0)
@@ -251,10 +251,6 @@ func use_power() -> bool:
 
 ## Sticky costs a third of the Heat meter: weak, but you get it often.
 const STICKY_COST := 35.0
-
-
-func _power_seconds(kind: String, fallback: float) -> float:
-	return float(gs.power_info(kind).get("seconds", fallback))
 
 
 func _on_sim_event(e: Dictionary) -> void:
@@ -313,7 +309,7 @@ func _hit_composure(dmg: int) -> void:
 ## far wall so it has room to bank.
 func _aim_player_signature() -> void:
 	var me: PuckSim.Paddle = sim.paddle(0)
-	if me.power_kind in ["smash", "magnet", "slowmo", "sticky"] or me.power_kind in PuckSim.INSTANT_KINDS:
+	if me.power_kind in ["none", "magnet", "slowmo", "sticky"] or me.power_kind in PuckSim.INSTANT_KINDS:
 		return
 	var H := PuckSim.H
 	var R := PuckSim.PUCK_R

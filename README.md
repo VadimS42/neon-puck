@@ -49,8 +49,16 @@ unsigned. With the real SDK installed you can set `package/signed=true`
 instead. Keep the same key file between builds or phones refuse the update.
 
 Controls: the paddle follows the mouse (WASD / arrows / left
-stick also work). Click the table, press Space or A, or tap SMASH to arm a
-power smash when your Heat is full. Esc pauses.
+stick also work). Click the table, press Space or A, or tap POWER to use
+your power when your Heat is full. Esc pauses.
+
+## What's new after v0.16.0: every power comes from a girl
+
+- **You start with no power.** Win all three of a girl's matches and you learn hers; nothing unlocks by level any more. Sticky, Smash, Magnet and Slow-mo are gone from the roster, the level-up rewards and the tutorial. Old saves that had one picked switch to the first girl's power they've won.
+- **Smash is gone, Power Strike stays.** They did the same job. Power Strike is Brooke's, and yours hits as hard as Smash did (`STRIKE_YOURS` in `scripts/game/PuckSim.gd`); hers is unchanged.
+- Until Mila is won over, the Heat bar and POWER button are hidden in matches, and Energy Drink, Hype Track and Second Wind can't be brought.
+- The gear bonus called Smash is now **Shot speed**. It speeds up the powers you fire as a shot, like Power Strike.
+- Sticky, Magnet and Slow-mo still exist in `MatchRules.use_power` for the tests (`power=` in `tools/balance_test.gd`).
 
 ## What's new in v0.16.0: report a problem
 
@@ -350,8 +358,8 @@ Each girl's passive gets stronger in her second and third matches (the champions
 
 - **Pure physics, zero dice.** Where and how hard you hit is where the puck
   goes. Her only randomness is which spot of your goal she aims at.
-- **Heat → Smash.** Hits, saves and goals fill your Heat (bank goals most).
-  Full Heat arms a power smash: your next hit flies at top speed.
+- **Heat → Power.** Hits, saves and goals fill your Heat (bank goals most).
+  Full Heat fires the power you learned from a girl.
 - **Composure → layers.** She has 2 Composure per layer. Each goal you score
   knocks off 1; a smash that scores knocks off a whole layer. Her goals win
   back 1 Composure, never a layer.

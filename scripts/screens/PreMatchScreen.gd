@@ -66,9 +66,14 @@ func _ready() -> void:
 	right.add_child(yours)
 	var shot := GameState.current_shot()
 	var sk := String(shot["kind"])
-	var sl := UI.icon_label("powers/" + sk, "Your power: " + String(shot["name"]), 17, UI.GOLD, 40)
-	InfoTip.attach(sl, "powers/" + sk, String(shot["name"]), "Your power. Change it on the roster.", GameState.power_desc(sk))
-	yours.add_child(sl)
+	if sk == "none":
+		var nl := UI.label("No power yet: win a girl over to learn hers", 17, UI.GOLD)
+		nl.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+		yours.add_child(nl)
+	else:
+		var sl := UI.icon_label("powers/" + sk, "Your power: " + String(shot["name"]), 17, UI.GOLD, 40)
+		InfoTip.attach(sl, "powers/" + sk, String(shot["name"]), "Your power. Change it on the roster.", GameState.power_desc(sk))
+		yours.add_child(sl)
 	var gl := UI.label(_gear_text(), 16, UI.INK_SOFT)
 	gl.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	yours.add_child(gl)
@@ -106,7 +111,7 @@ func _gear_text() -> String:
 	var parts := []
 	for k in ["speed", "size", "power", "heat", "smash"]:
 		if float(g[k]) > 0.0:
-			parts.append("%s +%d%%" % [k.capitalize(), int(g[k])])
+			parts.append("%s +%d%%" % [GameState.stat_name(k), int(g[k])])
 	return "Gear: " + (", ".join(parts) if not parts.is_empty() else "starter gear (visit the Pro Shop)")
 
 
@@ -120,6 +125,8 @@ func _rebuild() -> void:
 		var locked := GameState.level < int(p.get("level", 1))
 		var have := int(GameState.powerups.get(pid, 0))
 		var on := chosen.has(pid)
+		# Heat is no use before you've learned a power.
+		var wasted := pid in ["energy", "comeback", "hype"] and String(GameState.current_shot()["kind"]) == "none"
 		var panel := UI.panel(UI.PANEL_2 if on else UI.PANEL, 12, UI.GOLD if on else UI.LINE)
 		list_box.add_child(panel)
 		var r := HBoxContainer.new()
@@ -129,18 +136,18 @@ func _rebuild() -> void:
 		var info := VBoxContainer.new()
 		info.custom_minimum_size = Vector2(420, 0)
 		info.add_child(UI.label(String(p["name"]), 19, UI.INK if not locked else UI.INK_SOFT))
-		info.add_child(UI.wrap_label(("Level %d. " % int(p["level"]) if locked else "") + String(p.get("desc", "")), 14, UI.INK_SOFT))
+		info.add_child(UI.wrap_label(("Level %d. " % int(p["level"]) if locked else "") + String(p.get("desc", "")) + (" Needs a power: win a girl over first." if wasted else ""), 14, UI.INK_SOFT))
 		r.add_child(info)
 		var own := UI.label("x%d" % have, 18, UI.GOLD if have > 0 else UI.INK_SOFT)
 		own.custom_minimum_size = Vector2(40, 0)
 		own.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 		r.add_child(own)
 		var buy := UI.button("Buy %d" % int(p["price"]), func(): _buy(pid), 15, UI.GOLD)
-		buy.disabled = locked or GameState.tips < int(p["price"])
+		buy.disabled = locked or wasted or GameState.tips < int(p["price"])
 		buy.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 		r.add_child(buy)
 		var use := UI.button("Remove" if on else "Use", func(): _toggle(pid), 15, UI.CYAN)
-		use.disabled = locked or (not on and (have <= 0 or chosen.size() >= slots))
+		use.disabled = locked or (not on and (wasted or have <= 0 or chosen.size() >= slots))
 		use.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 		r.add_child(use)
 

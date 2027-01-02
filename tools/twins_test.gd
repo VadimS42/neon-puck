@@ -58,7 +58,7 @@ func _play(mi: int, seed_v: int, profile: String) -> Array:
 	rules.setup("twins", mi)
 	rules.brain.setup(seed_v * 7 + mi)
 	rules.twin_brain.setup(seed_v * 11 + mi)
-	rules.sim.paddle(0).power_kind = "smash"
+	rules.sim.paddle(0).power_kind = "powerstrike"
 	rules.sim.paddle(1).heat_mult *= meter
 	rules.twin.heat_mult *= meter
 	var bot := HumanBot.new()

@@ -1,4 +1,4 @@
-## Checks the rules players rely on: what Smash does to a paddle in its way,
+## Checks the rules players rely on: what Power Strike does to a paddle in its way,
 ## first to 3, how layers come off, and how the girls' powers unlock.
 ##   godot --headless --path . -s tools/rules_test.gd
 extends SceneTree
@@ -13,7 +13,7 @@ func _init() -> void:
 	gs.no_save = true
 	gs.reset_progress()
 	gs.unlock_all = false
-	_smash()
+	_power_strike()
 	_last_round()
 	_meters()
 	_targets()
@@ -30,17 +30,17 @@ func _check(what: String, ok: bool) -> void:
 		fails += 1
 
 
-## Your smash is on its way at her paddle, slightly off centre.
-func _smash() -> void:
+## Your Power Strike is on its way at her paddle, slightly off centre.
+func _power_strike() -> void:
 	var sim := PuckSim.new()
 	var her: PuckSim.Paddle = sim.paddle(1)
 	her.pos = Vector2(760, 270)
 	her.target = her.pos
 	sim.puck_pos = Vector2(600, 280)
-	sim.puck_vel = Vector2(1700, 0)
+	sim.puck_vel = Vector2(1150, 0)
 	sim.last_hitter = 0
 	sim.powered = 0
-	sim.power_kind = "smash"
+	sim.power_kind = "powerstrike"
 	var knocked := false
 	var goal := {}
 	var far := her.pos.x
@@ -55,19 +55,19 @@ func _smash() -> void:
 		sim.events.clear()
 		if not goal.is_empty():
 			break
-	_check("smash knocks her paddle", knocked)
+	_check("Power Strike knocks her paddle", knocked)
 	_check("her paddle is flung back", far > 800.0)
-	_check("blocking a smash gives her no heat", her.heat == 0.0)
+	_check("blocking it gives her no heat", her.heat == 0.0)
 	_check("the puck carries on into the goal", int(goal.get("scorer", -1)) == 0)
 	_check("and counts as a power goal", bool(goal.get("power", false)))
 
 
 ## Roxie's Last Round turns the puck and does nothing to your Space.
 func _last_round() -> void:
-	gs.player_shot = "sticky"
 	var r := MatchRules.new()
 	r.setup("roxie", 1, {"mode": "pickup"})
 	var me: PuckSim.Paddle = r.sim.paddle(0)
+	me.power_kind = "sticky"
 	r.sim.puck_pos = Vector2(PuckSim.W * 0.5, PuckSim.H * 0.5)
 	r.sim.puck_vel = Vector2(600, 0)
 	r.sim.paddle(1).heat = PuckSim.HEAT_MAX
@@ -128,6 +128,14 @@ func _has(kind: String) -> bool:
 	return false
 
 
+## The power you take into a match with `pick` saved as your choice.
+func _bring(pick: String) -> String:
+	gs.player_shot = pick
+	var r := MatchRules.new()
+	r.setup("mila", 0)
+	return r.sim.paddle(0).power_kind
+
+
 func _powers() -> void:
 	gs.level = gs.max_level()
 	var leaked := false
@@ -135,6 +143,8 @@ func _powers() -> void:
 		var h: Dictionary = gs.heroine(id)
 		leaked = leaked or _has(String(h.get("player_power", h["signature"])))
 	_check("max level alone unlocks no girl's power", not leaked)
+	_check("you have no power before the first girl", gs.shots().is_empty() and _bring("") == "none")
+	_check("an old save's Smash is gone", _bring("smash") == "none")
 	for id in gs.order():
 		var h: Dictionary = gs.heroine(id)
 		var kind := String(h.get("player_power", h["signature"]))
@@ -143,6 +153,9 @@ func _powers() -> void:
 		var early := _has(kind)
 		gs.record_win(id, 2)
 		_check("%s: %s after 3 wins, not 2" % [id, kind], not early and _has(kind))
+		if id == "mila":
+			_check("Mila won: an old save's Smash becomes Burnout", _bring("smash") == "burnout")
+	_check("one power per girl, nothing else", gs.shots().size() == gs.order().size())
 
 
 ## How far your paddle is thrown back by returning one of Brooke's shots.

@@ -68,9 +68,9 @@ var prologue_seen := false
 const PROLOGUE_VERSION := 2
 ## The first-play tutorial panel has been shown.
 var tutorial_seen := false
-## Your power shot: "smash", or a heroine's signature once you've won her
-## over ("bullet", "ricochet", "hook").
-var player_shot := "sticky"
+## The power shot you picked on the roster. Each one is a girl's, learned by
+## winning all her story matches; "" until you pick one.
+var player_shot := ""
 ## All-ages mode: art lookups prefer *_sfw.png files (the separate SFW build
 ## the research recommends). Placeholders keep everyone covered.
 var sfw := false
@@ -138,13 +138,10 @@ func attitude(id: String) -> String:
 	return String(a[clampi(i, 0, a.size() - 1)])
 
 
-## Power shots you can pick: your own smash plus every signature you've
-## learned by finishing a heroine's story.
+## Power shots you can pick: the ones you've learned by finishing a
+## heroine's story. Nothing else unlocks one, so this starts out empty.
 func shots() -> Array:
-	var out := [{"kind": "sticky", "name": "Sticky", "from": ""}]
-	for pw in powers():
-		if level >= int(pw.get("level", 1)) or unlock_all:
-			out.append({"kind": String(pw["kind"]), "name": String(pw["name"]), "from": ""})
+	var out := []
 	for id in order():
 		if story_done(id) or unlock_all:
 			var h := heroine(id)
@@ -155,11 +152,6 @@ func shots() -> Array:
 
 ## What a power does when you use it, in a sentence or two.
 func power_desc(kind: String) -> String:
-	var own := power_info(kind)
-	if own.is_empty() and kind == "sticky":
-		own = prog.get("starter_power", {})
-	if not own.is_empty():
-		return String(own.get("desc", ""))
 	for id in order():
 		var h := heroine(id)
 		if String(h.get("player_power", h.get("signature", ""))) == kind:
@@ -170,27 +162,14 @@ func power_desc(kind: String) -> String:
 	return ""
 
 
-## The power you'd bring to a match right now (Sticky if your pick is locked).
+## The power you'd bring to a match right now: your pick, or the first one you
+## learned. Kind "none" until you've won a girl over.
 func current_shot() -> Dictionary:
 	var all := shots()
 	for sh in all:
 		if sh["kind"] == player_shot:
 			return sh
-	return all[0]
-
-
-## Player-only powers (progression.json "powers"): unlocked by level,
-## picked like a power shot, fired with Space when your Heat is full.
-## The heroines never get these.
-func powers() -> Array:
-	return prog.get("powers", [])
-
-
-func power_info(kind: String) -> Dictionary:
-	for pw in powers():
-		if String(pw.get("kind", "")) == kind:
-			return pw
-	return {}
+	return all[0] if not all.is_empty() else {"kind": "none", "name": "", "from": ""}
 
 
 func record_win(id: String, match_index: int) -> void:
@@ -282,6 +261,12 @@ func passive_growth(id: String, match_index: int) -> String:
 	return String(steps[clampi(match_index, 0, steps.size() - 1)])
 
 
+## What a gear stat is called on screen. "smash" is how fast your power shots
+## fly (the name in the data is older than the girls' powers).
+static func stat_name(k: String) -> String:
+	return "Shot speed" if k == "smash" else k.capitalize()
+
+
 func apply_player(pad: PuckSim.Paddle) -> void:
 	var p: Dictionary = data.get("player", {})
 	var g := gear_stats()
@@ -291,11 +276,7 @@ func apply_player(pad: PuckSim.Paddle) -> void:
 	pad.power_mult = 1.0 + g.power / 100.0
 	pad.smash_mult = 1.0 + g.smash / 100.0
 	pad.heat_mult = float(diff().get("heat", 1.0)) * (1.0 + g.heat / 100.0)
-	var ok := false
-	for sh in shots():
-		if sh["kind"] == player_shot:
-			ok = true
-	pad.power_kind = player_shot if ok else "sticky"
+	pad.power_kind = String(current_shot()["kind"])
 
 
 func save() -> void:
@@ -365,7 +346,7 @@ func load_save() -> void:
 	camera_view = int(d.get("camera_view", 1))
 	prologue_seen = bool(d.get("prologue_seen", false)) and int(d.get("prologue_version", 1)) >= PROLOGUE_VERSION
 	tutorial_seen = bool(d.get("tutorial_seen", false))
-	player_shot = String(d.get("player_shot", "sticky"))
+	player_shot = String(d.get("player_shot", ""))
 	sfw = bool(d.get("sfw", false))
 	if d.has("tips"):
 		tips = int(d.get("tips", 0))
@@ -390,7 +371,7 @@ func reset_progress() -> void:
 	stages_seen = {}
 	prologue_seen = false
 	tutorial_seen = false
-	player_shot = "sticky"
+	player_shot = ""
 	_new_economy()
 	save()
 
@@ -687,9 +668,6 @@ func unlocks_between(a: int, b: int) -> Array:
 	for c in prog.get("tournaments", []):
 		if int(c["level"]) > a and int(c["level"]) <= b:
 			out.append(String(c["name"]))
-	for pw in powers():
-		if int(pw["level"]) > a and int(pw["level"]) <= b:
-			out.append("Power: " + String(pw["name"]) + " (pick it on the roster)")
 	for p in prog.get("powerups", []):
 		if int(p["level"]) > a and int(p["level"]) <= b:
 			out.append("Power-up: " + String(p["name"]))
