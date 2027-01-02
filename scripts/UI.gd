@@ -22,6 +22,12 @@ const LINE := Color("#4A3A75")
 const LUX := Color("#F7F4FF")
 const NYX := Color("#121016")
 const NYX_LIGHT := Color("#A9A2BC")
+## Their dialogue boxes, after their outfits: lavender and dark red.
+const LUX_VOICE := Color("#D6BEF5")
+const LUX_BOX := Color("#45375F")
+const NYX_VOICE := Color("#E0526F")
+const NYX_BOX := Color("#3A101D")
+static var _voice_tag: RegEx
 
 ## Type: Rajdhani (display, buttons, headings) and Monoton (the neon sign
 ## logo), both SIL OFL; body text keeps the engine's default sans for
@@ -83,13 +89,36 @@ static func box(color: Color, radius: int = 14, border: Color = Color(0, 0, 0, 0
 
 static func panel(color: Color = PANEL, radius: int = 16, border: Color = LINE) -> PanelContainer:
 	var p := PanelContainer.new()
+	p.add_theme_stylebox_override("panel", panel_style(color, radius, border))
+	return p
+
+
+static func panel_style(color: Color, radius: int, border: Color) -> StyleBoxFlat:
 	var st := box(Color(color, 0.94), radius, border, 1)
 	# A lit top edge, like a strip of neon along the frame.
 	st.border_width_top = 3
 	st.shadow_color = Color(border, 0.18)
 	st.shadow_size = 10
-	p.add_theme_stylebox_override("panel", st)
-	return p
+	return st
+
+
+## The twins share a line in the data ("LUX: Hi! NYX: Hello."). This splits it
+## into who says what: [[name, border colour, box colour, text], ...]. Empty for
+## any other line.
+static func voices(text: String) -> Array:
+	var out := []
+	if _voice_tag == null:
+		_voice_tag = RegEx.create_from_string("\\b(LUX|NYX|BOTH): ")
+	var tags := _voice_tag.search_all(text)
+	for i in tags.size():
+		var m: RegExMatch = tags[i]
+		var end := tags[i + 1].get_start() if i + 1 < tags.size() else text.length()
+		var said := text.substr(m.get_end(), end - m.get_end()).strip_edges()
+		match m.get_string(1):
+			"LUX": out.append(["Lux", LUX_VOICE, LUX_BOX, said])
+			"NYX": out.append(["Nyx", NYX_VOICE, NYX_BOX, said])
+			_: out.append(["Lux & Nyx", CYAN, PANEL, said])
+	return out
 
 
 static func button(text: String, cb: Callable, size: int = 22, accent: Color = PINK, icon_name: String = "") -> Button:
@@ -295,7 +324,7 @@ static func her_icons(id: String, px: int) -> Array:
 	var out := []
 	if not GameState.is_unlocked(id):
 		var q := icon_rect("question", px)
-		InfoTip.attach(q, "question", "Secret powers", "Locked.", "You'll see what she can do once you reach her in the story.", hcolor(id))
+		InfoTip.attach(q, "question", "Secret powers", "Locked.", about(id, "You'll see what she can do once you reach her in the story."), hcolor(id))
 		return [q]
 	var sig := icon_rect("powers/" + String(h.get("signature", "")), px)
 	InfoTip.attach(sig, "powers/" + String(h.get("signature", "")), String(h.get("signature_name", "")), "Signature power. Used when the meter fills.", String(h.get("signature_tip", "")), hcolor(id))
@@ -326,6 +355,33 @@ static func first_name(id: String) -> String:
 	if h.has("short_name"):
 		return String(h["short_name"])
 	return String(h.get("name", id)).split(" ")[0]
+
+
+## Menu and match text is written for one girl. The twins ("plural" in
+## heroines.json) get the same text with them / their / they.
+const PLURAL := [
+	["she's", "they're"], ["she gets", "they get"], ["she reaches", "they reach"],
+	["she snaps", "they snap"], ["she", "they"], ["hers", "theirs"],
+	["Challenge her", "Challenge them"], ["reach her", "reach them"],
+	["makes her", "makes them"], ["strips her", "strips them"], ["her", "their"],
+	["Twins uses", "Twins use"], ["Twins readies", "Twins ready"],
+	["Twins scores", "Twins score"], ["Twins wins", "Twins win"],
+	["^Thinks", "Think"], ["^Hates", "Hate"], ["^Mocks", "Mock"], ["^Tolerates", "Tolerate"], ["^Asks", "Ask"],
+]
+
+
+static func about(id: String, text: String) -> String:
+	if not GameState.heroine(id).get("plural", false):
+		return text
+	for p: Array in PLURAL:
+		for cap in [false, true]:
+			var from := String(p[0])
+			var to := String(p[1])
+			if cap:
+				from = from.left(1).to_upper() + from.substr(1)
+				to = to.left(1).to_upper() + to.substr(1)
+			text = RegEx.create_from_string(from + "\\b" if from.begins_with("^") else "\\b" + from + "\\b").sub(text, to, true)
+	return text
 
 
 ## Your level, XP to the next level and tips, for the top of hub screens.
