@@ -1,6 +1,6 @@
 ## Balance and feel report: a human-like bot (tools/HumanBot.gd) against
 ## every girl, with numbers for how the match FEELS as well as who wins.
-##   godot --headless --path . -s tools/balance_test.gd -- bot=phone games=20 [only=mila] [diff=normal] [power=sticky]
+##   godot --headless --path . -s tools/balance_test.gd -- bot=phone games=20 [only=mila] [diff=normal] [power=none]
 ## Columns: win %, seconds, score, rally = paddle hits per goal, slow% = time
 ## the puck crawls, camp = longest she keeps the puck on her half (s),
 ## her power = signature uses / goals per match, own = own goals she scores
@@ -11,7 +11,7 @@ const HumanBot := preload("res://tools/HumanBot.gd")
 
 
 func _init() -> void:
-	var a := {"games": "20", "bot": "phone", "diff": "normal", "power": "smash"}
+	var a := {"games": "20", "bot": "phone", "diff": "normal", "power": "powerstrike"}
 	for s in OS.get_cmdline_user_args():
 		var kv := s.split("=")
 		if kv.size() == 2:

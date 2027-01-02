@@ -71,7 +71,7 @@ func _gear() -> Control:
 	var g := GameState.gear_stats()
 	var parts := []
 	for k in ["speed", "size", "power", "heat", "smash"]:
-		parts.append("%s +%d%%" % [k.capitalize(), int(g[k])])
+		parts.append("%s +%d%%" % [GameState.stat_name(k), int(g[k])])
 	wrap.add_child(UI.label("Your bonuses: " + "   ".join(parts), 17, UI.INK_SOFT))
 	var row := HBoxContainer.new()
 	row.add_theme_constant_override("separation", 14)
@@ -104,9 +104,9 @@ func _gear_card(item: Dictionary) -> Control:
 	st_box.content_margin_left = 4
 	st_box.content_margin_top = 5
 	st_box.content_margin_bottom = 4
-	st_box.content_margin_right = 10
+	st_box.content_margin_right = 8
 	var h := HBoxContainer.new()
-	h.add_theme_constant_override("separation", 10)
+	h.add_theme_constant_override("separation", 8)
 	p.add_child(h)
 	var case := DisplayCase.new("gear/" + gid, TIER_COLORS[clampi(tier, 1, TIER_COLORS.size()) - 1], tier, locked)
 	h.add_child(case)
@@ -121,15 +121,15 @@ func _gear_card(item: Dictionary) -> Control:
 	v.add_child(UI.heading(String(item["name"]), 20, UI.INK if not locked else UI.INK_SOFT))
 	var st: Dictionary = item.get("stats", {})
 	var stats := HBoxContainer.new()
-	stats.add_theme_constant_override("separation", 4)
+	stats.add_theme_constant_override("separation", 3)
 	v.add_child(stats)
 	if st.is_empty():
 		stats.add_child(UI.label("No bonus", 14, UI.INK_SOFT))
 	for k in st:
 		if stats.get_child_count() > 0:
 			stats.add_child(Control.new())
-		stats.add_child(UI.label(String(k).capitalize(), 14, UI.INK_SOFT))
-		stats.add_child(UI.label("+%d%%" % int(st[k]), 14, UI.GOOD if not locked else UI.INK_SOFT))
+		stats.add_child(UI.label(GameState.stat_name(String(k)), 13, UI.INK_SOFT))
+		stats.add_child(UI.label("+%d%%" % int(st[k]), 13, UI.GOOD if not locked else UI.INK_SOFT))
 	if on:
 		v.add_child(UI.icon_label("check", "Equipped", 15, UI.GOLD, 20))
 	elif owned:
@@ -165,7 +165,7 @@ class DisplayCase extends Control:
 		col = c
 		tier = t
 		locked = is_locked
-		custom_minimum_size = Vector2(92, CARD_H - 9)
+		custom_minimum_size = Vector2(88, CARD_H - 9)
 		mouse_filter = Control.MOUSE_FILTER_IGNORE
 		clip_contents = true
 		var back := TextureRect.new()
@@ -184,7 +184,7 @@ class DisplayCase extends Control:
 		add_child(UI.fill(back))
 		pic = UI.icon_rect(icon, 80)
 		pic.size = Vector2(80, 80)
-		pic.position = Vector2(6, 1)
+		pic.position = Vector2(4, 1)
 		pic.pivot_offset = Vector2(40, 44)
 		if locked:
 			pic.modulate = Color(0.5, 0.46, 0.68)

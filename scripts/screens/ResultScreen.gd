@@ -45,7 +45,7 @@ func _ready() -> void:
 	sc.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	head.add_child(sc)
 	v.add_child(head)
-	var stats := "Layers taken: %d / %d    Smash goals: %d    Bank goals: %d    Saves: %d    Her %s goals: %d" % [rules.layers_lost, rules.layer_count, rules.smash_goals, rules.bank_goals, rules.saves, String(h.get("signature_name", "")), rules.her_signature_goals]
+	var stats := "Layers taken: %d / %d    Power goals: %d    Bank goals: %d    Saves: %d    Her %s goals: %d" % [rules.layers_lost, rules.layer_count, rules.smash_goals, rules.bank_goals, rules.saves, String(h.get("signature_name", "")), rules.her_signature_goals]
 	stats = UI.about(heroine_id, stats)
 	v.add_child(UI.wrap_label(stats, 17, UI.INK_SOFT))
 	_reward_panel(v)
