@@ -32,29 +32,6 @@
   "pickup_streak_bonus": 0.15,
   "pickup_streak_max": 5
  },
- "powers": [
-  {
-   "kind": "smash",
-   "name": "Smash",
-   "level": 2,
-   "seconds": 0,
-   "desc": "Space with full Heat arms it: your next hit flies at top speed and knocks her paddle away if she gets in front of it. Score with it to take a whole layer."
-  },
-  {
-   "kind": "magnet",
-   "name": "Magnet",
-   "level": 3,
-   "seconds": 3.0,
-   "desc": "Space with full Heat: for 3 seconds the puck is pulled to your paddle and held. Press Space again to fling it at her goal."
-  },
-  {
-   "kind": "slowmo",
-   "name": "Slow-mo",
-   "level": 5,
-   "seconds": 3.5,
-   "desc": "Space with full Heat: for 3.5 seconds the puck and her paddle crawl while you keep full speed."
-  }
- ],
  "powerup_slots": [
   {
    "level": 1,
@@ -447,12 +424,5 @@
     "brief": "Group romance scene on the championship table after the Gold Cup. Adult scene: write to your content plan."
    }
   }
- ],
- "starter_power": {
-  "kind": "sticky",
-  "name": "Sticky",
-  "seconds": 5.0,
-  "cost": 35,
-  "desc": "Your starter. Space with a third of a Heat meter: your paddle turns sticky, the puck sticks to it, and Space again launches it at her goal."
- }
+ ]
 }

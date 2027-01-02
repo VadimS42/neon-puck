@@ -1,7 +1,7 @@
 ## MatchScreen.gd: one air hockey match.
 ##
 ## Layout (1280x800): score bar on top, the table across the whole width, your
-## Heat meter and the SMASH button along the bottom. Her card (portrait at her
+## Heat meter and the POWER button along the bottom. Her card (portrait at her
 ## current strip stage, outfit layers, Composure pips, her signature meter) is
 ## in the pause menu.
 class_name MatchScreen
@@ -72,7 +72,7 @@ var paused := false
 var ending := -1.0
 var use_keys := false
 ## Touch screens: which finger steers, and whether to ignore emulated clicks
-## (on a phone every touch is also a click, which would arm the smash).
+## (on a phone every touch is also a click, which would fire your power).
 var _drag_idx := -1
 var _touch := GameState.touch_ui()
 ## Mobile: a floating joystick (appears under the thumb) steers the paddle.
@@ -451,7 +451,7 @@ func _build_bottom() -> void:
 	my_bar = _bar(UI.CYAN)
 	my_bar.custom_minimum_size = Vector2(560 if not tall else 380, 20)
 	left.add_child(my_bar)
-	smash_btn = UI.button("SMASH", _try_arm, 20, UI.GOLD)
+	smash_btn = UI.button("POWER", _try_arm, 20, UI.GOLD)
 	smash_btn.custom_minimum_size = Vector2(200, 48)
 	smash_btn.focus_mode = Control.FOCUS_NONE
 	smash_btn.icon = ArtAssets.power_icon(rules.sim.paddle(0).power_kind)
@@ -464,6 +464,14 @@ func _build_bottom() -> void:
 		# The round POWER pad does the same job: one button is enough.
 		smash_btn.modulate.a = 0.0
 		smash_btn.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	if rules.sim.paddle(0).power_kind == "none":
+		# No girl's power learned yet: nothing to fill up or fire. The row
+		# keeps its height so the layout is the same in every match.
+		my_bar.modulate.a = 0.0
+		smash_btn.modulate.a = 0.0
+		smash_btn.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		if power_pad != null:
+			power_pad.visible = false
 
 
 ## Touch screens: a floating joystick that appears wherever your thumb
@@ -618,7 +626,7 @@ var _last_power_ms := -1000
 func _try_arm() -> void:
 	if paused or countdown > 0.0 or ending >= 0.0:
 		return
-	# A tap on SMASH arrives twice on touch screens (touch + emulated click):
+	# A tap on POWER arrives twice on touch screens (touch + emulated click):
 	# without this the magnet would switch on and straight off again.
 	var now := Time.get_ticks_msec()
 	if now - _last_power_ms < 200:
@@ -664,11 +672,11 @@ func _input(e: InputEvent) -> void:
 		rules.sim.paddle(0).target = to_table(e.position)
 	elif e is InputEventScreenTouch:
 		# Touch: the first finger on the table steers the paddle; a tap on
-		# SMASH, or a second finger anywhere on the table, arms the smash.
+		# POWER, or a second finger anywhere on the table, uses your power.
 		use_keys = false
 		var on_table: bool = _on_table(e.position)
 		if e.pressed:
-			if smash_btn.get_global_rect().has_point(e.position) or (power_pad != null and power_pad.get_global_rect().has_point(e.position)):
+			if smash_btn.get_global_rect().has_point(e.position) or (power_pad != null and power_pad.visible and power_pad.get_global_rect().has_point(e.position)):
 				_try_arm()
 			elif on_table and _drag_idx < 0:
 				_drag_idx = e.index
@@ -865,7 +873,8 @@ func _process(_d: float) -> void:
 	her_bar.value = lerpf(her_bar.value, her.heat, glide)
 	# A full meter breathes, so you notice it without reading it.
 	var pulse := 1.0 + 0.35 * (0.5 + 0.5 * sin(Time.get_ticks_msec() * 0.009))
-	my_bar.modulate = Color(pulse, pulse, pulse) if me.heat >= PuckSim.HEAT_MAX else Color.WHITE
+	if me.power_kind != "none":
+		my_bar.modulate = Color(pulse, pulse, pulse) if me.heat >= PuckSim.HEAT_MAX else Color.WHITE
 	her_bar.modulate = Color(pulse, pulse, pulse) if her.heat >= PuckSim.HEAT_MAX or her.armed else Color.WHITE
 	if power_pad != null:
 		power_pad.pivot_offset = power_pad.size * 0.5
@@ -930,19 +939,21 @@ func _process(_d: float) -> void:
 	elif rules.sim.slow_left > 0.0:
 		hint_lbl.text = UI.about(heroine_id, "Slow-mo: the puck and her paddle crawl, you don't.")
 	elif me.armed:
-		hint_lbl.text = UI.about(heroine_id, ("Smash armed: your next hit flies at top speed and knocks her paddle away." if rules.sim.paddle(0).power_kind == "smash" else "%s armed: your next touch fires it at her goal." % _shot_name()) + " Score with it to take a whole layer.")
+		hint_lbl.text = UI.about(heroine_id, "%s armed: your next touch fires it at her goal. Score with it to take a whole layer." % _shot_name())
 	elif me.power_kind == "sticky" and me.heat >= MatchRules.STICKY_COST:
 		hint_lbl.text = "Sticky ready: press Space, click the table, or tap STICKY. Catch the puck, then Space again to launch."
 	elif me.heat >= PuckSim.HEAT_MAX and (me.power_kind in ["magnet", "slowmo"] or me.power_kind in PuckSim.INSTANT_KINDS):
 		hint_lbl.text = "Heat full! Press Space, click the table, or tap %s to use it." % _shot_name().to_upper()
-	elif me.heat >= PuckSim.HEAT_MAX:
-		hint_lbl.text = "Heat full! Click the table, press Space / A, or tap SMASH to arm a power smash."
+	elif me.heat >= PuckSim.HEAT_MAX and me.power_kind != "none":
+		hint_lbl.text = "Heat full! Click the table, press Space / A, or tap %s to arm it." % _shot_name().to_upper()
 	elif her.armed:
 		hint_lbl.text = UI.about(heroine_id, "%s armed her %s. " % [UI.first_name(heroine_id), String(_h.get("signature_name", ""))]) + String(_h.get("signature_tip", ""))
 	elif _calm_t < 8.0 and String(_h.get("passive_name", "")) != "":
 		# Idle tips show for the first few seconds only, then the bar stays quiet.
 		var grown := GameState.passive_growth(heroine_id, match_index)
 		hint_lbl.text = "%s: %s" % [String(_h.get("passive_name", "")).to_upper(), grown if grown != "" else String(_h.get("passive_tip", ""))]
+	elif _calm_t < 8.0 and me.power_kind == "none":
+		hint_lbl.text = UI.about(heroine_id, "You have no power yet. Win %s over to learn hers." % UI.first_name(heroine_id))
 	elif _calm_t < 8.0:
 		hint_lbl.text = "Hits, saves and goals build Heat. Bank shots off the wall build it fastest."
 	else:
@@ -1012,8 +1023,8 @@ func _on_event(e: Dictionary) -> void:
 			SFX.play("knock", 1.0 if e.get("strong", false) else 1.4)
 			if e.side == 0 and e.get("strong", false):
 				_banner("POWER STRIKE! Your paddle got blown back.", UI.hcolor(heroine_id), 1.2, "powers/powerstrike")
-			elif e.side == 1 and rules.sim.power_kind == "smash":
-				_banner("SMASHED!", UI.GOLD, 0.8, "powers/smash")
+			elif e.side == 1 and e.get("strong", false):
+				_banner("POWER STRIKE!", UI.GOLD, 0.8, "powers/powerstrike")
 		"decoy_pop":
 			SFX.play("decoy")
 		"power_saved":
@@ -1030,7 +1041,7 @@ func _on_event(e: Dictionary) -> void:
 				SFX.play("goal")
 				_bark("your_goal")
 				if e.power:
-					_banner("SMASH GOAL!", UI.GOLD)
+					_banner("POWER GOAL!", UI.GOLD)
 				elif e.bank:
 					_banner("BANK SHOT GOAL!", UI.CYAN)
 				elif e.own_goal:
@@ -1155,7 +1166,7 @@ func _fx(e: Dictionary) -> void:
 			_pop_score()
 			portrait.react("sulk" if int(e.scorer) == 0 else "cheer")
 		"heat_full":
-			if int(e.side) == 0:
+			if int(e.side) == 0 and sim.paddle(0).power_kind != "none":
 				SFX.play("ready")
 		"magnet_on":
 			SFX.play("pull")
@@ -1271,7 +1282,7 @@ func _shot_name() -> String:
 	for sh in GameState.shots():
 		if sh["kind"] == k:
 			return String(sh["name"])
-	return "Smash"
+	return "Power"
 
 
 func _refresh_side() -> void:
@@ -1299,7 +1310,7 @@ func _refresh_side() -> void:
 
 ## The short shouts (GOAL!, YOU WIN!, GO!) come out as big slanted 80s
 ## chrome; everything else is a plain coloured line.
-const CHROME_BANNERS := ["GO!", "GOAL!", "SMASH GOAL!", "BANK SHOT GOAL!", "YOU WIN!"]
+const CHROME_BANNERS := ["GO!", "GOAL!", "POWER GOAL!", "BANK SHOT GOAL!", "YOU WIN!"]
 
 
 ## `icon` (an ArtAssets.icon name) goes in front of the text.

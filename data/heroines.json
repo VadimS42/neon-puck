@@ -917,7 +917,7 @@
    "color": "#FF9F43",
    "signature": "powerstrike",
    "signature_name": "Power Strike",
-   "signature_tip": "Her next hit is a cannon: it blows your paddle back and barely changes course. Don't block it head-on. Step out of its lane and cover the goal mouth from the side, or catch it with Sticky.",
+   "signature_tip": "Her next hit is a cannon: it blows your paddle back and barely changes course. Don't block it head-on. Step out of its lane and cover the goal mouth from the side.",
    "perk_text": "Win Brooke over to learn Power Strike: your shot blows her paddle out of the way and keeps its line.",
    "passive": "knockback",
    "passive_name": "Shoulder Check",

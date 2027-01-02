@@ -68,7 +68,7 @@ func _gear() -> Control:
 	var g := GameState.gear_stats()
 	var parts := []
 	for k in ["speed", "size", "power", "heat", "smash"]:
-		parts.append("%s +%d%%" % [k.capitalize(), int(g[k])])
+		parts.append("%s +%d%%" % [GameState.stat_name(k), int(g[k])])
 	wrap.add_child(UI.label("Your bonuses: " + "   ".join(parts), 17, UI.INK_SOFT))
 	var row := HBoxContainer.new()
 	row.add_theme_constant_override("separation", 14)
@@ -113,7 +113,7 @@ func _gear_card(item: Dictionary) -> Control:
 	var st: Dictionary = item.get("stats", {})
 	var parts := []
 	for k in st:
-		parts.append("%s +%d%%" % [String(k).capitalize(), int(st[k])])
+		parts.append("%s +%d%%" % [GameState.stat_name(String(k)), int(st[k])])
 	v.add_child(UI.label(", ".join(parts) if not parts.is_empty() else "No bonus", 14, UI.INK_SOFT))
 	if on:
 		v.add_child(UI.icon_label("check", "Equipped", 15, UI.GOLD, 20))
