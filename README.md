@@ -1,4 +1,4 @@
-# Overdrive Angels: prototype v0.17.1
+# Overdrive Angels: prototype v0.17.2
 
 An 18+ arcade air hockey game in Godot 4.3, built the same way as Charm
 Combo: one `Main.tscn`, every screen built in code, data in JSON, art found
@@ -51,6 +51,13 @@ instead. Keep the same key file between builds or phones refuse the update.
 Controls: the paddle follows the mouse (WASD / arrows / left
 stick also work). Click the table, press Space or A, or tap SMASH to arm a
 power smash when your Heat is full. Esc pauses.
+
+## What's new in v0.17.2: 3D gear in the Pro Shop
+
+- **All 19 pieces of gear are modelled in 3D**, with real materials and the game's pink and cyan light on them: felt and stitching, carbon fiber, brass, neon tubes. "None" is a key ring with nothing on it.
+- **Each item stands in a lit display case.** The light is the color of its stars (one is steel, five is pink), stats are easier to scan, every card is the same height, and the picture grows a little under the mouse.
+- `tools/gear3d/render.py` draws `art/ui/gear/*.png` with Blender's Python module; `--draft` is quick. `tools/make_icons.mjs` still draws the other icons.
+- Also in this version: Mila's harder last match, Brooke's knockback that stays, and no more background seams on wide windows.
 
 ## What's new in v0.17.1: the twins are two people
 
