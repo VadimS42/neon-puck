@@ -51,7 +51,8 @@ func _ready() -> void:
 	_reward_panel(v)
 	if won and mode == "story":
 		var scene: Dictionary = h["matches"][match_index].get("scene", {})
-		v.add_child(UI.icon_label("scene", "Scene unlocked: " + String(scene.get("title", "")), 22, UI.PINK))
+		if not scene.is_empty():
+			v.add_child(UI.icon_label("scene", "Scene unlocked: " + String(scene.get("title", "")), 22, UI.PINK))
 		v.add_child(UI.icon_label("heart_full", "%s now: %s" % [UI.first_name(heroine_id), GameState.attitude(heroine_id)], 20, UI.hcolor(heroine_id)))
 		if GameState.story_done(heroine_id) and match_index == GameState.match_count(heroine_id) - 1:
 			v.add_child(UI.icon_label("powers/" + String(h.get("player_power", h.get("signature", ""))), "You learned %s! Pick it on the roster." % String(h.get("player_power_name", h.get("signature_name", ""))), 22, UI.GOLD, 72))

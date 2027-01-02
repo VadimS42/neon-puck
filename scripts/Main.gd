@@ -3,7 +3,7 @@
 ## Root of the game. Each screen is a Control built in code; switching
 ## screens frees the old one and adds the new. Story flow lives here too:
 ##   roster -> dialogue before -> loadout -> match -> result (XP, tips)
-##        -> (win) dialogue after -> scene -> roster
+##        -> (win) dialogue after -> (her last match) scene -> roster
 ##        -> (loss) rematch / shop
 ## Side content (pickup games, cups, the Pro Shop) also starts here.
 extends Control
@@ -276,6 +276,10 @@ func match_finished(id: String, mi: int, won: bool, rules: MatchRules, ctx: Dict
 				var scene: Dictionary = m.get("scene", {})
 				btns.append(["Continue", func():
 					_talk(id, m.get("after", []), func():
+						# Only her last match has a scene.
+						if scene.is_empty():
+							show_roster()
+							return
 						GameState.see_scene(String(scene.get("id", "")))
 						_show(SceneViewer.new(self, id, scene, show_roster)))])
 			else:
@@ -383,7 +387,7 @@ func _debug_open(o: Dictionary) -> void:
 				var keeper: PuckSim.Paddle = ms.rules.sim.paddle(1 if mine else 0)
 				keeper.pos.y = 120.0
 				keeper.stun = 1.5
-		"scene": _show(SceneViewer.new(self, id, GameState.heroine(id)["matches"][0]["scene"], show_roster))
+		"scene": _show(SceneViewer.new(self, id, GameState.heroine(id)["matches"].back()["scene"], show_roster))
 		"result":
 			GameState.no_save = true
 			var r := MatchRules.new()

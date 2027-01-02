@@ -397,8 +397,8 @@ func reset_progress() -> void:
 
 # ------------------------------------------------------------ progression
 # Levels, tips, gear, power-ups and cups. The one rule that keeps the grind
-# light: a level only ever gates the NEXT story match. Every scene unlocks
-# the moment you win the match it belongs to.
+# light: a level only ever gates the NEXT story match. Her scene
+# unlocks the moment you win her last match.
 
 func _new_economy() -> void:
 	tips = int(prog.get("start_tips", 150))

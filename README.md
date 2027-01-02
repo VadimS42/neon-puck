@@ -1,4 +1,4 @@
-# Overdrive Angels: prototype v0.16.0
+# Overdrive Angels: prototype v0.16.1
 
 An 18+ arcade air hockey game in Godot 4.3, built the same way as Charm
 Combo: one `Main.tscn`, every screen built in code, data in JSON, art found
@@ -51,6 +51,12 @@ instead. Keep the same key file between builds or phones refuse the update.
 Controls: the paddle follows the mouse (WASD / arrows / left
 stick also work). Click the table, press Space or A, or tap SMASH to arm a
 power smash when your Heat is full. Esc pauses.
+
+## What's new in v0.16.1: one scene per girl, at the end
+
+- **A girl's scene only comes after her third and last win.** The scene cards after the first and second wins are gone (20 of them). Those wins play their dialogue and go back to the roster.
+- The gallery, roster, result screen, How to play and the art list follow: one scene per girl, `art/scenes/<id>_6.png`. Cup scenes and the championship picture are unchanged.
+- `tools/scene_test.gd` wins all 30 story matches through the real screens and checks this: `godot --headless --path . -s tools/scene_test.gd`.
 
 ## What's new in v0.16.0: report a problem
 
@@ -371,9 +377,9 @@ Each girl's passive gets stronger in her second and third matches (the champions
   her first match, warmer ones after).
 - **Learn their shots.** Win a heroine over completely and she teaches you
   her signature shot; pick it as your power shot on the roster.
-- **Light grind, never in front of a scene.** Matches pay XP and tips.
-  Levels gate only the *next story match*; every scene unlocks the moment
-  you win its match. Story wins earn most of the XP you need, and the last
+- **Light grind.** Matches pay XP and tips.
+  Levels gate only the *next story match*; her scene unlocks the moment
+  you win her last one. Story wins earn most of the XP you need, and the last
   few gates ask for a pickup game or a cup.
 - **Pro Shop.** Four gear slots (paddle, glove, sneakers, lucky charm), up
   to 5 tiers each, adding speed, size, hit power, Heat gain and smash speed.
@@ -396,10 +402,10 @@ Each girl's passive gets stronger in her second and third matches (the champions
 | Luck-based matches, "slot machine" shots | Deterministic physics; no hidden rolls on your shots |
 | AI returns everything | She sees the puck late (`reaction`), has a capped paddle speed and acceleration, and gets weaker per layer |
 | 30-minute matches | First to 3 |
-| Grind gates scenes | Levels gate only the next story match, never a scene; each win unlocks its scene at once |
+| Grind gates scenes | Levels gate only the next story match, never a scene; her scene unlocks at once on her last win |
 | Finished too fast / not enough to do | About 2.5 to 3 hours of story alone (28 story matches), plus a shop, power-ups, cups and pickup games |
 | Story hidden in the gallery | Dialogue plays before and after every match, in the main flow |
-| Too few scenes, too short | 3 strip stages per match plus a scene per win: 28 scenes (24 story, 3 cups, 1 finale) and 16 strip stages across 4 heroines, easy to add more in JSON |
+| Too few scenes, too short | 3 strip stages per match plus a scene at the end of each girl's story: 14 scenes (10 story, 3 cups, 1 finale) and 40 strip stages across 10 heroines, easy to add more in JSON |
 | Unappealing protagonist | Faceless player; the camera stays on the heroines |
 | Non-consensual framing | They hate you, but everyone signed the league rules; the hostility is comedic and consensual |
 | Liked: girls who dislike you at first | Every heroine starts hostile with her own grudge and is won over across 4 matches |

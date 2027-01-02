@@ -41,9 +41,11 @@ func _ready() -> void:
 				first = b
 		for m in h.get("matches", []):
 			var sc: Dictionary = m.get("scene", {})
+			if sc.is_empty():
+				continue
 			var ok2 := GameState.scene_unlocked(String(sc.get("id", "")))
 			var b2 := UI.button(String(sc.get("title", "")) if ok2 else "", func(): main.open_scene(id, sc), 16, UI.PINK if ok2 else UI.LINE, "scene" if ok2 else "lock")
-			b2.custom_minimum_size = Vector2(124, 90)
+			b2.custom_minimum_size = Vector2(300, 90)
 			b2.clip_text = true
 			b2.disabled = not ok2
 			_center_lock(b2)

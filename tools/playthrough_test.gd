@@ -84,7 +84,7 @@ func _story(id: String, mi: int) -> void:
 		var r := _play(id, mi, {"mode": "story"})
 		if r.player_won:
 			gs.record_win(id, mi)
-			t_read += m.get("after", []).size() * READ_LINE + READ_SCENE
+			t_read += m.get("after", []).size() * READ_LINE + (READ_SCENE if m.has("scene") else 0.0)
 			_log("  t=%3.0f min  Lv %2d  won %s match %d" % [_now() / 60.0, gs.level, id, mi + 1])
 			return
 
