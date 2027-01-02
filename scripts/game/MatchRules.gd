@@ -160,7 +160,8 @@ func _apply_powerups(ids: Array) -> void:
 
 ## Her paddle and brain with `layers` layers off, plus any cup boost.
 func apply_her(layers: int) -> void:
-	gs.apply_opponent(heroine_id, match_index, layers, brain, sim.paddle(1))
+	var story := String(ctx.get("mode", "story")) in ["story", "replay"]
+	gs.apply_opponent(heroine_id, match_index, layers, brain, sim.paddle(1), story)
 	# The champion plays straight until her last story match (and the
 	# championship): no power at all before that.
 	var h: Dictionary = gs.heroine(heroine_id)

@@ -223,9 +223,15 @@ func diff() -> Dictionary:
 
 ## Sets up her paddle and brain for a match, with `layers_lost` layers
 ## already off. Called again every time she loses a layer.
-func apply_opponent(id: String, match_index: int, layers_lost: int, brain: AIBrain, pad: PuckSim.Paddle) -> void:
+func apply_opponent(id: String, match_index: int, layers_lost: int, brain: AIBrain, pad: PuckSim.Paddle, story := true) -> void:
 	var h := heroine(id)
 	var s: Dictionary = h.get("stats", {})
+	# A girl can play one of her story matches with sharper stats
+	# (heroines.json "story_stats", one entry per match). Cups, pickup games
+	# and the championship keep her usual ones.
+	var per_match: Array = h.get("story_stats", [])
+	if story and match_index < per_match.size():
+		s = s.merged(per_match[match_index], true)
 	var d := diff()
 	# Later matches in her story are a little sharper.
 	var arc: Array = [0.88, 0.97, 1.05]
@@ -251,7 +257,7 @@ func apply_opponent(id: String, match_index: int, layers_lost: int, brain: AIBra
 	speed *= 1.0 - 0.14 * ease
 	reaction += 0.03 * ease
 	pad.max_speed = speed
-	pad.max_accel = float(s.get("accel", 6500)) * float(d.get("speed", 1.0)) * (speed / maxf(1.0, float(s.get("speed", 2200)) * float(d.get("speed", 1.0))))
+	pad.max_accel = float(s.get("accel", 6500)) * float(d.get("speed", 1.0)) * (speed / maxf(1.0, float(h.get("stats", {}).get("speed", 2200)) * float(d.get("speed", 1.0))))
 	pad.radius = size
 	pad.power_kind = String(h.get("signature", "bullet"))
 	brain.reaction = maxf(0.04, reaction)
