@@ -30,6 +30,8 @@ func _ready() -> void:
 	var h := GameState.heroine(heroine_id)
 	add_child(UI.background())
 	var por := HeroinePortrait.new(heroine_id, rules.layers_lost, "stage")
+	if rules.clean_on:
+		por.rip = rules.clean_stage
 	por.position = Vector2(820, 60)
 	por.size = Vector2(420, 660)
 	add_child(por)
@@ -47,6 +49,8 @@ func _ready() -> void:
 	head.add_child(sc)
 	v.add_child(head)
 	var stats := "Layers taken: %d / %d    Smash goals: %d    Bank goals: %d    Saves: %d    Her %s goals: %d" % [rules.layers_lost, rules.layer_count, rules.smash_goals, rules.bank_goals, rules.saves, String(h.get("signature_name", "")), rules.her_signature_goals]
+	if rules.clean_on:
+		stats += "    Clean goals: %d" % rules.clean_goals
 	v.add_child(UI.wrap_label(stats, 17, UI.INK_SOFT))
 	_reward_panel(v)
 	if won and mode == "story":

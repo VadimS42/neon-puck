@@ -990,6 +990,7 @@
   "brooke": {
    "name": "Brooke Steele",
    "age": 27,
+   "clean_goals": true,
    "tagline": "Personal trainer. One client died, and her bookings went up.",
    "grudge": "You brought up Craig.",
    "style": "Power",

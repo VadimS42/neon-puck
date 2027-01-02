@@ -126,6 +126,9 @@ var hook_time := 0.0
 ## Puck speed cap; a geared power shot may lift it until the next hit.
 var puck_cap := PUCK_MAX
 var bounces_since_hit := 0
+## True from your hit until the puck touches a wall, a post or one of her
+## paddles. Still true at her goal line: a clean goal.
+var shot_clean := false
 var paused := 0.0
 var time := 0.0
 var slow_time := 0.0
@@ -273,6 +276,7 @@ func place_puck(serve_side: int) -> void:
 	puck_cap = PUCK_MAX
 	last_hitter = -1
 	bounces_since_hit = 0
+	shot_clean = false
 	rally_hits = 0
 	shot_no += 1
 	tip = {}
@@ -464,6 +468,7 @@ func release_magnet() -> void:
 	var p: Paddle = paddles[0]
 	var aim := (Vector2(W + 20.0, H * 0.5) - puck_pos).normalized()
 	var fling := p.vel + aim * _hold_fling
+	shot_clean = true
 	if fling.x < 200.0:
 		fling.x = 200.0
 	puck_vel = fling.limit_length(puck_cap)
@@ -786,6 +791,7 @@ func _ride_her_hold(h: float) -> void:
 	puck_pos = hp.pos + Vector2(dir * (hp.radius + PUCK_R + 1.0), 0.0)
 	puck_pos.y = clampf(puck_pos.y, PUCK_R, H - PUCK_R)
 	puck_vel = hp.vel
+	shot_clean = false
 	her_hold -= h
 	if her_hold > 0.0:
 		return
@@ -1023,6 +1029,7 @@ func _collide_walls() -> void:
 			bounced = true
 	if bounced:
 		bounces_since_hit += 1
+		shot_clean = false
 		if absf(puck_vel.length()) > 250.0:
 			events.append({"kind": "wall", "speed": puck_vel.length()})
 
@@ -1058,6 +1065,7 @@ func _collide_paddle(p: Paddle) -> void:
 		return
 	var n := d / dist
 	puck_pos = p.pos + n * min_d
+	shot_clean = p.team == 0
 	_unpin(p, min_d)
 	var before := puck_vel
 	var rel := puck_vel - p.vel
@@ -1110,6 +1118,7 @@ func _unpin(p: Paddle, min_d: float) -> void:
 		if not portals and (puck_pos.y < PUCK_R or puck_pos.y > H - PUCK_R):
 			var wy := PUCK_R if puck_pos.y < PUCK_R else H - PUCK_R
 			puck_pos.y = wy
+			shot_clean = false
 			var dy := wy - p.pos.y
 			var need := sqrt(maxf(0.0, min_d * min_d - dy * dy))
 			var sx := signf(W * 0.5 - p.pos.x) if absf(puck_pos.x - p.pos.x) < 1.0 else signf(puck_pos.x - p.pos.x)
@@ -1120,6 +1129,7 @@ func _unpin(p: Paddle, min_d: float) -> void:
 		if not end_portals and not _in_mouth(puck_pos.y) and (puck_pos.x < PUCK_R or puck_pos.x > W - PUCK_R):
 			var wx := PUCK_R if puck_pos.x < PUCK_R else W - PUCK_R
 			puck_pos.x = wx
+			shot_clean = false
 			var dx := wx - p.pos.x
 			var need2 := sqrt(maxf(0.0, min_d * min_d - dx * dx))
 			var sy := signf(H * 0.5 - p.pos.y) if absf(puck_pos.y - p.pos.y) < 1.0 else signf(puck_pos.y - p.pos.y)
@@ -1235,6 +1245,7 @@ func _goal(scorer: int) -> void:
 		"power_kind": power_kind if powered == scorer else "",
 		"bank": last_hitter == scorer and bounces_since_hit > 0,
 		"own_goal": last_hitter != scorer and last_hitter >= 0,
+		"clean": scorer == 0 and shot_clean,
 	}
 	if last_hitter != scorer and int(tip.get("side", -1)) == scorer and time - float(tip.time) < 0.9:
 		# In off the defender: a goal for the shooter, not an own goal, and

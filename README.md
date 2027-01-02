@@ -52,6 +52,13 @@ Controls: the paddle follows the mouse (WASD / arrows / left
 stick also work). Click the table, press Space or A, or tap SMASH to arm a
 power smash when your Heat is full. Esc pauses.
 
+## Clean goals (Brooke)
+
+- **Score without the puck touching a wall, a goal post or her paddle** after your last hit, and the match stops for about two seconds: her picture shakes, flashes, and moves on a stage (intact, torn, last). It starts over every match.
+- **The pictures are files you drop in**: `art/heroines/brooke/rip_0`, `rip_1`, `rip_2`, each `.png`, `.jpg` or `.webp`. An empty slot keeps the picture she has now. The Windows game also reads them from an `art/heroines/brooke` folder next to the .exe, without exporting again.
+- Her hearts and stat drops work as before, but for her they no longer name clothes. All-ages mode turns clean goals off.
+- Another girl gets it with `"clean_goals": true` in `data/heroines.json`. Timing: `RIP_SECONDS` and `RIP_SWAP` in `scripts/screens/MatchScreen.gd`. `tools/rules_test.gd` checks the rule.
+
 ## What's new in v0.16.1: one scene per girl, at the end
 
 - **A girl's scene only comes after her third and last win.** The scene cards after the first and second wins are gone (20 of them). Those wins play their dialogue and go back to the roster.

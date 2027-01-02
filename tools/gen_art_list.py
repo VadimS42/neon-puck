@@ -46,6 +46,7 @@ w("| `art/heroines/<id>/stage_0.png` | 1024x1440 | Match card, roster, results |
 w("| `art/heroines/<id>/stage_1.png` | 1024x1440 | Match card after the first layer | Outer layer off (see her layer list). Flustered expression. |")
 w("| `art/heroines/<id>/stage_2.png` | 1024x1440 | After the second layer | Second layer off. |")
 w("| `art/heroines/<id>/stage_3.png` | 1024x1440 | After the third layer | Last layer off. In the placeholder she is down to underwear; how far the final stage goes is your call. |")
+w("| `art/heroines/<id>/rip_0.png`, `rip_1.png`, `rip_2.png` | 1024x1475 | Clean goals, only girls with `clean_goals` (%s) | Intact, torn, last stage. Same pose in all three. `.jpg` and `.webp` work too. |" % ", ".join(i for i in order if H[i].get("clean_goals")))
 w("| `art/heroines/<id>/vn_<expression>.png` | 1024x1440 | Dialogue | Expressions: neutral, happy, shy, surprised, teasing, sad, angry. Dressed (stage 0 outfit). |")
 w("| `art/heroines/<id>/card.png` | 700x600 | Roster card (optional) | Falls back to stage_0. |")
 w("| `art/table/paddle_<id>.png` | 256x256 | Her paddle | Round, top-down, in her colour. |")

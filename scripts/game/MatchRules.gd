@@ -10,6 +10,11 @@
 ## whole layer at once. When it runs out a layer comes off, and that layer's
 ## stat (paddle speed, size or reactions) drops for the rest of the match.
 ## Her goals win back 1 Composure (never a layer).
+##
+## Clean goals (heroines.json "clean_goals"): a goal that goes straight in off
+## your paddle, touching no wall, post or paddle of hers, moves her picture on
+## one stage: 0 intact, 1 torn, 2 the last. It starts over every match and has
+## no effect on her stats. For these girls a lost layer is stats only.
 class_name MatchRules
 extends RefCounted
 
@@ -20,6 +25,11 @@ var match_index := 0
 var target := 3
 var layers_lost := 0
 var layer_count := 3
+## Her picture's stage in a clean-goal match, and how many clean goals you got.
+const CLEAN_STAGES := 2
+var clean_on := false
+var clean_stage := 0
+var clean_goals := 0
 const LAYER_HEARTS := [1, 1, 2]
 ## Hearts on the layer she's wearing now.
 var composure_per_layer := 1
@@ -78,6 +88,8 @@ func setup(id: String, mi: int, context: Dictionary = {}) -> void:
 	sim.paddle(1).heat_mult = gs.her_meter_rate(heroine_id, match_index)
 	_apply_powerups(ctx.get("powerups", []))
 	_dress_layer()
+	# Adults only, and never in All-ages mode.
+	clean_on = bool(h.get("clean_goals", false)) and int(h.get("age", 0)) >= 18 and not gs.sfw
 	passive = String(h.get("passive", ""))
 	_setup_passive()
 	apply_her(0)
@@ -272,6 +284,11 @@ func _on_sim_event(e: Dictionary) -> void:
 					smash_goals += 1
 					dmg = composure_per_layer
 				_hit_composure(dmg)
+				if clean_on and e.get("clean", false):
+					clean_goals += 1
+					if clean_stage < CLEAN_STAGES:
+						clean_stage += 1
+						events.append({"kind": "rip", "stage": clean_stage})
 			else:
 				if e.power:
 					her_signature_goals += 1

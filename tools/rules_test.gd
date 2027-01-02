@@ -20,6 +20,7 @@ func _init() -> void:
 	_layers()
 	_powers()
 	_shoulder_check()
+	_clean_goals()
 	print("rules_test: %s" % ("all passed" if fails == 0 else "%d FAILED" % fails))
 	quit(mini(fails, 1))
 
@@ -167,3 +168,66 @@ func _shoulder_check() -> void:
 	var d := [_jarred(0), _jarred(1), _jarred(2)]
 	print("      Shoulder Check throws you back %d, %d, %d px" % d)
 	_check("Brooke's knockback grows with each match", d[0] > 5.0 and d[1] > d[0] * 1.3 and d[2] > d[1] * 1.3)
+
+
+## The puck leaves `from` at `vel`, off your paddle, with hers at `her`.
+func _shot(from: Vector2, vel: Vector2, her: Vector2) -> Dictionary:
+	var sim := PuckSim.new()
+	var you: PuckSim.Paddle = sim.paddle(0)
+	you.pos = from - vel.normalized() * (you.radius + PuckSim.PUCK_R - 8.0)
+	you.target = you.pos
+	sim.paddle(1).pos = her
+	sim.paddle(1).target = her
+	sim.puck_pos = from
+	sim.puck_vel = vel
+	for i in 240:
+		sim.step(1.0 / 120.0)
+		for e in sim.events:
+			if e.kind == "goal":
+				return e
+		sim.events.clear()
+	return {}
+
+
+func _stage_after(clean: Array, id := "brooke") -> int:
+	var r := MatchRules.new()
+	r.setup(id, 0)
+	for c in clean:
+		r._on_sim_event({"kind": "goal", "scorer": 0, "bank": false, "power": false, "clean": c})
+	return r.clean_stage
+
+
+func _clean_goals() -> void:
+	var away := Vector2(880, 60)
+	var g := _shot(Vector2(400, 270), Vector2(1200, 0), away)
+	_check("straight in is a clean goal", int(g.get("scorer", -1)) == 0 and g.clean)
+	# Up into the top wall and down into her goal.
+	g = _shot(Vector2(400, 270), Vector2(560, -490).normalized() * 1400.0, Vector2(880, 480))
+	_check("off a wall is not", int(g.get("scorer", -1)) == 0 and not g.clean)
+	# Clipping a post, or the edge of her paddle, on the way in: try a few
+	# lines and check every one that still goes in.
+	var post := 0
+	var pad := 0
+	var wrong := 0
+	for off in range(0, 17, 2):
+		g = _shot(Vector2(700, 270 - PuckSim.GOAL_W * 0.5 + off), Vector2(1200, 0), Vector2(880, 480))
+		if int(g.get("scorer", -1)) == 0:
+			post += 1
+			wrong += 1 if g.clean else 0
+	for off in range(30, 56, 2):
+		g = _shot(Vector2(600, 270), Vector2(1400, 0), Vector2(800, 270 + off))
+		if int(g.get("scorer", -1)) == 0:
+			pad += 1
+			wrong += 1 if g.clean else 0
+	_check("off a post or her paddle is not (%d and %d goals)" % [post, pad], post > 0 and pad > 0 and wrong == 0)
+	_check("clean goals: torn, then the last stage, then no further", _stage_after([true]) == 1 and _stage_after([true, false, true]) == 2)
+	_check("other goals change nothing", _stage_after([false, false]) == 0)
+	_check("a new match starts intact", _stage_after([]) == 0)
+	_check("girls without clean_goals are untouched", _stage_after([true, true], "mila") == 0)
+	gs.sfw = true
+	_check("All-ages mode turns it off", _stage_after([true]) == 0)
+	gs.sfw = false
+	var adults := true
+	for id in gs.order():
+		adults = adults and int(gs.heroine(id).get("age", 0)) >= 18
+	_check("every girl is an adult", adults)
