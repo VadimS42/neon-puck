@@ -12,7 +12,6 @@ func _init(m) -> void:
 
 
 func _ready() -> void:
-	add_child(UI.background())
 	add_child(_trophy())
 	var t := UI.label("Cups", 38, UI.GOLD)
 	t.position = Vector2(40, 18)

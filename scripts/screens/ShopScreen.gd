@@ -19,7 +19,6 @@ func _init(m, on_back: Callable) -> void:
 
 
 func _ready() -> void:
-	add_child(UI.background())
 	var t := UI.label("Pro Shop", 38, UI.GOLD)
 	t.position = Vector2(40, 18)
 	add_child(t)

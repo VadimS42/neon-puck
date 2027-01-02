@@ -183,6 +183,7 @@ static func fill(c: Control) -> Control:
 	return c
 
 
+## The full-window backdrop. Main adds it once, behind every screen.
 static func background(color_a: Color = BG, color_b: Color = BG_2) -> Control:
 	var tex := ArtAssets.background("lounge")
 	if tex:

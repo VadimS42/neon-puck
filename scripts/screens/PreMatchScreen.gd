@@ -23,7 +23,6 @@ func _init(m, id: String, mi: int, context: Dictionary, picks: Array = []) -> vo
 
 
 func _ready() -> void:
-	add_child(UI.background())
 	var h := GameState.heroine(heroine_id)
 	var col := UI.hcolor(heroine_id)
 	var por := HeroinePortrait.new(heroine_id, 0, "vn")

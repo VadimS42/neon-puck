@@ -19,7 +19,8 @@ func _ready() -> void:
 	# A computer follows its monitor instead (vsync); the cap there only
 	# matters if the graphics driver has vsync forced off.
 	Engine.max_fps = 240 if GameState.is_desktop() else 60
-	# A full-window backdrop behind the centred screens on wide displays.
+	# The one backdrop, across the whole window. Screens must not add their own:
+	# most are 1280x800 and centred, so a second copy shows seams at its edges.
 	add_child(UI.background())
 	host = Control.new()
 	host.set_anchors_preset(Control.PRESET_FULL_RECT)
