@@ -52,6 +52,19 @@ Controls: the paddle follows the mouse (WASD / arrows / left
 stick also work). Click the table, press Space or A, or tap SMASH to arm a
 power smash when your Heat is full. Esc pauses.
 
+## What's new after v0.16.0: Brooke plays better
+
+- **Brooke is sharper in all three story matches, most of all the last.** She is quicker on her feet, reads your shots better and reacts sooner, and aims more at the side you leave open. Cups, pickup games and the championship keep her usual stats.
+- How often the test player beats her on Normal (80 matches each before, 140 after):
+
+| | Mouse before | Mouse now | Phone before | Phone now |
+| --- | --- | --- | --- | --- |
+| Match 1 | 78% | 58% | 57% | 44% |
+| Match 2 | 61% | 49% | 64% | 38% |
+| Match 3 | 57% | 33% | 45% | 27% |
+
+- Two stats are new to `data/heroines.json`, for any girl: `accel` (how fast she changes direction, the one that helps most against a mouse) and `anticipation` (how well she makes up for seeing the puck late).
+
 ## What's new after v0.16.0: Mila's last match
 
 - **Mila's third story match is a real fight.** She moves faster, reacts sooner, misreads fewer shots, swings harder and aims at the side you leave open more often. Her first two matches, and Mila in cups, pickup games and the championship, play as before.

@@ -1,5 +1,5 @@
 {
- "_readme": "All heroines, their play styles, outfit layers and story. Edit freely: the game reads this file at start. Stats: speed = paddle top speed (px/s), size = paddle radius (px), reaction = seconds she sees the puck late (higher is easier), aim = how far her aim wanders (px), bank = 0..1 how often she banks shots, aggression = 0..1 how far forward she plays, heat = optional multiplier on how fast her power meter fills, read = how far (px) she misjudges your shots (higher is easier), strike = 0..1 how hard she swings, craft = 0..1 how often she aims at the side you leave open, windup = seconds she pulls back before a big hit, fake = 0..1 how often she switches sides at the last moment. Layer effects: speed/size multiply, reaction adds. attitude = what she thinks of you as you win: spread over her matches. Each match has a 'level': you need that level to play it (story wins earn most of it; pickup games and cups the rest). Girls open strictly in the order list: each one once you have won all matches of the one before her (unlock = the text shown while locked). barks = lines she says during a match: 'hostile' for her first match, 'warm' after. story_stats = stats that replace hers in her 1st, 2nd and 3rd story match only ({} = no change); cups, pickup games and the championship don't use them. passive = her always-on rule in your matches (knockback, twins, drunk, flicker, clingy, shadow). passive_by_match = the passive's numbers for her 1st, 2nd and 3rd match: hit = knockback strength, sway = how far your paddle drifts, tilt = how hard the tipping table rolls the puck, lag / lag_every = length of a lag spike and seconds between them, pull = how hard the puck clings, size / speed = Lily's paddle, rate / steal = Heat drained a second and the share she gets, ends = 1 when the walls beside the goals are portals, boost = speed gained per portal trip. passive_grows = what players are told about it, per match. player_power = the version of her power you learn, if it differs from her signature. finale = the championship gauntlet after all seven are won over. Every character is an adult. Dialogue lines: who = a heroine id (e = expression), you, narrator, or extra with a name (Gary; alone = nobody else on screen). A line with who = choice has options, each with a text and its own lines; the scene carries on after either one.",
+ "_readme": "All heroines, their play styles, outfit layers and story. Edit freely: the game reads this file at start. Stats: speed = paddle top speed (px/s), size = paddle radius (px), reaction = seconds she sees the puck late (higher is easier), aim = how far her aim wanders (px), bank = 0..1 how often she banks shots, aggression = 0..1 how far forward she plays, heat = optional multiplier on how fast her power meter fills, read = how far (px) she misjudges your shots (higher is easier), strike = 0..1 how hard she swings, craft = 0..1 how often she aims at the side you leave open, windup = seconds she pulls back before a big hit, fake = 0..1 how often she switches sides at the last moment, accel = how quickly she gets up to speed and changes direction (px/s2, 6500 if left out), anticipation = 0..1 how well she makes up for seeing the puck late (0.5 if left out). Layer effects: speed/size multiply, reaction adds. attitude = what she thinks of you as you win: spread over her matches. Each match has a 'level': you need that level to play it (story wins earn most of it; pickup games and cups the rest). Girls open strictly in the order list: each one once you have won all matches of the one before her (unlock = the text shown while locked). barks = lines she says during a match: 'hostile' for her first match, 'warm' after. story_stats = stats that replace hers in her 1st, 2nd and 3rd story match only ({} = no change); cups, pickup games and the championship don't use them. passive = her always-on rule in your matches (knockback, twins, drunk, flicker, clingy, shadow). passive_by_match = the passive's numbers for her 1st, 2nd and 3rd match: hit = knockback strength, sway = how far your paddle drifts, tilt = how hard the tipping table rolls the puck, lag / lag_every = length of a lag spike and seconds between them, pull = how hard the puck clings, size / speed = Lily's paddle, rate / steal = Heat drained a second and the share she gets, ends = 1 when the walls beside the goals are portals, boost = speed gained per portal trip. passive_grows = what players are told about it, per match. player_power = the version of her power you learn, if it differs from her signature. finale = the championship gauntlet after all seven are won over. Every character is an adult. Dialogue lines: who = a heroine id (e = expression), you, narrator, or extra with a name (Gary; alone = nobody else on screen). A line with who = choice has options, each with a text and its own lines; the scene carries on after either one.",
  "player": {
   "speed": 2600,
   "size": 38
@@ -1041,6 +1041,38 @@
     "windup": 0.22,
     "fake": 0
    },
+   "story_stats": [
+    {
+     "speed": 2150,
+     "reaction": 0.16,
+     "aim": 48,
+     "read": 46,
+     "craft": 0.42,
+     "windup": 0.2,
+     "anticipation": 0.55,
+     "accel": 8000
+    },
+    {
+     "speed": 2200,
+     "reaction": 0.155,
+     "aim": 44,
+     "read": 42,
+     "craft": 0.5,
+     "windup": 0.18,
+     "anticipation": 0.6,
+     "accel": 9500
+    },
+    {
+     "speed": 2250,
+     "reaction": 0.145,
+     "aim": 40,
+     "read": 36,
+     "craft": 0.6,
+     "windup": 0.15,
+     "anticipation": 0.7,
+     "accel": 11000
+    }
+   ],
    "layers": [
     {
      "name": "Zip hoodie",

@@ -261,6 +261,7 @@ func apply_opponent(id: String, match_index: int, layers_lost: int, brain: AIBra
 	pad.radius = size
 	pad.power_kind = String(h.get("signature", "bullet"))
 	brain.reaction = maxf(0.04, reaction)
+	brain.anticipation = float(s.get("anticipation", 0.5))
 	brain.aim_spread = float(s.get("aim", 50)) * float(d.get("aim", 1.0))
 	brain.bank_pref = float(s.get("bank", 0.25))
 	brain.aggression = float(s.get("aggression", 0.5))

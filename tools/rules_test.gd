@@ -21,6 +21,7 @@ func _init() -> void:
 	_powers()
 	_shoulder_check()
 	_mila_last_match()
+	_brooke_story()
 	print("rules_test: %s" % ("all passed" if fails == 0 else "%d FAILED" % fails))
 	quit(mini(fails, 1))
 
@@ -186,3 +187,26 @@ func _mila_last_match() -> void:
 		var hard: bool = k in ["story2", "replay2"]
 		ok = ok and (r[k].reaction < base - 0.001) == hard and (r[k].craft > float(usual["craft"]) + 0.001) == hard
 	_check("Mila is sharper in her last story match only", ok)
+
+
+## Brooke gets sharper and quicker on her feet in each story match, and keeps
+## her usual stats everywhere else.
+func _brooke_story() -> void:
+	var made := {}
+	for mode in ["story", "pickup", "cup", "finale"]:
+		for mi in 3:
+			var m := MatchRules.new()
+			m.setup("brooke", mi, {"mode": mode})
+			made["%s%d" % [mode, mi]] = m
+	var ok := true
+	for mi in 3:
+		var st: MatchRules = made["story%d" % mi]
+		for mode in ["pickup", "cup", "finale"]:
+			var other: MatchRules = made["%s%d" % [mode, mi]]
+			ok = ok and st.brain.reaction < other.brain.reaction and st.sim.paddle(1).max_accel > other.sim.paddle(1).max_accel
+			ok = ok and is_equal_approx(other.brain.anticipation, 0.5)
+		if mi > 0:
+			var last: MatchRules = made["story%d" % (mi - 1)]
+			ok = ok and st.brain.reaction < last.brain.reaction and st.brain.read_err < last.brain.read_err
+			ok = ok and st.sim.paddle(1).max_accel > last.sim.paddle(1).max_accel * 1.1
+	_check("Brooke gets sharper each story match, and only there", ok)
