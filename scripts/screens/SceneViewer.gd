@@ -70,5 +70,5 @@ static func picture(id: String, sc: Dictionary, title: String, card_rect: Rect2,
 	b.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	b.custom_minimum_size = Vector2(card_rect.size.x - 100, 0)
 	v.add_child(b)
-	v.add_child(UI.label("Art goes in res://art/scenes/%s.png (1920x1080)" % String(sc.get("id", "")), 16, UI.INK_SOFT, HORIZONTAL_ALIGNMENT_CENTER))
+	v.add_child(UI.label("Art goes in res://art/scenes/%s.png (%s)" % [String(sc.get("id", "")), String(sc.get("size", "1920x1080"))], 16, UI.INK_SOFT, HORIZONTAL_ALIGNMENT_CENTER))
 	return p

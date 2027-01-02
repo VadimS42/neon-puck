@@ -54,8 +54,8 @@ power smash when your Heat is full. Esc pauses.
 
 ## Written scenes: Brooke's ending
 
-- **Brooke's last scene, "Everyone Signs the Waiver", has its text.** It plays as dialogue under three pictures: `art/scenes/brooke_6_1.png`, `brooke_6_2.png` and `brooke_6_3.png`. A missing file shows the scene placeholder.
-- Any scene in `data/heroines.json` can do the same with a `pictures` list (id, brief, lines). Lines marked `adult` are left out in All-ages mode.
+- **Brooke's last scene, "Everyone Signs the Waiver", has its text.** It plays as dialogue under three pictures: `art/scenes/brooke_6_1.png`, `brooke_6_2.png` and `brooke_6_3.png` (1536x1024). The walk to the bedroom comes first, without a picture. A missing file shows the scene placeholder.
+- Any scene in `data/heroines.json` can do the same with a `pictures` list (id, brief, lines). Lines marked `adult` are left out in All-ages mode, and so is a picture without an `_sfw` version.
 
 ## What's new in v0.16.1: one scene per girl, at the end
 

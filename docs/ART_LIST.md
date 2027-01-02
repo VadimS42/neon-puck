@@ -56,9 +56,9 @@ Layers, in the order they come off: **Zip hoodie**, **Compression top**, **Gym s
 
 Scene: **Everyone Signs the Waiver**, 3 pictures in this order:
 
-- `art/scenes/brooke_6_1.png`: Brooke's place, just inside. The waiver is signed, she's kissing you and her clothes are coming off.
-- `art/scenes/brooke_6_2.png`: Brooke's bed. The two of you having sex, both into it, her hand flat on your chest.
-- `art/scenes/brooke_6_3.png`: Brooke's bed, right at the end and just after. The sheet has come off the corner and she's still holding on to you.
+- `art/scenes/brooke_6_1.png` (1536x1024): Just before. Brooke on her bed with the pink drapes, in nothing but her green stockings.
+- `art/scenes/brooke_6_2.png` (1536x1024): During. Same bed, same angle: the two of you having sex, both into it.
+- `art/scenes/brooke_6_3.png` (1536x1024): Just after. Same bed, same angle, both of you worn out and happy.
 
 ### Lux & Nyx Moreau (24), `twins`, colour #3DE8FF
 

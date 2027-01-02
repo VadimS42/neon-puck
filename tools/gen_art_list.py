@@ -13,7 +13,7 @@ n = len(order)
 ages = ", ".join(str(H[i]["age"]) for i in order)
 cups = prog.get("tournaments", [])
 fin = d.get("finale", {})
-n_scenes = sum(len(m["scene"].get("pictures", [0])) for i in order for m in H[i]["matches"] if "scene" in m)
+n_scenes = sum(sum("id" in p for p in m["scene"].get("pictures", [{"id": 0}])) for i in order for m in H[i]["matches"] if "scene" in m)
 extra = len(cups) + (1 if fin else 0)
 
 o = []
@@ -60,9 +60,10 @@ for i in order:
         if "scene" in m:
             sc = m["scene"]
             if "pictures" in sc:
-                w("Scene: **%s**, %d pictures in this order:\n" % (sc["title"], len(sc["pictures"])))
-                for p in sc["pictures"]:
-                    w("- `art/scenes/%s.png`: %s" % (p["id"], p["brief"]))
+                pics = [p for p in sc["pictures"] if "id" in p]
+                w("Scene: **%s**, %d pictures in this order:\n" % (sc["title"], len(pics)))
+                for p in pics:
+                    w("- `art/scenes/%s.png` (%s): %s" % (p["id"], p.get("size", "1920x1080"), p["brief"]))
             else:
                 w("Scene: **%s** (`art/scenes/%s.png`): %s" % (sc["title"], sc["id"], sc["brief"]))
     w("")

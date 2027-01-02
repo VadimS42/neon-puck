@@ -48,15 +48,15 @@ func _play(who: String, sc: Dictionary) -> void:
 	var seen: Array = []
 	while _at("StoryScene"):
 		var id: String = main.current._pic_id
-		if seen.is_empty() or seen.back() != id:
+		if id != "" and (seen.is_empty() or seen.back() != id):
 			seen.append(id)
-			if ArtAssets.scene(id) == null:
+			if not ResourceLoader.exists("res://art/scenes/%s.png" % id):
 				_check("%s: %s shows its placeholder" % [who, id], _has("art/scenes/%s.png" % id))
 		_check(who + ": the text has a line", main.current.text_lbl.text != "")
-		_check(who + ": the text stays below the picture", main.current.box.size.y <= VNScreen.BOX_H + 1.0)
+		_check(who + ": the text stays below the picture", main.current.box.size.y <= main.current.BOX_H + 1.0)
 		main.current._next()
 		await _wait()
-	_check(who + ": pictures in order", seen == sc["pictures"].map(func(p): return p["id"]))
+	_check(who + ": pictures in order", seen == sc["pictures"].filter(func(p): return p.has("id")).map(func(p): return p["id"]))
 	_check(who + ": then the roster", _at("RosterScreen"))
 
 
