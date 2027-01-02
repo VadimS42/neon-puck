@@ -59,6 +59,18 @@ var _bark_i := 0
 
 ## Seconds the table is frozen on a hard hit.
 var _hitstop := 0.0
+## A clean goal stops the match for a moment while her picture changes. The
+## events after it (YOU WIN!) wait until it is over.
+const RIP_SECONDS := 1.9
+const RIP_SWAP := 0.5  # seconds in: the flash, and the next picture
+var _rip_t := 0.0
+var _rip_swapped := false
+var _rip_from := 0
+var _rip_held: Array = []
+var rip_layer: ColorRect
+var rip_frame: PanelContainer
+var rip_pic: HeroinePortrait
+var rip_flash: ColorRect
 ## Where the puck crossed the goal line (the sim respots it at once).
 var _last_puck_y := PuckSim.H * 0.5
 var _edge: ColorRect
@@ -143,6 +155,9 @@ func relayout() -> void:
 	await get_tree().process_frame
 	_build_ui()
 	portrait.set_stage(rules.layers_lost)
+	if rules.clean_on:
+		portrait.set_rip(rules.clean_stage)
+		_show_rip()
 	_rebuilding = false
 	pause_layer.visible = paused
 	_maybe_tutorial()
@@ -195,6 +210,8 @@ func _build_ui() -> void:
 			# Upright, her meter runs across the top of the view.
 			owhud.area = owhud.area.grow_side(SIDE_TOP, -52.0)
 		add_child(owhud)
+	if rules.clean_on:
+		_build_rip()
 	_build_pause()
 	view_btn.text = table.view_name()
 	if debug_stage > 0:
@@ -294,6 +311,8 @@ func _build_card() -> Control:
 	v.add_theme_constant_override("separation", 6)
 	portrait = HeroinePortrait.new(heroine_id, 0, "stage")
 	portrait.custom_minimum_size = Vector2(322, 440)
+	if rules.clean_on:
+		portrait.rip = 0
 	if tall:
 		# A strip: her picture left, the rest beside it.
 		p.custom_minimum_size = Vector2(get_viewport_rect().size.x - 32.0, 210)
@@ -817,20 +836,36 @@ func _physics_process(delta: float) -> void:
 			_bot.side = 0
 			_bot.setup(5)
 		_bot.think(rules.sim, delta)
+	if _rip_t > 0.0:
+		_rip_t -= delta
+		_show_rip()
+		if _rip_t <= 0.0:
+			var held := _rip_held
+			_rip_held = []
+			_handle(held)
+		return
 	if _hitstop > 0.0:
 		# A few still frames on the hardest hits, so they land.
 		_hitstop -= delta
 		return
 	_last_puck_y = rules.sim.puck_pos.y
 	rules.step(delta)
-	for e in rules.events:
-		_on_event(e)
+	var evs := rules.events.duplicate()
 	rules.events.clear()
+	_handle(evs)
 	if ending >= 0.0:
 		ending -= delta
 		if ending < 0.0:
 			Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 			main.match_finished(heroine_id, match_index, rules.player_won, rules, ctx)
+
+
+func _handle(evs: Array) -> void:
+	for i in evs.size():
+		_on_event(evs[i])
+		if String(evs[i].kind) == "rip":
+			_rip_held = evs.slice(i + 1)
+			return
 
 
 func _process(_d: float) -> void:
@@ -931,6 +966,8 @@ func _process(_d: float) -> void:
 		hint_lbl.text = "%s: %s" % [String(_h.get("passive_name", "")).to_upper(), grown if grown != "" else String(_h.get("passive_tip", ""))]
 	elif _calm_t < 8.0:
 		hint_lbl.text = "Hits, saves and goals build Heat. Bank shots off the wall build it fastest."
+	elif rules.clean_on and _calm_t < 16.0:
+		hint_lbl.text = "CLEAN GOAL: score without touching a wall or her paddle, and her clothes rip."
 	else:
 		hint_lbl.text = ""
 	# Hide the system cursor over the table: your paddle is the cursor.
@@ -1031,13 +1068,20 @@ func _on_event(e: Dictionary) -> void:
 		"strip":
 			var stage := int(e.stage)
 			var L: Dictionary = _h.get("layers", [])[stage - 1]
-			_banner("%s off! %s" % [String(L.get("name", "")), String(L.get("effect", ""))], UI.PINK, 2.6)
+			if rules.clean_on:
+				# Her clothes only go on clean goals; this is just her stats.
+				_banner("She's losing it! %s" % String(L.get("effect", "")), UI.PINK, 2.6)
+			else:
+				_banner("%s off! %s" % [String(L.get("name", "")), String(L.get("effect", ""))], UI.PINK, 2.6)
+				_bark("strip%d" % stage)
 			portrait.set_stage(stage)
-			_bark("strip%d" % stage)
 			portrait.flash = 0.6
-			rules.sim.paused = maxf(rules.sim.paused, 2.2)
+			if not rules.clean_on:
+				rules.sim.paused = maxf(rules.sim.paused, 2.2)
 			SFX.play("strip")
 			_refresh_side()
+		"rip":
+			_start_rip(int(e.stage))
 		"match_over":
 			ending = 2.4
 			table.finish(0 if e.won else 1)
@@ -1049,6 +1093,64 @@ func _on_event(e: Dictionary) -> void:
 			else:
 				_banner("%s wins this one" % her_name, UI.BAD, 2.5)
 				SFX.play("lose")
+
+
+## Her picture over the dimmed table, hidden until a clean goal.
+func _build_rip() -> void:
+	rip_layer = ColorRect.new()
+	rip_layer.color = Color(0, 0, 0, 0.72)
+	rip_layer.size = get_viewport_rect().size
+	rip_layer.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	rip_layer.visible = false
+	add_child(rip_layer)
+	rip_frame = UI.panel(UI.PANEL, 16, UI.hcolor(heroine_id))
+	rip_frame.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	rip_layer.add_child(rip_frame)
+	var v := VBoxContainer.new()
+	rip_frame.add_child(v)
+	v.add_child(UI.label("CLEAN GOAL!", 34, UI.GOLD, HORIZONTAL_ALIGNMENT_CENTER))
+	rip_pic = HeroinePortrait.new(heroine_id, 0, "stage")
+	rip_pic.rip = 0
+	var vs := get_viewport_rect().size
+	var ph := minf(vs.y - 130.0, (vs.x - 80.0) * 1.44)
+	rip_pic.custom_minimum_size = Vector2(ph / 1.44, ph)
+	v.add_child(rip_pic)
+	rip_flash = ColorRect.new()
+	rip_flash.set_anchors_preset(Control.PRESET_FULL_RECT)
+	rip_flash.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	rip_pic.add_child(rip_flash)
+
+
+func _start_rip(stage: int) -> void:
+	_rip_t = RIP_SECONDS
+	_rip_swapped = false
+	_rip_from = stage - 1
+	# A short beat to get back to your paddle once the picture is gone.
+	rules.sim.paused = 0.8
+	# What she says about the first and the last piece of clothing.
+	_bark("strip1" if stage < MatchRules.CLEAN_STAGES else "strip3")
+	_show_rip()
+
+
+## One frame of the clean-goal pause: her picture shakes harder and harder, a
+## white flash, and the next picture is there.
+func _show_rip() -> void:
+	rip_layer.visible = _rip_t > 0.0
+	if _rip_t <= 0.0:
+		return
+	var t := RIP_SECONDS - _rip_t
+	var after := t >= RIP_SWAP
+	var want := rules.clean_stage if after else _rip_from
+	if rip_pic.rip != want:
+		rip_pic.set_rip(want)
+	if after and not _rip_swapped:
+		_rip_swapped = true
+		portrait.set_rip(want)
+		SFX.play("strip")
+	rip_flash.color = Color(1, 1, 1, clampf(1.0 - (t - RIP_SWAP) / 0.45, 0.0, 1.0) if after else 0.0)
+	rip_layer.modulate.a = minf(minf(t / 0.12, _rip_t / 0.2), 1.0)
+	var shake := 9.0 * t / RIP_SWAP if not after else 16.0 * maxf(0.0, 1.0 - (t - RIP_SWAP) / 0.3)
+	rip_frame.position = (rip_layer.size - rip_frame.size) * 0.5 + Vector2(sin(t * 91.0), cos(t * 73.0)) * shake
 
 
 const EDGE_CODE := """
@@ -1280,6 +1382,8 @@ func _refresh_side() -> void:
 		n.add_theme_color_override("font_color", UI.LINE if off else UI.INK)
 		ef.add_theme_color_override("font_color", UI.GOOD if off else UI.INK_SOFT)
 		var base := String(_h["layers"][i].get("name", ""))
+		if rules.clean_on:
+			base = String({"speed": "Speed", "reaction": "Reactions", "size": "Paddle size"}.get(String(_h["layers"][i].get("stat", "")), base))
 		n.text = ("✗ " + base) if off else base
 
 

@@ -57,6 +57,36 @@ static func stage(id: String, n: int) -> Texture2D:
 	return null
 
 
+## Her picture in a clean-goal match: 0 intact, 1 torn, 2 the last stage.
+## res://art/heroines/<id>/rip_<n>.png (or .jpg, .webp). An empty slot keeps
+## the picture of the stage before it; null means no slot is filled yet.
+static func rip(id: String, n: int) -> Texture2D:
+	for i in range(n, -1, -1):
+		for ext: String in ["png", "jpg", "webp"]:
+			var file := "art/heroines/%s/rip_%d.%s" % [id, i, ext]
+			var t := _try("res://" + file)
+			if t == null:
+				t = _loose(file)
+			if t:
+				return t
+	return null
+
+
+static var _loose_cache := {}
+
+
+## Computer builds also look in an `art` folder next to the game, so a picture
+## can be tried without exporting again.
+static func _loose(file: String) -> Texture2D:
+	if not OS.has_feature("template") or not OS.has_feature("pc"):
+		return null
+	if not _loose_cache.has(file):
+		var path := OS.get_executable_path().get_base_dir().path_join(file)
+		var img := Image.load_from_file(path) if FileAccess.file_exists(path) else null
+		_loose_cache[file] = ImageTexture.create_from_image(img) if img != null else null
+	return _loose_cache[file]
+
+
 ## Dialogue sprite. res://art/heroines/<id>/vn_<expression>.png, then the
 ## closest expression she has, then vn_neutral.png, then her stage_0 portrait.
 static func vn(id: String, expression: String) -> Texture2D:

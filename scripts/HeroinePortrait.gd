@@ -9,6 +9,8 @@ extends Control
 var heroine_id := ""
 var stage := 0
 var expression := "neutral"
+## Clean-goal matches: which rip_<n> picture to show, or -1 for none.
+var rip := -1
 ## "stage" for the match portrait, "vn" for dialogue sprites, "card" for
 ## roster cards (card.png, filling the frame).
 var mode := "stage"
@@ -108,6 +110,11 @@ func set_stage(n: int) -> void:
 	refresh()
 
 
+func set_rip(n: int) -> void:
+	rip = n
+	refresh()
+
+
 func set_expression(e: String) -> void:
 	expression = e if e != "" else "neutral"
 	refresh()
@@ -121,6 +128,10 @@ func refresh() -> void:
 		tex = ArtAssets.vn(heroine_id, expression)
 	else:
 		tex = ArtAssets.card(heroine_id) if mode == "card" else ArtAssets.stage(heroine_id, stage)
+		if rip >= 0:
+			var ripped := ArtAssets.rip(heroine_id, rip)
+			if ripped != null:
+				tex = ripped
 		if tex == null:
 			# No card or match art of her yet: use her dialogue art, framed.
 			tex = _framed(ArtAssets.vn(heroine_id, expression))
