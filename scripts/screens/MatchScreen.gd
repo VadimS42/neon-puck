@@ -74,6 +74,10 @@ var use_keys := false
 ## Touch screens: which finger steers, and whether to ignore emulated clicks
 ## (on a phone every touch is also a click, which would arm the smash).
 var _drag_idx := -1
+## Where the mouse or finger points on the table, and how far the paddle sits
+## from it after a knock (see _aim_at).
+var _aim_raw := Vector2.INF
+var _aim_off := Vector2.ZERO
 var _touch := GameState.touch_ui()
 ## Mobile: a floating joystick (appears under the thumb) steers the paddle.
 var joy: Joystick
@@ -633,6 +637,24 @@ func to_table(screen_pos: Vector2) -> Vector2:
 	return table.screen_to_sim(screen_pos - TABLE_POS, rules.sim.paddle(0).target)
 
 
+## Points the paddle at the mouse or finger. After a knock it stays where it
+## was pushed and moves on from there, so it isn't under the pointer any more.
+## The gap closes only while you move, a quarter of the way you move, and at
+## the edges of your half; it never pulls the paddle by itself.
+func _aim_at(screen_pos: Vector2) -> void:
+	var me: PuckSim.Paddle = rules.sim.paddle(0)
+	var raw := to_table(screen_pos)
+	if _aim_off != Vector2.ZERO:
+		_aim_off = _aim_off.move_toward(Vector2.ZERO, raw.distance_to(_aim_raw) * 0.25)
+		var reach := rules.sim.reach(me)
+		var over := (raw + _aim_off) - (raw + _aim_off).clamp(reach.position, reach.end)
+		for i in 2:
+			if over[i] * _aim_off[i] > 0.0:
+				_aim_off[i] = move_toward(_aim_off[i], 0.0, absf(over[i]))
+	_aim_raw = raw
+	me.target = raw + _aim_off
+
+
 func _on_table(pos: Vector2) -> bool:
 	return Rect2(TABLE_POS, VIEW_SIZE).grow(20).has_point(pos)
 
@@ -660,7 +682,7 @@ func _input(e: InputEvent) -> void:
 		if _touch or joy != null:
 			return
 		use_keys = false
-		rules.sim.paddle(0).target = to_table(e.position)
+		_aim_at(e.position)
 	elif e is InputEventScreenTouch:
 		# Touch: the first finger on the table steers the paddle; a tap on
 		# SMASH, or a second finger anywhere on the table, arms the smash.
@@ -671,7 +693,8 @@ func _input(e: InputEvent) -> void:
 				_try_arm()
 			elif on_table and _drag_idx < 0:
 				_drag_idx = e.index
-				rules.sim.paddle(0).target = to_table(e.position)
+				_aim_off = Vector2.ZERO  # a new touch: the paddle goes to it
+				_aim_at(e.position)
 			elif on_table:
 				_try_arm()
 		elif e.index == _drag_idx:
@@ -680,7 +703,7 @@ func _input(e: InputEvent) -> void:
 		use_keys = false
 		if e.index == _drag_idx or (_drag_idx < 0 and _on_table(e.position)):
 			_drag_idx = e.index
-			rules.sim.paddle(0).target = to_table(e.position)
+			_aim_at(e.position)
 	elif e is InputEventMouseButton and e.pressed and e.button_index == MOUSE_BUTTON_LEFT and not _touch:
 		if Rect2(TABLE_POS, VIEW_SIZE).has_point(e.position):
 			_try_arm()
@@ -819,7 +842,7 @@ func _physics_process(delta: float) -> void:
 		elif joy != null and GameState.touch_control == "slide" and not use_keys:
 			me0.target = me0.pos  # _slide_to moves the puck's point instead
 		elif not use_keys and not _touch:
-			sim.steer_target = me0.target
+			sim.steer_target = me0.target - _aim_off
 		else:
 			sim.steer_target = sim.puck_pos
 	if autoplay:
@@ -833,7 +856,11 @@ func _physics_process(delta: float) -> void:
 		_hitstop -= delta
 		return
 	_last_puck_y = rules.sim.puck_pos.y
+	var was_knocked := me0.stun > 0.0
 	rules.step(delta)
+	if (was_knocked or me0.stun > 0.0) and _aim_raw.is_finite():
+		# Knocked: carry on from where the push leaves the paddle.
+		_aim_off = me0.target - _aim_raw
 	for e in rules.events:
 		_on_event(e)
 	rules.events.clear()

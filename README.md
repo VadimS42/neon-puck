@@ -89,7 +89,7 @@ power smash when your Heat is full. Esc pauses.
 Each girl's passive gets stronger in her second and third matches (the championship uses the third). A banner names it while the match counts in, and its hover card lists what each match adds.
 
 - **Nova, Wormhole**: from match 2 the walls beside the goals are portals too, so a miss at one end comes back in from the other. In match 3 every trip also speeds the puck up 15%.
-- **Brooke, Shoulder Check**: 1.6x, then 2.2x as hard, with a shock wave and a shake to match.
+- **Brooke, Shoulder Check**: 1.6x, then 2.2x as hard, with a shock wave and a shake to match. Your paddle stays where the push leaves it and the mouse or finger moves it on from there (`tools/knockback_test.gd` checks it).
 - **Roxie, Tipsy**: the table tips from side to side and the puck rolls to the low side.
 - **Ada, Glitch**: lag spikes. The puck freezes on screen, then jumps to where it really is. Never when it's close to your paddle.
 - **Lily, Clingy**: a stronger pull, with a visible beam from her paddle to the puck.

@@ -624,6 +624,9 @@ func _move_paddles(real_h: float, ws: float = 1.0) -> void:
 			if cp.y != np.y:
 				p.vel.y = -p.vel.y * 0.4
 			p.pos = cp
+			if p == paddles[0]:
+				# Yours stays where the push leaves it.
+				p.target = cp
 			p.hit_cool = maxf(0.0, p.hit_cool - h)
 			continue
 		var tgt := p.target
