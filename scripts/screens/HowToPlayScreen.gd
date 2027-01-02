@@ -3,7 +3,7 @@ class_name HowToPlayScreen
 extends Control
 
 const HEAD_ICONS := {
-	"Story": "talk", "Level up": "star", "Move": "touch", "Score": "trophy", "Heat": "heat", "Powers": "powers/smash",
+	"Story": "talk", "Level up": "star", "Move": "touch", "Score": "trophy", "Heat": "heat", "Powers": "powers/powerstrike",
 	"Strip": "heart_full", "Her shot": "powers/hex", "Difficulty": "gear",
 }
 
@@ -15,7 +15,6 @@ func _init(m) -> void:
 
 
 func _ready() -> void:
-	add_child(UI.background())
 	var m := MarginContainer.new()
 	UI.fill(m)
 	for k in ["left", "right", "top", "bottom"]:
@@ -30,8 +29,8 @@ func _ready() -> void:
 		["Level up", "Every match pays XP and tips, win or lose. Later story matches need a level: pickup games and cups get you there. Spend tips in the Pro Shop on gear (for good) and power-ups (one match each)."],
 		["Move", "Your paddle follows the mouse. " + ("" if GameState.is_desktop() else "On a phone, touch anywhere and a joystick appears under your thumb, or switch Touch control to Slide finger (Settings or the pause menu) and the paddle copies your finger. ") + "Keys / left stick work too."],
 		["Score", "First to 3 goals wins. Shots are pure physics: where and how hard you hit is where the puck goes. Nothing is rolled."],
-		["Heat", "Hits, saves and goals fill your Heat meter. Your starter power, STICKY, costs a third of it: press Space (or click, or tap the button), touch the puck and it sticks; press Space again to launch it. Smash (level 2) and the others need a full meter."],
-		["Powers", "Pick one on the roster. SMASH (level 2) is your fastest shot and sends her paddle flying if she gets in the way. MAGNET (level 3) pulls in the puck and holds it until you press Space again. SLOW-MO (level 5) slows the puck and her paddle. Beat all three of a girl's matches to get her power."],
+		["Heat", "Hits, saves and goals fill your Heat meter. When it's full, press Space (or click, or tap the button) to use your power. You start without one, so against Mila it's just you and the puck."],
+		["Powers", "Every power comes from a girl. Beat all three of her matches and you learn hers, starting with Mila's Burnout. Pick which one to bring on the roster."],
 		["Strip", "Each goal takes one of her hearts, a power goal takes the whole layer. Her first two layers have 1 heart each, the last has 2. Every layer she loses makes her weaker (see her card in the pause menu)."],
 		["Her shot", "When her meter fills she arms her signature shot and the game tells you. Each heroine always uses the same one, so you can learn to stop it. Block it and you gain Heat; let it in and your Heat drains."],
 		["Difficulty", "Story, Normal or Hard in Settings, any time. Story slows her down and fills your Heat faster. The gallery can be unlocked outright in Settings."],

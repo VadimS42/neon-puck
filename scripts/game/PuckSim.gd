@@ -28,15 +28,11 @@ const HEAT_MAX := 100.0
 const SUBSTEPS := 4
 ## Pause after a goal before the puck is live again.
 const GOAL_PAUSE := 1.1
-## Smash: a paddle that gets in its way is flung back at SMASH_KNOCK (px/s)
-## and out of control for SMASH_STUN seconds.
-const SMASH_SPEED := 1700.0
-const SMASH_KNOCK := 1500.0
-const SMASH_STUN := 0.6
-## How far the paddle turns the puck (0 = not at all, 1 = a normal bounce)
-## and how much of its speed is left afterwards.
-const SMASH_GLANCE := 0.3
-const SMASH_KEEP := 0.75
+## Power Strike on the paddle in its way: seconds out of control, how fast
+## it's flung back (px/s), how far it turns the puck (0 = not at all, 1 = a
+## normal bounce) and how much of the puck's speed is left.
+const STRIKE_YOURS := [0.6, 1500.0, 0.3, 0.75]
+const STRIKE_HERS := [0.3, 1200.0, 0.5, 0.6]
 ## Slingshot signature: launch speed and how fast it picks up (px/s^2).
 const SLING_START := 420.0
 const SLING_ACCEL := 1900.0
@@ -88,8 +84,8 @@ class Paddle:
 	var heat := 0.0
 	## True once the meter was spent: the NEXT hit is a power shot.
 	var armed := false
-	## "smash" (yours: physics aims it), "bullet", "ricochet", "hook" (hers).
-	var power_kind := "smash"
+	## A girl's power ("burnout", "powerstrike", ...), or "none".
+	var power_kind := "none"
 	## World point a signature shot is aimed at (hers only).
 	var power_aim := Vector2.ZERO
 	var score := 0
@@ -624,6 +620,9 @@ func _move_paddles(real_h: float, ws: float = 1.0) -> void:
 			if cp.y != np.y:
 				p.vel.y = -p.vel.y * 0.4
 			p.pos = cp
+			if p == paddles[0]:
+				# Yours stays where the push leaves it.
+				p.target = cp
 			p.hit_cool = maxf(0.0, p.hit_cool - h)
 			continue
 		var tgt := p.target
@@ -1076,21 +1075,14 @@ func _collide_paddle(p: Paddle) -> void:
 	# Power Strike: the paddle in the way is blown back and the puck keeps
 	# almost all of its line.
 	if powered >= 0 and power_kind == "powerstrike" and p.team != powered and before.length() > 300.0:
-		p.stun = 0.3
-		p.vel = before.normalized() * 1200.0
-		puck_vel = (before.normalized().lerp(puck_vel.normalized(), 0.5)).normalized() * before.length() * 0.6
-		p.hit_cool = 0.4
-		events.append({"kind": "knocked", "side": p.team, "strong": true, "pos": p.pos})
-		return
-	# Smash: the paddle that gets in the way goes flying and the puck glances
-	# off it toward the goal. You aim it, so an off-line smash can still miss.
-	# It is not a save (no Heat for her) and a goal off it is a power goal.
-	if powered >= 0 and power_kind == "smash" and p.team != powered and before.length() > 300.0:
-		p.stun = SMASH_STUN
-		p.vel = before.normalized() * SMASH_KNOCK
-		p.hit_cool = SMASH_STUN
-		puck_vel = before.normalized().lerp(puck_vel.normalized(), SMASH_GLANCE).normalized() * before.length() * SMASH_KEEP
-		shot_no += 1
+		# Yours hits harder than Brooke's: [stun, knock, puck bend, puck speed kept].
+		var hit: Array = STRIKE_YOURS if powered == 0 else STRIKE_HERS
+		p.stun = hit[0]
+		p.vel = before.normalized() * hit[1]
+		puck_vel = (before.normalized().lerp(puck_vel.normalized(), hit[2])).normalized() * before.length() * hit[3]
+		p.hit_cool = maxf(0.4, hit[0])
+		if powered == 0:
+			shot_no += 1
 		events.append({"kind": "knocked", "side": p.team, "strong": true, "pos": p.pos})
 		return
 	# Shoulder Check: returning her passes jars your paddle back.
@@ -1176,12 +1168,6 @@ func _launch_power(p: Paddle) -> void:
 	var k := p.smash_mult
 	puck_cap = PUCK_MAX * maxf(1.0, k)
 	match p.power_kind:
-		"smash":
-			# Yours: the direction is whatever your hit made it. Only faster.
-			var dir := puck_vel.normalized() if speed > 1.0 else Vector2(1, 0)
-			if p.side == 1 and dir.x > 0.0:
-				dir.x = -dir.x
-			puck_vel = dir * clampf(maxf(speed * 1.6, SMASH_SPEED) * k, 0.0, puck_cap)
 		"bullet":
 			puck_vel = (p.power_aim - puck_pos).normalized() * 1550.0 * k
 		"ricochet":

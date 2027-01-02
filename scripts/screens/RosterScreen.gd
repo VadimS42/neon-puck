@@ -20,7 +20,6 @@ func _init(m) -> void:
 
 
 func _ready() -> void:
-	add_child(UI.background())
 	var title := UI.label("Last Call League", 38, UI.PINK)
 	title.position = Vector2(40, 12)
 	add_child(title)
@@ -245,9 +244,8 @@ func _shot_picker() -> void:
 	var learned := {}
 	for sh in GameState.shots():
 		learned[sh["kind"]] = true
-	var all := [{"kind": "sticky", "name": "Sticky", "from": ""}]
-	for pw in GameState.powers():
-		all.append({"kind": String(pw["kind"]), "name": String(pw["name"]), "from": "", "level": int(pw["level"])})
+	var current := String(GameState.current_shot()["kind"])
+	var all := []
 	for id in GameState.order():
 		var h := GameState.heroine(id)
 		all.append({"kind": String(h.get("player_power", h.get("signature", ""))), "name": String(h.get("player_power_name", h.get("signature_name", ""))), "from": id})
@@ -263,15 +261,12 @@ func _shot_picker() -> void:
 		if not touch:
 			b.add_theme_constant_override("icon_max_width", 34)
 		b.disabled = not ok
-		b.button_pressed = ok and GameState.player_shot == kind
+		b.button_pressed = ok and kind == current
 		var how := "Yours to use."
 		var icon := "powers/" + kind
 		var title := String(sh["name"])
 		var desc := GameState.power_desc(kind)
-		if not ok and sh.has("level"):
-			b.text = "%s Lv%d" % [sh["name"], sh["level"]]
-			how = "Locked. Unlocks at level %d." % sh["level"]
-		elif not ok:
+		if not ok:
 			# Only beating her unlocks it. Powers of girls you haven't reached stay secret.
 			var from := String(sh["from"])
 			var total := GameState.match_count(from)
@@ -288,14 +283,12 @@ func _shot_picker() -> void:
 		InfoTip.attach(b, icon, title, how, desc, UI.GOLD if ok else UI.INK_SOFT)
 		row.add_child(b)
 		shot_btns[kind] = b
-	if not learned.has(GameState.player_shot):
-		(shot_btns["sticky"] as Button).button_pressed = true
 
 
 func _pick(kind: String) -> void:
 	if _drag_used:
 		# The finger was scrolling the strip, not choosing: put the picks back.
-		kind = GameState.player_shot if shot_btns.has(GameState.player_shot) else "sticky"
+		kind = String(GameState.current_shot()["kind"])
 	GameState.player_shot = kind
 	GameState.save()
 	for k in shot_btns:

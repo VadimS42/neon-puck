@@ -18,7 +18,6 @@ func _init(m, id: String, sc: Dictionary, on_done: Callable) -> void:
 
 
 func _ready() -> void:
-	add_child(UI.background())
 	var tex: Texture2D = null
 	if scene.has("stage"):
 		var por := HeroinePortrait.new(heroine_id, int(scene["stage"]), "stage")

@@ -24,7 +24,6 @@ func _init(m) -> void:
 
 
 func _ready() -> void:
-	add_child(UI.background())
 	# Attract mode: a live table behind everything.
 	_demo = _Demo.new()
 	var pool: Array = GameState.unlocked_heroines()

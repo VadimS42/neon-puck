@@ -18,7 +18,7 @@ func _init() -> void:
 			if row.contains("UI.about("):
 				for m in quoted.search_all(row):
 					lines.append(m.get_string(1).replace("%s", "Twins"))
-	for p in gs.prog["powerups"] + gs.prog["powers"] + [gs.prog["starter_power"]]:
+	for p in gs.prog["powerups"]:
 		lines.append(String(p["desc"]))
 	for a in gs.data["attitude"]:
 		lines.append(String(a))

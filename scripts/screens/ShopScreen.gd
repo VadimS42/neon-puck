@@ -5,6 +5,10 @@
 class_name ShopScreen
 extends Control
 
+const CARD_H := 106
+## The light behind an item, by stars: one star is plain steel, five is pink.
+const TIER_COLORS: Array[Color] = [Color("#8E86B8"), Color("#5BE38F"), Color("#3FD7FF"), Color("#FFC94F"), Color("#FF4F8B")]
+
 var main
 var back: Callable
 var tab := "gear"
@@ -19,7 +23,6 @@ func _init(m, on_back: Callable) -> void:
 
 
 func _ready() -> void:
-	add_child(UI.background())
 	var t := UI.label("Pro Shop", 38, UI.GOLD)
 	t.position = Vector2(40, 18)
 	add_child(t)
@@ -68,7 +71,7 @@ func _gear() -> Control:
 	var g := GameState.gear_stats()
 	var parts := []
 	for k in ["speed", "size", "power", "heat", "smash"]:
-		parts.append("%s +%d%%" % [k.capitalize(), int(g[k])])
+		parts.append("%s +%d%%" % [GameState.stat_name(k), int(g[k])])
 	wrap.add_child(UI.label("Your bonuses: " + "   ".join(parts), 17, UI.INK_SOFT))
 	var row := HBoxContainer.new()
 	row.add_theme_constant_override("separation", 14)
@@ -79,7 +82,7 @@ func _gear() -> Control:
 		col.custom_minimum_size = Vector2(290, 0)
 		col.add_theme_constant_override("separation", 6)
 		row.add_child(col)
-		col.add_child(UI.label(String(slot["name"]), 22, UI.CYAN))
+		col.add_child(UI.heading(String(slot["name"]), 25, UI.CYAN))
 		for item in GameState.prog.get("gear", []):
 			if String(item["slot"]) != sid:
 				continue
@@ -87,45 +90,125 @@ func _gear() -> Control:
 	return wrap
 
 
+## One item: its picture on a lit display on the left, what it does and how to
+## get it on the right.
 func _gear_card(item: Dictionary) -> Control:
 	var gid := String(item["id"])
 	var owned := GameState.owned_gear.has(gid)
 	var on := String(GameState.equipped.get(String(item["slot"]), "")) == gid
-	var locked := GameState.level < int(item.get("level", 1))
+	var locked := not owned and GameState.level < int(item.get("level", 1))
+	var tier := int(item.get("tier", 1))
 	var p := UI.panel(UI.PANEL_2 if on else UI.PANEL, 12, UI.GOLD if on else UI.LINE)
-	p.custom_minimum_size = Vector2(290, 104)
+	p.custom_minimum_size = Vector2(290, CARD_H)
+	var st_box := p.get_theme_stylebox("panel") as StyleBoxFlat
+	st_box.content_margin_left = 4
+	st_box.content_margin_top = 5
+	st_box.content_margin_bottom = 4
+	st_box.content_margin_right = 8
+	var h := HBoxContainer.new()
+	h.add_theme_constant_override("separation", 8)
+	p.add_child(h)
+	var case := DisplayCase.new("gear/" + gid, TIER_COLORS[clampi(tier, 1, TIER_COLORS.size()) - 1], tier, locked)
+	h.add_child(case)
+	p.mouse_entered.connect(case.lift.bind(true))
+	p.mouse_exited.connect(case.lift.bind(false))
+
 	var v := VBoxContainer.new()
 	v.add_theme_constant_override("separation", 2)
 	v.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	var h := HBoxContainer.new()
-	h.add_theme_constant_override("separation", 10)
-	p.add_child(h)
-	var pic := VBoxContainer.new()
-	pic.add_theme_constant_override("separation", 0)
-	h.add_child(pic)
-	var art := UI.icon_rect("gear/" + gid, 64)
-	if locked:
-		art.modulate = Color(0.55, 0.5, 0.7, 0.75)
-	pic.add_child(art)
-	pic.add_child(UI.label("★".repeat(int(item.get("tier", 1))), 11, UI.GOLD if not locked else UI.INK_SOFT, HORIZONTAL_ALIGNMENT_CENTER))
+	v.alignment = BoxContainer.ALIGNMENT_CENTER
 	h.add_child(v)
-	v.add_child(UI.label(String(item["name"]), 17, UI.INK if not locked else UI.INK_SOFT))
+	v.add_child(UI.heading(String(item["name"]), 20, UI.INK if not locked else UI.INK_SOFT))
 	var st: Dictionary = item.get("stats", {})
-	var parts := []
+	var stats := HBoxContainer.new()
+	stats.add_theme_constant_override("separation", 3)
+	v.add_child(stats)
+	if st.is_empty():
+		stats.add_child(UI.label("No bonus", 14, UI.INK_SOFT))
 	for k in st:
-		parts.append("%s +%d%%" % [String(k).capitalize(), int(st[k])])
-	v.add_child(UI.label(", ".join(parts) if not parts.is_empty() else "No bonus", 14, UI.INK_SOFT))
+		if stats.get_child_count() > 0:
+			stats.add_child(Control.new())
+		stats.add_child(UI.label(GameState.stat_name(String(k)), 13, UI.INK_SOFT))
+		stats.add_child(UI.label("+%d%%" % int(st[k]), 13, UI.GOOD if not locked else UI.INK_SOFT))
 	if on:
 		v.add_child(UI.icon_label("check", "Equipped", 15, UI.GOLD, 20))
 	elif owned:
-		v.add_child(UI.button("Equip", _equip.bind(gid), 14, UI.CYAN))
+		v.add_child(_slim(UI.button("Equip", _equip.bind(gid), 14, UI.CYAN)))
 	elif locked:
 		v.add_child(UI.icon_label("lock", "Level %d · %d tips" % [int(item["level"]), int(item["price"])], 14, UI.INK_SOFT, 20))
 	else:
-		var b := UI.button("Buy · %d tips" % int(item["price"]), _buy_gear.bind(gid), 14, UI.GOLD, "coin")
+		var b := _slim(UI.button("Buy · %d tips" % int(item["price"]), _buy_gear.bind(gid), 14, UI.GOLD, "coin"))
 		b.disabled = GameState.tips < int(item["price"])
 		v.add_child(b)
 	return p
+
+
+## Keeps a card with a button as tall as one without.
+func _slim(b: Button) -> Button:
+	for k in ["normal", "hover", "pressed", "hover_pressed", "focus", "disabled"]:
+		var s := b.get_theme_stylebox(k)
+		s.content_margin_top = 4
+		s.content_margin_bottom = 4
+	return b
+
+
+## The lit alcove an item stands in: a glow in its tier's colour, a floor with
+## a ring of light, and its stars underneath.
+class DisplayCase extends Control:
+	var col: Color
+	var tier: int
+	var locked: bool
+	var pic: TextureRect
+	var tw: Tween
+
+	func _init(icon: String, c: Color, t: int, is_locked: bool) -> void:
+		col = c
+		tier = t
+		locked = is_locked
+		custom_minimum_size = Vector2(88, CARD_H - 9)
+		mouse_filter = Control.MOUSE_FILTER_IGNORE
+		clip_contents = true
+		var back := TextureRect.new()
+		var g := Gradient.new()
+		g.set_color(0, Color(col, 0.16 if locked else 0.5))
+		g.set_color(1, Color(col, 0.0))
+		g.add_point(0.55, Color(col, 0.05 if locked else 0.15))
+		var gt := GradientTexture2D.new()
+		gt.gradient = g
+		gt.fill = GradientTexture2D.FILL_RADIAL
+		gt.fill_from = Vector2(0.5, 0.45)
+		gt.fill_to = Vector2(0.5, 1.0)
+		back.texture = gt
+		back.show_behind_parent = true
+		back.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		add_child(UI.fill(back))
+		pic = UI.icon_rect(icon, 80)
+		pic.size = Vector2(80, 80)
+		pic.position = Vector2(4, 1)
+		pic.pivot_offset = Vector2(40, 44)
+		if locked:
+			pic.modulate = Color(0.5, 0.46, 0.68)
+		add_child(pic)
+
+	func lift(up: bool) -> void:
+		if tw:
+			tw.kill()
+		tw = create_tween().set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+		tw.tween_property(pic, "scale", Vector2.ONE * (1.1 if up else 1.0), 0.18)
+
+	func _draw() -> void:
+		var k := 0.35 if locked else 1.0
+		draw_set_transform(Vector2(size.x * 0.5, 74), 0.0, Vector2(1, 0.26))
+		draw_circle(Vector2.ZERO, 40, Color(col, 0.10 * k))
+		draw_arc(Vector2.ZERO, 40, 0, TAU, 48, Color(col, 0.75 * k), 2.0, true)
+		draw_set_transform(Vector2.ZERO)
+		draw_line(Vector2(size.x - 1, 6), Vector2(size.x - 1, size.y - 6), Color(col, 0.45 * k), 1.0)
+		for i in tier:
+			var c := Vector2(size.x * 0.5 + (i - (tier - 1) * 0.5) * 13.0, size.y - 8)
+			var pts := PackedVector2Array()
+			for j in 10:
+				pts.append(c + Vector2.from_angle(-PI / 2 + j * PI / 5) * (5.5 if j % 2 == 0 else 2.4))
+			draw_colored_polygon(pts, UI.GOLD if not locked else Color(UI.INK_SOFT, 0.7))
 
 
 func _powerups() -> Control:
