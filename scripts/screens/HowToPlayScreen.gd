@@ -15,7 +15,6 @@ func _init(m) -> void:
 
 
 func _ready() -> void:
-	add_child(UI.background())
 	var m := MarginContainer.new()
 	UI.fill(m)
 	for k in ["left", "right", "top", "bottom"]:

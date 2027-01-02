@@ -34,7 +34,6 @@ func _init(m, id: String, ls: Array, on_done: Callable) -> void:
 
 func _ready() -> void:
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
-	add_child(UI.background())
 	portrait = HeroinePortrait.new(heroine_id, 0, "vn")
 	portrait.position = Vector2(390, 30)
 	portrait.size = Vector2(500, 560)

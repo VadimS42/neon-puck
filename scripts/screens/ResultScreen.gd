@@ -28,7 +28,6 @@ func _ready() -> void:
 	var won := rules.player_won
 	var mode := String(ctx.get("mode", "story"))
 	var h := GameState.heroine(heroine_id)
-	add_child(UI.background())
 	var por := HeroinePortrait.new(heroine_id, rules.layers_lost, "stage")
 	por.position = Vector2(820, 60)
 	por.size = Vector2(420, 660)

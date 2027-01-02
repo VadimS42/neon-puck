@@ -162,7 +162,6 @@ func _build_ui() -> void:
 		off_y = 0.0
 		TABLE_POS = Vector2(16, 134)  # leaves her a line to talk on
 		VIEW_SIZE = Vector2(vs.x - 32.0, vs.y - TABLE_POS.y - 112.0)
-	add_child(UI.background())
 	_build_top()
 	table = Table3D.new()
 	table.screen = self

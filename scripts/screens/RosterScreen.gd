@@ -20,7 +20,6 @@ func _init(m) -> void:
 
 
 func _ready() -> void:
-	add_child(UI.background())
 	var title := UI.label("Last Call League", 38, UI.PINK)
 	title.position = Vector2(40, 12)
 	add_child(title)

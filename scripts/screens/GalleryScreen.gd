@@ -11,7 +11,6 @@ func _init(m) -> void:
 
 
 func _ready() -> void:
-	add_child(UI.background())
 	var t := UI.label("Gallery", 38, UI.PINK)
 	t.position = Vector2(40, 22)
 	add_child(t)
