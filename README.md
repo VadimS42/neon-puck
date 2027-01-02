@@ -1,4 +1,4 @@
-# Overdrive Angels: prototype v0.16.1
+# Overdrive Angels: prototype v0.17.0
 
 An 18+ arcade air hockey game in Godot 4.3, built the same way as Charm
 Combo: one `Main.tscn`, every screen built in code, data in JSON, art found
@@ -56,6 +56,12 @@ power smash when your Heat is full. Esc pauses.
 
 - **Brooke's last scene, "Everyone Signs the Waiver", has its text.** It plays as dialogue under three pictures: `art/scenes/brooke_6_1.png`, `brooke_6_2.png` and `brooke_6_3.png` (1536x1024). The walk to the bedroom comes first, without a picture. A missing file shows the scene placeholder.
 - Any scene in `data/heroines.json` can do the same with a `pictures` list (id, brief, lines). Lines marked `adult` are left out in All-ages mode, and so is a picture without an `_sfw` version.
+
+## What's new in v0.17.0: dialogue that sounds like people
+
+- **All the dialogue is rewritten**: the opening, all 30 matches, the championship, the 320 in-match lines and every girl's tagline. The plot, the choices and the running jokes are the same.
+- The lines were too short and too clever, and every scene ended on a zinger. Now people ramble, mishear each other and stop mid-thought, and each girl has her own way of talking. There's about 75% more text to read.
+- `docs/DIALOGUE_STYLE.md` has the list of AI writing tells, the voices and the sources. `tools/dialogue_test.gd` checks that every line fits and avoids the banned phrases: `godot --headless --path . -s tools/dialogue_test.gd`.
 
 ## What's new in v0.16.1: one scene per girl, at the end
 
