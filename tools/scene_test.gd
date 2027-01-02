@@ -34,10 +34,30 @@ func _init() -> void:
 			_check(who + ": dialogue plays", _at("VNScreen"))
 			main.current._finish()
 			await _wait()
-			_check(who + ": then " + ("her scene" if last else "the roster"), _at("SceneViewer" if last else "RosterScreen"))
+			_check(who + ": then " + ("her scene" if last else "the roster"), _at(("StoryScene" if ms[mi]["scene"].has("pictures") else "SceneViewer") if last else "RosterScreen"))
+			if _at("StoryScene"):
+				await _play(who, ms[mi]["scene"])
 	_check("one scene seen per girl", gs.scenes_seen.size() == gs.order().size())
 	print("scene test: %s" % ("OK" if bad == 0 else "%d FAILED" % bad))
 	quit(mini(bad, 1))
+
+
+## Clicks through a written scene: every picture comes up in order, with its
+## placeholder while the file is missing, and the end goes to the roster.
+func _play(who: String, sc: Dictionary) -> void:
+	var seen: Array = []
+	while _at("StoryScene"):
+		var id: String = main.current._pic_id
+		if id != "" and (seen.is_empty() or seen.back() != id):
+			seen.append(id)
+			if not ResourceLoader.exists("res://art/scenes/%s.png" % id):
+				_check("%s: %s shows its placeholder" % [who, id], _has("art/scenes/%s.png" % id))
+		_check(who + ": the text has a line", main.current.text_lbl.text != "")
+		_check(who + ": the text stays below the picture", main.current.box.size.y <= main.current.BOX_H + 1.0)
+		main.current._next()
+		await _wait()
+	_check(who + ": pictures in order", seen == sc["pictures"].filter(func(p): return p.has("id")).map(func(p): return p["id"]))
+	_check(who + ": then the roster", _at("RosterScreen"))
 
 
 func _wait() -> void:
