@@ -10,7 +10,6 @@ func _init(m) -> void:
 
 
 func _ready() -> void:
-	add_child(UI.background())
 	var c := CenterContainer.new()
 	UI.fill(c)
 	add_child(c)
