@@ -17,6 +17,9 @@ ENGINE
 Made with Godot Engine (godotengine.org), MIT license.
 Copyright (c) 2014-present Godot Engine contributors. Copyright (c) 2007-2014 Juan Linietsky, Ariel Manzur.
 
+PRIVACY
+The game sends nothing on its own. A problem report goes out only when you press Send in the "Report a problem" window. It holds what you wrote, a picture of the game at that moment, the end of the game's log, the game's version, and the names of your system, graphics card and processor. The game takes your computer user name out of the log first. The report is emailed to the game's developer; the server that passes it on keeps no copy.
+
 Edit this file (data/credits.txt) to fill in names. It is shown on the Credits screen.
 
 Sound effects: Kenney (kenney.nl), CC0: Impact Sounds, Interface Sounds, Digital Audio, Sci-Fi Sounds

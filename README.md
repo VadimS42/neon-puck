@@ -1,4 +1,4 @@
-# Overdrive Angels: prototype v0.15.6
+# Overdrive Angels: prototype v0.16.0
 
 An 18+ arcade air hockey game in Godot 4.3, built the same way as Charm
 Combo: one `Main.tscn`, every screen built in code, data in JSON, art found
@@ -51,6 +51,14 @@ instead. Keep the same key file between builds or phones refuse the update.
 Controls: the paddle follows the mouse (WASD / arrows / left
 stick also work). Click the table, press Space or A, or tap SMASH to arm a
 power smash when your Heat is full. Esc pauses.
+
+## What's new in v0.16.0: report a problem
+
+- **F8 opens "Report a problem"** on any screen, and so do a button on the title screen and one in the pause menu. The player picks Bug, Text mistake or Idea, writes, and presses Send. A running match pauses first.
+- A report is the player's text, a picture of the game, the end of the log, the version and the kind of computer. It arrives as an email through the server in the bug report kit. The PRIVACY part of the Credits screen says so.
+- **It is off until `ADDRESS` at the top of `autoload/BugReport.gd` is filled in** with the address the kit's `deploy.cmd` shows, plus `/report`. Until then the buttons and F8 do nothing.
+- The Android build now asks for internet access, for these reports only.
+- `tools/report_test.gd` checks it against a stand-in server on your own computer: `godot --headless --path . -s tools/report_test.gd`.
 
 ## What's new in v0.15.6: passives that grow
 

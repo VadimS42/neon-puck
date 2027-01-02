@@ -98,6 +98,14 @@ func _ready() -> void:
 	_build_ui()
 	_announce_passive()
 	_maybe_tutorial()
+	BugReport.opened.connect(_on_report_opened)
+
+
+## The report window stops the game; leave the match paused behind it so it
+## doesn't run on the moment the window closes.
+func _on_report_opened() -> void:
+	if not paused and not _rebuilding:
+		_toggle_pause()
 
 
 ## Her passive is stronger than last time: say so while the match counts in.
@@ -567,6 +575,8 @@ func _build_pause() -> void:
 				rules.touch_ease = false
 				rules.apply_her(rules.layers_lost))
 		v.add_child(tc)
+	if BugReport.enabled():
+		v.add_child(UI.button("Report a problem", BugReport.open, 22, UI.GOLD, "talk"))
 	v.add_child(UI.button("Forfeit to roster", func(): main.forfeit(ctx), 22, UI.LINE, "exit"))
 
 
