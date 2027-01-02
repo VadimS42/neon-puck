@@ -1,5 +1,5 @@
-// Draws every icon in the game: powers, passives, power-ups, gear, interface,
-// main menu and the app icon. All original vector art (tools/icons/*.mjs).
+// Draws the game's icons: powers, passives, power-ups, interface, main menu and
+// the app icon. (The shop's gear is 3D: tools/gear3d/render.py.) All original vector art (tools/icons/*.mjs).
 //   node tools/make_icons.mjs [contact sheet.png]
 // Needs Playwright with Chromium (npm i playwright). To swap in an artist's
 // version, replace the PNG with one of the same name.
@@ -9,7 +9,7 @@ import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { reset, takeDefs } from './icons/lib.mjs'
 import { powers, passives, badge } from './icons/powers.mjs'
-import { powerups, gear } from './icons/items.mjs'
+import { powerups } from './icons/items.mjs'
 import { icons } from './icons/ui.mjs'
 import { menu, app } from './icons/menu.mjs'
 
@@ -26,7 +26,6 @@ const add = (file, px, glow, pad, draw) => {
 for (const [k, [c, d]] of Object.entries(powers)) add(`powers/${k}.png`, 256, c, 5, () => badge.powers(c, d(c)))
 for (const [k, [c, d]] of Object.entries(passives)) add(`passives/${k}.png`, 256, c, 5, () => badge.passives(c, d(c)))
 for (const [k, [c, d]] of Object.entries(powerups)) add(`powerups/${k}.png`, 256, c, 6, () => d(c))
-for (const [k, [c, d]] of Object.entries(gear)) add(`gear/${k}.png`, 256, c, 6, () => d(c))
 for (const [k, [c, d]] of Object.entries(icons)) add(`icons/${k}.png`, 128, c, 4, () => d(c))
 for (const [k, [c, d]] of Object.entries(menu)) add(`menu/${k}.png`, 512, c, 6, () => d(c))
 add('../../icon.png', 512, '', 0, app)
