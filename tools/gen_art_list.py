@@ -10,11 +10,10 @@ prog = json.load(open(os.path.join(ROOT, "data/progression.json")))
 order = d["order"]
 H = d["heroines"]
 n = len(order)
-mpg = max(len(H[i]["matches"]) for i in order)
 ages = ", ".join(str(H[i]["age"]) for i in order)
 cups = prog.get("tournaments", [])
 fin = d.get("finale", {})
-n_scenes = sum(len(H[i]["matches"]) for i in order)
+n_scenes = sum(1 for i in order for m in H[i]["matches"] if "scene" in m)
 extra = len(cups) + (1 if fin else 0)
 
 o = []
@@ -31,14 +30,14 @@ w("paddles and the puck.\n")
 w("## Priority order\n")
 w("1. **Strip stages** for each heroine (%d images). The match is where players" % (n * 4))
 w("   spend their time, and the portrait changing is the core reward.")
-w("2. **Story scenes** (%d CGs). One per story match win, %d per heroine." % (n_scenes, mpg))
+w("2. **Story scenes** (%d CGs). One per heroine, after her last match." % n_scenes)
 w("3. **Table, puck and paddles** (%d images). Cheap, and they lift the whole look." % (n + 3))
 w("4. **Dialogue expressions** (up to %d). Start with `vn_neutral` per heroine;" % (n * 7))
 w("   every missing expression falls back to it.")
 w("5. **Cup and championship scenes** (%d CGs). Rewards for side content and the ending." % extra)
 w("6. **Backgrounds and logo** (3 images).\n")
-w("Minimum set for a good-looking demo: items 1, 3, the first two scenes per")
-w("heroine, and `vn_neutral` for each heroine (%d files).\n" % (n * 4 + n + 3 + n * 2 + n))
+w("Minimum set for a good-looking demo: items 1, 3 and")
+w("`vn_neutral` for each heroine (%d files).\n" % (n * 4 + n + 3 + n))
 w("## Per heroine\n")
 w("Replace `<id>` with %s.\n" % ", ".join("`%s`" % i for i in order))
 w("| File | Size | Shown where | Notes |")
@@ -50,17 +49,17 @@ w("| `art/heroines/<id>/stage_3.png` | 1024x1440 | After the third layer | Last 
 w("| `art/heroines/<id>/vn_<expression>.png` | 1024x1440 | Dialogue | Expressions: neutral, happy, shy, surprised, teasing, sad, angry. Dressed (stage 0 outfit). |")
 w("| `art/heroines/<id>/card.png` | 700x600 | Roster card (optional) | Falls back to stage_0. |")
 w("| `art/table/paddle_<id>.png` | 256x256 | Her paddle | Round, top-down, in her colour. |")
-w("| `art/scenes/<id>_1.png` ... `<id>_%d.png` | 1920x1080 | Reward after each story match | See scene briefs below. The last one is her romance scene: a good candidate for animation later. |\n" % mpg)
+w("| `art/scenes/<id>_6.png` | 1920x1080 | Reward for winning her last match | Her romance scene, see the briefs below. A good candidate for animation later. |\n")
 
 for i in order:
     h = H[i]
     w("### %s (%d), `%s`, colour %s\n" % (h["name"], h["age"], i, h["color"]))
     w("%s %s Plays a %s style; her signature shot is the %s.\n" % (h["tagline"], "She starts out hating you: " + h["grudge"][0].lower() + h["grudge"][1:], h["style"].lower(), h["signature_name"]))
     w("Layers, in the order they come off: %s.\n" % ", ".join("**%s**" % L["name"] for L in h["layers"]))
-    w("Scenes (her mood goes from hostile to in love across them):\n")
-    for k, m in enumerate(h["matches"]):
-        sc = m["scene"]
-        w("%d. **%s** (`art/scenes/%s.png`): %s" % (k + 1, sc["title"], sc["id"], sc["brief"]))
+    for m in h["matches"]:
+        if "scene" in m:
+            sc = m["scene"]
+            w("Scene: **%s** (`art/scenes/%s.png`): %s" % (sc["title"], sc["id"], sc["brief"]))
     w("")
 
 w("## Cup and championship scenes\n")

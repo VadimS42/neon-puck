@@ -1,5 +1,5 @@
 {
- "_readme": "All heroines, their play styles, outfit layers and story. Edit freely: the game reads this file at start. Stats: speed = paddle top speed (px/s), size = paddle radius (px), reaction = seconds she sees the puck late (higher is easier), aim = how far her aim wanders (px), bank = 0..1 how often she banks shots, aggression = 0..1 how far forward she plays, heat = optional multiplier on how fast her power meter fills, read = how far (px) she misjudges your shots (higher is easier), strike = 0..1 how hard she swings, craft = 0..1 how often she aims at the side you leave open, windup = seconds she pulls back before a big hit, fake = 0..1 how often she switches sides at the last moment. Layer effects: speed/size multiply, reaction adds. attitude = what she thinks of you as you win: spread over her matches. Each match has a 'level': you need that level to play it (story wins earn most of it; pickup games and cups the rest). Girls open strictly in the order list: each one once you have won all matches of the one before her (unlock = the text shown while locked). barks = lines she says during a match: 'hostile' for her first match, 'warm' after. passive = her always-on rule in your matches (knockback, twins, drunk, flicker, clingy, shadow). passive_by_match = the passive's numbers for her 1st, 2nd and 3rd match: hit = knockback strength, sway = how far your paddle drifts, tilt = how hard the tipping table rolls the puck, lag / lag_every = length of a lag spike and seconds between them, pull = how hard the puck clings, size / speed = Lily's paddle, rate / steal = Heat drained a second and the share she gets, ends = 1 when the walls beside the goals are portals, boost = speed gained per portal trip. passive_grows = what players are told about it, per match. player_power = the version of her power you learn, if it differs from her signature. finale = the championship gauntlet after all seven are won over. Every character is an adult. Dialogue lines: who = a heroine id (e = expression), you, narrator, or extra with a name (Gary; alone = nobody else on screen). A line with who = choice has options, each with a text and its own lines; the scene carries on after either one.",
+ "_readme": "All heroines, their play styles, outfit layers and story. Edit freely: the game reads this file at start. Stats: speed = paddle top speed (px/s), size = paddle radius (px), reaction = seconds she sees the puck late (higher is easier), aim = how far her aim wanders (px), bank = 0..1 how often she banks shots, aggression = 0..1 how far forward she plays, heat = optional multiplier on how fast her power meter fills, read = how far (px) she misjudges your shots (higher is easier), strike = 0..1 how hard she swings, craft = 0..1 how often she aims at the side you leave open, windup = seconds she pulls back before a big hit, fake = 0..1 how often she switches sides at the last moment. Layer effects: speed/size multiply, reaction adds. attitude = what she thinks of you as you win: spread over her matches. Only her last match has a 'scene': it plays after that win (a match without one goes back to the roster). Each match has a 'level': you need that level to play it (story wins earn most of it; pickup games and cups the rest). Girls open strictly in the order list: each one once you have won all matches of the one before her (unlock = the text shown while locked). barks = lines she says during a match: 'hostile' for her first match, 'warm' after. passive = her always-on rule in your matches (knockback, twins, drunk, flicker, clingy, shadow). passive_by_match = the passive's numbers for her 1st, 2nd and 3rd match: hit = knockback strength, sway = how far your paddle drifts, tilt = how hard the tipping table rolls the puck, lag / lag_every = length of a lag spike and seconds between them, pull = how hard the puck clings, size / speed = Lily's paddle, rate / steal = Heat drained a second and the share she gets, ends = 1 when the walls beside the goals are portals, boost = speed gained per portal trip. passive_grows = what players are told about it, per match. player_power = the version of her power you learn, if it differs from her signature. finale = the championship gauntlet after all seven are won over. Every character is an adult. Dialogue lines: who = a heroine id (e = expression), you, narrator, or extra with a name (Gary; alone = nobody else on screen). A line with who = choice has options, each with a text and its own lines; the scene carries on after either one.",
  "player": {
   "speed": 2600,
   "size": 38
@@ -559,12 +559,7 @@
        "e": "teasing",
        "text": "Yeah, and I've got two toasters. Come back tomorrow, fleece. I'm gonna stretch."
       }
-     ],
-     "scene": {
-      "id": "mila_1",
-      "title": "I Got Surprised",
-      "brief": "Mila sits on the edge of the table in her tank top, leather jacket thrown over the scoreboard, glaring at you like you broke into her house. Through the window behind her, a pitbull watches from a parked car."
-     }
+     ]
     },
     {
      "level": 1,
@@ -787,12 +782,7 @@
        "e": "angry",
        "text": "...Whatever, everyone's a freak about something. See you tomorrow."
       }
-     ],
-     "scene": {
-      "id": "mila_4",
-      "title": "Medium",
-      "brief": "Mila leaning back against an animal control van at night, arms folded, trying to look bored with you and failing."
-     }
+     ]
     },
     {
      "level": 2,
@@ -1276,12 +1266,7 @@
        "e": "angry",
        "text": "Tomorrow. Same time. Eat something green, you look like a hostage."
       }
-     ],
-     "scene": {
-      "id": "brooke_1",
-      "title": "Client of the Month",
-      "brief": "Brooke in her compression top and gym shorts, towel over her shoulders, chugging water and glaring at you over the bottle. On the wall behind her, a framed photo of a sweaty, smiling middle-aged man."
-     }
+     ]
     },
     {
      "level": 2,
@@ -1505,12 +1490,7 @@
        "e": "happy",
        "text": "You're such an asshole! Yes, let's get eggs!"
       }
-     ],
-     "scene": {
-      "id": "brooke_4",
-      "title": "Nine Eggs",
-      "brief": "Brooke across a diner booth from you with nine eggs in front of her, laughing with her mouth full, two fingers on her own pulse."
-     }
+     ]
     },
     {
      "level": 3,
@@ -1972,12 +1952,7 @@
        "e": "angry",
        "text": "THAT'S MY MICROWAVE!"
       }
-     ],
-     "scene": {
-      "id": "twins_1",
-      "title": "Material",
-      "brief": "Lux and Nyx in matching neon jackets, back to back on the air hockey table. One's holding a breadstick, the other's holding your TV remote."
-     }
+     ]
     },
     {
      "level": 3,
@@ -2169,12 +2144,7 @@
        "e": "surprised",
        "text": "NYX: ...Fuck. LUX: Did he just...? NYX: He was LISTENING. LUX: While eating all that BREAD."
       }
-     ],
-     "scene": {
-      "id": "twins_4",
-      "title": "Group Lamp",
-      "brief": "The twins on either side of you in your almost empty apartment, lit by one very nice lamp that isn't yours."
-     }
+     ]
     },
     {
      "level": 4,
@@ -2964,12 +2934,7 @@
        "name": "Gary",
        "text": "Yeah, I called late."
       }
-     ],
-     "scene": {
-      "id": "roxie_1",
-      "title": "Pour Femme",
-      "brief": "Roxie cross-legged on the floor behind the closed bar in her sequin jacket, proudly holding up a glass of something very blue with a comb in it. Around her: a bottle of vanilla extract, a perfume bottle, a wrung-out bar mat, and you, holding the funnel."
-     }
+     ]
     },
     {
      "level": 4,
@@ -3219,12 +3184,7 @@
        "e": "happy",
        "text": "I know. You're like a human waiting room. It's so soothing."
       }
-     ],
-     "scene": {
-      "id": "roxie_4",
-      "title": "Before Noon",
-      "brief": "Roxie on a bench in early morning light with a coffee, wide awake, watching old people walk very fast."
-     }
+     ]
     },
     {
      "level": 5,
@@ -3696,12 +3656,7 @@
        "e": "neutral",
        "text": "Thirty a jar. Shut up. Come back tomorrow so I can fix this."
       }
-     ],
-     "scene": {
-      "id": "ada_1",
-      "title": "Four Percent",
-      "brief": "Ada in her oversized hoodie in the dark corner of the bar, laptop on her knees, chat windows reflected in her glasses, glaring up at you."
-     }
+     ]
     },
     {
      "level": 5,
@@ -3919,12 +3874,7 @@
        "e": "shy",
        "text": "Go home. Your building's front door's been open for an hour."
       }
-     ],
-     "scene": {
-      "id": "ada_4",
-      "title": "Block Him",
-      "brief": "Ada on the bar's back step in daylight, squinting, one hand held up flat as if she could block the sun."
-     }
+     ]
     },
     {
      "level": 6,
@@ -4422,12 +4372,7 @@
        "e": "happy",
        "text": "Text me when you get home! Or don't! I'll see the light!"
       }
-     ],
-     "scene": {
-      "id": "lily_1",
-      "title": "You Blinked",
-      "brief": "Lily in her frilly cardigan, sitting on the air hockey table, smiling a little too sweetly and holding up your driver's license photo. Your eyes are closed in it."
-     }
+     ]
     },
     {
      "level": 6,
@@ -4671,12 +4616,7 @@
        "e": "shy",
        "text": "Which one?"
       }
-     ],
-     "scene": {
-      "id": "lily_4",
-      "title": "The Same Table",
-      "brief": "Lily across a booth from you with a menu she isn't reading, thrilled to be on this side of it."
-     }
+     ]
     },
     {
      "level": 7,
@@ -5132,12 +5072,7 @@
        "e": "angry",
        "text": "...Tomorrow. Bring her. I want to beat both of you, and then I want to go home and lie on the floor."
       }
-     ],
-     "scene": {
-      "id": "hana_1",
-      "title": "This Is the Face",
-      "brief": "Hana, a woman in her twenties in a long coat with a dispatcher's headset round her neck, looking at you with no expression whatsoever. Lily beams beside you with a spare paddle."
-     }
+     ]
     },
     {
      "level": 7,
@@ -5364,12 +5299,7 @@
        "e": "neutral",
        "text": "...I've been under the bar. It's dark there. Don't make fun of it."
       }
-     ],
-     "scene": {
-      "id": "hana_4",
-      "title": "Plaque",
-      "brief": "Hana holding a small brass plaque like it might go off, while a man behind her holds an elevator."
-     }
+     ]
     },
     {
      "level": 8,
@@ -5827,12 +5757,7 @@
        "e": "neutral",
        "text": "About two hundred dollars. Come back tomorrow. I've got a repeat customer, and she's in a mood."
       }
-     ],
-     "scene": {
-      "id": "vesper_1",
-      "title": "Bucket",
-      "brief": "Vesper in her velvet coat in the bar's darkest corner, black lipstick, candlelight on her face, holding a small jar with your name on it."
-     }
+     ]
     },
     {
      "level": 8,
@@ -6059,12 +5984,7 @@
        "e": "angry",
        "text": "...Don't you DARE."
       }
-     ],
-     "scene": {
-      "id": "vesper_4",
-      "title": "No Hood",
-      "brief": "Vesper on the bar's back steps with her hood down for once, half annoyed, half smiling, a pumpkin candle beside her with the price sticker still on."
-     }
+     ]
     },
     {
      "level": 9,
@@ -6521,12 +6441,7 @@
        "e": "neutral",
        "text": "I know Brooke."
       }
-     ],
-     "scene": {
-      "id": "celeste_1",
-      "title": "Nobody Turned On the Radio",
-      "brief": "Celeste in her team jacket, medals peeking from the collar, perfectly still at the table, staring at the score as if it's written in another language."
-     }
+     ]
     },
     {
      "level": 10,
@@ -6749,12 +6664,7 @@
        "e": "neutral",
        "text": "I could. I could also eat glass. One of those is quicker."
       }
-     ],
-     "scene": {
-      "id": "celeste_4",
-      "title": "On a Sunday",
-      "brief": "Celeste lying flat on her back on the bar's front steps in her team jacket, trying very hard to do nothing, ranking the clouds."
-     }
+     ]
     },
     {
      "level": 11,
@@ -7280,12 +7190,7 @@
        "e": "neutral",
        "text": "His fantasy football league. They're very upset. Tomorrow, please. And don't lean."
       }
-     ],
-     "scene": {
-      "id": "nova_1",
-      "title": "Do You Lean?",
-      "brief": "Nova in her lab coat at the back table, safety goggles pushed up into her hair, one arm out to keep you from touching anything. A hand is waving from inside the table's portal."
-     }
+     ]
     },
     {
      "level": 9,
@@ -7489,12 +7394,7 @@
        "e": "shy",
        "text": "You SAID so! Out loud! Do you know how RARE that is? A man said, \"I don't know\" to me in a bar, and I had to sit down."
       }
-     ],
-     "scene": {
-      "id": "nova_4",
-      "title": "I Don't Know",
-      "brief": "Nova outside a brand new building at night, delighted, pointing at you. Behind her stands a statue of a man pointing at nothing."
-     }
+     ]
     },
     {
      "level": 10,
