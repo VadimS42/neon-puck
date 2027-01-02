@@ -176,6 +176,10 @@ func _ready() -> void:
 		if it[0] == "play":
 			play = b
 	play.call_deferred("grab_focus")
+	if BugReport.enabled():
+		var rep := UI.button("Report a problem" if GameState.touch_ui() else "Report a problem (F8)", BugReport.open, 18, UI.LINE, "talk")
+		add_child(rep)
+		rep.position = Vector2(-off.x + vs.x - rep.get_combined_minimum_size().x - 20.0, -off.y + 20.0)
 	var next := _next_up()
 	if next != "":
 		var nl := UI.heading(next.to_upper(), 18, UI.GOLD, "Rajdhani-Bold")
