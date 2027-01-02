@@ -28,7 +28,7 @@ const BOX_H := 200.0
 func _init(m, id: String, ls: Array, on_done: Callable) -> void:
 	main = m
 	heroine_id = id
-	lines = ls
+	lines = _split(ls)
 	done = on_done
 
 
@@ -74,6 +74,21 @@ func _fit_skip() -> void:
 	skip_btn.position = Vector2(1256 - s.x, 20)
 
 
+## Gives each twin her own line, so she gets her own box.
+func _split(ls: Array) -> Array:
+	var out := []
+	for L: Dictionary in ls:
+		var said := UI.voices(String(L.get("text", ""))) if String(L.get("who", "")) == "twins" else []
+		if said.is_empty():
+			out.append(L)
+		for v: Array in said:
+			var part := L.duplicate()
+			part["text"] = v[3]
+			part["voice"] = v
+			out.append(part)
+	return out
+
+
 func _next() -> void:
 	idx += 1
 	if idx >= lines.size():
@@ -85,6 +100,9 @@ func _next() -> void:
 		_ask(L.get("options", []))
 		return
 	text_lbl.add_theme_color_override("font_color", UI.INK)
+	var voice: Array = L.get("voice", [])
+	box.add_theme_stylebox_override("panel", UI.panel_style(voice[2], 18, voice[1]) if not voice.is_empty() \
+			else UI.panel_style(UI.PANEL, 18, UI.hcolor(heroine_id) if heroine_id != "" else UI.PINK))
 	if who == "narrator":
 		name_lbl.text = ""
 		portrait.visible = false
@@ -104,8 +122,8 @@ func _next() -> void:
 		portrait.visible = _spoken
 		portrait.modulate = Color(0.6, 0.6, 0.65)
 	else:
-		name_lbl.text = UI.first_name(who)
-		name_lbl.add_theme_color_override("font_color", UI.hcolor(who))
+		name_lbl.text = String(voice[0]) if not voice.is_empty() else UI.first_name(who)
+		name_lbl.add_theme_color_override("font_color", voice[1] if not voice.is_empty() else UI.hcolor(who))
 		_spoken = true
 		portrait.visible = true
 		portrait.modulate = Color.WHITE
@@ -138,7 +156,7 @@ func _choose(option: Dictionary) -> void:
 	_choices = null
 	hint.show()
 	# A new array: the story data itself must stay as it is.
-	lines = lines.slice(0, idx + 1) + (option.get("lines", []) as Array) + lines.slice(idx + 1)
+	lines = lines.slice(0, idx + 1) + _split(option.get("lines", [])) + lines.slice(idx + 1)
 	_next()
 
 

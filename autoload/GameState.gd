@@ -135,7 +135,7 @@ func attitude(id: String) -> String:
 	# first mood, all of them the last.
 	var n := maxi(1, match_count(id))
 	var i := roundi(float(mini(wins(id), n)) * float(a.size() - 1) / float(n))
-	return String(a[clampi(i, 0, a.size() - 1)])
+	return UI.about(id, String(a[clampi(i, 0, a.size() - 1)]))
 
 
 ## Power shots you can pick: the ones you've learned by finishing a
@@ -378,8 +378,8 @@ func reset_progress() -> void:
 
 # ------------------------------------------------------------ progression
 # Levels, tips, gear, power-ups and cups. The one rule that keeps the grind
-# light: a level only ever gates the NEXT story match. Every scene unlocks
-# the moment you win the match it belongs to.
+# light: a level only ever gates the NEXT story match. Her scene
+# unlocks the moment you win her last match.
 
 func _new_economy() -> void:
 	tips = int(prog.get("start_tips", 150))

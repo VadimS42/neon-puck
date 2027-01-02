@@ -1,4 +1,4 @@
-# Overdrive Angels: prototype v0.16.0
+# Overdrive Angels: prototype v0.17.1
 
 An 18+ arcade air hockey game in Godot 4.3, built the same way as Charm
 Combo: one `Main.tscn`, every screen built in code, data in JSON, art found
@@ -52,13 +52,31 @@ Controls: the paddle follows the mouse (WASD / arrows / left
 stick also work). Click the table, press Space or A, or tap POWER to use
 your power when your Heat is full. Esc pauses.
 
-## What's new after v0.16.0: every power comes from a girl
+## What's new after v0.17.1: every power comes from a girl
 
 - **You start with no power.** Win all three of a girl's matches and you learn hers; nothing unlocks by level any more. Sticky, Smash, Magnet and Slow-mo are gone from the roster, the level-up rewards and the tutorial. Old saves that had one picked switch to the first girl's power they've won.
 - **Smash is gone, Power Strike stays.** They did the same job. Power Strike is Brooke's, and yours hits as hard as Smash did (`STRIKE_YOURS` in `scripts/game/PuckSim.gd`); hers is unchanged.
 - Until Mila is won over, the Heat bar and POWER button are hidden in matches, and Energy Drink, Hype Track and Second Wind can't be brought.
 - The gear bonus called Smash is now **Shot speed**. It speeds up the powers you fire as a shot, like Power Strike.
 - Sticky, Magnet and Slow-mo still exist in `MatchRules.use_power` for the tests (`power=` in `tools/balance_test.gd`).
+
+## What's new in v0.17.1: the twins are two people
+
+- **Lux and Nyx each have their own dialogue box**, with her name on it: lavender for Lux, dark red for Nyx. In a match they take turns in the bubble too.
+- **Buttons, menus and match text say "them"** for the twins ("Challenge them"). Everyone else keeps "her". A heroine with `plural` in `data/heroines.json` gets this; the words are in `PLURAL` in `scripts/UI.gd`, and new match or menu text about a girl should go through `UI.about()`.
+- `tools/plural_test.gd` checks the wording: `godot --headless --path . -s tools/plural_test.gd`.
+
+## What's new in v0.17.0: dialogue that sounds like people
+
+- **All the dialogue is rewritten**: the opening, all 30 matches, the championship, the 320 in-match lines and every girl's tagline. The plot, the choices and the running jokes are the same.
+- The lines were too short and too clever, and every scene ended on a zinger. Now people ramble, mishear each other and stop mid-thought, and each girl has her own way of talking. There's about 75% more text to read.
+- `docs/DIALOGUE_STYLE.md` has the list of AI writing tells, the voices and the sources. `tools/dialogue_test.gd` checks that every line fits and avoids the banned phrases: `godot --headless --path . -s tools/dialogue_test.gd`.
+
+## What's new in v0.16.1: one scene per girl, at the end
+
+- **A girl's scene only comes after her third and last win.** The scene cards after the first and second wins are gone (20 of them). Those wins play their dialogue and go back to the roster.
+- The gallery, roster, result screen, How to play and the art list follow: one scene per girl, `art/scenes/<id>_6.png`. Cup scenes and the championship picture are unchanged.
+- `tools/scene_test.gd` wins all 30 story matches through the real screens and checks this: `godot --headless --path . -s tools/scene_test.gd`.
 
 ## What's new in v0.16.0: report a problem
 
@@ -379,9 +397,9 @@ Each girl's passive gets stronger in her second and third matches (the champions
   her first match, warmer ones after).
 - **Learn their shots.** Win a heroine over completely and she teaches you
   her signature shot; pick it as your power shot on the roster.
-- **Light grind, never in front of a scene.** Matches pay XP and tips.
-  Levels gate only the *next story match*; every scene unlocks the moment
-  you win its match. Story wins earn most of the XP you need, and the last
+- **Light grind.** Matches pay XP and tips.
+  Levels gate only the *next story match*; her scene unlocks the moment
+  you win her last one. Story wins earn most of the XP you need, and the last
   few gates ask for a pickup game or a cup.
 - **Pro Shop.** Four gear slots (paddle, glove, sneakers, lucky charm), up
   to 5 tiers each, adding speed, size, hit power, Heat gain and smash speed.
@@ -404,10 +422,10 @@ Each girl's passive gets stronger in her second and third matches (the champions
 | Luck-based matches, "slot machine" shots | Deterministic physics; no hidden rolls on your shots |
 | AI returns everything | She sees the puck late (`reaction`), has a capped paddle speed and acceleration, and gets weaker per layer |
 | 30-minute matches | First to 3 |
-| Grind gates scenes | Levels gate only the next story match, never a scene; each win unlocks its scene at once |
+| Grind gates scenes | Levels gate only the next story match, never a scene; her scene unlocks at once on her last win |
 | Finished too fast / not enough to do | About 2.5 to 3 hours of story alone (28 story matches), plus a shop, power-ups, cups and pickup games |
 | Story hidden in the gallery | Dialogue plays before and after every match, in the main flow |
-| Too few scenes, too short | 3 strip stages per match plus a scene per win: 28 scenes (24 story, 3 cups, 1 finale) and 16 strip stages across 4 heroines, easy to add more in JSON |
+| Too few scenes, too short | 3 strip stages per match plus a scene at the end of each girl's story: 14 scenes (10 story, 3 cups, 1 finale) and 40 strip stages across 10 heroines, easy to add more in JSON |
 | Unappealing protagonist | Faceless player; the camera stays on the heroines |
 | Non-consensual framing | They hate you, but everyone signed the league rules; the hostility is comedic and consensual |
 | Liked: girls who dislike you at first | Every heroine starts hostile with her own grudge and is won over across 4 matches |

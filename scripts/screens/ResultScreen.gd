@@ -41,24 +41,26 @@ func _ready() -> void:
 	add_child(v)
 	var head := HBoxContainer.new()
 	head.add_theme_constant_override("separation", 24)
-	head.add_child(UI.label("You win!" if won else "%s wins" % UI.first_name(heroine_id), 50, UI.GOLD if won else UI.BAD))
+	head.add_child(UI.label("You win!" if won else UI.about(heroine_id, "%s wins" % UI.first_name(heroine_id)), 50, UI.GOLD if won else UI.BAD))
 	var sc := UI.label("%d : %d" % [rules.sim.paddle(0).score, rules.sim.paddle(1).score], 40, UI.INK)
 	sc.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	head.add_child(sc)
 	v.add_child(head)
 	var stats := "Layers taken: %d / %d    Power goals: %d    Bank goals: %d    Saves: %d    Her %s goals: %d" % [rules.layers_lost, rules.layer_count, rules.smash_goals, rules.bank_goals, rules.saves, String(h.get("signature_name", "")), rules.her_signature_goals]
+	stats = UI.about(heroine_id, stats)
 	v.add_child(UI.wrap_label(stats, 17, UI.INK_SOFT))
 	_reward_panel(v)
 	if won and mode == "story":
 		var scene: Dictionary = h["matches"][match_index].get("scene", {})
-		v.add_child(UI.icon_label("scene", "Scene unlocked: " + String(scene.get("title", "")), 22, UI.PINK))
+		if not scene.is_empty():
+			v.add_child(UI.icon_label("scene", "Scene unlocked: " + String(scene.get("title", "")), 22, UI.PINK))
 		v.add_child(UI.icon_label("heart_full", "%s now: %s" % [UI.first_name(heroine_id), GameState.attitude(heroine_id)], 20, UI.hcolor(heroine_id)))
 		if GameState.story_done(heroine_id) and match_index == GameState.match_count(heroine_id) - 1:
 			v.add_child(UI.icon_label("powers/" + String(h.get("player_power", h.get("signature", ""))), "You learned %s! Pick it on the roster." % String(h.get("player_power_name", h.get("signature_name", ""))), 22, UI.GOLD, 72))
 		else:
 			var nl := GameState.match_level(heroine_id, match_index + 1)
 			if nl > GameState.level:
-				v.add_child(UI.label("Her next match needs level %d. Pickup games and cups get you there." % nl, 17, UI.INK_SOFT))
+				v.add_child(UI.label(UI.about(heroine_id, "Her next match needs level %d. Pickup games and cups get you there." % nl), 17, UI.INK_SOFT))
 	elif mode == "finale":
 		var f := GameState.finale()
 		var rr := int(ctx.get("round", 0))
@@ -81,7 +83,7 @@ func _ready() -> void:
 			v.add_child(UI.label("Round %d cleared. Next up: %s." % [int(ctx.get("round", 0)) + 1, nxt], 20, UI.CYAN))
 	if not won:
 		v.add_child(UI.wrap_label("Tip: " + String(h.get("signature_tip", "")), 17, UI.CYAN))
-		v.add_child(UI.wrap_label("Every layer you take makes her slower or smaller. Gear from the Pro Shop and power-ups help too.", 16, UI.INK_SOFT))
+		v.add_child(UI.wrap_label(UI.about(heroine_id, "Every layer you take makes her slower or smaller. Gear from the Pro Shop and power-ups help too."), 16, UI.INK_SOFT))
 	var row := HBoxContainer.new()
 	row.add_theme_constant_override("separation", 12)
 	v.add_child(row)

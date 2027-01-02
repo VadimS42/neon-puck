@@ -1,6 +1,6 @@
 ## RosterScreen.gd: pick who to challenge. Each heroine starts out hating
 ## you; three matches win her over, and each win plays her next story beat
-## and unlocks a scene. No levels, no grind: winning is the only gate.
+## and her last one unlocks her scene. No levels, no grind: winning is the only gate.
 ## Finishing a heroine's story teaches you her signature shot, which you
 ## can pick as your power shot along the bottom.
 class_name RosterScreen
@@ -115,7 +115,7 @@ func _card(row: HBoxContainer, id: String) -> Button:
 	kit.add_child(kl)
 	# What she thinks of you.
 	var att := HBoxContainer.new()
-	att.add_child(UI.label("Thinks: ", 14, UI.INK_SOFT))
+	att.add_child(UI.label(UI.about(id, "Thinks: "), 14, UI.INK_SOFT))
 	var att_col := UI.BAD.lerp(col, float(wins) / maxf(1.0, float(total)))
 	att.add_child(UI.label(GameState.attitude(id), 16, att_col))
 	v.add_child(att)
@@ -130,7 +130,7 @@ func _card(row: HBoxContainer, id: String) -> Button:
 	fill.content_margin_bottom = 0
 	meter.add_theme_stylebox_override("fill", fill)
 	v.add_child(meter)
-	var pips := UI.label("%d / %d won · %d / %d scenes" % [wins, total, wins, total], 14, UI.INK_SOFT)
+	var pips := UI.label("%d / %d won · %s" % [wins, total, "scene unlocked" if wins >= total else "scene on the last win"], 14, UI.INK_SOFT)
 	v.add_child(pips)
 	var sp := Control.new()
 	sp.size_flags_vertical = Control.SIZE_EXPAND_FILL
@@ -144,7 +144,7 @@ func _card(row: HBoxContainer, id: String) -> Button:
 	if wins < total:
 		var need := GameState.match_level(id, wins)
 		if GameState.can_play_story(id, wins):
-			var label := "Story match %d" % (wins + 1) if wins > 0 else "Challenge her"
+			var label := "Story match %d" % (wins + 1) if wins > 0 else UI.about(id, "Challenge her")
 			main_btn = UI.button(label, func(): main.start_story_match(id, wins), 18, col)
 			v.add_child(main_btn)
 		else:

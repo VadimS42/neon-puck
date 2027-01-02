@@ -72,7 +72,7 @@ func _ready() -> void:
 		yours.add_child(nl)
 	else:
 		var sl := UI.icon_label("powers/" + sk, "Your power: " + String(shot["name"]), 17, UI.GOLD, 40)
-		InfoTip.attach(sl, "powers/" + sk, String(shot["name"]), "Your power. Change it on the roster.", GameState.power_desc(sk))
+		InfoTip.attach(sl, "powers/" + sk, String(shot["name"]), "Your power. Change it on the roster.", UI.about(heroine_id, GameState.power_desc(sk)))
 		yours.add_child(sl)
 	var gl := UI.label(_gear_text(), 16, UI.INK_SOFT)
 	gl.size_flags_vertical = Control.SIZE_SHRINK_CENTER
@@ -136,7 +136,7 @@ func _rebuild() -> void:
 		var info := VBoxContainer.new()
 		info.custom_minimum_size = Vector2(420, 0)
 		info.add_child(UI.label(String(p["name"]), 19, UI.INK if not locked else UI.INK_SOFT))
-		info.add_child(UI.wrap_label(("Level %d. " % int(p["level"]) if locked else "") + String(p.get("desc", "")) + (" Needs a power: win a girl over first." if wasted else ""), 14, UI.INK_SOFT))
+		info.add_child(UI.wrap_label(("Level %d. " % int(p["level"]) if locked else "") + UI.about(heroine_id, String(p.get("desc", ""))) + (" Needs a power: win a girl over first." if wasted else ""), 14, UI.INK_SOFT))
 		r.add_child(info)
 		var own := UI.label("x%d" % have, 18, UI.GOLD if have > 0 else UI.INK_SOFT)
 		own.custom_minimum_size = Vector2(40, 0)
