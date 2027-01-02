@@ -20,6 +20,7 @@ func _init() -> void:
 	_layers()
 	_powers()
 	_shoulder_check()
+	_mila_last_match()
 	print("rules_test: %s" % ("all passed" if fails == 0 else "%d FAILED" % fails))
 	quit(mini(fails, 1))
 
@@ -167,3 +168,21 @@ func _shoulder_check() -> void:
 	var d := [_jarred(0), _jarred(1), _jarred(2)]
 	print("      Shoulder Check throws you back %d, %d, %d px" % d)
 	_check("Brooke's knockback grows with each match", d[0] > 5.0 and d[1] > d[0] * 1.3 and d[2] > d[1] * 1.3)
+
+
+## Mila's third story match is sharper than her first two. Her other matches
+## (cups, pickup games, the championship) keep her usual stats.
+func _mila_last_match() -> void:
+	var usual: Dictionary = gs.heroine("mila")["stats"]
+	var r := {}
+	for mode in ["story", "replay", "pickup", "cup", "finale"]:
+		for mi in 3:
+			var m := MatchRules.new()
+			m.setup("mila", mi, {"mode": mode})
+			r["%s%d" % [mode, mi]] = m.brain
+	var base := float(usual["reaction"])
+	var ok := true
+	for k in r:
+		var hard: bool = k in ["story2", "replay2"]
+		ok = ok and (r[k].reaction < base - 0.001) == hard and (r[k].craft > float(usual["craft"]) + 0.001) == hard
+	_check("Mila is sharper in her last story match only", ok)

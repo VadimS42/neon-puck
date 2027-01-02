@@ -52,6 +52,12 @@ Controls: the paddle follows the mouse (WASD / arrows / left
 stick also work). Click the table, press Space or A, or tap SMASH to arm a
 power smash when your Heat is full. Esc pauses.
 
+## What's new after v0.16.0: Mila's last match
+
+- **Mila's third story match is a real fight.** She moves faster, reacts sooner, misreads fewer shots, swings harder and aims at the side you leave open more often. Her first two matches, and Mila in cups, pickup games and the championship, play as before.
+- The test player (60 matches each, Normal) won 78% with a mouse and 63% on a phone before; now 50% and 48%, about the same as Brooke's last match.
+- The numbers are `story_stats` in `data/heroines.json`: one entry per story match, and any girl can have them. `tools/rules_test.gd` checks they stay out of the other modes.
+
 ## What's new in v0.16.0: report a problem
 
 - **F8 opens "Report a problem"** on any screen, and so do a button on the title screen and one in the pause menu. The player picks Bug, Text mistake or Idea, writes, and presses Send. A running match pauses first.
