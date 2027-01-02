@@ -42,7 +42,7 @@ Replace `<id>` with `mila`, `brooke`, `twins`, `roxie`, `ada`, `lily`, `hana`, `
 
 ### Mila Reyes (25), `mila`, colour #FF4F8B
 
-Biker, tenth place, married twice. Her pitbull hasn't mauled any children yet. She starts out hating you: you called her the easy one. Plays a speed style; her signature shot is the Burnout.
+Rides a motorcycle, got divorced twice, and is in some trouble over her pitbull. She starts out hating you: you told her Gary said she was the easy one. Plays a speed style; her signature shot is the Burnout.
 
 Layers, in the order they come off: **Leather jacket**, **Tank top**, **Riding jeans**.
 
@@ -50,7 +50,7 @@ Scene: **Not a Coupon** (`art/scenes/mila_6.png`): Mila's adult scene in her apa
 
 ### Brooke Steele (27), `brooke`, colour #FF9F43
 
-Personal trainer. One client died, and her bookings went up. She starts out hating you: you brought up Craig. Plays a power style; her signature shot is the Power Strike.
+Personal trainer. One of her clients died, and now there's a waiting list. She starts out hating you: you brought up Craig. Plays a power style; her signature shot is the Power Strike.
 
 Layers, in the order they come off: **Zip hoodie**, **Compression top**, **Gym shorts**.
 
@@ -58,7 +58,7 @@ Scene: **Everyone Signs the Waiver** (`art/scenes/brooke_6.png`): Brooke's adult
 
 ### Lux & Nyx Moreau (24), `twins`, colour #3DE8FF
 
-Lux does dinner. Nyx does your apartment. You used to own a TV. She starts out hating you: you ate bread through a whole date. Plays a two paddles style; her signature shot is the Pull & Push.
+Lux takes you to dinner while Nyx is at your apartment taking the TV. She starts out hating you: you didn't talk for the whole date, so Lux had to. Plays a two paddles style; her signature shot is the Pull & Push.
 
 Layers, in the order they come off: **Matching jackets**, **Matching crop tops**, **Matching skirts**.
 
@@ -66,7 +66,7 @@ Scene: **Friday and Sunday** (`art/scenes/twins_6.png`): Two separate adult scen
 
 ### Roxie Blake (29), `roxie`, colour #FF5E7A
 
-Party girl. Her car won't start unless a stranger blows into it. She starts out hating you: you wouldn't blow into the car. Plays a chaos style; her signature shot is the Last Round.
+Party girl. She needs somebody to blow into her car so it'll start. She starts out hating you: you wouldn't blow into her car. Plays a chaos style; her signature shot is the Last Round.
 
 Layers, in the order they come off: **Sequin jacket**, **Party top**, **Mini skirt**.
 
@@ -74,7 +74,7 @@ Scene: **One Chair** (`art/scenes/roxie_6.png`): Roxie's adult scene in her new 
 
 ### Ada "Glitch" Kim (23), `ada`, colour #7CFF4F
 
-Hacker. The AI girlfriend app broke in April, so it's just her typing. She starts out hating you: you asked her to be your Discord kitten. With your mouth. Plays a tricks style; her signature shot is the Ghost Pucks.
+Runs an AI girlfriend app. The AI stopped working in April, so she answers them herself. She starts out hating you: you asked her to be your Discord kitten, out loud, in front of everyone. Plays a tricks style; her signature shot is the Ghost Pucks.
 
 Layers, in the order they come off: **Oversized hoodie**, **Band tee**, **Plaid skirt**.
 
@@ -82,7 +82,7 @@ Scene: **With Both Boosts** (`art/scenes/ada_6.png`): Ada's adult scene in her n
 
 ### Lily Hart (22), `lily`, colour #FF6FD8
 
-Works at the DMV. Has your address, your photo and your spare key. She starts out hating you: none. She loves you. That's the problem. Plays a obsession style; her signature shot is the Out of Sight.
+Works at the DMV. She took your photo in March and has been around ever since. She starts out hating you: she doesn't have one. She's really happy you're here. Plays a obsession style; her signature shot is the Out of Sight.
 
 Layers, in the order they come off: **Frilly cardigan**, **Ribbon blouse**, **Pleated skirt**.
 
@@ -90,7 +90,7 @@ Scene: **It's the Number** (`art/scenes/lily_6.png`): Lily's adult scene at her 
 
 ### Hana Mori (23), `hana`, colour #9F8CFF
 
-911 dispatcher nobody can hear. She's been standing right there. She starts out hating you: you stood on her coat. Plays a defence style; her signature shot is the Come Back.
+911 dispatcher. She's been sitting there since they opened. She starts out hating you: you were standing on her coat. Plays a defence style; her signature shot is the Come Back.
 
 Layers, in the order they come off: **Long coat**, **Knit sweater**, **Long skirt**.
 
@@ -98,7 +98,7 @@ Scene: **Two Mugs** (`art/scenes/hana_6.png`): Hana's adult scene in her quiet a
 
 ### Vesper Nightshade (26), `vesper`, colour #B04FFF
 
-Sells curses online. Forty dollars, sixty if he has a boat. She starts out hating you: you found out her name's Madison. Plays a curses style; her signature shot is the Hex.
+Sells curses online for forty dollars, or sixty if he's got a boat. She starts out hating you: you found out her name's Madison. Plays a curses style; her signature shot is the Hex.
 
 Layers, in the order they come off: **Velvet coat**, **Lace corset top**, **Black tulle skirt**.
 
@@ -106,7 +106,7 @@ Scene: **In an Order** (`art/scenes/vesper_6.png`): Vesper's adult scene in her 
 
 ### Dr. Nova Lindqvist (28), `nova`, colour #4F8BFF
 
-Built a weapon, hid it in a bar, and left a coworker in the wall. She starts out hating you: you touched it. Plays a physics style; her signature shot is the Remote Control.
+Built a portal for the military and keeps it at the bar. Kyle's still in there. She starts out hating you: you nearly put your drink on it. Plays a physics style; her signature shot is the Remote Control.
 
 Layers, in the order they come off: **Lab coat**, **Turtleneck**, **Pleated skirt**.
 
@@ -114,7 +114,7 @@ Scene: **That's Also a Result** (`art/scenes/nova_6.png`): Nova's adult scene at
 
 ### Celeste Vale (30), `celeste`, colour #F2F2FF
 
-Three-time national champion of something nobody watches. Walked into you on purpose. She starts out hating you: you were in the way. Plays a purist style; her signature shot is the Flash Step.
+Three-time national air hockey champion. She spilled your beer and didn't apologize. She starts out hating you: you were standing where she walks. Plays a purist style; her signature shot is the Flash Step.
 
 Layers, in the order they come off: **Team jacket**, **Champion's polo**, **Pleated tennis skirt**.
 

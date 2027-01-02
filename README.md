@@ -1,4 +1,4 @@
-# Overdrive Angels: prototype v0.16.1
+# Overdrive Angels: prototype v0.17.0
 
 An 18+ arcade air hockey game in Godot 4.3, built the same way as Charm
 Combo: one `Main.tscn`, every screen built in code, data in JSON, art found
@@ -51,6 +51,12 @@ instead. Keep the same key file between builds or phones refuse the update.
 Controls: the paddle follows the mouse (WASD / arrows / left
 stick also work). Click the table, press Space or A, or tap SMASH to arm a
 power smash when your Heat is full. Esc pauses.
+
+## What's new in v0.17.0: dialogue that sounds like people
+
+- **All the dialogue is rewritten**: the opening, all 30 matches, the championship, the 320 in-match lines and every girl's tagline. The plot, the choices and the running jokes are the same.
+- The lines were too short and too clever, and every scene ended on a zinger. Now people ramble, mishear each other and stop mid-thought, and each girl has her own way of talking. There's about 75% more text to read.
+- `docs/DIALOGUE_STYLE.md` has the list of AI writing tells, the voices and the sources. `tools/dialogue_test.gd` checks that every line fits and avoids the banned phrases: `godot --headless --path . -s tools/dialogue_test.gd`.
 
 ## What's new in v0.16.1: one scene per girl, at the end
 
